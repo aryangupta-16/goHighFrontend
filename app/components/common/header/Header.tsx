@@ -3,20 +3,22 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
-import { Navigation } from "./Navigation";
-
-const NAV_ITEMS = [
-  { label: "Explore Treks", href: "/treks" },
-  { label: "Destinations", href: "/destinations" },
-  { label: "Safety", href: "/safety" },
-  { label: "For Organizers", href: "/organizers" },
-];
+import {
+  Navigation,
+  TRAVELLER_NAV_ITEMS,
+  OPERATOR_NAV_ITEMS,
+} from "./Navigation";
 
 export function Header() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  const isOperator = pathname?.startsWith("/operator");
+  const navItems = isOperator ? OPERATOR_NAV_ITEMS : TRAVELLER_NAV_ITEMS;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,7 +50,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <Navigation />
+          <Navigation items={navItems} activePath={pathname || "/"} />
         </div>
 
         {/* Actions */}
@@ -83,7 +85,7 @@ export function Header() {
       {isMobileOpen && (
         <div className="md:hidden border-t border-[#E5E7EB] bg-white">
           <nav className="flex flex-col px-5 py-4">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -94,16 +96,23 @@ export function Header() {
               </Link>
             ))}
 
-            <Link href="/login" className="py-3 text-[#1C1E1A] text-[0.95rem]">
-              Login
-            </Link>
+            {!isOperator && (
+              <>
+                <Link
+                  href="/login"
+                  className="py-3 text-[#1C1E1A] text-[0.95rem]"
+                >
+                  Login
+                </Link>
 
-            <Link
-              href="/organizers/onboard"
-              className="py-3 text-[#2F6F4E] font-medium"
-            >
-              List a Trek
-            </Link>
+                <Link
+                  href="/organizers/onboard"
+                  className="py-3 text-[#2F6F4E] font-medium"
+                >
+                  List a Trek
+                </Link>
+              </>
+            )}
           </nav>
         </div>
       )}
