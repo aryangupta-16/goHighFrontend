@@ -8,8 +8,15 @@ export interface Trek {
   rating: number;
   reviews: number;
   image: string;
+  images: string[];
   description: string;
   highlights: string[];
+  altitude: number;
+  bestSeasons: string[];
+  trekType: string[];
+  tags: string[];
+  isPopular: boolean;
+  experienceStyle: string;
 }
 
 export const featuredTreks: Trek[] = [
@@ -23,8 +30,15 @@ export const featuredTreks: Trek[] = [
     rating: 4.9,
     reviews: 342,
     image: '/assets/treks/chadar.jpg',
+    images: ['/assets/treks/chadar.jpg', '/assets/treks/chadar-2.jpg', '/assets/treks/chadar-3.jpg'],
     description: 'Walk on the frozen Zanskar River and experience one of the most unique winter treks in the world.',
-    highlights: ['Frozen waterfall', 'Ice caves', 'Zanskar River']
+    highlights: ['Frozen waterfall', 'Ice caves', 'Zanskar River'],
+    altitude: 11150,
+    bestSeasons: ['Winter'],
+    trekType: ['High altitude', 'Ice trek'],
+    tags: ['High-altitude', 'Winter special', 'Unique experience'],
+    isPopular: true,
+    experienceStyle: 'Camping'
   },
   {
     id: '2',
@@ -36,8 +50,15 @@ export const featuredTreks: Trek[] = [
     rating: 4.8,
     reviews: 456,
     image: '/assets/treks/valley-of-flowers.jpg',
+    images: ['/assets/treks/valley-of-flowers.jpg', '/assets/treks/valley-of-flowers-2.jpg'],
     description: 'Explore the UNESCO World Heritage Site blooming with hundreds of alpine flowers.',
-    highlights: ['Alpine meadows', 'Hemkund Sahib', 'Rare flora']
+    highlights: ['Alpine meadows', 'Hemkund Sahib', 'Rare flora'],
+    altitude: 14200,
+    bestSeasons: ['Summer', 'Monsoon'],
+    trekType: ['Valley trek', 'Scenic'],
+    tags: ['UNESCO site', 'Beginner-friendly', 'Scenic views'],
+    isPopular: true,
+    experienceStyle: 'Camping'
   },
   {
     id: '3',
@@ -49,8 +70,15 @@ export const featuredTreks: Trek[] = [
     rating: 4.7,
     reviews: 289,
     image: '/assets/treks/roopkund.jpg',
+    images: ['/assets/treks/roopkund.jpg', '/assets/treks/roopkund-2.jpg', '/assets/treks/roopkund-3.jpg'],
     description: 'Discover the mysterious skeletal lake surrounded by snow-capped peaks and lush meadows.',
-    highlights: ['Mystery Lake', 'Bedni Bugyal', 'Oak forests']
+    highlights: ['Mystery Lake', 'Bedni Bugyal', 'Oak forests'],
+    altitude: 15700,
+    bestSeasons: ['Summer', 'Autumn'],
+    trekType: ['High altitude', 'Lake trek'],
+    tags: ['Mystery lake', 'High-altitude', 'Summit views'],
+    isPopular: true,
+    experienceStyle: 'Camping'
   },
   {
     id: '4',
@@ -62,8 +90,15 @@ export const featuredTreks: Trek[] = [
     rating: 4.9,
     reviews: 523,
     image: '/assets/treks/kashmir-lakes.jpg',
+    images: ['/assets/treks/kashmir-lakes.jpg', '/assets/treks/kashmir-lakes-2.jpg'],
     description: 'Trek through pristine alpine lakes, flower-filled meadows, and mountain passes.',
-    highlights: ['7 Alpine lakes', 'Gadsar Pass', 'Sonamarg views']
+    highlights: ['7 Alpine lakes', 'Gadsar Pass', 'Sonamarg views'],
+    altitude: 13750,
+    bestSeasons: ['Summer'],
+    trekType: ['Lake trek', 'Pass crossing'],
+    tags: ['7 Lakes', 'Scenic views', 'Moderate'],
+    isPopular: true,
+    experienceStyle: 'Camping'
   },
   {
     id: '5',
@@ -75,8 +110,15 @@ export const featuredTreks: Trek[] = [
     rating: 4.8,
     reviews: 387,
     image: '/assets/treks/hampta-pass.jpg',
+    images: ['/assets/treks/hampta-pass.jpg', '/assets/treks/hampta-pass-2.jpg'],
     description: 'Cross from the lush Kullu Valley to the barren Lahaul Valley via the dramatic Hampta Pass.',
-    highlights: ['Chandratal Lake', 'Lush valleys', 'Mountain pass']
+    highlights: ['Chandratal Lake', 'Lush valleys', 'Mountain pass'],
+    altitude: 14100,
+    bestSeasons: ['Summer', 'Autumn'],
+    trekType: ['Pass crossing', 'Valley trek'],
+    tags: ['Weekend trek', 'Chandratal', 'Valley contrast'],
+    isPopular: false,
+    experienceStyle: 'Camping'
   },
   {
     id: '6',
@@ -88,8 +130,195 @@ export const featuredTreks: Trek[] = [
     rating: 4.6,
     reviews: 612,
     image: '/assets/treks/kedarkantha.jpg',
+    images: ['/assets/treks/kedarkantha.jpg', '/assets/treks/kedarkantha-2.jpg', '/assets/treks/kedarkantha-3.jpg'],
     description: 'Perfect winter trek offering 360-degree views of Himalayan peaks from the summit.',
-    highlights: ['Summit views', 'Snow trek', 'Pine forests']
+    highlights: ['Summit views', 'Snow trek', 'Pine forests'],
+    altitude: 12500,
+    bestSeasons: ['Winter'],
+    trekType: ['Summit trek', 'Scenic'],
+    tags: ['Beginner-friendly', 'Snow trek', 'Summit views'],
+    isPopular: true,
+    experienceStyle: 'Camping'
+  },
+  {
+    id: '7',
+    name: 'Har Ki Dun Trek',
+    location: 'Uttarakhand',
+    duration: '7 Days',
+    difficulty: 'Easy',
+    price: 10499,
+    rating: 4.7,
+    reviews: 345,
+    image: '/assets/treks/har-ki-dun.jpg',
+    images: ['/assets/treks/har-ki-dun.jpg', '/assets/treks/har-ki-dun-2.jpg'],
+    description: 'Ancient valley trek through remote villages and stunning Himalayan landscapes.',
+    highlights: ['Ancient villages', 'Cradle valley', 'Jaundhar Glacier'],
+    altitude: 11700,
+    bestSeasons: ['Summer', 'Autumn', 'Winter'],
+    trekType: ['Valley trek', 'Cultural'],
+    tags: ['Beginner-friendly', 'Ancient villages', 'Family friendly'],
+    isPopular: false,
+    experienceStyle: 'Mix'
+  },
+  {
+    id: '8',
+    name: 'Pin Parvati Pass',
+    location: 'Himachal Pradesh',
+    duration: '11 Days',
+    difficulty: 'Expert',
+    price: 24999,
+    rating: 4.9,
+    reviews: 187,
+    image: '/assets/treks/pin-parvati.jpg',
+    images: ['/assets/treks/pin-parvati.jpg', '/assets/treks/pin-parvati-2.jpg'],
+    description: 'One of the most challenging trans-Himalayan treks crossing from Kullu to Spiti.',
+    highlights: ['Glacier crossing', 'Spiti Valley', 'Remote wilderness'],
+    altitude: 17450,
+    bestSeasons: ['Summer'],
+    trekType: ['High altitude', 'Pass crossing', 'Glacier trek'],
+    tags: ['Expert level', 'High-altitude', 'Challenging'],
+    isPopular: false,
+    experienceStyle: 'Camping'
+  },
+  {
+    id: '9',
+    name: 'Sandakphu Trek',
+    location: 'West Bengal & Sikkim',
+    duration: '6 Days',
+    difficulty: 'Moderate',
+    price: 11999,
+    rating: 4.8,
+    reviews: 421,
+    image: '/assets/treks/sandakphu.jpg',
+    images: ['/assets/treks/sandakphu.jpg', '/assets/treks/sandakphu-2.jpg', '/assets/treks/sandakphu-3.jpg'],
+    description: 'Witness four of the world\'s highest peaks including Everest and Kanchenjunga.',
+    highlights: ['Everest views', 'Kanchenjunga', 'Rhododendron forests'],
+    altitude: 11930,
+    bestSeasons: ['Spring', 'Autumn'],
+    trekType: ['Summit trek', 'Scenic'],
+    tags: ['Everest views', 'Summit trek', 'Scenic views'],
+    isPopular: true,
+    experienceStyle: 'Mix'
+  },
+  {
+    id: '10',
+    name: 'Goechala Trek',
+    location: 'Sikkim',
+    duration: '10 Days',
+    difficulty: 'Hard',
+    price: 19999,
+    rating: 4.9,
+    reviews: 298,
+    image: '/assets/treks/goechala.jpg',
+    images: ['/assets/treks/goechala.jpg', '/assets/treks/goechala-2.jpg'],
+    description: 'Get up close to Kanchenjunga, the third highest peak in the world.',
+    highlights: ['Kanchenjunga views', 'Alpine lakes', 'Rhododendron forests'],
+    altitude: 16200,
+    bestSeasons: ['Spring', 'Autumn'],
+    trekType: ['High altitude', 'Scenic'],
+    tags: ['Kanchenjunga', 'High-altitude', 'Remote'],
+    isPopular: false,
+    experienceStyle: 'Camping'
+  },
+  {
+    id: '11',
+    name: 'Dzongri Trek',
+    location: 'Sikkim',
+    duration: '8 Days',
+    difficulty: 'Moderate',
+    price: 16499,
+    rating: 4.7,
+    reviews: 267,
+    image: '/assets/treks/dzongri.jpg',
+    images: ['/assets/treks/dzongri.jpg', '/assets/treks/dzongri-2.jpg'],
+    description: 'Experience the pristine beauty of Sikkim with stunning mountain views.',
+    highlights: ['Mountain panoramas', 'Tibetan culture', 'Alpine meadows'],
+    altitude: 13675,
+    bestSeasons: ['Spring', 'Autumn'],
+    trekType: ['Summit trek', 'Cultural'],
+    tags: ['Cultural', 'Scenic views', 'Moderate'],
+    isPopular: false,
+    experienceStyle: 'Camping'
+  },
+  {
+    id: '12',
+    name: 'Triund Trek',
+    location: 'Himachal Pradesh',
+    duration: '2 Days',
+    difficulty: 'Easy',
+    price: 3999,
+    rating: 4.5,
+    reviews: 892,
+    image: '/assets/treks/triund.jpg',
+    images: ['/assets/treks/triund.jpg', '/assets/treks/triund-2.jpg'],
+    description: 'Perfect weekend trek near Dharamshala with stunning Dhauladhar range views.',
+    highlights: ['Dhauladhar views', 'Easy access', 'Stargazing'],
+    altitude: 9350,
+    bestSeasons: ['Spring', 'Summer', 'Autumn'],
+    trekType: ['Valley trek', 'Scenic'],
+    tags: ['Weekend trek', 'Beginner-friendly', 'Budget friendly'],
+    isPopular: true,
+    experienceStyle: 'Camping'
+  },
+  {
+    id: '13',
+    name: 'Nag Tibba Trek',
+    location: 'Uttarakhand',
+    duration: '2 Days',
+    difficulty: 'Easy',
+    price: 4499,
+    rating: 4.6,
+    reviews: 534,
+    image: '/assets/treks/nag-tibba.jpg',
+    images: ['/assets/treks/nag-tibba.jpg', '/assets/treks/nag-tibba-2.jpg'],
+    description: 'Quick weekend trek with panoramic views of Himalayan peaks.',
+    highlights: ['Weekend getaway', 'Snow in winter', 'Nag Devta temple'],
+    altitude: 9915,
+    bestSeasons: ['All year'],
+    trekType: ['Summit trek'],
+    tags: ['Weekend trek', 'Beginner-friendly', 'All season'],
+    isPopular: false,
+    experienceStyle: 'Camping'
+  },
+  {
+    id: '14',
+    name: 'Markha Valley Trek',
+    location: 'Ladakh',
+    duration: '9 Days',
+    difficulty: 'Moderate',
+    price: 17999,
+    rating: 4.8,
+    reviews: 312,
+    image: '/assets/treks/markha-valley.jpg',
+    images: ['/assets/treks/markha-valley.jpg', '/assets/treks/markha-valley-2.jpg'],
+    description: 'Experience Ladakhi culture while trekking through remote villages and monasteries.',
+    highlights: ['Buddhist monasteries', 'Remote villages', 'Kang Yatse views'],
+    altitude: 17060,
+    bestSeasons: ['Summer', 'Autumn'],
+    trekType: ['Valley trek', 'Cultural'],
+    tags: ['Cultural', 'High-altitude', 'Monasteries'],
+    isPopular: false,
+    experienceStyle: 'Mix'
+  },
+  {
+    id: '15',
+    name: 'Stok Kangri Trek',
+    location: 'Ladakh',
+    duration: '10 Days',
+    difficulty: 'Expert',
+    price: 26999,
+    rating: 4.9,
+    reviews: 176,
+    image: '/assets/treks/stok-kangri.jpg',
+    images: ['/assets/treks/stok-kangri.jpg', '/assets/treks/stok-kangri-2.jpg'],
+    description: 'Summit one of the highest trekkable peaks in India at over 6000 meters.',
+    highlights: ['6000m summit', 'Technical climb', 'Panoramic views'],
+    altitude: 20100,
+    bestSeasons: ['Summer'],
+    trekType: ['High altitude', 'Summit trek'],
+    tags: ['Expert level', '6000m peak', 'Technical'],
+    isPopular: false,
+    experienceStyle: 'Camping'
   }
 ];
 
