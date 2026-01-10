@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
+import { Navigation } from "./Navigation";
 
 const NAV_ITEMS = [
   { label: "Explore Treks", href: "/treks" },
@@ -47,17 +48,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex gap-6" aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-[#1C1E1A] text-[0.95rem] hover:text-[#2F6F4E] transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <Navigation />
         </div>
 
         {/* Actions */}
