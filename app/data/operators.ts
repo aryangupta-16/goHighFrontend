@@ -16,6 +16,13 @@ export interface Operator {
   difficultyFocus: 'Beginner' | 'Moderate' | 'Advanced' | 'Mixed';
   tags: string[];
   experienceType: 'Trekking' | 'Road Trips' | 'Both';
+  // Extended fields for profile page
+  aboutLong?: string;
+  responseTime?: string;
+  completionRate?: number;
+  certifications?: string[];
+  safetyFeatures?: string[];
+  teamPhoto?: string;
 }
 
 export const featuredOperators: Operator[] = [
@@ -36,7 +43,13 @@ export const featuredOperators: Operator[] = [
     groupSize: 'Medium',
     difficultyFocus: 'Mixed',
     tags: ['Beginner-friendly', 'Local guides', 'Safety certified'],
-    experienceType: 'Trekking'
+    experienceType: 'Trekking',
+    aboutLong: 'We are a Bangalore-based adventure company specializing in Himalayan treks and high-altitude expeditions. Our focus is on responsible trekking, environmental conservation, and creating meaningful experiences in the mountains. With over 12 years of experience, we have successfully led thousands of trekkers to summit various Himalayan peaks.',
+    responseTime: '< 2 hours',
+    completionRate: 98,
+    certifications: ['IMF Certified', 'Wilderness First Aid', 'Leave No Trace Trained'],
+    safetyFeatures: ['Verified by platform', 'Experienced local guides', 'First-aid trained staff', 'Emergency protocols followed', 'Oxygen cylinders on high-altitude treks'],
+    teamPhoto: '/assets/operators/indiahikes-team.jpg'
   },
   {
     id: '2',
