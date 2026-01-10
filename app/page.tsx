@@ -1,3 +1,18 @@
+<<<<<<< HEAD
+import HeroSection from "./components/home/HeroSection";
+import FeaturedTreks from "./components/home/FeaturedTreks";
+import FeaturedOperators from "./components/home/FeaturedOperators";
+import BrowseAll from "./components/home/BrowseAll";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-[#F7F8F5]">
+      <HeroSection />
+      <FeaturedTreks />
+      <FeaturedOperators />
+      <BrowseAll />
+    </main>
+=======
 import Link from "next/link";
 import ElectricBoltRoundedIcon from "@mui/icons-material/ElectricBoltRounded";
 import LockRoundedIcon from "@mui/icons-material/LockRounded";
@@ -76,5 +91,6 @@ export default function Home() {
         </div>
       </div>
     </div>
+>>>>>>> 46b3aee3af7fb553e7a2fd42b065086d50a3065a
   );
 }
