@@ -179,7 +179,7 @@ export default function TreksPage() {
       <TrekHero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="flex gap-8">
           {/* Desktop Sidebar Filters */}
           <div className="hidden lg:block w-80 flex-shrink-0">

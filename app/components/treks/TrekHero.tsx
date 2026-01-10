@@ -11,45 +11,47 @@ interface TrekHeroProps {
 
 export default function TrekHero({ searchQuery, onSearchChange }: TrekHeroProps) {
   return (
-    <div className="relative h-[50vh] min-h-[400px] w-full overflow-hidden">
-      {/* Background Image */}
-      <Image
-        src="/assets/hero_background.jpg"
-        alt="Trek Hero Background"
-        fill
-        className="object-cover"
-        priority
-        quality={100}
-        sizes="100vw"
-      />
+    <div className="relative w-full overflow-hidden">
+      {/* Hero Section */}
+      <div className="relative h-[55vh] min-h-[500px] w-full">
+        {/* Background Image */}
+        <Image
+          src="/assets/hero_background.jpg"
+          alt="Trek Hero Background"
+          fill
+          className="object-cover"
+          priority
+          quality={100}
+          sizes="100vw"
+        />
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60" />
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
 
-      {/* Content */}
-      <div className="relative h-full flex flex-col items-center justify-center px-4 max-w-7xl mx-auto">
-        {/* Title & Subtitle */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-8"
-        >
-          <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">
-            Discover Your Next Trek
-          </h1>
-          <p className="text-xl text-white/90 max-w-2xl mx-auto">
-            Explore incredible trekking adventures across the Indian Himalayas
-          </p>
-        </motion.div>
+        {/* Content */}
+        <div className="relative h-full flex flex-col items-center justify-center px-4 max-w-7xl mx-auto py-8">
+          {/* Title & Subtitle */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-6"
+          >
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-3">
+              Discover Your Next Trek
+            </h1>
+            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
+              Explore incredible trekking adventures across the Indian Himalayas
+            </p>
+          </motion.div>
 
-        {/* Search Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="w-full max-w-3xl"
-        >
+          {/* Search Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="w-full max-w-3xl mb-4"
+          >
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
               <svg
@@ -90,47 +92,52 @@ export default function TrekHero({ searchQuery, onSearchChange }: TrekHeroProps)
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap gap-3 mt-4 justify-center"
+            className="flex flex-wrap gap-2 md:gap-3 mt-3 justify-center"
           >
-            <button className="px-4 py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-sm font-medium transition-all shadow-lg">
+            <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
               🏔️ High Altitude
             </button>
-            <button className="px-4 py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-sm font-medium transition-all shadow-lg">
+            <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
               🌸 Spring Treks
             </button>
-            <button className="px-4 py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-sm font-medium transition-all shadow-lg">
+            <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
               ⭐ Popular
             </button>
-            <button className="px-4 py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-sm font-medium transition-all shadow-lg">
+            <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
               👥 Beginner Friendly
             </button>
           </motion.div>
         </motion.div>
+      </div>
+      </div>
 
-        {/* Stats Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-4xl px-4"
-        >
-          <div className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-6">
-            <div className="grid grid-cols-3 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#2F6F4E]">15+</div>
-                <div className="text-sm text-gray-600 mt-1">Epic Treks</div>
-              </div>
-              <div className="text-center border-x border-gray-200">
-                <div className="text-3xl font-bold text-[#2F6F4E]">8</div>
-                <div className="text-sm text-gray-600 mt-1">Regions</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-[#2F6F4E]">4.8★</div>
-                <div className="text-sm text-gray-600 mt-1">Avg Rating</div>
+      {/* Stats Bar - Positioned outside hero section */}
+      <div className="relative -mt-16 pb-6">
+        <div className="max-w-7xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="max-w-4xl mx-auto"
+          >
+            <div className="bg-white rounded-2xl shadow-2xl p-4 md:p-6">
+              <div className="grid grid-cols-3 gap-4 md:gap-6">
+                <div className="text-center">
+                  <div className="text-2xl md:text-3xl font-bold text-[#2F6F4E]">15+</div>
+                  <div className="text-xs md:text-sm text-gray-600 mt-1">Epic Treks</div>
+                </div>
+                <div className="text-center border-x border-gray-200">
+                  <div className="text-2xl md:text-3xl font-bold text-[#2F6F4E]">8</div>
+                  <div className="text-xs md:text-sm text-gray-600 mt-1">Regions</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl md:text-3xl font-bold text-[#2F6F4E]">4.8★</div>
+                  <div className="text-xs md:text-sm text-gray-600 mt-1">Avg Rating</div>
+                </div>
               </div>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </div>
   );
