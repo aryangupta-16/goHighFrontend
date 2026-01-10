@@ -1,18 +1,20 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useState } from 'react';
-import { Button } from '@/app/components/ui/Button';
+import Link from "next/link";
+import { useState } from "react";
+import { Button } from "@/app/components/ui/Button";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 export default function VerifyEmailPage() {
-  const [email] = useState('user@example.com'); // This would come from signup flow
+  const [email] = useState("user@example.com"); // This would come from signup flow
   const [isResending, setIsResending] = useState(false);
   const [resendSuccess, setResendSuccess] = useState(false);
 
   const handleResend = async () => {
     setIsResending(true);
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1500));
     setIsResending(false);
     setResendSuccess(true);
     setTimeout(() => setResendSuccess(false), 3000);
@@ -23,19 +25,7 @@ export default function VerifyEmailPage() {
       {/* Icon */}
       <div className="flex justify-center">
         <div className="w-20 h-20 bg-[#2F6F4E]/10 rounded-full flex items-center justify-center">
-          <svg
-            className="w-10 h-10 text-[#2F6F4E]"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-            />
-          </svg>
+          <MailOutlineIcon className="w-10 h-10 text-[#2F6F4E]" />
         </div>
       </div>
 
@@ -44,12 +34,8 @@ export default function VerifyEmailPage() {
         <h2 className="text-3xl font-bold text-[#1C1E1A] mb-2">
           Verify your email
         </h2>
-        <p className="text-[#6B7280]">
-          We've sent a verification link to
-        </p>
-        <p className="text-[#1C1E1A] font-semibold mt-1">
-          {email}
-        </p>
+        <p className="text-[#6B7280]">We've sent a verification link to</p>
+        <p className="text-[#1C1E1A] font-semibold mt-1">{email}</p>
       </div>
 
       {/* Instructions */}
@@ -87,7 +73,7 @@ export default function VerifyEmailPage() {
             ✓ Verification email sent successfully
           </div>
         )}
-        
+
         <Button
           variant="outline"
           fullWidth
@@ -104,9 +90,7 @@ export default function VerifyEmailPage() {
           href="/auth/login"
           className="text-sm text-[#2F6F4E] hover:text-[#265940] font-semibold inline-flex items-center gap-2"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
+          <ArrowBackIcon className="w-4 h-4" />
           Back to login
         </Link>
       </div>

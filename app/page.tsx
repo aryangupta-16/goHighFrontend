@@ -1,4 +1,7 @@
 import Link from "next/link";
+import ElectricBoltRoundedIcon from "@mui/icons-material/ElectricBoltRounded";
+import LockRoundedIcon from "@mui/icons-material/LockRounded";
+import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 
 export default function Home() {
   return (
@@ -7,19 +10,10 @@ export default function Home() {
         {/* Logo */}
         <div className="flex justify-center mb-8">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-[#2F6F4E] rounded-2xl shadow-xl">
-            <svg 
-              className="w-12 h-12 text-white" 
-              fill="none" 
-              stroke="currentColor" 
-              viewBox="0 0 24 24"
-            >
-              <path 
-                strokeLinecap="round" 
-                strokeLinejoin="round" 
-                strokeWidth={2} 
-                d="M13 10V3L4 14h7v7l9-11h-7z" 
-              />
-            </svg>
+            <ElectricBoltRoundedIcon
+              sx={{ fontSize: 48 }}
+              className="text-white"
+            />
           </div>
         </div>
 
@@ -29,7 +23,8 @@ export default function Home() {
             Welcome to GoHigh
           </h1>
           <p className="text-xl text-[#6B7280] max-w-xl mx-auto">
-            Your journey to excellence starts here. Experience seamless authentication and secure access.
+            Your journey to excellence starts here. Experience seamless
+            authentication and secure access.
           </p>
         </div>
 
@@ -51,37 +46,35 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-6 pt-12">
           <div className="bg-white p-6 rounded-xl shadow-md">
             <div className="w-12 h-12 bg-[#2F6F4E]/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
-              <svg className="w-6 h-6 text-[#2F6F4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
+              <LockRoundedIcon className="w-6 h-6 text-[#2F6F4E]" />
             </div>
             <h3 className="font-semibold text-[#1C1E1A] mb-2">Secure</h3>
-            <p className="text-sm text-[#6B7280]">Enterprise-grade security for your peace of mind</p>
+            <p className="text-sm text-[#6B7280]">
+              Enterprise-grade security for your peace of mind
+            </p>
           </div>
-          
+
           <div className="bg-white p-6 rounded-xl shadow-md">
             <div className="w-12 h-12 bg-[#2F6F4E]/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
-              <svg className="w-6 h-6 text-[#2F6F4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
+              <ElectricBoltRoundedIcon className="w-6 h-6 text-[#2F6F4E]" />
             </div>
             <h3 className="font-semibold text-[#1C1E1A] mb-2">Fast</h3>
-            <p className="text-sm text-[#6B7280]">Lightning-fast authentication experience</p>
+            <p className="text-sm text-[#6B7280]">
+              Lightning-fast authentication experience
+            </p>
           </div>
-          
+
           <div className="bg-white p-6 rounded-xl shadow-md">
             <div className="w-12 h-12 bg-[#2F6F4E]/10 rounded-lg flex items-center justify-center mb-4 mx-auto">
-              <svg className="w-6 h-6 text-[#2F6F4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
-              </svg>
+              <CheckCircleRoundedIcon className="w-6 h-6 text-[#2F6F4E]" />
             </div>
             <h3 className="font-semibold text-[#1C1E1A] mb-2">Simple</h3>
-            <p className="text-sm text-[#6B7280]">Intuitive interface that just works</p>
+            <p className="text-sm text-[#6B7280]">
+              Intuitive interface that just works
+            </p>
           </div>
         </div>
       </div>
     </div>
   );
 }
-
-           
