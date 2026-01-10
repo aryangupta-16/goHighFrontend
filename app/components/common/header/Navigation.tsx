@@ -4,7 +4,7 @@ const NAV_ITEMS = [
   { label: "Explore Treks", href: "/treks" },
   { label: "Destinations", href: "/destinations" },
   { label: "Safety", href: "/safety" },
-  { label: "For Organizers", href: "/organizers" },
+  { label: "For Organizers", href: "/onboarding/operators" },
 ];
 
 export function Navigation() {
