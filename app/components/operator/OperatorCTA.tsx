@@ -17,7 +17,7 @@ export default function OperatorCTA() {
   const handleNavigate = () => {
     setIsNavigating(true);
     setTimeout(() => {
-      router.push("/operator/onboarding");
+      router.push("/auth/signup?role=operator");
     }, 400);
   };
 
@@ -111,14 +111,18 @@ export default function OperatorCTA() {
               className="group bg-gradient-to-r from-yellow-400 to-yellow-500 text-[#1C1E1A] px-10 py-5 rounded-full font-bold text-lg shadow-2xl hover:shadow-yellow-500/50 transition-all duration-300 flex items-center gap-3"
             >
               <motion.span
-                animate={isNavigating ? { opacity: 0, x: -20 } : { opacity: 1, x: 0 }}
+                animate={
+                  isNavigating ? { opacity: 0, x: -20 } : { opacity: 1, x: 0 }
+                }
                 transition={{ duration: 0.3 }}
                 className="inline-block"
               >
                 Start Your Free Registration
               </motion.span>
               <motion.div
-                animate={isNavigating ? { opacity: 0, x: 20 } : { opacity: 1, x: 0 }}
+                animate={
+                  isNavigating ? { opacity: 0, x: 20 } : { opacity: 1, x: 0 }
+                }
                 transition={{ duration: 0.3 }}
               >
                 <ArrowForward className="w-6 h-6 group-hover:translate-x-1 transition-transform" />

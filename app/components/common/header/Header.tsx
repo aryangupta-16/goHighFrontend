@@ -69,6 +69,13 @@ export function Header() {
             Login
           </Link>
 
+          <Link
+            href="/auth/signup"
+            className="hidden sm:inline-flex px-3.5 py-2 rounded-md bg-[#2F6F4E] text-white text-[0.9rem] hover:bg-[#265940] transition-colors"
+          >
+            Sign up
+          </Link>
+
           {/* Mobile Menu Toggle */}
           <button
             className="md:hidden text-[#374151]"
@@ -99,10 +106,17 @@ export function Header() {
             {!isOperator && (
               <>
                 <Link
-                  href="/login"
+                  href="/auth/login"
                   className="py-3 text-[#1C1E1A] text-[0.95rem]"
                 >
                   Login
+                </Link>
+
+                <Link
+                  href="/auth/signup"
+                  className="py-3 text-[#2F6F4E] font-medium"
+                >
+                  Sign up
                 </Link>
 
                 <Link

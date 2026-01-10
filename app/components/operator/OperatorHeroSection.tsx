@@ -26,7 +26,7 @@ export default function OperatorHeroSection() {
   const handleNavigate = () => {
     setIsNavigating(true);
     setTimeout(() => {
-      router.push("/operator/onboarding");
+      router.push("/auth/signup?role=operator");
     }, 400);
   };
 

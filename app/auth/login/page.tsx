@@ -50,7 +50,7 @@ export default function LoginPage() {
           {/* Role selector */}
           <div className="space-y-3">
             <label className="block text-sm font-medium text-[#1C1E1A] text-center">
-              I am a...
+              I am ...
             </label>
             <div className="grid grid-cols-3 gap-3">
               {[
