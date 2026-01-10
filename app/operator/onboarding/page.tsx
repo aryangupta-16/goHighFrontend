@@ -3,7 +3,7 @@
 import {
   TrekOperatorForm,
   TrekOperatorFormData,
-} from "@/app/onboarding/operators/TrekOperatorForm";
+} from "@/app/operator/onboarding/TrekOperatorForm";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -34,7 +34,7 @@ export default function TrekOperatorOnboardingPage() {
       console.log("Form submitted:", formData);
 
       // Redirect to pending verification page
-      router.push("/onboarding/operators/pending");
+      router.push("/operator/onboarding/pending");
     } catch (error) {
       console.error("Error submitting form:", error);
       alert("An error occurred while submitting the form. Please try again.");
