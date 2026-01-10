@@ -9,13 +9,13 @@ export const TRAVELLER_NAV_ITEMS: NavItem[] = [
   { label: "Explore Treks", href: "/treks" },
   { label: "Destinations", href: "/destinations" },
   { label: "Safety", href: "/safety" },
-  { label: "For Organizers", href: "/operator/onboarding" },
+  { label: "For Organizers", href: "/operator" },
 ];
 
 export const OPERATOR_NAV_ITEMS: NavItem[] = [
-  { label: "Dashboard", href: "/operator" },
+  { label: "Dashboard", href: "/operator/dashboard" },
   { label: "Bookings", href: "/operator/bookings" },
-  { label: "Treks & Inventory", href: "/operator/treks" },
+  { label: "Treks & Inventory", href: "/operator/treks-inventory" },
   { label: "Payouts", href: "/operator/payouts" },
 ];
 
