@@ -238,8 +238,6 @@ export function TrekOperatorForm({
 
     if (!validateForm()) {
       console.log("Form validation failed. Errors:", errors);
-      // Scroll to top to show errors
-      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
@@ -259,24 +257,7 @@ export function TrekOperatorForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      {/* Validation Error Summary */}
-      {Object.values(errors).filter((error) => error && error.trim().length > 0)
-        .length > 0 && (
-        <div className="bg-red-50 border-2 border-red-300 rounded-xl p-4">
-          <p className="text-sm font-semibold text-red-600 mb-2">
-            Please fix the following errors:
-          </p>
-          <ul className="space-y-1">
-            {Object.entries(errors).map(([key, error]) =>
-              error && error.trim().length > 0 ? (
-                <li key={key} className="text-sm text-red-600">
-                  • {error}
-                </li>
-              ) : null
-            )}
-          </ul>
-        </div>
-      )}
+      {/* Validation Error Summary removed as per request */}
 
       {/* Section 1: Agency Information */}
       <div className="bg-white rounded-2xl p-8 shadow-md">
