@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { motion } from 'framer-motion';
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { motion } from "framer-motion";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden py-16">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
@@ -63,7 +63,8 @@ export default function HeroSection() {
             transition={{ delay: 0.5, duration: 0.8 }}
             className="text-lg sm:text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed"
           >
-            Connect with expert trek operators and explore breathtaking trails around the world.
+            Connect with expert trek operators and explore breathtaking trails
+            around the world.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -75,18 +76,26 @@ export default function HeroSection() {
           >
             <Link href="/treks">
               <motion.button
-                whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(0,0,0,0.3)' }}
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+                }}
                 whileTap={{ scale: 0.95 }}
                 className="group bg-white text-[#2F6F4E] px-7 py-3.5 rounded-full font-semibold text-base shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 min-w-[180px] justify-center"
               >
                 <span>Explore Treks</span>
-                <svg 
-                  className="w-5 h-5 group-hover:translate-x-1 transition-transform" 
-                  fill="none" 
-                  stroke="currentColor" 
+                <svg
+                  className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
                 </svg>
               </motion.button>
             </Link>
@@ -98,13 +107,18 @@ export default function HeroSection() {
                 className="group bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-7 py-3.5 rounded-full font-semibold text-base hover:bg-white/20 transition-all duration-300 flex items-center gap-2 min-w-[180px] justify-center"
               >
                 <span>Find Operators</span>
-                <svg 
-                  className="w-5 h-5 group-hover:translate-x-1 transition-transform" 
-                  fill="none" 
-                  stroke="currentColor" 
+                <svg
+                  className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
                 </svg>
               </motion.button>
             </Link>
@@ -123,11 +137,15 @@ export default function HeroSection() {
             </div>
             <div className="text-center border-x border-white/20">
               <div className="text-3xl font-bold text-white mb-1">150+</div>
-              <div className="text-white/70 text-xs sm:text-sm">Expert Operators</div>
+              <div className="text-white/70 text-xs sm:text-sm">
+                Expert Operators
+              </div>
             </div>
             <div className="text-center">
               <div className="text-3xl font-bold text-white mb-1">50K+</div>
-              <div className="text-white/70 text-xs sm:text-sm">Happy Adventurers</div>
+              <div className="text-white/70 text-xs sm:text-sm">
+                Happy Adventurers
+              </div>
             </div>
           </motion.div>
         </motion.div>
