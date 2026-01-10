@@ -1,7 +1,8 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
 
 export default function UnauthorizedPage() {
   const router = useRouter();
@@ -11,19 +12,10 @@ export default function UnauthorizedPage() {
       {/* Icon */}
       <div className="flex justify-center">
         <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center">
-          <svg
-            className="w-10 h-10 text-red-600"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-            />
-          </svg>
+          <WarningAmberRoundedIcon
+            className="w-20 h-20 text-red-600"
+            sx={{ fontSize: 32 }}
+          />
         </div>
       </div>
 
@@ -33,7 +25,8 @@ export default function UnauthorizedPage() {
           Access Denied
         </h2>
         <p className="text-[#6B7280] max-w-md mx-auto">
-          You don't have permission to access this page. Please sign in with an authorized account.
+          You don't have permission to access this page. Please sign in with an
+          authorized account.
         </p>
       </div>
 
@@ -51,7 +44,7 @@ export default function UnauthorizedPage() {
             Sign in
           </button>
         </Link>
-        
+
         <button
           onClick={() => router.back()}
           className="w-full px-6 py-3 bg-[#F7F8F5] text-[#1C1E1A] rounded-xl font-semibold hover:bg-gray-200 transition-all duration-200"
@@ -63,7 +56,7 @@ export default function UnauthorizedPage() {
       {/* Help link */}
       <div className="pt-6 border-t border-gray-200">
         <p className="text-sm text-[#6B7280]">
-          Need help?{' '}
+          Need help?{" "}
           <Link
             href="/help"
             className="text-[#2F6F4E] hover:text-[#265940] font-semibold"
