@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Tabs, Tab, Box } from "@mui/material";
+import { AddRounded } from "@mui/icons-material";
 import { Button } from "@/app/components/ui/Button";
 import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
 import { featuredTreks, Trek } from "@/app/data/treks";
@@ -205,23 +206,43 @@ export default function TreksInventoryPage() {
 
           <Box sx={{ p: 4 }}>
             <TabPanel value={tabValue} index={0}>
-              <DataTable
-                columns={trekColumns}
-                rows={featuredTreks}
-                paginated
-                initialRowsPerPage={10}
-                emptyMessage="No treks found"
-              />
+              <div className="space-y-4">
+                <Button
+                  variant="outline"
+                  className="px-6 py-3 flex items-center gap-2"
+                  onClick={() => router.push("/operator/treks/add")}
+                >
+                  <AddRounded className="w-5 h-5" />
+                  Add Trek
+                </Button>
+                <DataTable
+                  columns={trekColumns}
+                  rows={featuredTreks}
+                  paginated
+                  initialRowsPerPage={10}
+                  emptyMessage="No treks found"
+                />
+              </div>
             </TabPanel>
 
             <TabPanel value={tabValue} index={1}>
-              <DataTable
-                columns={inventoryColumns}
-                rows={inventoryData}
-                paginated
-                initialRowsPerPage={10}
-                emptyMessage="No inventory items found"
-              />
+              <div className="space-y-4">
+                <Button
+                  variant="outline"
+                  className="px-6 py-3 flex items-center gap-2"
+                  onClick={() => router.push("/operator/inventory/add")}
+                >
+                  <AddRounded className="w-5 h-5" />
+                  Add Inventory
+                </Button>
+                <DataTable
+                  columns={inventoryColumns}
+                  rows={inventoryData}
+                  paginated
+                  initialRowsPerPage={10}
+                  emptyMessage="No inventory items found"
+                />
+              </div>
             </TabPanel>
           </Box>
         </div>

@@ -229,7 +229,7 @@ export default function OperatorDashboard() {
             <Button
               variant="outline"
               className="px-6 py-3"
-              onClick={() => router.push("/operator/treks/new")}
+              onClick={() => router.push("/operator/treks/add")}
             >
               Add a Trek
             </Button>
