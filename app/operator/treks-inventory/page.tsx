@@ -41,7 +41,7 @@ export default function TreksInventoryPage() {
 
   const trekColumns: DataTableColumn<Trek>[] = useMemo(
     () => [
-      { id: "name", label: "Trek Name" },
+      { id: "title", label: "Trek Name" },
       { id: "location", label: "Location" },
       { id: "duration", label: "Duration" },
       {
@@ -50,35 +50,25 @@ export default function TreksInventoryPage() {
         render: (row) => (
           <span
             className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-              row.difficulty === "Easy"
+              row.difficulty === "easy"
                 ? "bg-[#E6F2EC] text-[#2F6F4E]"
-                : row.difficulty === "Moderate"
+                : row.difficulty === "moderate"
                 ? "bg-[#FFF7ED] text-[#B45309]"
-                : row.difficulty === "Hard"
+                : row.difficulty === "hard"
                 ? "bg-[#FEE2E2] text-[#DC2626]"
                 : "bg-[#F3E8FF] text-[#7C3AED]"
             }`}
           >
-            {row.difficulty}
+            {row.difficulty.charAt(0).toUpperCase() + row.difficulty.slice(1)}
           </span>
         ),
       },
       {
-        id: "price",
-        label: "Price",
+        id: "altitude",
+        label: "Altitude",
         render: (row) => (
-          <span className="font-semibold text-[#2F6F4E]">
-            ₹{row.price.toLocaleString()}
-          </span>
-        ),
-      },
-      {
-        id: "rating",
-        label: "Rating",
-        align: "center",
-        render: (row) => (
-          <span className="font-semibold text-[#1C1E1A]">
-            {row.rating.toFixed(1)} ⭐
+          <span className="text-[#1C1E1A]">
+            {row.altitude.toLocaleString()} ft
           </span>
         ),
       },

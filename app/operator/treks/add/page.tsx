@@ -36,13 +36,7 @@ export default function AddTrekPage() {
   const handleSelectTrek = (trekId: string) => {
     setSelectedTrek(trekId);
     setFormData({ ...formData, trekId });
-    const selected = featuredTreks.find((t) => t.id === trekId);
-    if (selected) {
-      setFormData((prev) => ({
-        ...prev,
-        customPrice: selected.price.toString(),
-      }));
-    }
+    // Price will be set by operator, not taken from trek
   };
 
   const handleInputChange = (
@@ -110,7 +104,7 @@ export default function AddTrekPage() {
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
-                      <h3 className="font-bold text-[#1C1E1A]">{trek.name}</h3>
+                      <h3 className="font-bold text-[#1C1E1A]">{trek.title}</h3>
                       <p className="text-sm text-[#6B7280] mt-1">
                         {trek.location}
                       </p>
@@ -120,9 +114,6 @@ export default function AddTrekPage() {
                         </span>
                         <span className="text-xs bg-[#F3F4F6] text-[#374151] px-2 py-1 rounded-full">
                           {trek.difficulty}
-                        </span>
-                        <span className="text-xs font-semibold text-[#2F6F4E]">
-                          ₹{trek.price.toLocaleString()}
                         </span>
                       </div>
                     </div>
@@ -147,7 +138,7 @@ export default function AddTrekPage() {
                 <>
                   <div className="p-4 rounded-xl bg-[#E6F2EC] border border-[#2F6F4E]">
                     <p className="text-sm text-[#6B7280]">Selected Trek</p>
-                    <p className="font-bold text-[#1C1E1A] mt-1">{trek.name}</p>
+                    <p className="font-bold text-[#1C1E1A] mt-1">{trek.title}</p>
                     <p className="text-sm text-[#6B7280] mt-1">
                       {trek.location}
                     </p>

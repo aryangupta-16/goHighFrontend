@@ -19,7 +19,6 @@ type TopTrekRow = {
   name: string;
   location: string;
   bookings: number;
-  rating: number;
   status: "live" | "draft" | "review";
 };
 
@@ -143,10 +142,9 @@ export default function OperatorDashboard() {
     () =>
       featuredTreks.slice(0, 5).map((t, idx) => ({
         id: t.id,
-        name: t.name,
+        name: t.title,
         location: t.location,
         bookings: 120 - idx * 12,
-        rating: t.rating,
         status: idx % 3 === 0 ? "live" : idx % 3 === 1 ? "draft" : "review",
       })),
     []
@@ -156,15 +154,6 @@ export default function OperatorDashboard() {
     { id: "name", label: "Trek" },
     { id: "location", label: "Location" },
     { id: "bookings", label: "Bookings" },
-    {
-      id: "rating",
-      label: "Rating",
-      render: (row) => (
-        <span className="inline-flex items-center gap-1 text-[#1C1E1A] font-semibold">
-          {row.rating.toFixed(1)}
-        </span>
-      ),
-    },
     {
       id: "status",
       label: "Status",

@@ -22,15 +22,6 @@ export default function BookingsPage() {
         align: "center",
       },
       {
-        id: "totalAmount",
-        label: "Amount",
-        render: (row) => (
-          <span className="font-semibold text-[#2F6F4E]">
-            ₹{row.totalAmount.toLocaleString()}
-          </span>
-        ),
-      },
-      {
         id: "status",
         label: "Status",
         render: (row) => (

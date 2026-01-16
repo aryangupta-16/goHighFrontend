@@ -46,15 +46,15 @@ export default function OperatorOfferingCard({
             <div className="relative w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
               {!imageError ? (
                 <Image
-                  src={operator.logo}
-                  alt={operator.name}
+                  src={operator.operatorLogo || ''}
+                  alt={operator.operatorName}
                   fill
                   className="object-cover"
                   onError={() => setImageError(true)}
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center text-white font-bold text-xl">
-                  {operator.name.charAt(0)}
+                  {operator.operatorName.charAt(0)}
                 </div>
               )}
             </div>
@@ -62,8 +62,8 @@ export default function OperatorOfferingCard({
             {/* Info */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <h3 className="text-lg font-bold text-[#1C1E1A] truncate">{operator.name}</h3>
-                {operator.verified && (
+                <h3 className="text-lg font-bold text-[#1C1E1A] truncate">{operator.operatorName}</h3>
+                {operator.isVerified && (
                   <span className="text-[#2F6F4E]" title="Verified Operator">
                     <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20">
                       <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
@@ -77,10 +77,10 @@ export default function OperatorOfferingCard({
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                   <span className="font-semibold">{offering.rating}</span>
-                  <span>({operator.reviews})</span>
+                  <span>({operator.totalReviews})</span>
                 </div>
                 <span>•</span>
-                <span>{operator.yearsExperience}+ years</span>
+                <span>Est. {operator.established || 'N/A'}</span>
               </div>
             </div>
           </div>

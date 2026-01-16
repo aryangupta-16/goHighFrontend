@@ -35,10 +35,10 @@ export default function TreksPage() {
       const query = searchQuery.toLowerCase();
       result = result.filter(
         trek =>
-          trek.name.toLowerCase().includes(query) ||
+          trek.title.toLowerCase().includes(query) ||
           trek.location.toLowerCase().includes(query) ||
           trek.difficulty.toLowerCase().includes(query) ||
-          trek.tags.some(tag => tag.toLowerCase().includes(query))
+          (trek.tags && trek.tags.some(tag => tag.toLowerCase().includes(query)))
       );
     }
 
@@ -68,61 +68,42 @@ export default function TreksPage() {
       });
     }
 
-    // Price range filter
-    if (filters.priceRange.length > 0) {
-      result = result.filter(trek => {
-        return filters.priceRange.some(range => {
-          if (range === 'Under ₹10,000') return trek.price < 10000;
-          if (range === '₹10,000 - ₹15,000') return trek.price >= 10000 && trek.price <= 15000;
-          if (range === '₹15,000 - ₹20,000') return trek.price >= 15000 && trek.price <= 20000;
-          if (range === '₹20,000+') return trek.price > 20000;
-          return false;
-        });
-      });
-    }
-
-    // Rating filter
-    if (filters.rating !== 'All') {
-      const minRating = filters.rating === '4.5+ only' ? 4.5 : 4.0;
-      result = result.filter(trek => trek.rating >= minRating);
-    }
+    // Rating filter removed - rating doesn't exist on TrekResponseDto
 
     // Best Season filter
     if (filters.bestSeasons.length > 0 && !filters.bestSeasons.includes('All year')) {
       result = result.filter(trek =>
-        filters.bestSeasons.some(season => trek.bestSeasons.includes(season))
+        trek.bestSeasons && filters.bestSeasons.some(season => trek.bestSeasons!.includes(season))
       );
     }
 
     // Trek Type filter
     if (filters.trekType.length > 0) {
       result = result.filter(trek =>
-        filters.trekType.some(type => trek.trekType.includes(type))
+        trek.trekType && filters.trekType.some(type => trek.trekType!.includes(type))
       );
     }
 
     // Experience Style filter
     if (filters.experienceStyle.length > 0) {
-      result = result.filter(trek => filters.experienceStyle.includes(trek.experienceStyle));
+      result = result.filter(trek => trek.experienceStyle && filters.experienceStyle.includes(trek.experienceStyle));
     }
 
     // Sorting
     switch (sortBy) {
       case 'price-low':
-        result.sort((a, b) => a.price - b.price);
-        break;
       case 'price-high':
-        result.sort((a, b) => b.price - a.price);
+        // Price sorting removed - price doesn't exist on TrekResponseDto
         break;
       case 'duration-short':
         result.sort((a, b) => parseInt(a.duration) - parseInt(b.duration));
         break;
       case 'difficulty':
-        const difficultyOrder = { Easy: 1, Moderate: 2, Hard: 3, Expert: 4 };
+        const difficultyOrder = { easy: 1, moderate: 2, hard: 3, expert: 4 };
         result.sort((a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]);
         break;
       case 'rating':
-        result.sort((a, b) => b.rating - a.rating);
+        // Rating sorting removed - rating doesn't exist on TrekResponseDto
         break;
       case 'popular':
         result.sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));

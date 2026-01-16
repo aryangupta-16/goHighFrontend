@@ -43,84 +43,33 @@ export default function OperatorsPage() {
     // Search filter
     if (searchQuery) {
       result = result.filter(op =>
-        op.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        op.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        op.specialization.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-    // Region filter
-    if (filters.regions.length > 0) {
-      result = result.filter(op =>
-        op.regions.some(region => filters.regions.includes(region))
-      );
-    }
-
-    // Experience type filter
-    if (filters.experienceType.length > 0) {
-      result = result.filter(op =>
-        filters.experienceType.includes(op.experienceType)
+        op.operatorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (op.operatingRegion && op.operatingRegion.toLowerCase().includes(searchQuery.toLowerCase()))
       );
     }
 
     // Rating filter
     if (filters.rating === '4.5+ only') {
-      result = result.filter(op => op.rating >= 4.5);
+      result = result.filter(op => op.averageRating >= 4.5);
     } else if (filters.rating === '4.0+ only') {
-      result = result.filter(op => op.rating >= 4.0);
-    }
-
-    // Difficulty focus filter
-    if (filters.difficultyFocus.length > 0) {
-      result = result.filter(op =>
-        filters.difficultyFocus.includes(op.difficultyFocus)
-      );
-    }
-
-    // Group size filter
-    if (filters.groupSize.length > 0) {
-      const groupSizeMap: Record<string, string> = {
-        'Small (≤15)': 'Small',
-        'Medium (15-25)': 'Medium',
-        'Large (25+)': 'Large'
-      };
-      result = result.filter(op =>
-        filters.groupSize.some(size => groupSizeMap[size] === op.groupSize)
-      );
-    }
-
-    // Trip style filter
-    if (filters.tripStyle.length > 0) {
-      result = result.filter(op =>
-        filters.tripStyle.includes(op.tripStyle)
-      );
-    }
-
-    // Years experience filter
-    if (filters.yearsExperience.length > 0) {
-      result = result.filter(op => {
-        const years = op.yearsExperience;
-        return filters.yearsExperience.some(range => {
-          if (range === '1-3 years') return years >= 1 && years <= 3;
-          if (range === '3-7 years') return years > 3 && years <= 7;
-          if (range === '7+ years') return years > 7;
-          return false;
-        });
-      });
+      result = result.filter(op => op.averageRating >= 4.0);
     }
 
     // Sort
     result.sort((a, b) => {
       switch (sortBy) {
         case 'rating':
-          return b.rating - a.rating;
+          return b.averageRating - a.averageRating;
         case 'experience':
-          return b.yearsExperience - a.yearsExperience;
+          // Sort by established year (older = more experience)
+          const aYear = a.established ? parseInt(a.established) : 9999;
+          const bYear = b.established ? parseInt(b.established) : 9999;
+          return aYear - bYear;
         case 'trips':
-          return b.treksOffered - a.treksOffered;
+          return b.totalOfferings - a.totalOfferings;
         case 'recommended':
         default:
-          return b.rating * b.reviews - a.rating * a.reviews; // Weighted by reviews
+          return b.averageRating * b.totalReviews - a.averageRating * a.totalReviews; // Weighted by reviews
       }
     });
 
