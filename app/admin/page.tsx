@@ -22,7 +22,7 @@ type Request = {
 
 const initialOperators: Operator[] = featuredOperators.map((op, index) => ({
   id: op.id,
-  name: op.name,
+  name: op.operatorName,
   // Stagger some statuses for variety in the admin view
   status:
     index % 3 === 0 ? "pending" : index % 3 === 1 ? "active" : "suspended",

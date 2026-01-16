@@ -2,24 +2,41 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/app/components/ui/Input";
 import { Button } from "@/app/components/ui/Button";
 import { OAuthButton } from "@/app/components/ui/OAuthButton";
 import { Divider } from "@/app/components/ui/Divider";
+import { useSignupTraveller, useSignupOperator } from "@/app/lib/hooks";
+import { useUIStore } from "@/app/lib/store";
+import { signupSchema, type SignupFormData } from "../validation";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 
-export default function SignupPage() {
+type UserRole = "traveller" | "operator";
+
+function SignupForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [role, setRole] = useState<"traveller" | "operator" | null>(null);
+  const [role, setRole] = useState<UserRole | null>(null);
+
+  const { mutate: signupTraveller, isPending: isTravellerPending } = useSignupTraveller();
+  const { mutate: signupOperator, isPending: isOperatorPending } = useSignupOperator();
+  const addToast = useUIStore((state) => state.addToast);
+
+  const isPending = isTravellerPending || isOperatorPending;
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignupFormData>({
+    resolver: zodResolver(signupSchema),
+  });
 
   useEffect(() => {
     const roleParam = searchParams.get("role");
@@ -28,15 +45,33 @@ export default function SignupPage() {
     }
   }, [searchParams]);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle signup logic here, then route based on selected role
-    if (role === "operator") {
-      router.push("/operator/onboarding");
+  const onSubmit = (data: SignupFormData) => {
+    if (!role) {
+      addToast({
+        message: 'Please select your account type',
+        variant: 'error',
+      });
       return;
     }
-    // Default: route travellers (and others) to home
-    router.push("/");
+
+    const signupData = {
+      name: data.name,
+      email: data.email,
+      password: data.password,
+    };
+
+    const onError = (error: any) => {
+      addToast({
+        message: error?.response?.data?.message || 'Signup failed. Please try again.',
+        variant: 'error',
+      });
+    };
+
+    if (role === "operator") {
+      signupOperator(signupData, { onError });
+    } else {
+      signupTraveller(signupData, { onError });
+    }
   };
 
   return (
@@ -98,36 +133,41 @@ export default function SignupPage() {
 
           <Divider />
 
-          {/* Email/Password Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Signup Form */}
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <Input
+              label="Full name"
+              type="text"
+              placeholder="John Doe"
+              error={errors.name?.message}
+              {...register("name")}
+            />
+
             <Input
               label="Email address"
               type="email"
               placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
+              error={errors.email?.message}
+              {...register("email")}
             />
 
             <div className="relative">
               <Input
                 label="Password"
                 type={showPassword ? "text" : "password"}
-                placeholder="Create a strong password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="pr-12"
+                placeholder="At least 8 characters"
+                error={errors.password?.message}
+                {...register("password")}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 bottom-3 text-[#6B7280] hover:text-[#1C1E1A]"
+                className="absolute right-3 top-[42px] text-gray-400 hover:text-gray-600"
               >
                 {showPassword ? (
-                  <VisibilityOffOutlinedIcon className="w-5 h-5" />
+                  <VisibilityOffOutlinedIcon sx={{ fontSize: 20 }} />
                 ) : (
-                  <VisibilityOutlinedIcon className="w-5 h-5" />
+                  <VisibilityOutlinedIcon sx={{ fontSize: 20 }} />
                 )}
               </button>
             </div>
@@ -136,66 +176,30 @@ export default function SignupPage() {
               <Input
                 label="Confirm password"
                 type={showConfirmPassword ? "text" : "password"}
-                placeholder="Re-enter your password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-                className="pr-12"
+                placeholder="Re-enter password"
+                error={errors.confirmPassword?.message}
+                {...register("confirmPassword")}
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 bottom-3 text-[#6B7280] hover:text-[#1C1E1A]"
+                className="absolute right-3 top-[42px] text-gray-400 hover:text-gray-600"
               >
                 {showConfirmPassword ? (
-                  <VisibilityOffOutlinedIcon className="w-5 h-5" />
+                  <VisibilityOffOutlinedIcon sx={{ fontSize: 20 }} />
                 ) : (
-                  <VisibilityOutlinedIcon className="w-5 h-5" />
+                  <VisibilityOutlinedIcon sx={{ fontSize: 20 }} />
                 )}
               </button>
             </div>
 
-            {/* Password strength indicator */}
-            {password && (
-              <div className="space-y-2">
-                <div className="flex gap-2">
-                  <div
-                    className={`h-1 flex-1 rounded ${
-                      password.length >= 8 ? "bg-[#2F6F4E]" : "bg-gray-200"
-                    }`}
-                  ></div>
-                  <div
-                    className={`h-1 flex-1 rounded ${
-                      password.length >= 10 && /[A-Z]/.test(password)
-                        ? "bg-[#2F6F4E]"
-                        : "bg-gray-200"
-                    }`}
-                  ></div>
-                  <div
-                    className={`h-1 flex-1 rounded ${
-                      password.length >= 12 &&
-                      /[A-Z]/.test(password) &&
-                      /[0-9]/.test(password)
-                        ? "bg-[#2F6F4E]"
-                        : "bg-gray-200"
-                    }`}
-                  ></div>
-                </div>
-                <p className="text-xs text-[#6B7280]">
-                  Use 8+ characters with a mix of letters, numbers & symbols
-                </p>
-              </div>
-            )}
-
             {/* Terms checkbox */}
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-2">
               <input
                 type="checkbox"
                 id="terms"
-                checked={agreedToTerms}
-                onChange={(e) => setAgreedToTerms(e.target.checked)}
-                className="mt-1 w-4 h-4 text-[#2F6F4E] border-gray-300 rounded focus:ring-[#2F6F4E] focus:ring-2"
-                required
+                {...register("agreedToTerms")}
+                className="w-4 h-4 mt-0.5 rounded border-gray-300 text-[#2F6F4E] focus:ring-[#2F6F4E]"
               />
               <label htmlFor="terms" className="text-sm text-[#6B7280]">
                 I agree to the{" "}
@@ -214,13 +218,21 @@ export default function SignupPage() {
                 </Link>
               </label>
             </div>
+            {errors.agreedToTerms && (
+              <p className="text-sm text-red-600">{errors.agreedToTerms.message}</p>
+            )}
 
-            <Button type="submit" variant="primary" fullWidth>
-              Create account
+            <Button
+              type="submit"
+              variant="primary"
+              fullWidth
+              disabled={isPending}
+            >
+              {isPending ? "Creating account..." : "Create account"}
             </Button>
           </form>
 
-          {/* Login link */}
+          {/* Sign in link */}
           <p className="text-center text-sm text-[#6B7280]">
             Already have an account?{" "}
             <Link
@@ -233,5 +245,13 @@ export default function SignupPage() {
         </>
       )}
     </div>
+  );
+}
+
+export default function SignupPage() {
+  return (
+    <Suspense fallback={<div className="text-center">Loading...</div>}>
+      <SignupForm />
+    </Suspense>
   );
 }

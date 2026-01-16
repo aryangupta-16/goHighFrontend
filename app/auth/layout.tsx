@@ -1,12 +1,16 @@
+'use client';
+
 import Link from "next/link";
 import { ReactNode } from "react";
 import ElectricBoltRoundedIcon from "@mui/icons-material/ElectricBoltRounded";
+import { GuestGuard } from "@/app/lib/guards";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#F7F8F5] flex flex-col">
-      {/* Main Content */}
-      <div className="flex-1 flex items-center justify-center px-4 py-12">
+    <GuestGuard>
+      <div className="min-h-screen bg-[#F7F8F5] flex flex-col">
+        {/* Main Content */}
+        <div className="flex-1 flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
           {/* Logo & Tagline */}
           <div className="text-center mb-8">
@@ -54,6 +58,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </GuestGuard>
   );
 }

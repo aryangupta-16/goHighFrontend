@@ -4,6 +4,8 @@ import "./globals.css";
 
 import { Header } from "@/app/components/common/header/Header";
 import { Footer } from "@/app/components/common/footer/Footer";
+import { QueryProvider } from "@/app/lib/providers";
+import { ToastContainer } from "@/app/components/ui/ToastContainer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,14 +32,19 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* Header */}
-        <Header />
+        <QueryProvider>
+          {/* Header */}
+          <Header />
 
-        {/* Page Content */}
-        <main>{children}</main>
+          {/* Page Content */}
+          <main>{children}</main>
 
-        {/* Footer */}
-        <Footer />
+          {/* Footer */}
+          <Footer />
+
+          {/* Toast Notifications */}
+          <ToastContainer />
+        </QueryProvider>
       </body>
     </html>
   );

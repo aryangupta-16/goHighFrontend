@@ -1,0 +1,49 @@
+import { apiClient } from '../client';
+import type {
+  OperatorsListResponseDto,
+  OperatorDetailDto,
+  OnboardOperatorDto,
+  OperatorProfileResponseDto,
+  DashboardStatsDto,
+} from '@/app/lib/api/types';
+
+export interface GetOperatorsParams {
+  search?: string;
+  status?: 'pending' | 'approved' | 'rejected' | 'suspended';
+  region?: string;
+  isVerified?: boolean;
+  page?: number;
+  limit?: number;
+}
+
+export const operatorService = {
+  // Get all operators (public)
+  getAllOperators: async (params?: GetOperatorsParams): Promise<OperatorsListResponseDto> => {
+    const response = await apiClient.get<OperatorsListResponseDto>('/operator', { params });
+    return response.data;
+  },
+
+  // Get operator by ID (public)
+  getOperatorById: async (id: string): Promise<OperatorDetailDto> => {
+    const response = await apiClient.get<OperatorDetailDto>(`/operator/${id}`);
+    return response.data;
+  },
+
+  // Onboard operator (authenticated operator)
+  onboard: async (data: OnboardOperatorDto): Promise<OperatorDetailDto> => {
+    const response = await apiClient.post<OperatorDetailDto>('/operator/onboard', data);
+    return response.data;
+  },
+
+  // Get operator profile (authenticated operator)
+  getProfile: async (): Promise<OperatorProfileResponseDto> => {
+    const response = await apiClient.get<OperatorProfileResponseDto>('/operator/profile');
+    return response.data;
+  },
+
+  // Get operator dashboard stats (authenticated operator)
+  getDashboard: async (): Promise<DashboardStatsDto> => {
+    const response = await apiClient.get<DashboardStatsDto>('/operator/dashboard');
+    return response.data;
+  },
+};

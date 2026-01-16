@@ -1,84 +1,33 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/app/components/ui/Input";
 import { Button } from "@/app/components/ui/Button";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { forgotPasswordSchema, type ForgotPasswordFormData } from "../validation";
 import LockIcon from "@mui/icons-material/Lock";
+import InfoIcon from "@mui/icons-material/Info";
 
 export default function ForgotPasswordPage() {
-  const [email, setEmail] = useState("");
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<ForgotPasswordFormData>({
+    resolver: zodResolver(forgotPasswordSchema),
+  });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsLoading(false);
-    setIsSubmitted(true);
+  const onSubmit = (data: ForgotPasswordFormData) => {
+    // API not implemented yet
+    console.log("Forgot password request:", data);
   };
-
-  if (isSubmitted) {
-    return (
-      <div className="space-y-6 text-center">
-        {/* Success Icon */}
-        <div className="flex justify-center">
-          <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center">
-            <CheckCircleIcon className="w-10 h-10 text-green-600" />
-          </div>
-        </div>
-
-        {/* Header */}
-        <div>
-          <h2 className="text-3xl font-bold text-[#1C1E1A] mb-2">
-            Check your email
-          </h2>
-          <p className="text-[#6B7280]">
-            We've sent password reset instructions to
-          </p>
-          <p className="text-[#1C1E1A] font-semibold mt-1">{email}</p>
-        </div>
-
-        {/* Instructions */}
-        <div className="bg-[#F7F8F5] rounded-xl p-4 text-left">
-          <p className="text-sm text-[#6B7280] mb-2">
-            Click the link in the email to reset your password. The link will
-            expire in 1 hour.
-          </p>
-          <p className="text-sm text-[#6B7280]">
-            Didn't receive the email? Check your spam folder or try again.
-          </p>
-        </div>
-
-        {/* Actions */}
-        <div className="space-y-3">
-          <Button
-            variant="outline"
-            fullWidth
-            onClick={() => setIsSubmitted(false)}
-          >
-            Try another email
-          </Button>
-
-          <Link
-            href="/auth/login"
-            className="block text-sm text-[#2F6F4E] hover:text-[#265940] font-semibold"
-          >
-            Back to login
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-6">
       {/* Icon */}
       <div className="flex justify-center">
-        <div className="w-20 h-20 bg-[#2F6F4E]/10 rounded-full flex items-center justify-center">
+        <div className="w-20 h-20 bg-[#E6F2EC] rounded-full flex items-center justify-center">
           <LockIcon className="w-10 h-10 text-[#2F6F4E]" />
         </div>
       </div>
@@ -86,26 +35,43 @@ export default function ForgotPasswordPage() {
       {/* Header */}
       <div className="text-center">
         <h2 className="text-3xl font-bold text-[#1C1E1A] mb-2">
-          Reset your password
+          Forgot password?
         </h2>
         <p className="text-[#6B7280]">
-          Enter your email and we'll send you instructions
+          Enter your email and we'll send you instructions to reset your
+          password
         </p>
       </div>
 
-      {/* Form */}
-      <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Coming Soon Notice */}
+      <div className="bg-[#FFF7ED] border border-[#B45309] rounded-xl p-4">
+        <div className="flex items-start gap-3">
+          <InfoIcon className="text-[#B45309] flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="text-sm font-semibold text-[#B45309] mb-1">
+              Feature Coming Soon
+            </p>
+            <p className="text-sm text-[#92400E]">
+              Password reset functionality is currently under development. 
+              Please contact support if you need to reset your password.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Form (disabled for now) */}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 opacity-50 pointer-events-none">
         <Input
           label="Email address"
           type="email"
           placeholder="you@example.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
+          error={errors.email?.message}
+          disabled
+          {...register("email")}
         />
 
-        <Button type="submit" variant="primary" fullWidth isLoading={isLoading}>
-          Send reset link
+        <Button type="submit" variant="primary" fullWidth disabled>
+          Send reset instructions
         </Button>
       </form>
 
@@ -113,22 +79,22 @@ export default function ForgotPasswordPage() {
       <div className="text-center">
         <Link
           href="/auth/login"
-          className="text-sm text-[#2F6F4E] hover:text-[#265940] font-semibold inline-flex items-center gap-2"
+          className="text-sm text-[#2F6F4E] hover:text-[#265940] font-medium"
         >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M10 19l-7-7m0 0l7-7m-7 7h18"
-            />
-          </svg>
-          Back to login
+          ← Back to login
+        </Link>
+      </div>
+
+      {/* Contact support */}
+      <div className="text-center pt-4 border-t border-gray-200">
+        <p className="text-sm text-[#6B7280] mb-2">
+          Need immediate help?
+        </p>
+        <Link
+          href="/contact"
+          className="text-sm text-[#2F6F4E] hover:text-[#265940] font-semibold"
+        >
+          Contact Support
         </Link>
       </div>
     </div>
