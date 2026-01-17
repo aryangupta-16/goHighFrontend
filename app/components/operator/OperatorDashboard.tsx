@@ -12,73 +12,25 @@ import {
 } from "@mui/icons-material";
 import { Button } from "@/app/components/ui/Button";
 import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { featuredTreks } from "@/app/data/treks";
+import { useOperatorDashboard } from "@/app/lib/hooks/operators/useOperators";
 
 type TopTrekRow = {
-  id: string;
-  name: string;
-  location: string;
-  bookings: number;
-  status: "live" | "draft" | "review";
+  trekTitle: string;
+  bookingCount: number;
+  revenue: number;
 };
 
 type UpcomingDeparture = {
-  id: string;
-  trek: string;
   date: string;
-  seatsLeft: number;
+  trekTitle: string;
+  bookedSeats: number;
+  totalSeats: number;
 };
-
-const kpiCards = [
-  {
-    label: "Total Bookings (30d)",
-    value: "284",
-    trend: "+18% vs last month",
-    icon: PeopleAlt,
-  },
-  {
-    label: "Revenue (30d)",
-    value: "₹12,80,930",
-    trend: "+12% vs last month",
-    icon: AttachMoney,
-  },
-  {
-    label: "Conversion",
-    value: "4.6%",
-    trend: "+0.8pp",
-    icon: TrendingUp,
-  },
-  {
-    label: "Pending Requests",
-    value: "6",
-    trend: "Action needed",
-    icon: EventAvailable,
-  },
-];
-
-const sparklinePoints = [40, 52, 48, 60, 72, 68, 80, 75, 90];
-
-const revenueSplit = [
-  { label: "Kedarkantha", value: 32 },
-  { label: "Hampta Pass", value: 24 },
-  { label: "Kashmir Lakes", value: 18 },
-  { label: "Valley of Flowers", value: 14 },
-  { label: "Other", value: 12 },
-];
-
-const departures: UpcomingDeparture[] = [
-  { id: "dep-1", trek: "Kedarkantha", date: "Jan 28, 2026", seatsLeft: 6 },
-  { id: "dep-2", trek: "Hampta Pass", date: "Feb 04, 2026", seatsLeft: 10 },
-  {
-    id: "dep-3",
-    trek: "Kashmir Great Lakes",
-    date: "Feb 12, 2026",
-    seatsLeft: 4,
-  },
-];
 
 function Sparkline() {
   const path = useMemo(() => {
+    // Placeholder points for sparkline - can be enhanced with actual data later
+    const sparklinePoints = [40, 52, 48, 60, 72, 68, 80, 75, 90];
     const max = Math.max(...sparklinePoints);
     const min = Math.min(...sparklinePoints);
     const range = max - min || 1;
@@ -113,86 +65,113 @@ function Sparkline() {
   );
 }
 
-function RevenueBars() {
-  const max = Math.max(...revenueSplit.map((r) => r.value));
+function RevenueBars({ topTreks }: { topTreks: TopTrekRow[] }) {
+  if (!topTreks || topTreks.length === 0) {
+    return (
+      <div className="text-sm text-[#6B7280] text-center py-4">
+        No revenue data available
+      </div>
+    );
+  }
+
+  const totalRevenue = topTreks.reduce((sum, t) => sum + t.revenue, 0);
+
   return (
     <div className="space-y-3">
-      {revenueSplit.map((item) => (
-        <div key={item.label} className="space-y-1">
-          <div className="flex justify-between text-sm text-[#4B5563]">
-            <span>{item.label}</span>
-            <span>{item.value}%</span>
+      {topTreks.slice(0, 5).map((trek) => {
+        const percentage = totalRevenue > 0 ? ((trek.revenue / totalRevenue) * 100).toFixed(1) : 0;
+        return (
+          <div key={trek.trekTitle} className="space-y-1">
+            <div className="flex justify-between text-sm text-[#4B5563]">
+              <span className="truncate">{trek.trekTitle}</span>
+              <span>{percentage}%</span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-[#E5E7EB] overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#2F6F4E] to-[#1f533a]"
+                style={{ width: `${percentage}%` }}
+              />
+            </div>
           </div>
-          <div className="h-2 w-full rounded-full bg-[#E5E7EB] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-[#2F6F4E] to-[#1f533a]"
-              style={{ width: `${(item.value / max) * 100}%` }}
-            />
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
 
 export default function OperatorDashboard() {
   const router = useRouter();
+  const { data: dashboard, isLoading, error } = useOperatorDashboard();
 
-  const topTreks: TopTrekRow[] = useMemo(
-    () =>
-      featuredTreks.slice(0, 5).map((t, idx) => ({
-        id: t.id,
-        name: t.title,
-        location: t.location,
-        bookings: 120 - idx * 12,
-        status: idx % 3 === 0 ? "live" : idx % 3 === 1 ? "draft" : "review",
-      })),
-    []
-  );
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E] mx-auto"></div>
+          <p className="text-[#6B7280]">Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
 
-  const trekColumns: DataTableColumn<TopTrekRow>[] = [
-    { id: "name", label: "Trek" },
-    { id: "location", label: "Location" },
-    { id: "bookings", label: "Bookings" },
+  if (error || !dashboard) {
+    return (
+      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+        <div className="text-center space-y-4 max-w-md px-4">
+          <p className="text-lg text-[#DC2626]">Failed to load dashboard</p>
+          <p className="text-sm text-[#6B7280]">
+            {error instanceof Error ? error.message : "Please try again later"}
+          </p>
+          <Button onClick={() => window.location.reload()}>Retry</Button>
+        </div>
+      </div>
+    );
+  }
+
+  const kpiCards = [
     {
-      id: "status",
-      label: "Status",
-      render: (row) => (
-        <span
-          className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-            row.status === "live"
-              ? "bg-[#E6F2EC] text-[#2F6F4E]"
-              : row.status === "draft"
-              ? "bg-[#F3F4F6] text-[#374151]"
-              : "bg-[#FFF7ED] text-[#B45309]"
-          }`}
-        >
-          {row.status === "review"
-            ? "In Review"
-            : row.status.charAt(0).toUpperCase() + row.status.slice(1)}
-        </span>
-      ),
+      label: "Total Bookings",
+      value: dashboard.totalBookings.toString(),
+      trend: `${dashboard.confirmedBookings} confirmed`,
+      icon: PeopleAlt,
     },
     {
-      id: "actions",
-      label: "Actions",
+      label: "Total Revenue",
+      value: `₹${dashboard.totalRevenue.toLocaleString()}`,
+      trend: `${dashboard.completedBookings} completed`,
+      icon: AttachMoney,
+    },
+    {
+      label: "Active Offerings",
+      value: `${dashboard.activeOfferings}/${dashboard.totalOfferings}`,
+      trend: `${dashboard.totalReviews} reviews`,
+      icon: TrendingUp,
+    },
+    {
+      label: "Pending Bookings",
+      value: dashboard.pendingBookings.toString(),
+      trend: "Action needed",
+      icon: EventAvailable,
+    },
+  ];
+
+  const topTreks = dashboard.topTreks || [];
+  const upcomingDepartures = dashboard.upcomingDepartures || [];
+
+  const trekColumns: DataTableColumn<TopTrekRow>[] = [
+    { id: "trekTitle", label: "Trek" },
+    {
+      id: "bookingCount",
+      label: "Bookings",
+      render: (row) => <span>{row.bookingCount}</span>,
+    },
+    {
+      id: "revenue",
+      label: "Revenue",
       render: (row) => (
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            className="px-4 py-2"
-            onClick={() => router.push(`/treks/${row.id}`)}
-          >
-            View
-          </Button>
-          <Button
-            variant="secondary"
-            className="px-4 py-2"
-            onClick={() => router.push(`/operator/treks/${row.id}/edit`)}
-          >
-            Edit
-          </Button>
-        </div>
+        <span className="font-semibold text-[#2F6F4E]">
+          ₹{row.revenue.toLocaleString()}
+        </span>
       ),
     },
   ];
@@ -270,7 +249,7 @@ export default function OperatorDashboard() {
               </div>
               <AttachMoney className="text-[#2F6F4E]" />
             </div>
-            <RevenueBars />
+            <RevenueBars topTreks={topTreks} />
           </div>
         </div>
 
@@ -284,12 +263,18 @@ export default function OperatorDashboard() {
               <Button
                 variant="outline"
                 className="px-4 py-2"
-                onClick={() => router.push("/operator/treks")}
+                onClick={() => router.push("/operator/treks-inventory")}
               >
-                Manage treks
+                View all
               </Button>
             </div>
-            <DataTable columns={trekColumns} rows={topTreks} dense />
+            {topTreks.length > 0 ? (
+              <DataTable columns={trekColumns} rows={topTreks} dense />
+            ) : (
+              <div className="text-center py-8 text-[#6B7280]">
+                <p>No trek data available</p>
+              </div>
+            )}
           </div>
 
           <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm space-y-4">
@@ -299,24 +284,37 @@ export default function OperatorDashboard() {
               </h3>
               <ArrowForward className="text-[#6B7280]" />
             </div>
-            <div className="space-y-3">
-              {departures.map((dep) => (
-                <div
-                  key={dep.id}
-                  className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 flex items-center justify-between"
-                >
-                  <div>
-                    <p className="text-[#1C1E1A] font-semibold">{dep.trek}</p>
-                    <p className="text-sm text-[#6B7280] flex items-center gap-1">
-                      <AccessTime fontSize="small" /> {dep.date}
-                    </p>
+            {upcomingDepartures.length > 0 ? (
+              <div className="space-y-3">
+                {upcomingDepartures.map((dep, index) => (
+                  <div
+                    key={index}
+                    className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 flex items-center justify-between"
+                  >
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[#1C1E1A] font-semibold truncate">
+                        {dep.trekTitle}
+                      </p>
+                      <p className="text-sm text-[#6B7280] flex items-center gap-1">
+                        <AccessTime fontSize="small" />
+                        {new Date(dep.date).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
+                      </p>
+                    </div>
+                    <span className="text-sm font-semibold text-[#2F6F4E] whitespace-nowrap ml-2">
+                      {dep.bookedSeats}/{dep.totalSeats} booked
+                    </span>
                   </div>
-                  <span className="text-sm font-semibold text-[#2F6F4E]">
-                    {dep.seatsLeft} seats left
-                  </span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-8 text-[#6B7280]">
+                <p>No upcoming departures</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

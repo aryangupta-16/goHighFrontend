@@ -2,73 +2,73 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Tabs, Tab, Box } from "@mui/material";
-import { AddRounded } from "@mui/icons-material";
+import { AddRounded, DeleteOutline, EditOutlined } from "@mui/icons-material";
 import { Button } from "@/app/components/ui/Button";
 import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { featuredTreks, Trek } from "@/app/data/treks";
-import { inventoryData, InventoryItem } from "@/app/data/inventory";
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function TabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`tabpanel-${index}`}
-      aria-labelledby={`tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ py: 2 }}>{children}</Box>}
-    </div>
-  );
-}
+import { ConfirmModal } from "@/app/components/common/ConfirmModal";
+import {
+  useMyOfferings,
+  useDeleteOffering,
+} from "@/app/lib/hooks/offerings/useOfferings";
+import type { OfferingResponseDto } from "@/app/lib/api/types";
 
 export default function TreksInventoryPage() {
   const router = useRouter();
-  const [tabValue, setTabValue] = useState(0);
+  const [offeringToDelete, setOfferingToDelete] =
+    useState<OfferingResponseDto | null>(null);
 
-  const handleTabChange = (_: React.SyntheticEvent, newValue: number) => {
-    setTabValue(newValue);
+  const { data: offerings = [], isLoading, error } = useMyOfferings();
+  const deleteOffering = useDeleteOffering();
+
+  const handleDelete = async () => {
+    if (!offeringToDelete) return;
+
+    try {
+      await deleteOffering.mutateAsync(offeringToDelete.id);
+      setOfferingToDelete(null);
+    } catch (error) {
+      console.error("Failed to delete offering:", error);
+    }
   };
 
-  const trekColumns: DataTableColumn<Trek>[] = useMemo(
+  const offeringColumns: DataTableColumn<OfferingResponseDto>[] = useMemo(
     () => [
-      { id: "title", label: "Trek Name" },
-      { id: "location", label: "Location" },
-      { id: "duration", label: "Duration" },
       {
-        id: "difficulty",
-        label: "Difficulty",
+        id: "trekTitle",
+        label: "Trek Name",
         render: (row) => (
-          <span
-            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-              row.difficulty === "easy"
-                ? "bg-[#E6F2EC] text-[#2F6F4E]"
-                : row.difficulty === "moderate"
-                ? "bg-[#FFF7ED] text-[#B45309]"
-                : row.difficulty === "hard"
-                ? "bg-[#FEE2E2] text-[#DC2626]"
-                : "bg-[#F3E8FF] text-[#7C3AED]"
-            }`}
-          >
-            {row.difficulty.charAt(0).toUpperCase() + row.difficulty.slice(1)}
+          <div>
+            <p className="font-semibold text-[#1C1E1A]">{row.trekTitle}</p>
+            <p className="text-sm text-[#6B7280]">{row.trekLocation}</p>
+          </div>
+        ),
+      },
+      {
+        id: "price",
+        label: "Price",
+        render: (row) => (
+          <span className="font-semibold text-[#2F6F4E]">
+            ₹{row.price.toLocaleString()}
           </span>
         ),
       },
       {
-        id: "altitude",
-        label: "Altitude",
+        id: "groupSizeMax",
+        label: "Group Size",
+        render: (row) => <span>Max {row.groupSizeMax}</span>,
+      },
+      {
+        id: "status",
+        label: "Status",
         render: (row) => (
-          <span className="text-[#1C1E1A]">
-            {row.altitude.toLocaleString()} ft
+          <span
+            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+              row.status === "active"
+                ? "bg-[#E6F2EC] text-[#2F6F4E]"
+                : "bg-[#F3F4F6] text-[#374151]"
+            }`}
+          >
+            {row.status === "active" ? "Active" : "Inactive"}
           </span>
         ),
       },
@@ -76,167 +76,111 @@ export default function TreksInventoryPage() {
         id: "actions",
         label: "Actions",
         render: (row) => (
-          <Button
-            variant="outline"
-            className="px-4 py-2 text-sm"
-            onClick={() => router.push(`/treks/${row.id}`)}
-          >
-            View
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              className="px-3 py-1 text-sm"
+              onClick={() => router.push(`/operator/treks/edit/${row.id}`)}
+            >
+              <EditOutlined fontSize="small" className="mr-1" />
+              Edit
+            </Button>
+            <Button
+              variant="outline"
+              className="px-3 py-1 text-sm text-[#DC2626] border-[#DC2626] hover:bg-[#FEE2E2]"
+              onClick={() => setOfferingToDelete(row)}
+              disabled={deleteOffering.isPending}
+            >
+              <DeleteOutline fontSize="small" className="mr-1" />
+              Delete
+            </Button>
+          </div>
         ),
       },
     ],
-    [router]
-  );
-
-  const inventoryColumns: DataTableColumn<InventoryItem>[] = useMemo(
-    () => [
-      { id: "name", label: "Item Name" },
-      {
-        id: "category",
-        label: "Category",
-        render: (row) => (
-          <span className="text-sm text-[#6B7280] capitalize">
-            {row.category.replace("-", " ")}
-          </span>
-        ),
-      },
-      {
-        id: "total",
-        label: "Total",
-        align: "center",
-        render: (row) => <span className="font-semibold">{row.total}</span>,
-      },
-      {
-        id: "booked",
-        label: "Booked",
-        align: "center",
-        render: (row) => (
-          <span className="font-semibold text-[#FFA500]">{row.booked}</span>
-        ),
-      },
-      {
-        id: "available",
-        label: "Available",
-        align: "center",
-        render: (row) => (
-          <span className="font-semibold text-[#2F6F4E]">{row.available}</span>
-        ),
-      },
-      {
-        id: "condition",
-        label: "Condition",
-        render: (row) => (
-          <span
-            className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-              row.condition === "new"
-                ? "bg-[#E6F2EC] text-[#2F6F4E]"
-                : row.condition === "good"
-                ? "bg-[#DCF5F0] text-[#0F766E]"
-                : row.condition === "fair"
-                ? "bg-[#FFF7ED] text-[#B45309]"
-                : "bg-[#FEE2E2] text-[#DC2626]"
-            }`}
-          >
-            {row.condition.charAt(0).toUpperCase() +
-              row.condition.slice(1).replace("-", " ")}
-          </span>
-        ),
-      },
-    ],
-    []
+    [router, deleteOffering.isPending]
   );
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Header */}
-        <div>
-          <p className="text-sm font-semibold text-[#2F6F4E] flex items-center gap-2">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[#2F6F4E]" />
-            Treks & Inventory
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#1C1E1A] mt-1">
-            Manage Treks & Equipment
-          </h1>
-          <p className="text-[#6B7280] mt-1">
-            View your treks and manage equipment inventory.
-          </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-[#2F6F4E] flex items-center gap-2">
+              <span className="inline-flex h-2 w-2 rounded-full bg-[#2F6F4E]" />
+              Trek Offerings
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#1C1E1A] mt-1">
+              Manage Your Offerings
+            </h1>
+            <p className="text-[#6B7280] mt-1">
+              View and manage all your trek offerings.
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            className="px-6 py-3 flex items-center gap-2"
+            onClick={() => router.push("/operator/treks/add")}
+          >
+            <AddRounded className="w-5 h-5" />
+            Add New Offering
+          </Button>
         </div>
 
-        {/* Tabs */}
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
-          <Box sx={{ borderBottom: 1, borderColor: "#E5E7EB" }}>
-            <Tabs
-              value={tabValue}
-              onChange={handleTabChange}
-              aria-label="treks and inventory tabs"
-              sx={{
-                "& .MuiTab-root": {
-                  color: "#6B7280",
-                  fontWeight: 600,
-                  textTransform: "none",
-                  fontSize: "1rem",
-                  py: 2,
-                  px: 3,
-                  "&.Mui-selected": {
-                    color: "#2F6F4E",
-                  },
-                },
-                "& .MuiTabs-indicator": {
-                  backgroundColor: "#2F6F4E",
-                  height: 3,
-                },
-              }}
-            >
-              <Tab label="Treks" id="tab-0" aria-controls="tabpanel-0" />
-              <Tab label="Inventory" id="tab-1" aria-controls="tabpanel-1" />
-            </Tabs>
-          </Box>
-
-          <Box sx={{ p: 4 }}>
-            <TabPanel value={tabValue} index={0}>
-              <div className="space-y-4">
-                <Button
-                  variant="outline"
-                  className="px-6 py-3 flex items-center gap-2"
-                  onClick={() => router.push("/operator/treks/add")}
-                >
-                  <AddRounded className="w-5 h-5" />
-                  Add Trek
-                </Button>
-                <DataTable
-                  columns={trekColumns}
-                  rows={featuredTreks}
-                  paginated
-                  initialRowsPerPage={10}
-                  emptyMessage="No treks found"
-                />
+        {/* Offerings Table */}
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm space-y-4">
+          {isLoading ? (
+            <div className="text-center py-12">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E] mx-auto"></div>
+              <p className="text-[#6B7280] mt-4">Loading offerings...</p>
+            </div>
+          ) : error ? (
+            <div className="text-center py-12">
+              <p className="text-lg text-[#DC2626]">Failed to load offerings</p>
+              <p className="text-sm text-[#6B7280] mt-2">
+                {error instanceof Error ? error.message : "Please try again later"}
+              </p>
+              <Button className="mt-4" onClick={() => window.location.reload()}>
+                Retry
+              </Button>
+            </div>
+          ) : (
+            <>
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold text-[#1C1E1A]">
+                  All Offerings
+                </h3>
+                <span className="text-sm text-[#6B7280]">
+                  {offerings.length} {offerings.length === 1 ? "offering" : "offerings"}
+                </span>
               </div>
-            </TabPanel>
-
-            <TabPanel value={tabValue} index={1}>
-              <div className="space-y-4">
-                <Button
-                  variant="outline"
-                  className="px-6 py-3 flex items-center gap-2"
-                  onClick={() => router.push("/operator/inventory/add")}
-                >
-                  <AddRounded className="w-5 h-5" />
-                  Add Inventory
-                </Button>
-                <DataTable
-                  columns={inventoryColumns}
-                  rows={inventoryData}
-                  paginated
-                  initialRowsPerPage={10}
-                  emptyMessage="No inventory items found"
-                />
-              </div>
-            </TabPanel>
-          </Box>
+              <DataTable
+                columns={offeringColumns}
+                rows={offerings}
+                paginated
+                rowsPerPageOptions={[5, 10, 25]}
+                initialRowsPerPage={10}
+                emptyMessage="No offerings yet. Create your first offering to get started!"
+              />
+            </>
+          )}
         </div>
       </div>
+
+      <ConfirmModal
+        open={Boolean(offeringToDelete)}
+        title="Delete Offering?"
+        description={
+          offeringToDelete
+            ? `Are you sure you want to delete the offering for ${offeringToDelete.trekTitle}? This action cannot be undone.`
+            : ""
+        }
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        onConfirm={handleDelete}
+        onClose={() => setOfferingToDelete(null)}
+      />
     </div>
   );
 }
