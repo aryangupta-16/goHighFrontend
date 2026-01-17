@@ -28,7 +28,7 @@ export const offeringService = {
 
   // Update offering (authenticated operator)
   updateOffering: async (id: string, data: UpdateOfferingDto): Promise<OfferingResponseDto> => {
-    const response = await apiClient.patch<OfferingResponseDto>(`/offering/${id}`, data);
+    const response = await apiClient.put<OfferingResponseDto>(`/offering/${id}`, data);
     return response.data;
   },
 
@@ -39,13 +39,19 @@ export const offeringService = {
 
   // Get my offerings (authenticated operator)
   getMyOfferings: async (): Promise<OfferingResponseDto[]> => {
-    const response = await apiClient.get<OfferingResponseDto[]>('/offering/my-offerings');
+    const response = await apiClient.get<OfferingResponseDto[]>('/offering/operator/my');
     return response.data;
   },
 
   // Get offerings by trek ID (public)
   getOfferingsByTrek: async (trekId: string): Promise<OfferingResponseDto[]> => {
     const response = await apiClient.get<OfferingResponseDto[]>(`/offering/trek/${trekId}`);
+    return response.data;
+  },
+
+  // Get offerings by operator ID (public)
+  getOfferingsByOperator: async (operatorId: string): Promise<OfferingResponseDto[]> => {
+    const response = await apiClient.get<OfferingResponseDto[]>(`/offering/operator/${operatorId}`);
     return response.data;
   },
 
@@ -56,13 +62,11 @@ export const offeringService = {
   },
 
   getOfferingDates: async (offeringId: string): Promise<OfferingDateResponseDto[]> => {
-    const response = await apiClient.get<OfferingDateResponseDto[]>('/offering-date', {
-      params: { offeringId },
-    });
+    const response = await apiClient.get<OfferingDateResponseDto[]>(`/offering-date/offering/${offeringId}`);
     return response.data;
   },
 
-  deleteOfferingDate: async (id: string): Promise<void> => {
-    await apiClient.delete(`/offering-date/${id}`);
+  deleteOfferingDate: async (dateId: string): Promise<void> => {
+    await apiClient.delete(`/offering-date/${dateId}`);
   },
 };

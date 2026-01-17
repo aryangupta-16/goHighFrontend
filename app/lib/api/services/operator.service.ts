@@ -20,6 +20,7 @@ export const operatorService = {
   // Get all operators (public)
   getAllOperators: async (params?: GetOperatorsParams): Promise<OperatorsListResponseDto> => {
     const response = await apiClient.get<OperatorsListResponseDto>('/operator', { params });
+    console.log('Fetched operators with params:', params, 'Response:', response.data);
     return response.data;
   },
 

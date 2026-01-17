@@ -22,10 +22,10 @@ export function useMyBookings() {
 /**
  * Hook to fetch operator's bookings
  */
-export function useOperatorBookings() {
+export function useOperatorBookings(status?: string) {
   return useQuery({
     queryKey: bookingKeys.operatorBookings(),
-    queryFn: bookingService.getOperatorBookings,
+    queryFn: () => bookingService.getOperatorBookings(status),
   });
 }
 

@@ -22,13 +22,13 @@ export const reviewService = {
 
   // Get my reviews (authenticated user)
   getMyReviews: async (): Promise<ReviewResponseDto[]> => {
-    const response = await apiClient.get<ReviewResponseDto[]>('/review/my-reviews');
+    const response = await apiClient.get<ReviewResponseDto[]>('/review/my');
     return response.data;
   },
 
   // Respond to review (authenticated operator)
   respondToReview: async (id: string, data: RespondToReviewDto): Promise<ReviewResponseDto> => {
-    const response = await apiClient.patch<ReviewResponseDto>(`/review/${id}/respond`, data);
+    const response = await apiClient.put<ReviewResponseDto>(`/review/${id}/respond`, data);
     return response.data;
   },
 };

@@ -6,38 +6,40 @@ import {
 } from "@/app/operator/onboarding/TrekOperatorForm";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useOnboardOperator } from "@/app/lib/hooks/operators/useOperators";
+import { useUIStore } from "@/app/lib/store";
 
 export default function TrekOperatorOnboardingPage() {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const onboardOperator = useOnboardOperator();
+  const addToast = useUIStore(state => state.addToast);
 
   const handleFormSubmit = async (formData: TrekOperatorFormData) => {
     setIsLoading(true);
     try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      // Prepare onboarding data matching OnboardOperatorDto
+      const onboardingData = {
+        operatorName: formData.agencyName,
+        operatingRegion: formData.operatingRegion,
+        primaryPoc: formData.primaryPOC,
+        email: formData.contactEmail,
+        bankAccountNumber: formData.accountNumber,
+        bankIfscCode: formData.ifscNumber,
+        accountHolder: formData.accountHolder,
+        // Note: File uploads will be added in future iteration when backend supports multipart
+      };
 
-      const formDataToSend = new FormData();
-      Object.entries(formData).forEach(([key, value]) => {
-        if (value instanceof File) {
-          formDataToSend.append(key, value);
-        } else if (Array.isArray(value)) {
-          // Handle array of files (guideCertifications)
-          value.forEach((file: File) => {
-            formDataToSend.append(key, file);
-          });
-        } else {
-          formDataToSend.append(key, value as string);
-        }
-      });
-
-      console.log("Form submitted:", formData);
-
-      // Redirect to pending verification page
+      await onboardOperator.mutateAsync(onboardingData);
+      
+      addToast({ message: 'Onboarding application submitted successfully!', variant: 'success' });
       router.push("/operator/onboarding/pending");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error submitting form:", error);
-      alert("An error occurred while submitting the form. Please try again.");
+      addToast({ 
+        message: error.response?.data?.message || 'Failed to submit onboarding application', 
+        variant: 'error' 
+      });
     } finally {
       setIsLoading(false);
     }

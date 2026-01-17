@@ -35,7 +35,7 @@ export const authService = {
 
   // Change password
   changePassword: async (data: ChangePasswordDto): Promise<void> => {
-    await apiClient.patch('/auth/change-password', data);
+    await apiClient.post('/auth/change-password', data);
   },
 
   // Logout

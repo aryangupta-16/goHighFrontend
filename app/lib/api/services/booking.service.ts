@@ -10,25 +10,27 @@ export const bookingService = {
 
   // Get my bookings (authenticated traveller)
   getMyBookings: async (): Promise<BookingResponseDto[]> => {
-    const response = await apiClient.get<BookingResponseDto[]>('/booking/my-bookings');
+    const response = await apiClient.get<BookingResponseDto[]>('/booking/my');
     return response.data;
   },
 
   // Get operator bookings (authenticated operator)
-  getOperatorBookings: async (): Promise<BookingResponseDto[]> => {
-    const response = await apiClient.get<BookingResponseDto[]>('/booking/operator-bookings');
+  getOperatorBookings: async (status?: string): Promise<BookingResponseDto[]> => {
+    const response = await apiClient.get<BookingResponseDto[]>('/booking/operator', {
+      params: status ? { status } : undefined,
+    });
     return response.data;
   },
 
   // Confirm booking (authenticated operator)
   confirmBooking: async (id: string): Promise<BookingResponseDto> => {
-    const response = await apiClient.patch<BookingResponseDto>(`/booking/${id}/confirm`);
+    const response = await apiClient.put<BookingResponseDto>(`/booking/${id}/confirm`);
     return response.data;
   },
 
   // Cancel booking (authenticated user)
   cancelBooking: async (id: string): Promise<BookingResponseDto> => {
-    const response = await apiClient.patch<BookingResponseDto>(`/booking/${id}/cancel`);
+    const response = await apiClient.put<BookingResponseDto>(`/booking/${id}/cancel`);
     return response.data;
   },
 };

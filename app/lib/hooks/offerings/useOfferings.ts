@@ -15,6 +15,7 @@ export const offeringKeys = {
   detail: (id: string) => [...offeringKeys.details(), id] as const,
   myOfferings: () => [...offeringKeys.all, 'my'] as const,
   byTrek: (trekId: string) => [...offeringKeys.all, 'trek', trekId] as const,
+  byOperator: (operatorId: string) => [...offeringKeys.all, 'operator', operatorId] as const,
   dates: (offeringId: string) => [...offeringKeys.all, 'dates', offeringId] as const,
 };
 
@@ -57,6 +58,17 @@ export function useOfferingsByTrek(trekId: string) {
     queryKey: offeringKeys.byTrek(trekId),
     queryFn: () => offeringService.getOfferingsByTrek(trekId),
     enabled: !!trekId,
+  });
+}
+
+/**
+ * Hook to fetch offerings for a specific operator
+ */
+export function useOfferingsByOperator(operatorId: string) {
+  return useQuery({
+    queryKey: offeringKeys.byOperator(operatorId),
+    queryFn: () => offeringService.getOfferingsByOperator(operatorId),
+    enabled: !!operatorId,
   });
 }
 

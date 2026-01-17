@@ -3,10 +3,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { featuredTreks } from '@/app/data/treks';
+import { useTreks } from '@/app/lib/hooks/treks/useTreks';
 import TrekCard from './TrekCard';
 import Link from 'next/link';
 
 export default function FeaturedTreks() {
+  const { data: apiTreks, isLoading, isError } = useTreks();
+  
+  // Use only API data
+  const treks = apiTreks || [];
   return (
     <section className="py-20 bg-[#F7F8F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -30,11 +35,23 @@ export default function FeaturedTreks() {
         </motion.div>
 
         {/* Treks Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {featuredTreks.slice(0, 6).map((trek, index) => (
-            <TrekCard key={trek.id} trek={trek} index={index} />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="h-96 bg-white rounded-2xl animate-pulse" />
+            ))}
+          </div>
+        ) : isError ? (
+          <div className="text-center py-12 text-gray-600">
+            <p>Unable to load treks. Please try again later.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {treks.slice(0, 6).map((trek, index) => (
+              <TrekCard key={trek.id} trek={trek} index={index} />
+            ))}
+          </div>
+        )}
 
         {/* View All Button */}
         <motion.div

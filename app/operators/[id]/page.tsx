@@ -5,26 +5,40 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { notFound } from 'next/navigation';
-import { featuredOperators } from '@/app/data/operators';
-import { getTreksForOperator } from '@/app/data/trek-operators';
-import { featuredTreks } from '@/app/data/treks';
+import { useOperator } from '@/app/lib/hooks/operators/useOperators';
+import { useReviewsByOperator } from '@/app/lib/hooks/reviews/useReviews';
+import { useOfferingsByOperator } from '@/app/lib/hooks/offerings/useOfferings';
 import OperatorTrekCard from '@/app/components/operators/OperatorTrekCard';
 
 export default function OperatorDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const operator = featuredOperators.find(op => op.id === id);
+  const { data: apiOperator, isLoading: operatorLoading } = useOperator(id);
+  const { data: reviews } = useReviewsByOperator(id);
+  const { data: offerings, isLoading: offeringsLoading } = useOfferingsByOperator(id);
+  
+  // Use only API data
+  const operator = apiOperator;
   const [imageError, setImageError] = useState(false);
+
+  const isLoading = operatorLoading || offeringsLoading;
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-[#2F6F4E] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-600">Loading operator details...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!operator) {
     notFound();
   }
 
-  // Get treks offered by this operator
-  const operatorTrekOfferings = getTreksForOperator(id);
-  const operatorTreks = operatorTrekOfferings.map(offering => {
-    const trek = featuredTreks.find(t => t.id === offering.trekId);
-    return trek ? { ...trek, operatorPrice: offering.price } : null;
-  }).filter(Boolean);
+  // Use offerings from API - each offering includes trek details
+  const operatorOfferings = offerings || [];
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -115,20 +129,36 @@ export default function OperatorDetailPage({ params }: { params: Promise<{ id: s
           <div className="mb-6">
             <h2 className="text-3xl font-bold text-[#1C1E1A] mb-2">Trips by {operator.operatorName}</h2>
             <p className="text-gray-600">
-              Explore {operatorTreks.length} amazing {operatorTreks.length === 1 ? 'experience' : 'experiences'} offered by this operator.
+              Explore {operatorOfferings.length} amazing {operatorOfferings.length === 1 ? 'experience' : 'experiences'} offered by this operator.
             </p>
           </div>
 
-          {operatorTreks.length > 0 ? (
+          {operatorOfferings.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {operatorTreks.map((trek: any, index: number) => (
-                <OperatorTrekCard 
-                  key={trek.id} 
-                  trek={trek} 
-                  operatorPrice={trek.operatorPrice}
-                  index={index}
-                />
-              ))}
+              {operatorOfferings.map((offering: any, index: number) => {
+                // Map offering data to trek format for OperatorTrekCard
+                const trekData = {
+                  id: offering.trekId,
+                  title: offering.trekTitle,
+                  mainImage: offering.trekMainImage,
+                  location: offering.trekLocation,
+                  difficulty: offering.trekDifficulty,
+                  duration: '', // Not provided in offering response
+                  altitude: 0, // Not provided in offering response
+                  description: '', // Not provided in offering response
+                  status: 'approved' as const,
+                  createdAt: offering.createdAt,
+                  updatedAt: offering.updatedAt,
+                };
+                return (
+                  <OperatorTrekCard 
+                    key={offering.id} 
+                    trek={trekData as any} 
+                    operatorPrice={offering.price}
+                    index={index}
+                  />
+                );
+              })}
             </div>
           ) : (
             <div className="bg-white rounded-2xl shadow-lg p-12 text-center">

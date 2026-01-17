@@ -7,14 +7,19 @@ import TrekFilterSidebar, { TrekFilterState } from '../components/treks/TrekFilt
 import TrekMobileFilterDrawer from '../components/treks/TrekMobileFilterDrawer';
 import TrekListCard from '../components/treks/TrekListCard';
 import { featuredTreks } from '../data/treks';
+import { useTreks } from '@/app/lib/hooks/treks/useTreks';
 
 type SortOption = 'recommended' | 'price-low' | 'price-high' | 'duration-short' | 'difficulty' | 'rating' | 'popular';
 
 export default function TreksPage() {
+  const { data: apiTreks, isLoading, isError } = useTreks();
+  // Use only API data
+  const allTreks = apiTreks || [];
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('recommended');
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
   
+  console.log('Treks fetched:', allTreks);
   const [filters, setFilters] = useState<TrekFilterState>({
     regions: [],
     difficulty: [],
@@ -28,7 +33,7 @@ export default function TreksPage() {
 
   // Filter logic
   const filteredAndSortedTreks = useMemo(() => {
-    let result = [...featuredTreks];
+    let result = [...allTreks];
 
     // Search filter
     if (searchQuery) {
@@ -38,7 +43,7 @@ export default function TreksPage() {
           trek.title.toLowerCase().includes(query) ||
           trek.location.toLowerCase().includes(query) ||
           trek.difficulty.toLowerCase().includes(query) ||
-          (trek.tags && trek.tags.some(tag => tag.toLowerCase().includes(query)))
+          ((trek as any).tags && (trek as any).tags.some((tag: string) => tag.toLowerCase().includes(query)))
       );
     }
 
@@ -73,20 +78,20 @@ export default function TreksPage() {
     // Best Season filter
     if (filters.bestSeasons.length > 0 && !filters.bestSeasons.includes('All year')) {
       result = result.filter(trek =>
-        trek.bestSeasons && filters.bestSeasons.some(season => trek.bestSeasons!.includes(season))
+        (trek as any).bestSeasons && filters.bestSeasons.some((season: string) => (trek as any).bestSeasons!.includes(season))
       );
     }
 
-    // Trek Type filter
+    // Trek type filter
     if (filters.trekType.length > 0) {
       result = result.filter(trek =>
-        trek.trekType && filters.trekType.some(type => trek.trekType!.includes(type))
+        (trek as any).trekType && filters.trekType.some((type: string) => (trek as any).trekType!.includes(type))
       );
     }
 
-    // Experience Style filter
+    // Experience style filter
     if (filters.experienceStyle.length > 0) {
-      result = result.filter(trek => trek.experienceStyle && filters.experienceStyle.includes(trek.experienceStyle));
+      result = result.filter(trek => (trek as any).experienceStyle && filters.experienceStyle.includes((trek as any).experienceStyle));
     }
 
     // Sorting
@@ -106,7 +111,7 @@ export default function TreksPage() {
         // Rating sorting removed - rating doesn't exist on TrekResponseDto
         break;
       case 'popular':
-        result.sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
+        result.sort((a, b) => ((b as any).isPopular ? 1 : 0) - ((a as any).isPopular ? 1 : 0));
         break;
       default: // recommended
         // Keep default order (manually curated)
@@ -261,7 +266,13 @@ export default function TreksPage() {
             )}
 
             {/* Trek Grid */}
-            {filteredAndSortedTreks.length > 0 ? (
+            {isLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="h-96 bg-white rounded-2xl animate-pulse" />
+                ))}
+              </div>
+            ) : filteredAndSortedTreks.length > 0 ? (
               <motion.div
                 layout
                 className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"

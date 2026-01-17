@@ -58,13 +58,15 @@ apiClient.interceptors.response.use(
         }
       }
       
-      // Server error
-      if (status >= 500) {
+      // Server error (only log in production)
+      if (status >= 500 && process.env.NODE_ENV === 'production') {
         console.error('Server error:', error.response.data);
       }
     } else if (error.request) {
-      // Network error
-      console.error('Network error:', error.message);
+      // Network error (silently fail in development, we have fallback mock data)
+      if (process.env.NODE_ENV === 'production') {
+        console.error('Network error:', error.message);
+      }
     }
     
     return Promise.reject(error);

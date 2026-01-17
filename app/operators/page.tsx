@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { featuredOperators } from '@/app/data/operators';
+import { useOperators } from '@/app/lib/hooks/operators/useOperators';
 import FilterSidebar, { FilterState } from '@/app/components/operators/FilterSidebar';
 import MobileFilterDrawer from '@/app/components/operators/MobileFilterDrawer';
 import OperatorListCard from '@/app/components/operators/OperatorListCard';
@@ -13,6 +14,16 @@ export default function OperatorsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('recommended');
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
+  
+  // Stabilize params to prevent query key changes
+  const queryParams = useMemo(() => ({ status: 'approved' as const }), []);
+  
+  // Fetch operators from API
+  const { data: apiOperators, isLoading, isError } = useOperators(queryParams);
+  // Use only API data
+  const allOperators = apiOperators?.operators || [];
+  
+  console.log('Operators fetched:', allOperators, isLoading, isError);
   const [filters, setFilters] = useState<FilterState>({
     regions: [],
     experienceType: [],
@@ -38,7 +49,7 @@ export default function OperatorsPage() {
 
   // Filter and sort operators
   const filteredAndSortedOperators = useMemo(() => {
-    let result = [...featuredOperators];
+    let result = [...allOperators];
 
     // Search filter
     if (searchQuery) {
@@ -74,7 +85,7 @@ export default function OperatorsPage() {
     });
 
     return result;
-  }, [searchQuery, filters, sortBy]);
+  }, [allOperators, searchQuery, filters, sortBy]); // ✅ Added allOperators dependency
 
   // Count active filters
   const activeFilterCount = useMemo(() => {
@@ -222,8 +233,15 @@ export default function OperatorsPage() {
             </div>
 
             {/* Operators Grid */}
-            <AnimatePresence mode="wait">
-              {filteredAndSortedOperators.length > 0 ? (
+            {isLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="h-96 bg-white rounded-2xl animate-pulse" />
+                ))}
+              </div>
+            ) : (
+              <AnimatePresence mode="wait">
+                {filteredAndSortedOperators.length > 0 ? (
                 <motion.div
                   key="operators-grid"
                   initial={{ opacity: 0 }}
@@ -258,7 +276,8 @@ export default function OperatorsPage() {
                   </button>
                 </motion.div>
               )}
-            </AnimatePresence>
+              </AnimatePresence>
+            )}
           </div>
         </div>
       </div>

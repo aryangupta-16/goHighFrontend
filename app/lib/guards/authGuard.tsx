@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/lib/hooks';
+import { is } from 'zod/v4/locales';
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -22,6 +23,7 @@ export function AuthGuard({ children, fallbackUrl = '/auth/login' }: AuthGuardPr
     if (isLoading) return;
     
     if (!isAuthenticated) {
+        console.log('Redirecting to login');
       router.push(fallbackUrl);
     }
   }, [isAuthenticated, isLoading, router, fallbackUrl]);
