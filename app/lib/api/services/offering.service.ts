@@ -121,7 +121,6 @@ export const offeringService = {
       "/offering/available-treks",
       { params },
     );
-    console.log("Available treks response:", response);
     return response.data;
   },
 };
