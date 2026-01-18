@@ -27,6 +27,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     );
     const containerRef = useRef<HTMLDivElement>(null);
 
+    // Sync internal state with controlled value
+    useEffect(() => {
+      if (value !== undefined) {
+        setSelectedValue(value as string);
+      }
+    }, [value]);
+
     const selectedLabel =
       options.find((opt) => opt.value === selectedValue)?.label ||
       "Select an option";
@@ -97,27 +104,32 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           </button>
 
           {isOpen && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-white border-2 border-[#E5E7EB] rounded-xl shadow-lg z-50">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white border-2 border-[#E5E7EB] rounded-xl shadow-lg z-50 overflow-hidden max-h-64 overflow-y-auto">
               <div className="py-2">
-                {options.map((option) => (
+                {options.map((option, index) => (
                   <button
                     key={option.value}
                     type="button"
                     onClick={() => handleSelect(option.value)}
                     className={`
                       w-full px-4 py-3 text-left
-                      transition-colors duration-150
-                      flex items-center justify-between
+                      transition-all duration-200
+                      flex items-center justify-between gap-3
+                      group
                       ${
                         selectedValue === option.value
-                          ? "bg-[#2F6F4E] text-white"
-                          : "text-[#1C1E1A] hover:bg-[#F7F8F5]"
+                          ? "bg-[#E6F2EC] text-[#2F6F4E] font-semibold"
+                          : "text-[#1C1E1A] hover:bg-[#F7F8F5] hover:pl-5"
                       }
+                      ${index > 0 ? "border-t border-[#F3F4F6]" : ""}
                     `}
                   >
-                    <span>{option.label}</span>
+                    <span className="flex-1">{option.label}</span>
                     {selectedValue === option.value && (
-                      <CheckRoundedIcon sx={{ fontSize: 18 }} />
+                      <CheckRoundedIcon 
+                        sx={{ fontSize: 20 }} 
+                        className="text-[#2F6F4E] flex-shrink-0"
+                      />
                     )}
                   </button>
                 ))}

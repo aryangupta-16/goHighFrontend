@@ -112,7 +112,7 @@ export function Header() {
                   >
                     <PersonOutlineIcon sx={{ fontSize: 20 }} />
                     <span className="text-sm">
-                      {user?.role === "operator" ? "Operator" : "Traveller"}
+                      {user?.role === "admin" ? "Admin" : user?.role === "operator" ? "Operator" : "Traveller"}
                     </span>
                   </button>
 

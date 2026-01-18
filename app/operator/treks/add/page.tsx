@@ -6,6 +6,7 @@ import { AddRounded, DeleteOutline } from "@mui/icons-material";
 import { Button } from "@/app/components/ui/Button";
 import { Input } from "@/app/components/ui/Input";
 import { Textarea } from "@/app/components/ui/Textarea";
+import { Select } from "@/app/components/ui/Select";
 import { Toast } from "@/app/components/ui/Toast";
 import { useTreks } from "@/app/lib/hooks/treks/useTreks";
 import { useCreateOffering } from "@/app/lib/hooks/offerings/useOfferings";
@@ -198,28 +199,32 @@ export default function AddOfferingPage() {
         >
           {/* Trek Selection */}
           <div>
-            <label className="block text-sm font-semibold text-[#1C1E1A] mb-2">
-              Select Trek <span className="text-[#DC2626]">*</span>
-            </label>
             {treksLoading ? (
-              <p className="text-sm text-[#6B7280]">Loading treks...</p>
+              <div>
+                <label className="block text-sm font-semibold text-[#1C1E1A] mb-2">
+                  Select Trek <span className="text-[#DC2626]">*</span>
+                </label>
+                <p className="text-sm text-[#6B7280]">Loading treks...</p>
+              </div>
             ) : (
-              <select
-                name="trekId"
-                value={formData.trekId}
-                onChange={(e) =>
-                  setFormData({ ...formData, trekId: e.target.value })
+              <Select
+                label={
+                  <>
+                    Select Trek <span className="text-[#DC2626]">*</span>
+                  </>
                 }
-                required
-                className="w-full px-4 py-3 rounded-xl border border-[#E5E7EB] focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent text-[#1C1E1A] bg-white"
-              >
-                <option value="">Choose a trek</option>
-                {treks.map((trek) => (
-                  <option key={trek.id} value={trek.id}>
-                    {trek.title} - {trek.location}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: "", label: "Choose a trek" },
+                  ...treks.map((trek) => ({
+                    value: trek.id,
+                    label: `${trek.title} - ${trek.location}`,
+                  })),
+                ]}
+                value={formData.trekId}
+                onChange={(value) =>
+                  setFormData({ ...formData, trekId: value })
+                }
+              />
             )}
           </div>
 

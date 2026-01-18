@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Select } from '@/app/components/ui/Select';
 import { useOfferingDates } from '@/app/lib/hooks/offerings/useOfferings';
 
 interface OperatorOfferingCardProps {
@@ -230,29 +231,22 @@ export default function OperatorOfferingCard({
                   <h4 className="text-lg font-bold text-[#1C1E1A] mb-4">Select Date & Book</h4>
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Choose a Date
-                      </label>
-                      <select
-                        value={selectedDate}
-                        onChange={(e) => setSelectedDate(e.target.value)}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-[#2F6F4E] transition-colors"
-                        disabled={datesLoading}
-                      >
-                        <option value="">
-                          {datesLoading ? 'Loading dates...' : 'Select a date'}
-                        </option>
-                        {availableDates.map((dateInfo: any, idx: number) => (
-                          <option key={idx} value={dateInfo.departureDate}>
-                            {new Date(dateInfo.departureDate).toLocaleDateString('en-IN', {
+                      <Select
+                        label="Choose a Date"
+                        options={[
+                          { value: "", label: datesLoading ? 'Loading dates...' : 'Select a date' },
+                          ...availableDates.map((dateInfo: any) => ({
+                            value: dateInfo.departureDate,
+                            label: `${new Date(dateInfo.departureDate).toLocaleDateString('en-IN', {
                               day: 'numeric',
                               month: 'long',
                               year: 'numeric'
-                            })}
-                            {dateInfo.availableSeats && ` (${dateInfo.availableSeats} seats available)`}
-                          </option>
-                        ))}
-                      </select>
+                            })}${dateInfo.availableSeats ? ` (${dateInfo.availableSeats} seats available)` : ''}`
+                          }))
+                        ]}
+                        value={selectedDate}
+                        onChange={(value) => setSelectedDate(value)}
+                      />
                     </div>
 
                     <button

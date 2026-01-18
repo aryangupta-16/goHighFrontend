@@ -76,9 +76,9 @@ export function useSignin() {
       setAuth(user, access_token);
       
       // Redirect based on role
-      if (response.role === 'admin') {
+      if (user.role === 'admin') {
         router.push('/admin');
-      } else if (response.role === 'operator') {
+      } else if (user.role === 'operator') {
         router.push('/operator/dashboard');
       } else {
         router.push('/');

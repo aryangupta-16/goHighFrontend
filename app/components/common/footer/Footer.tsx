@@ -8,9 +8,8 @@ const FOOTER_LINKS = [
     title: "Explore",
     links: [
       { label: "All Treks", href: "/treks" },
-      { label: "By Difficulty", href: "/treks?filter=difficulty" },
-      { label: "By Region", href: "/destinations" },
-      { label: "Seasonal Treks", href: "/treks?filter=seasonal" },
+      { label: "Trek Operators", href: "/operators" },
+      { label: "How It Works", href: "/about" },
     ],
   },
   {
@@ -19,24 +18,24 @@ const FOOTER_LINKS = [
       { label: "About Us", href: "/about" },
       { label: "Safety Standards", href: "/safety" },
       { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   {
-    title: "For Organizers",
+    title: "For Operators",
     links: [
-      { label: "List a Trek", href: "/organizers/onboard" },
-      { label: "Pricing", href: "/organizers/pricing" },
-      { label: "Dashboard", href: "/organizers" },
-      { label: "Help Center", href: "/organizers/help" },
+      { label: "Become an Operator", href: "/operator" },
+      { label: "Operator Dashboard", href: "/operator/dashboard" },
+      { label: "Operator Login", href: "/auth/login?role=operator" },
     ],
   },
   {
     title: "Support",
     links: [
       { label: "FAQs", href: "/faqs" },
+      { label: "Help Center", href: "/help" },
       { label: "Cancellation Policy", href: "/cancellation" },
-      { label: "Contact Us", href: "/contact" },
+      { label: "Terms & Conditions", href: "/terms" },
     ],
   },
 ];

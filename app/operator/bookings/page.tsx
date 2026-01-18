@@ -90,11 +90,6 @@ export default function BookingsPage() {
       },
       {
         id: "headcount",
-        label: "Headcount",
-        align: "center",
-      },
-      {
-        id: "headcount",
         label: "Travelers",
         render: (row) => (
           <span className="font-semibold text-[#2F6F4E]">{row.headcount}</span>

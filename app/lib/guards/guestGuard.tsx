@@ -22,6 +22,8 @@ export function GuestGuard({ children, redirectUrl }: GuestGuardProps) {
       // Use custom redirect URL or redirect based on role
       if (redirectUrl) {
         router.push(redirectUrl);
+      } else if (user.role === 'admin') {
+        router.push('/admin');
       } else if (user.role === 'operator') {
         router.push('/operator/dashboard');
       } else {
