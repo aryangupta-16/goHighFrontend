@@ -1,10 +1,15 @@
-import { apiClient } from '../client';
-import type { TrekResponseDto, RequestTrekDto } from '@/app/lib/api/types';
+import { apiClient } from "../client";
+import type {
+  TrekResponseDto,
+  RequestTrekDto,
+  AdminUpdateTrekDto,
+  UpdateTrekStatusDto,
+} from "@/app/lib/api/types";
 
 export const trekService = {
   // Get all treks (public)
   getAllTreks: async (): Promise<TrekResponseDto[]> => {
-    const response = await apiClient.get<TrekResponseDto[]>('/trek');
+    const response = await apiClient.get<TrekResponseDto[]>("/trek");
     return response.data;
   },
 
@@ -16,7 +21,34 @@ export const trekService = {
 
   // Request a new trek (authenticated)
   requestTrek: async (data: RequestTrekDto): Promise<TrekResponseDto> => {
-    const response = await apiClient.post<TrekResponseDto>('/trek/request', data);
+    const response = await apiClient.post<TrekResponseDto>(
+      "/trek/request",
+      data,
+    );
+    return response.data;
+  },
+
+  // Update trek information (admin)
+  updateTrek: async (
+    id: string,
+    data: AdminUpdateTrekDto,
+  ): Promise<TrekResponseDto> => {
+    const response = await apiClient.patch<TrekResponseDto>(
+      `/trek/${id}`,
+      data,
+    );
+    return response.data;
+  },
+
+  // Update trek status (admin)
+  updateTrekStatus: async (
+    id: string,
+    data: UpdateTrekStatusDto,
+  ): Promise<TrekResponseDto> => {
+    const response = await apiClient.patch<TrekResponseDto>(
+      `/trek/${id}/status`,
+      data,
+    );
     return response.data;
   },
 };

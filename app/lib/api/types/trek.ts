@@ -1,6 +1,6 @@
 // Trek Types
-export type TrekStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
-export type TrekDifficulty = 'easy' | 'moderate' | 'hard' | 'expert';
+export type TrekStatus = "pending" | "approved" | "rejected" | "suspended";
+export type TrekDifficulty = "easy" | "moderate" | "hard" | "expert";
 
 export interface TrekResponseDto {
   id: string;
@@ -24,4 +24,19 @@ export interface RequestTrekDto {
   description: string;
   altitude: number;
   mainImage: string;
+}
+
+export interface AdminUpdateTrekDto {
+  title?: string;
+  location?: string;
+  duration?: string;
+  difficulty?: TrekDifficulty;
+  description?: string;
+  altitude?: number;
+  mainImage?: string;
+}
+
+export interface UpdateTrekStatusDto {
+  status: TrekStatus;
+  rejectionReason?: string;
 }
