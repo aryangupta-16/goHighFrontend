@@ -33,13 +33,13 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <QueryProvider>
-          {/* Header */}
+          {/* Header - hidden for admin routes (AdminLayout has its own header) */}
           <Header />
 
           {/* Page Content */}
           <main>{children}</main>
 
-          {/* Footer */}
+          {/* Footer - hidden for admin routes */}
           <Footer />
 
           {/* Toast Notifications */}

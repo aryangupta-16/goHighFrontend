@@ -26,7 +26,11 @@ export function Header() {
 
   // Determine navigation based on user role
   const isOperator = user?.role === "operator";
+  const isAdmin = user?.role === "admin";
   const navItems = isOperator ? OPERATOR_NAV_ITEMS : TRAVELLER_NAV_ITEMS;
+
+  // Hide header on admin pages - they have their own AdminLayout
+  const shouldHideHeader = isAdmin && pathname?.startsWith('/admin');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,6 +54,11 @@ export function Header() {
     logout();
     setShowUserMenu(false);
   };
+
+  // Return null after all hooks have been called
+  if (shouldHideHeader) {
+    return null;
+  }
 
   return (
     <header

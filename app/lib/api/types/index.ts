@@ -5,3 +5,4 @@ export * from './trek';
 export * from './offering';
 export * from './booking';
 export * from './review';
+export * from './admin.types';

@@ -5,3 +5,4 @@ export * from './trek.service';
 export * from './offering.service';
 export * from './booking.service';
 export * from './review.service';
+export * from './admin.service';

@@ -19,6 +19,13 @@ export const OPERATOR_NAV_ITEMS: NavItem[] = [
   { label: "Payouts", href: "/operator/payouts" },
 ];
 
+export const ADMIN_NAV_ITEMS: NavItem[] = [
+  { label: "Dashboard", href: "/admin" },
+  { label: "Users", href: "/admin/users" },
+  { label: "Operators", href: "/admin/operators" },
+  { label: "Treks", href: "/admin/treks" },
+];
+
 export function Navigation({
   items = TRAVELLER_NAV_ITEMS,
   activePath,
