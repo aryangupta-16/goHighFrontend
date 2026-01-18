@@ -8,7 +8,7 @@ import { Input } from "@/app/components/ui/Input";
 import { Textarea } from "@/app/components/ui/Textarea";
 import { Select } from "@/app/components/ui/Select";
 import { Toast } from "@/app/components/ui/Toast";
-import { useTreks } from "@/app/lib/hooks/treks/useTreks";
+import { useAvailableTreks } from "@/app/lib/hooks/offerings/useOfferings";
 import { useCreateOffering } from "@/app/lib/hooks/offerings/useOfferings";
 import type { CreateOfferingDto } from "@/app/lib/api/types";
 
@@ -22,10 +22,15 @@ export default function AddOfferingPage() {
   const router = useRouter();
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
-  const [toastVariant, setToastVariant] = useState<"success" | "error">("success");
+  const [toastVariant, setToastVariant] = useState<"success" | "error">(
+    "success",
+  );
 
-  const { data: treks = [], isLoading: treksLoading } = useTreks();
+  const { data: treksData, isLoading: treksLoading } = useAvailableTreks();
   const createOffering = useCreateOffering();
+
+  // Ensure treks is always an array
+  const treks = Array.isArray(treksData) ? treksData : [];
 
   const [formData, setFormData] = useState({
     trekId: "",
@@ -42,10 +47,10 @@ export default function AddOfferingPage() {
   const [exclusions, setExclusions] = useState<string[]>([""]);
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
       [name]: value,
     }));
@@ -54,7 +59,7 @@ export default function AddOfferingPage() {
   const handleItineraryChange = (
     index: number,
     field: keyof ItineraryDay,
-    value: string | number
+    value: string | number,
   ) => {
     const updated = [...itinerary];
     updated[index] = { ...updated[index], [field]: value };
@@ -78,7 +83,7 @@ export default function AddOfferingPage() {
     list: string[],
     setList: React.Dispatch<React.SetStateAction<string[]>>,
     index: number,
-    value: string
+    value: string,
   ) => {
     const updated = [...list];
     updated[index] = value;
@@ -87,7 +92,7 @@ export default function AddOfferingPage() {
 
   const addListItem = (
     list: string[],
-    setList: React.Dispatch<React.SetStateAction<string[]>>
+    setList: React.Dispatch<React.SetStateAction<string[]>>,
   ) => {
     setList([...list, ""]);
   };
@@ -95,7 +100,7 @@ export default function AddOfferingPage() {
   const removeListItem = (
     list: string[],
     setList: React.Dispatch<React.SetStateAction<string[]>>,
-    index: number
+    index: number,
   ) => {
     if (list.length > 1) {
       setList(list.filter((_, i) => i !== index));
@@ -113,11 +118,23 @@ export default function AddOfferingPage() {
       return;
     }
 
+    const groupSizeMin = parseInt(formData.groupSizeMin);
+    const groupSizeMax = parseInt(formData.groupSizeMax);
+
+    if (groupSizeMin > groupSizeMax) {
+      setToastMessage(
+        "Minimum group size cannot be greater than maximum group size",
+      );
+      setToastVariant("error");
+      setShowToast(true);
+      return;
+    }
+
     const filteredItinerary = itinerary.filter(
-      (day) => day.title.trim() && day.description.trim()
+      day => day.title.trim() && day.description.trim(),
     );
-    const filteredInclusions = inclusions.filter((item) => item.trim());
-    const filteredExclusions = exclusions.filter((item) => item.trim());
+    const filteredInclusions = inclusions.filter(item => item.trim());
+    const filteredExclusions = exclusions.filter(item => item.trim());
 
     if (filteredItinerary.length === 0) {
       setToastMessage("Please add at least one itinerary day");
@@ -143,8 +160,8 @@ export default function AddOfferingPage() {
     const offeringData: CreateOfferingDto = {
       trekId: formData.trekId,
       price: parseFloat(formData.price),
-      groupSizeMin: parseInt(formData.groupSizeMin),
-      groupSizeMax: parseInt(formData.groupSizeMax),
+      groupSizeMin: groupSizeMin,
+      groupSizeMax: groupSizeMax,
       stayType: formData.stayType || undefined,
       itinerary: filteredItinerary,
       inclusions: filteredInclusions,
@@ -157,12 +174,12 @@ export default function AddOfferingPage() {
       setToastVariant("success");
       setShowToast(true);
       setTimeout(() => {
-        router.push("/operator/treks-inventory");
+        router.push("/operator/treks");
       }, 1500);
     } catch (error) {
       console.error("Failed to create offering:", error);
       setToastMessage(
-        error instanceof Error ? error.message : "Failed to create offering"
+        error instanceof Error ? error.message : "Failed to create offering",
       );
       setToastVariant("error");
       setShowToast(true);
@@ -207,24 +224,25 @@ export default function AddOfferingPage() {
                 <p className="text-sm text-[#6B7280]">Loading treks...</p>
               </div>
             ) : (
-              <Select
-                label={
-                  <>
-                    Select Trek <span className="text-[#DC2626]">*</span>
-                  </>
-                }
-                options={[
-                  { value: "", label: "Choose a trek" },
-                  ...treks.map((trek) => ({
-                    value: trek.id,
-                    label: `${trek.title} - ${trek.location}`,
-                  })),
-                ]}
-                value={formData.trekId}
-                onChange={(value) =>
-                  setFormData({ ...formData, trekId: value })
-                }
-              />
+              <div>
+                <label className="block text-sm font-semibold text-[#1C1E1A] mb-2">
+                  Select Trek <span className="text-[#DC2626]">*</span>
+                </label>
+                <Select
+                  label=""
+                  options={[
+                    { value: "", label: "Choose a trek" },
+                    ...treks.map(trek => ({
+                      value: trek.id,
+                      label: `${trek.title} - ${trek.location}`,
+                    })),
+                  ]}
+                  value={formData.trekId}
+                  onChange={value =>
+                    setFormData({ ...formData, trekId: value })
+                  }
+                />
+              </div>
             )}
           </div>
 
@@ -329,15 +347,19 @@ export default function AddOfferingPage() {
                   <Input
                     placeholder="Day title (e.g., Base camp arrival)"
                     value={day.title}
-                    onChange={(e) =>
+                    onChange={e =>
                       handleItineraryChange(index, "title", e.target.value)
                     }
                   />
                   <Textarea
                     placeholder="Day description"
                     value={day.description}
-                    onChange={(e) =>
-                      handleItineraryChange(index, "description", e.target.value)
+                    onChange={e =>
+                      handleItineraryChange(
+                        index,
+                        "description",
+                        e.target.value,
+                      )
                     }
                     rows={2}
                   />
@@ -368,12 +390,12 @@ export default function AddOfferingPage() {
                   <Input
                     placeholder="e.g., Meals, Accommodation, Guide"
                     value={item}
-                    onChange={(e) =>
+                    onChange={e =>
                       handleListChange(
                         inclusions,
                         setInclusions,
                         index,
-                        e.target.value
+                        e.target.value,
                       )
                     }
                   />
@@ -415,12 +437,12 @@ export default function AddOfferingPage() {
                   <Input
                     placeholder="e.g., Personal expenses, Travel insurance"
                     value={item}
-                    onChange={(e) =>
+                    onChange={e =>
                       handleListChange(
                         exclusions,
                         setExclusions,
                         index,
-                        e.target.value
+                        e.target.value,
                       )
                     }
                   />

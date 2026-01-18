@@ -15,7 +15,7 @@ export const TRAVELLER_NAV_ITEMS: NavItem[] = [
 export const OPERATOR_NAV_ITEMS: NavItem[] = [
   { label: "Dashboard", href: "/operator/dashboard" },
   { label: "Bookings", href: "/operator/bookings" },
-  { label: "Treks & Inventory", href: "/operator/treks-inventory" },
+  { label: "Treks", href: "/operator/treks" },
   { label: "Payouts", href: "/operator/payouts" },
 ];
 
@@ -37,7 +37,7 @@ export function Navigation({
 }) {
   return (
     <nav className={className} aria-label="Primary navigation">
-      {items.map((item) => {
+      {items.map(item => {
         const isActive = activePath?.startsWith(item.href);
         return (
           <Link

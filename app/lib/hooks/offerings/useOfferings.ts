@@ -1,22 +1,26 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { offeringService } from '@/app/lib/api/services';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { offeringService } from "@/app/lib/api/services";
 import type {
   CreateOfferingDto,
   UpdateOfferingDto,
   CreateOfferingDateDto,
-} from '@/app/lib/api/types';
+} from "@/app/lib/api/types";
 
 // Query keys
 export const offeringKeys = {
-  all: ['offerings'] as const,
-  lists: () => [...offeringKeys.all, 'list'] as const,
-  list: (filters?: Record<string, unknown>) => [...offeringKeys.lists(), filters] as const,
-  details: () => [...offeringKeys.all, 'detail'] as const,
+  all: ["offerings"] as const,
+  lists: () => [...offeringKeys.all, "list"] as const,
+  list: (filters?: Record<string, unknown>) =>
+    [...offeringKeys.lists(), filters] as const,
+  details: () => [...offeringKeys.all, "detail"] as const,
   detail: (id: string) => [...offeringKeys.details(), id] as const,
-  myOfferings: () => [...offeringKeys.all, 'my'] as const,
-  byTrek: (trekId: string) => [...offeringKeys.all, 'trek', trekId] as const,
-  byOperator: (operatorId: string) => [...offeringKeys.all, 'operator', operatorId] as const,
-  dates: (offeringId: string) => [...offeringKeys.all, 'dates', offeringId] as const,
+  myOfferings: () => [...offeringKeys.all, "my"] as const,
+  byTrek: (trekId: string) => [...offeringKeys.all, "trek", trekId] as const,
+  byOperator: (operatorId: string) =>
+    [...offeringKeys.all, "operator", operatorId] as const,
+  dates: (offeringId: string) =>
+    [...offeringKeys.all, "dates", offeringId] as const,
+  availableTreks: () => [...offeringKeys.all, "available-treks"] as const,
 };
 
 /**
@@ -43,10 +47,15 @@ export function useOffering(id: string) {
 /**
  * Hook to fetch authenticated operator's offerings
  */
-export function useMyOfferings() {
+export function useMyOfferings(params?: {
+  page?: number;
+  limit?: number;
+  status?: "active" | "draft" | "paused";
+  search?: string;
+}) {
   return useQuery({
-    queryKey: offeringKeys.myOfferings(),
-    queryFn: offeringService.getMyOfferings,
+    queryKey: [...offeringKeys.myOfferings(), params] as const,
+    queryFn: () => offeringService.getMyOfferings(params),
   });
 }
 
@@ -90,7 +99,8 @@ export function useCreateOffering() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: CreateOfferingDto) => offeringService.createOffering(data),
+    mutationFn: (data: CreateOfferingDto) =>
+      offeringService.createOffering(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: offeringKeys.lists() });
       queryClient.invalidateQueries({ queryKey: offeringKeys.myOfferings() });
@@ -139,9 +149,13 @@ export function useCreateOfferingDate() {
   return useMutation({
     mutationFn: (data: CreateOfferingDateDto) =>
       offeringService.createOfferingDate(data),
-    onSuccess: (result) => {
-      queryClient.invalidateQueries({ queryKey: offeringKeys.dates(result.offeringId) });
-      queryClient.invalidateQueries({ queryKey: offeringKeys.detail(result.offeringId) });
+    onSuccess: result => {
+      queryClient.invalidateQueries({
+        queryKey: offeringKeys.dates(result.offeringId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: offeringKeys.detail(result.offeringId),
+      });
     },
   });
 }
@@ -153,11 +167,30 @@ export function useDeleteOfferingDate(offeringId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (dateId: string) =>
-      offeringService.deleteOfferingDate(dateId),
+    mutationFn: (dateId: string) => offeringService.deleteOfferingDate(dateId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: offeringKeys.dates(offeringId) });
-      queryClient.invalidateQueries({ queryKey: offeringKeys.detail(offeringId) });
+      queryClient.invalidateQueries({
+        queryKey: offeringKeys.dates(offeringId),
+      });
+      queryClient.invalidateQueries({
+        queryKey: offeringKeys.detail(offeringId),
+      });
     },
+  });
+}
+
+/**
+ * Hook to fetch available treks for creating offerings (authenticated operator)
+ */
+export function useAvailableTreks(params?: {
+  page?: number;
+  limit?: number;
+  difficulty?: "easy" | "moderate" | "hard" | "expert";
+  location?: string;
+  search?: string;
+}) {
+  return useQuery({
+    queryKey: [offeringKeys.availableTreks(), params],
+    queryFn: () => offeringService.getAvailableTreks(params),
   });
 }
