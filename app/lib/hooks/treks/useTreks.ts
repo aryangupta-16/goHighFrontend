@@ -1,13 +1,18 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { trekService } from '@/app/lib/api/services';
-import type { RequestTrekDto } from '@/app/lib/api/types';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { trekService } from "@/app/lib/api/services";
+import type {
+  RequestTrekDto,
+  AdminUpdateTrekDto,
+  UpdateTrekStatusDto,
+} from "@/app/lib/api/types";
 
 // Query keys
 export const trekKeys = {
-  all: ['treks'] as const,
-  lists: () => [...trekKeys.all, 'list'] as const,
-  list: (filters?: Record<string, unknown>) => [...trekKeys.lists(), filters] as const,
-  details: () => [...trekKeys.all, 'detail'] as const,
+  all: ["treks"] as const,
+  lists: () => [...trekKeys.all, "list"] as const,
+  list: (filters?: Record<string, unknown>) =>
+    [...trekKeys.lists(), filters] as const,
+  details: () => [...trekKeys.all, "detail"] as const,
   detail: (id: string) => [...trekKeys.details(), id] as const,
 };
 
@@ -42,6 +47,38 @@ export function useRequestTrek() {
     mutationFn: (data: RequestTrekDto) => trekService.requestTrek(data),
     onSuccess: () => {
       // Optionally invalidate treks list if needed
+      queryClient.invalidateQueries({ queryKey: trekKeys.lists() });
+    },
+  });
+}
+
+/**
+ * Hook to update trek information (admin)
+ */
+export function useUpdateTrek() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: AdminUpdateTrekDto }) =>
+      trekService.updateTrek(id, data),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: trekKeys.detail(id) });
+      queryClient.invalidateQueries({ queryKey: trekKeys.lists() });
+    },
+  });
+}
+
+/**
+ * Hook to update trek status (admin)
+ */
+export function useUpdateTrekStatus() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: UpdateTrekStatusDto }) =>
+      trekService.updateTrekStatus(id, data),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: trekKeys.detail(id) });
       queryClient.invalidateQueries({ queryKey: trekKeys.lists() });
     },
   });
