@@ -349,15 +349,6 @@ export default function TrekViewPage() {
                   <StatusBadge status={trek.status as any} />
                 </div>
               </div>
-
-              {/* Status Selector - Disabled */}
-              <Select
-                label="Status"
-                value={trek.status}
-                options={statusOptions}
-                disabled
-                className="disabled:opacity-75"
-              />
             </div>
           </div>
 
