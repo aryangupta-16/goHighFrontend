@@ -24,9 +24,11 @@ function SignupForm() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [role, setRole] = useState<UserRole | null>(null);
 
-  const { mutate: signupTraveller, isPending: isTravellerPending } = useSignupTraveller();
-  const { mutate: signupOperator, isPending: isOperatorPending } = useSignupOperator();
-  const addToast = useUIStore((state) => state.addToast);
+  const { mutate: signupTraveller, isPending: isTravellerPending } =
+    useSignupTraveller();
+  const { mutate: signupOperator, isPending: isOperatorPending } =
+    useSignupOperator();
+  const addToast = useUIStore(state => state.addToast);
 
   const isPending = isTravellerPending || isOperatorPending;
 
@@ -48,8 +50,8 @@ function SignupForm() {
   const onSubmit = (data: SignupFormData) => {
     if (!role) {
       addToast({
-        message: 'Please select your account type',
-        variant: 'error',
+        message: "Please select your account type",
+        variant: "error",
       });
       return;
     }
@@ -62,8 +64,9 @@ function SignupForm() {
 
     const onError = (error: any) => {
       addToast({
-        message: error?.response?.data?.message || 'Signup failed. Please try again.',
-        variant: 'error',
+        message:
+          error?.response?.data?.message || "Signup failed. Please try again.",
+        variant: "error",
       });
     };
 
@@ -99,7 +102,7 @@ function SignupForm() {
               {[
                 { label: "Traveller", value: "traveller" as const },
                 { label: "Operator", value: "operator" as const },
-              ].map((option) => (
+              ].map(option => (
                 <button
                   key={option.value}
                   type="button"
@@ -131,7 +134,7 @@ function SignupForm() {
           {/* Google OAuth */}
           <OAuthButton provider="google" />
 
-          <Divider />
+          <Divider text="OR" />
 
           {/* Signup Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -219,7 +222,9 @@ function SignupForm() {
               </label>
             </div>
             {errors.agreedToTerms && (
-              <p className="text-sm text-red-600">{errors.agreedToTerms.message}</p>
+              <p className="text-sm text-red-600">
+                {errors.agreedToTerms.message}
+              </p>
             )}
 
             <Button

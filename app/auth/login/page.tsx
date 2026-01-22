@@ -17,7 +17,7 @@ import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const { mutate: signin, isPending } = useSignin();
-  const addToast = useUIStore((state) => state.addToast);
+  const addToast = useUIStore(state => state.addToast);
 
   const {
     register,
@@ -31,8 +31,9 @@ export default function LoginPage() {
     signin(data, {
       onError: (error: any) => {
         addToast({
-          message: error?.response?.data?.message || 'Invalid email or password',
-          variant: 'error',
+          message:
+            error?.response?.data?.message || "Invalid email or password",
+          variant: "error",
         });
       },
     });
@@ -49,7 +50,7 @@ export default function LoginPage() {
       {/* Google OAuth */}
       <OAuthButton provider="google" />
 
-      <Divider />
+      <Divider text="OR" />
 
       {/* Email/Password Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
