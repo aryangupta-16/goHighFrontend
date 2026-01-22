@@ -4,8 +4,9 @@ import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
   AddRounded,
+  CalendarMonthRounded,
   DeleteOutline,
-  EditOutlined,
+  VisibilityOutlined,
   SearchRounded,
 } from "@mui/icons-material";
 import { Button } from "@/app/components/ui/Button";
@@ -134,10 +135,18 @@ export default function TreksInventoryPage() {
             <Button
               variant="outline"
               className="px-3 py-1 text-sm"
-              onClick={() => router.push(`/operator/treks/edit/${row.id}`)}
+              onClick={() => router.push(`/operator/offerings/${row.id}`)}
             >
-              <EditOutlined fontSize="small" className="mr-1" />
-              Edit
+              <VisibilityOutlined fontSize="small" className="mr-1" />
+              View Trek
+            </Button>
+            <Button
+              variant="outline"
+              className="px-3 py-1 text-sm text-[#2F6F4E] border-[#2F6F4E] hover:bg-[#E6F2EC]"
+              onClick={() => router.push(`/operator/offerings/${row.id}/manage-dates`)}
+            >
+              <CalendarMonthRounded fontSize="small" className="mr-1" />
+              Manage Dates
             </Button>
             <Button
               variant="outline"

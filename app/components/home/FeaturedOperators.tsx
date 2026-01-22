@@ -1,12 +1,29 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { featuredOperators } from '@/app/data/operators';
+import { useOperators } from '@/app/lib/hooks/operators/useOperators';
 import OperatorCard from './OperatorCard';
 import Link from 'next/link';
 
 export default function FeaturedOperators() {
+  // Fetch operators from API with approved status and isVerified filter
+  const queryParams = useMemo(() => ({ 
+    status: 'approved' as const, 
+    isVerified: true,
+    limit: 6 
+  }), []);
+
+  const { data: apiData, isLoading, isError } = useOperators(queryParams);
+  const operators = apiData?.operators || [];
+
+  // Sort by rating to show best operators first
+  const featuredOperators = useMemo(() => {
+    return [...operators]
+      .sort((a, b) => b.averageRating * b.totalReviews - a.averageRating * a.totalReviews)
+      .slice(0, 6);
+  }, [operators]);
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,12 +46,36 @@ export default function FeaturedOperators() {
           </p>
         </motion.div>
 
+        {/* Loading State */}
+        {isLoading && (
+          <div className="flex justify-center items-center py-12">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E]"></div>
+          </div>
+        )}
+
+        {/* Error State */}
+        {isError && !isLoading && (
+          <div className="text-center py-12">
+            <p className="text-lg text-[#DC2626] mb-4">Failed to load operators</p>
+            <p className="text-[#6B7280]">Please try again later</p>
+          </div>
+        )}
+
         {/* Operators Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {featuredOperators.slice(0, 6).map((operator, index) => (
-            <OperatorCard key={operator.id} operator={operator} index={index} />
-          ))}
-        </div>
+        {!isLoading && !isError && featuredOperators.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {featuredOperators.map((operator, index) => (
+              <OperatorCard key={operator.id} operator={operator} index={index} />
+            ))}
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!isLoading && !isError && featuredOperators.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-lg text-[#6B7280]">No verified operators available at the moment</p>
+          </div>
+        )}
 
         {/* View All Button */}
         <motion.div
