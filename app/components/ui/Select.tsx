@@ -8,8 +8,10 @@ import {
 import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 
-interface SelectProps
-  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "onChange"> {
+interface SelectProps extends Omit<
+  SelectHTMLAttributes<HTMLSelectElement>,
+  "onChange"
+> {
   label?: string;
   error?: string;
   options: Array<{ value: string; label: string }>;
@@ -19,11 +21,11 @@ interface SelectProps
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   (
     { label, error, options, className = "", onChange, value, ...props },
-    ref
+    ref,
   ) => {
     const [isOpen, setIsOpen] = useState(false);
     const [selectedValue, setSelectedValue] = useState<string>(
-      (value as string) || ""
+      (value as string) || "",
     );
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -35,7 +37,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     }, [value]);
 
     const selectedLabel =
-      options.find((opt) => opt.value === selectedValue)?.label ||
+      options.find(opt => opt.value === selectedValue)?.label ||
       "Select an option";
 
     const handleSelect = (optionValue: string) => {
@@ -62,13 +64,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     }, [isOpen]);
 
     return (
-      <div className="space-y-2">
+      <div className="space-y-2 overflow-visible">
         {label && (
           <label className="block text-sm font-medium text-[#1C1E1A]">
             {label}
           </label>
         )}
-        <div className="relative" ref={containerRef}>
+        <div className="relative z-50 overflow-visible" ref={containerRef}>
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
@@ -126,8 +128,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
                   >
                     <span className="flex-1">{option.label}</span>
                     {selectedValue === option.value && (
-                      <CheckRoundedIcon 
-                        sx={{ fontSize: 20 }} 
+                      <CheckRoundedIcon
+                        sx={{ fontSize: 20 }}
                         className="text-[#2F6F4E] flex-shrink-0"
                       />
                     )}
@@ -141,7 +143,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {error && <p className="text-sm text-red-600">{error}</p>}
       </div>
     );
-  }
+  },
 );
 
 Select.displayName = "Select";

@@ -257,6 +257,7 @@ export default function AdminTreksPage() {
           approvalModal.type === "approve" ? "Approve Trek" : "Reject Trek"
         }
         itemName={approvalModal.trekName || ""}
+        itemType="trek"
         type={approvalModal.type}
         onApprove={() => {
           if (approvalModal.trekId) {

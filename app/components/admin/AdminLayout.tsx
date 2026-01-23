@@ -1,8 +1,9 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { useRouter, usePathname } from 'next/navigation';
+import React, { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Menu,
   Close,
@@ -16,23 +17,23 @@ import {
   Payment,
   Settings,
   Logout,
-} from '@mui/icons-material';
-import { useMe } from '@/app/lib/hooks';
-import { useAuthStore } from '@/app/lib/store';
+} from "@mui/icons-material";
+import { useMe } from "@/app/lib/hooks";
+import { useAuthStore } from "@/app/lib/store";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
 }
 
 const navItems = [
-  { href: '/admin', label: 'Dashboard', icon: Dashboard },
-  { href: '/admin/users', label: 'Users', icon: People },
-  { href: '/admin/operators', label: 'Operators', icon: Business },
-  { href: '/admin/treks', label: 'Treks', icon: Terrain },
-  { href: '/admin/offerings', label: 'Offerings', icon: LocalOffer },
-  { href: '/admin/bookings', label: 'Bookings', icon: BookOnline },
-  { href: '/admin/reviews', label: 'Reviews', icon: RateReview },
-  { href: '/admin/payouts', label: 'Payouts', icon: Payment },
+  { href: "/admin", label: "Dashboard", icon: Dashboard },
+  { href: "/admin/users", label: "Users", icon: People },
+  { href: "/admin/operators", label: "Operators", icon: Business },
+  { href: "/admin/treks", label: "Treks", icon: Terrain },
+  { href: "/admin/offerings", label: "Offerings", icon: LocalOffer },
+  { href: "/admin/bookings", label: "Bookings", icon: BookOnline },
+  { href: "/admin/reviews", label: "Reviews", icon: RateReview },
+  { href: "/admin/payouts", label: "Payouts", icon: Payment },
 ];
 
 export function AdminLayout({ children }: AdminLayoutProps) {
@@ -40,16 +41,21 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { data: user, isLoading } = useMe();
-  const clearAuth = useAuthStore((state) => state.clearAuth);
+  const clearAuth = useAuthStore(state => state.clearAuth);
 
   // Check if user is admin
-  if (!isLoading && user?.role !== 'admin') {
+  if (!isLoading && user?.role !== "admin") {
     return (
       <div className="flex h-screen items-center justify-center bg-[#F7F8F5]">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-[#1C1E1A]">Access Denied</h1>
-          <p className="mt-2 text-[#6B7280]">You don't have permission to access this page.</p>
-          <Link href="/" className="mt-4 inline-block text-[#2F6F4E] hover:underline">
+          <p className="mt-2 text-[#6B7280]">
+            You don't have permission to access this page.
+          </p>
+          <Link
+            href="/"
+            className="mt-4 inline-block text-[#2F6F4E] hover:underline"
+          >
             Go Home
           </Link>
         </div>
@@ -59,7 +65,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
   const handleLogout = () => {
     clearAuth();
-    router.push('/auth/login');
+    router.push("/auth/login");
   };
 
   return (
@@ -67,24 +73,31 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       {/* Sidebar */}
       <aside
         className={`fixed left-0 top-0 z-40 h-full w-64 transform bg-white shadow-lg transition-transform duration-300 ease-in-out md:relative md:translate-x-0 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Logo */}
         <div className="border-b border-[#E5E7EB] p-6">
           <Link href="/admin" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2F6F4E]">
-              <span className="text-lg font-bold text-white">G</span>
-            </div>
-            <span className="text-xl font-bold text-[#1C1E1A]">GoHigh Admin</span>
+            <Image
+              src="/assets/logos/gohigh_black.png"
+              alt="GoHigh Logo"
+              width={512}
+              height={512}
+              className="h-16 w-auto"
+            />
+            <span className="text-xl font-bold text-[#1C1E1A]">
+              GoHigh Admin
+            </span>
           </Link>
         </div>
 
         {/* Navigation */}
         <nav className="space-y-1 p-4">
-          {navItems.map((item) => {
+          {navItems.map(item => {
             const Icon = item.icon;
-            const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
+            const isActive =
+              pathname === item.href || pathname.startsWith(item.href + "/");
 
             return (
               <Link
@@ -92,8 +105,8 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 href={item.href}
                 className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#2F6F4E] text-white'
-                    : 'text-[#6B7280] hover:bg-[#F3F4F6]'
+                    ? "bg-[#2F6F4E] text-white"
+                    : "text-[#6B7280] hover:bg-[#F3F4F6]"
                 }`}
                 onClick={() => setSidebarOpen(false)}
               >
@@ -109,7 +122,9 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           <div className="mb-4 space-y-2">
             {user && (
               <>
-                <p className="text-xs font-medium uppercase text-[#6B7280]">Logged in as</p>
+                <p className="text-xs font-medium uppercase text-[#6B7280]">
+                  Logged in as
+                </p>
                 <p className="font-medium text-[#1C1E1A]">{user.name}</p>
                 <p className="text-xs text-[#6B7280]">{user.email}</p>
               </>
@@ -154,7 +169,9 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
+          {children}
+        </main>
       </div>
 
       {/* Sidebar Overlay */}

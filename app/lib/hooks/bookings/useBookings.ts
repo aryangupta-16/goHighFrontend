@@ -1,12 +1,12 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { bookingService } from '@/app/lib/api/services';
-import type { CreateBookingDto } from '@/app/lib/api/types';
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { bookingService } from "@/app/lib/api/services";
+import type { CreateBookingDto } from "@/app/lib/api/types";
 
 // Query keys
 export const bookingKeys = {
-  all: ['bookings'] as const,
-  myBookings: () => [...bookingKeys.all, 'my'] as const,
-  operatorBookings: () => [...bookingKeys.all, 'operator'] as const,
+  all: ["bookings"] as const,
+  myBookings: () => [...bookingKeys.all, "my"] as const,
+  operatorBookings: () => [...bookingKeys.all, "operator"] as const,
 };
 
 /**
@@ -22,10 +22,10 @@ export function useMyBookings() {
 /**
  * Hook to fetch operator's bookings
  */
-export function useOperatorBookings(status?: string) {
+export function useOperatorBookings() {
   return useQuery({
     queryKey: bookingKeys.operatorBookings(),
-    queryFn: () => bookingService.getOperatorBookings(status),
+    queryFn: bookingService.getOperatorBookings,
   });
 }
 
@@ -44,20 +44,6 @@ export function useCreateBooking() {
 }
 
 /**
- * Hook to confirm a booking (operator)
- */
-export function useConfirmBooking() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (bookingId: string) => bookingService.confirmBooking(bookingId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: bookingKeys.operatorBookings() });
-    },
-  });
-}
-
-/**
  * Hook to cancel a booking
  */
 export function useCancelBooking() {
@@ -67,7 +53,9 @@ export function useCancelBooking() {
     mutationFn: (bookingId: string) => bookingService.cancelBooking(bookingId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: bookingKeys.myBookings() });
-      queryClient.invalidateQueries({ queryKey: bookingKeys.operatorBookings() });
+      queryClient.invalidateQueries({
+        queryKey: bookingKeys.operatorBookings(),
+      });
     },
   });
 }

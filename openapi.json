@@ -10,9 +10,7 @@
             "description": ""
           }
         },
-        "tags": [
-          "App"
-        ]
+        "tags": ["App"]
       }
     },
     "/operator": {
@@ -37,12 +35,7 @@
             "schema": {
               "example": "approved",
               "type": "string",
-              "enum": [
-                "pending",
-                "approved",
-                "rejected",
-                "suspended"
-              ]
+              "enum": ["pending", "approved", "rejected", "suspended"]
             }
           },
           {
@@ -103,9 +96,7 @@
           }
         },
         "summary": "Get all operators with filters and search",
-        "tags": [
-          "operator"
-        ]
+        "tags": ["operator"]
       }
     },
     "/operator/{id}": {
@@ -137,9 +128,7 @@
           }
         },
         "summary": "Get detailed information about an operator",
-        "tags": [
-          "operator"
-        ]
+        "tags": ["operator"]
       }
     },
     "/operator/onboard": {
@@ -170,9 +159,7 @@
           }
         ],
         "summary": "Onboard as an operator with business details",
-        "tags": [
-          "operator"
-        ]
+        "tags": ["operator"]
       }
     },
     "/operator/profile": {
@@ -200,9 +187,7 @@
           }
         ],
         "summary": "Get operator profile with user details",
-        "tags": [
-          "operator"
-        ]
+        "tags": ["operator"]
       }
     },
     "/operator/dashboard": {
@@ -227,9 +212,7 @@
           }
         ],
         "summary": "Get operator dashboard statistics",
-        "tags": [
-          "operator"
-        ]
+        "tags": ["operator"]
       }
     },
     "/trek": {
@@ -252,9 +235,7 @@
           }
         },
         "summary": "Get all approved treks",
-        "tags": [
-          "trek"
-        ]
+        "tags": ["trek"]
       }
     },
     "/trek/{id}": {
@@ -280,9 +261,7 @@
           }
         },
         "summary": "Get trek details by ID",
-        "tags": [
-          "trek"
-        ]
+        "tags": ["trek"]
       }
     },
     "/trek/request": {
@@ -313,9 +292,7 @@
           }
         ],
         "summary": "Request a new trek to be added to the platform",
-        "tags": [
-          "trek"
-        ]
+        "tags": ["trek"]
       }
     },
     "/offering": {
@@ -349,9 +326,7 @@
           }
         ],
         "summary": "Create a new offering for a trek",
-        "tags": [
-          "offering"
-        ]
+        "tags": ["offering"]
       },
       "get": {
         "operationId": "OfferingController_getAllOfferings",
@@ -372,9 +347,7 @@
           }
         },
         "summary": "Get all active offerings",
-        "tags": [
-          "offering"
-        ]
+        "tags": ["offering"]
       }
     },
     "/offering/{id}": {
@@ -407,9 +380,7 @@
           }
         },
         "summary": "Get offering by ID",
-        "tags": [
-          "offering"
-        ]
+        "tags": ["offering"]
       },
       "put": {
         "operationId": "OfferingController_updateOffering",
@@ -451,9 +422,7 @@
           }
         ],
         "summary": "Update an offering (operator-owned only)",
-        "tags": [
-          "offering"
-        ]
+        "tags": ["offering"]
       },
       "delete": {
         "operationId": "OfferingController_deleteOffering",
@@ -488,9 +457,7 @@
           }
         ],
         "summary": "Delete an offering (operator-owned only)",
-        "tags": [
-          "offering"
-        ]
+        "tags": ["offering"]
       }
     },
     "/offering/operator/my": {
@@ -518,9 +485,7 @@
           }
         ],
         "summary": "Get all offerings by current operator",
-        "tags": [
-          "offering"
-        ]
+        "tags": ["offering"]
       }
     },
     "/offering/trek/{trekId}": {
@@ -553,9 +518,7 @@
           }
         },
         "summary": "Get all offerings for a specific trek",
-        "tags": [
-          "offering"
-        ]
+        "tags": ["offering"]
       }
     },
     "/booking": {
@@ -589,9 +552,7 @@
           }
         ],
         "summary": "Create a new booking (traveller only)",
-        "tags": [
-          "booking"
-        ]
+        "tags": ["booking"]
       }
     },
     "/booking/my": {
@@ -619,9 +580,7 @@
           }
         ],
         "summary": "Get all my bookings (traveller only)",
-        "tags": [
-          "booking"
-        ]
+        "tags": ["booking"]
       }
     },
     "/booking/operator": {
@@ -634,12 +593,7 @@
             "in": "query",
             "description": "Filter by booking status",
             "schema": {
-              "enum": [
-                "pending",
-                "confirmed",
-                "cancelled",
-                "completed"
-              ],
+              "enum": ["pending", "confirmed", "cancelled", "completed"],
               "type": "string"
             }
           }
@@ -665,9 +619,7 @@
           }
         ],
         "summary": "Get all operator bookings (operator only)",
-        "tags": [
-          "booking"
-        ]
+        "tags": ["booking"]
       }
     },
     "/booking/{id}/confirm": {
@@ -701,9 +653,7 @@
           }
         ],
         "summary": "Confirm a booking (operator only)",
-        "tags": [
-          "booking"
-        ]
+        "tags": ["booking"]
       }
     },
     "/booking/{id}/cancel": {
@@ -737,9 +687,7 @@
           }
         ],
         "summary": "Cancel a booking (operator or traveller-own)",
-        "tags": [
-          "booking"
-        ]
+        "tags": ["booking"]
       }
     },
     "/offering-date": {
@@ -773,9 +721,7 @@
           }
         ],
         "summary": "Add a new date to an offering (operator-owned only)",
-        "tags": [
-          "offering-date"
-        ]
+        "tags": ["offering-date"]
       }
     },
     "/offering-date/offering/{offeringId}": {
@@ -808,9 +754,7 @@
           }
         },
         "summary": "Get all dates for an offering",
-        "tags": [
-          "offering-date"
-        ]
+        "tags": ["offering-date"]
       }
     },
     "/offering-date/{id}": {
@@ -847,9 +791,7 @@
           }
         ],
         "summary": "Delete an offering date (operator-owned only)",
-        "tags": [
-          "offering-date"
-        ]
+        "tags": ["offering-date"]
       }
     },
     "/review": {
@@ -886,9 +828,7 @@
           }
         ],
         "summary": "Create a review (traveller-own completed booking only)",
-        "tags": [
-          "review"
-        ]
+        "tags": ["review"]
       }
     },
     "/review/trek/{trekId}": {
@@ -921,9 +861,7 @@
           }
         },
         "summary": "Get all reviews for a trek",
-        "tags": [
-          "review"
-        ]
+        "tags": ["review"]
       }
     },
     "/review/operator/{operatorId}": {
@@ -956,9 +894,7 @@
           }
         },
         "summary": "Get all reviews for an operator",
-        "tags": [
-          "review"
-        ]
+        "tags": ["review"]
       }
     },
     "/review/my": {
@@ -986,9 +922,7 @@
           }
         ],
         "summary": "Get all reviews for my offerings (operator only)",
-        "tags": [
-          "review"
-        ]
+        "tags": ["review"]
       }
     },
     "/review/{id}/respond": {
@@ -1032,9 +966,7 @@
           }
         ],
         "summary": "Respond to a review (operator-own only)",
-        "tags": [
-          "review"
-        ]
+        "tags": ["review"]
       }
     },
     "/auth/signup-traveller": {
@@ -1067,9 +999,7 @@
           }
         },
         "summary": "Create a new traveller account",
-        "tags": [
-          "auth"
-        ]
+        "tags": ["auth"]
       }
     },
     "/auth/signup-operator": {
@@ -1102,9 +1032,7 @@
           }
         },
         "summary": "Create a new operator account",
-        "tags": [
-          "auth"
-        ]
+        "tags": ["auth"]
       }
     },
     "/auth/signin": {
@@ -1137,9 +1065,7 @@
           }
         },
         "summary": "Sign in with email and password",
-        "tags": [
-          "auth"
-        ]
+        "tags": ["auth"]
       }
     },
     "/auth/me": {
@@ -1167,9 +1093,7 @@
           }
         ],
         "summary": "Get current user profile",
-        "tags": [
-          "auth"
-        ]
+        "tags": ["auth"]
       }
     },
     "/auth/change-password": {
@@ -1209,9 +1133,7 @@
           }
         ],
         "summary": "Change user password",
-        "tags": [
-          "auth"
-        ]
+        "tags": ["auth"]
       }
     },
     "/auth/logout": {
@@ -1239,9 +1161,7 @@
           }
         ],
         "summary": "Logout user",
-        "tags": [
-          "auth"
-        ]
+        "tags": ["auth"]
       }
     }
   },
@@ -1295,12 +1215,7 @@
           "status": {
             "type": "string",
             "example": "approved",
-            "enum": [
-              "pending",
-              "approved",
-              "rejected",
-              "suspended"
-            ]
+            "enum": ["pending", "approved", "rejected", "suspended"]
           },
           "isVerified": {
             "type": "boolean",
@@ -1370,13 +1285,7 @@
             "example": 5
           }
         },
-        "required": [
-          "operators",
-          "total",
-          "page",
-          "limit",
-          "totalPages"
-        ]
+        "required": ["operators", "total", "page", "limit", "totalPages"]
       },
       "OperatorDetailDto": {
         "type": "object",
@@ -1416,12 +1325,7 @@
           "status": {
             "type": "string",
             "example": "approved",
-            "enum": [
-              "pending",
-              "approved",
-              "rejected",
-              "suspended"
-            ]
+            "enum": ["pending", "approved", "rejected", "suspended"]
           },
           "isVerified": {
             "type": "boolean",
@@ -1462,10 +1366,7 @@
             "example": 320
           },
           "popularTreks": {
-            "example": [
-              "Kedarkantha Trek",
-              "Valley of Flowers"
-            ],
+            "example": ["Kedarkantha Trek", "Valley of Flowers"],
             "type": "array",
             "items": {
               "type": "string"
@@ -1557,10 +1458,7 @@
             "description": "Year established"
           }
         },
-        "required": [
-          "operatorName",
-          "email"
-        ]
+        "required": ["operatorName", "email"]
       },
       "OperatorProfileResponseDto": {
         "type": "object",
@@ -1579,11 +1477,7 @@
           },
           "role": {
             "type": "string",
-            "enum": [
-              "traveller",
-              "operator",
-              "admin"
-            ],
+            "enum": ["traveller", "operator", "admin"],
             "example": "operator"
           },
           "phoneNumber": {
@@ -1624,12 +1518,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "approved",
-              "rejected",
-              "suspended"
-            ],
+            "enum": ["pending", "approved", "rejected", "suspended"],
             "example": "approved"
           },
           "isVerified": {
@@ -1664,22 +1553,6 @@
             "type": "number",
             "example": 150
           },
-          "pendingBookings": {
-            "type": "number",
-            "example": 25
-          },
-          "confirmedBookings": {
-            "type": "number",
-            "example": 100
-          },
-          "completedBookings": {
-            "type": "number",
-            "example": 15
-          },
-          "cancelledBookings": {
-            "type": "number",
-            "example": 10
-          },
           "totalRevenue": {
             "type": "number",
             "example": 1500000
@@ -1710,7 +1583,21 @@
             ],
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "object",
+              "properties": {
+                "trekTitle": {
+                  "type": "string",
+                  "example": "Kedarkantha Trek"
+                },
+                "bookingCount": {
+                  "type": "number",
+                  "example": 50
+                },
+                "revenue": {
+                  "type": "number",
+                  "example": 750000
+                }
+              }
             }
           },
           "upcomingDepartures": {
@@ -1724,7 +1611,25 @@
             ],
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "example": "2026-05-15"
+                },
+                "trekTitle": {
+                  "type": "string",
+                  "example": "Kedarkantha Trek"
+                },
+                "bookedSeats": {
+                  "type": "number",
+                  "example": 10
+                },
+                "totalSeats": {
+                  "type": "number",
+                  "example": 15
+                }
+              }
             }
           }
         },
@@ -1764,12 +1669,7 @@
           },
           "difficulty": {
             "type": "string",
-            "enum": [
-              "easy",
-              "moderate",
-              "hard",
-              "expert"
-            ],
+            "enum": ["easy", "moderate", "hard", "expert"],
             "example": "moderate"
           },
           "description": {
@@ -1786,12 +1686,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "approved",
-              "rejected",
-              "suspended"
-            ],
+            "enum": ["pending", "approved", "rejected", "suspended"],
             "example": "approved"
           },
           "createdAt": {
@@ -1839,12 +1734,7 @@
           },
           "difficulty": {
             "type": "string",
-            "enum": [
-              "easy",
-              "moderate",
-              "hard",
-              "expert"
-            ],
+            "enum": ["easy", "moderate", "hard", "expert"],
             "example": "moderate",
             "description": "Trek difficulty level"
           },
@@ -1923,12 +1813,7 @@
           },
           "inclusions": {
             "description": "What is included in the package",
-            "example": [
-              "Meals",
-              "Accommodation",
-              "Guide",
-              "Permits"
-            ],
+            "example": ["Meals", "Accommodation", "Guide", "Permits"],
             "type": "array",
             "items": {
               "type": "string"
@@ -1936,11 +1821,7 @@
           },
           "exclusions": {
             "description": "What is excluded from the package",
-            "example": [
-              "Personal expenses",
-              "Travel insurance",
-              "Tips"
-            ],
+            "example": ["Personal expenses", "Travel insurance", "Tips"],
             "type": "array",
             "items": {
               "type": "string"
@@ -2016,11 +1897,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "active",
-              "draft",
-              "paused"
-            ]
+            "enum": ["active", "draft", "paused"]
           },
           "reviewCount": {
             "type": "number"
@@ -2099,11 +1976,7 @@
           },
           "inclusions": {
             "description": "What is included in the package",
-            "example": [
-              "Meals",
-              "Accommodation",
-              "Guide"
-            ],
+            "example": ["Meals", "Accommodation", "Guide"],
             "type": "array",
             "items": {
               "type": "string"
@@ -2111,10 +1984,7 @@
           },
           "exclusions": {
             "description": "What is excluded from the package",
-            "example": [
-              "Personal expenses",
-              "Travel insurance"
-            ],
+            "example": ["Personal expenses", "Travel insurance"],
             "type": "array",
             "items": {
               "type": "string"
@@ -2228,12 +2098,7 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "confirmed",
-              "cancelled",
-              "completed"
-            ]
+            "enum": ["pending", "confirmed", "cancelled", "completed"]
           },
           "createdAt": {
             "format": "date-time",
@@ -2281,11 +2146,7 @@
             "example": 15
           }
         },
-        "required": [
-          "offeringId",
-          "departureDate",
-          "totalSeats"
-        ]
+        "required": ["offeringId", "departureDate", "totalSeats"]
       },
       "OfferingDateResponseDto": {
         "type": "object",
@@ -2352,10 +2213,7 @@
             "example": "Amazing trek experience!"
           }
         },
-        "required": [
-          "bookingId",
-          "rating"
-        ]
+        "required": ["bookingId", "rating"]
       },
       "ReviewResponseDto": {
         "type": "object",
@@ -2437,9 +2295,7 @@
             "example": "Thank you for your feedback!"
           }
         },
-        "required": [
-          "operatorResponse"
-        ]
+        "required": ["operatorResponse"]
       },
       "SignupDto": {
         "type": "object",
@@ -2461,11 +2317,7 @@
             "description": "User full name"
           }
         },
-        "required": [
-          "email",
-          "password",
-          "name"
-        ]
+        "required": ["email", "password", "name"]
       },
       "AuthResponseDto": {
         "type": "object",
@@ -2484,11 +2336,7 @@
           },
           "role": {
             "type": "string",
-            "enum": [
-              "traveller",
-              "operator",
-              "admin"
-            ],
+            "enum": ["traveller", "operator", "admin"],
             "example": "traveller"
           },
           "access_token": {
@@ -2496,13 +2344,7 @@
             "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
           }
         },
-        "required": [
-          "id",
-          "email",
-          "name",
-          "role",
-          "access_token"
-        ]
+        "required": ["id", "email", "name", "role", "access_token"]
       },
       "SigninDto": {
         "type": "object",
@@ -2518,10 +2360,7 @@
             "description": "User password"
           }
         },
-        "required": [
-          "email",
-          "password"
-        ]
+        "required": ["email", "password"]
       },
       "UserProfileDto": {
         "type": "object",
@@ -2540,11 +2379,7 @@
           },
           "role": {
             "type": "string",
-            "enum": [
-              "traveller",
-              "operator",
-              "admin"
-            ],
+            "enum": ["traveller", "operator", "admin"],
             "example": "traveller"
           },
           "phoneNumber": {
@@ -2556,12 +2391,7 @@
             "example": "https://example.com/avatar.jpg"
           }
         },
-        "required": [
-          "id",
-          "email",
-          "name",
-          "role"
-        ]
+        "required": ["id", "email", "name", "role"]
       },
       "ChangePasswordDto": {
         "type": "object",
@@ -2578,10 +2408,7 @@
             "minLength": 8
           }
         },
-        "required": [
-          "oldPassword",
-          "newPassword"
-        ]
+        "required": ["oldPassword", "newPassword"]
       },
       "LogoutResponseDto": {
         "type": "object",
@@ -2591,9 +2418,7 @@
             "example": "Successfully logged out"
           }
         },
-        "required": [
-          "message"
-        ]
+        "required": ["message"]
       }
     }
   }

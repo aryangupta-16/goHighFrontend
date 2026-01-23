@@ -14,10 +14,10 @@ import { payoutsData, Payout } from "@/app/data/payouts";
 export default function PayoutsPage() {
   const totalRevenue = payoutsData.reduce((sum, p) => sum + p.amount, 0);
   const processedAmount = payoutsData
-    .filter((p) => p.status === "processed")
+    .filter(p => p.status === "processed")
     .reduce((sum, p) => sum + p.amount, 0);
   const pendingAmount = payoutsData
-    .filter((p) => p.status === "pending")
+    .filter(p => p.status === "pending")
     .reduce((sum, p) => sum + p.amount, 0);
 
   const payoutColumns: DataTableColumn<Payout>[] = useMemo(
@@ -26,7 +26,7 @@ export default function PayoutsPage() {
       {
         id: "periodStart",
         label: "Period",
-        render: (row) => (
+        render: row => (
           <span className="text-sm text-[#1C1E1A]">
             {row.periodStart} - {row.periodEnd}
           </span>
@@ -36,7 +36,7 @@ export default function PayoutsPage() {
       {
         id: "amount",
         label: "Amount",
-        render: (row) => (
+        render: row => (
           <span className="font-semibold text-[#2F6F4E]">
             ₹{row.amount.toLocaleString()}
           </span>
@@ -45,16 +45,16 @@ export default function PayoutsPage() {
       {
         id: "status",
         label: "Status",
-        render: (row) => (
+        render: row => (
           <span
             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
               row.status === "processed"
                 ? "bg-[#E6F2EC] text-[#2F6F4E]"
                 : row.status === "pending"
-                ? "bg-[#FFF7ED] text-[#B45309]"
-                : row.status === "cancelled"
-                ? "bg-[#F3F4F6] text-[#374151]"
-                : "bg-[#FEE2E2] text-[#DC2626]"
+                  ? "bg-[#FFF7ED] text-[#B45309]"
+                  : row.status === "cancelled"
+                    ? "bg-[#F3F4F6] text-[#374151]"
+                    : "bg-[#FEE2E2] text-[#DC2626]"
             }`}
           >
             {row.status === "processed" && <CheckCircle className="w-4 h-4" />}
@@ -67,7 +67,7 @@ export default function PayoutsPage() {
       { id: "date", label: "Date" },
       { id: "bankAccount", label: "Bank Account" },
     ],
-    []
+    [],
   );
 
   return (
@@ -113,7 +113,7 @@ export default function PayoutsPage() {
               ₹{processedAmount.toLocaleString()}
             </div>
             <p className="text-sm text-[#2F6F4E] mt-2">
-              {payoutsData.filter((p) => p.status === "processed").length}{" "}
+              {payoutsData.filter(p => p.status === "processed").length}{" "}
               completed
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function PayoutsPage() {
               ₹{pendingAmount.toLocaleString()}
             </div>
             <p className="text-sm text-[#FFA500] mt-2">
-              {payoutsData.filter((p) => p.status === "pending").length} in
+              {payoutsData.filter(p => p.status === "pending").length} in
               progress
             </p>
           </div>

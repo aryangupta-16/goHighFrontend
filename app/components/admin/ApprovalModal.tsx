@@ -9,6 +9,7 @@ interface ApprovalModalProps {
   isOpen: boolean;
   title: string;
   itemName: string;
+  itemType?: "trek" | "operator";
   type?: "approve" | "reject";
   onApprove?: () => void;
   onReject?: (reason: string) => void;
@@ -20,6 +21,7 @@ export function ApprovalModal({
   isOpen,
   title,
   itemName,
+  itemType = "trek",
   type = "reject",
   onApprove,
   onReject,
@@ -68,8 +70,8 @@ export function ApprovalModal({
               </div>
             ) : (
               <p className="text-sm text-[#6B7280]">
-                Are you sure you want to approve this trek? This action will
-                make it visible to all users.
+                Are you sure you want to approve this {itemType}? This action
+                will make it visible to all users.
               </p>
             )}
             <div className="flex gap-3">
