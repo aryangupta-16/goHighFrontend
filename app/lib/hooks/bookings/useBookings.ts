@@ -7,6 +7,8 @@ export const bookingKeys = {
   all: ["bookings"] as const,
   myBookings: () => [...bookingKeys.all, "my"] as const,
   operatorBookings: () => [...bookingKeys.all, "operator"] as const,
+  details: () => [...bookingKeys.all, "detail"] as const,
+  detail: (id: string) => [...bookingKeys.details(), id] as const,
 };
 
 /**
@@ -26,6 +28,17 @@ export function useOperatorBookings() {
   return useQuery({
     queryKey: bookingKeys.operatorBookings(),
     queryFn: bookingService.getOperatorBookings,
+  });
+}
+
+/**
+ * Hook to fetch booking by ID
+ */
+export function useBooking(id: string) {
+  return useQuery({
+    queryKey: bookingKeys.detail(id),
+    queryFn: () => bookingService.getBookingById(id),
+    enabled: !!id,
   });
 }
 

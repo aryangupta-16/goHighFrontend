@@ -1,12 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/app/components/ui/Button";
 import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
 import { useOperatorBookings } from "@/app/lib/hooks/bookings/useBookings";
 import type { BookingResponseDto } from "@/app/lib/api/types";
 
 export default function BookingsPage() {
+  const router = useRouter();
   const { data: bookings = [], isLoading, error } = useOperatorBookings();
 
   const bookingColumns: DataTableColumn<BookingResponseDto>[] = useMemo(
@@ -115,6 +117,7 @@ export default function BookingsPage() {
                 rowsPerPageOptions={[5, 10, 25]}
                 initialRowsPerPage={10}
                 emptyMessage="No bookings found"
+                onRowClick={(row: BookingResponseDto) => router.push(`/operator/bookings/${row.id}`)}
               />
             </>
           )}

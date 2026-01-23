@@ -23,6 +23,12 @@ export const bookingService = {
     return response.data;
   },
 
+  // Get booking by ID (authenticated user)
+  getBookingById: async (id: string): Promise<BookingResponseDto> => {
+    const response = await apiClient.get<BookingResponseDto>(`/booking/${id}`);
+    return response.data;
+  },
+
   // Cancel booking (authenticated user)
   cancelBooking: async (id: string): Promise<BookingResponseDto> => {
     const response = await apiClient.put<BookingResponseDto>(
