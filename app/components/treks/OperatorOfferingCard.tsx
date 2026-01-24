@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Select } from "@/app/components/ui/Select";
 import { useOfferingDates } from "@/app/lib/hooks/offerings/useOfferings";
+import { useOfferingImages } from "@/app/lib/hooks/offering-images";
 
 interface OperatorOfferingCardProps {
   offering: any;
@@ -28,7 +29,15 @@ export default function OperatorOfferingCard({
   const { data: offeringDates, isLoading: datesLoading } = useOfferingDates(
     offering.id,
   );
+
+  // Fetch images for this offering
+  const { data: offeringImagesData, isLoading: imagesLoading } =
+    useOfferingImages(offering.id, {
+      limit: 50,
+    });
+
   const availableDates = offeringDates || [];
+  const offeringImages = offeringImagesData?.images || [];
   const inclusions = offering.inclusions || [];
   const exclusions = offering.exclusions || [];
   const groupSizeMin = offering.groupSize?.min || offering.groupSizeMin || 0;
@@ -178,7 +187,59 @@ export default function OperatorOfferingCard({
             transition={{ duration: 0.3 }}
             className="border-t border-gray-100 overflow-visible"
           >
-            <div className="p-6 space-y-6 overflow-visible">
+            <div className="p-6 space-y-6">
+              {/* Operator Images Gallery */}
+              {offeringImages.length > 0 && (
+                <div>
+                  <h4 className="text-lg font-bold text-[#1C1E1A] mb-4">
+                    📸 Photos by {operator.operatorName} (
+                    {offeringImages.length})
+                  </h4>
+                  {imagesLoading ? (
+                    <div className="flex items-center justify-center py-8">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2F6F4E]"></div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                      {offeringImages.map(image => (
+                        <div
+                          key={image.id}
+                          className="relative aspect-video rounded-lg overflow-hidden bg-gray-200 group"
+                        >
+                          <Image
+                            src={image.imageUrl}
+                            alt={image.caption || "Trek image"}
+                            fill
+                            className="object-cover transition-transform group-hover:scale-110"
+                            sizes="(max-width: 768px) 50vw, 33vw"
+                          />
+                          {image.caption && (
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                              <div className="absolute bottom-0 left-0 right-0 p-3">
+                                <p className="text-white text-sm font-medium line-clamp-2">
+                                  {image.caption}
+                                </p>
+                                {image.month && (
+                                  <p className="text-white/80 text-xs mt-1">
+                                    Month:{" "}
+                                    {new Date(
+                                      2024,
+                                      image.month - 1,
+                                    ).toLocaleString("en-IN", {
+                                      month: "long",
+                                    })}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
               {itinerary.length > 0 && (
                 <div>
                   <h4 className="text-lg font-bold text-[#1C1E1A] mb-4">

@@ -13,11 +13,23 @@ import { Button } from "@/app/components/ui/Button";
 import { Input } from "@/app/components/ui/Input";
 import { Textarea } from "@/app/components/ui/Textarea";
 import { Toast } from "@/app/components/ui/Toast";
+import { ImageUploadZone } from "@/app/components/ui/ImageUploadZone";
+import { ImageCard } from "@/app/components/ui/ImageCard";
+import { MonthSelector } from "@/app/components/ui/MonthSelector";
 import {
   useOffering,
   useUpdateOffering,
 } from "@/app/lib/hooks/offerings/useOfferings";
-import type { UpdateOfferingDto, ItineraryItem } from "@/app/lib/api/types";
+import {
+  useMyOfferingImages,
+  useUploadOfferingImage,
+  useDeleteOfferingImage,
+} from "@/app/lib/hooks/offering-images";
+import type {
+  UpdateOfferingDto,
+  ItineraryItem,
+  CreateOfferingImageDto,
+} from "@/app/lib/api/types";
 
 type Section = "general" | "operator" | "cancellation" | "images";
 
@@ -53,6 +65,20 @@ export default function ViewOfferingPage() {
   ]);
   const [inclusions, setInclusions] = useState<string[]>([""]);
   const [exclusions, setExclusions] = useState<string[]>([""]);
+
+  // Image management state
+  const [selectedMonth, setSelectedMonth] = useState<number | undefined>();
+  const {
+    data: imagesData,
+    isLoading: imagesLoading,
+  } = useMyOfferingImages({
+    offeringId,
+    month: selectedMonth,
+    sortBy: "createdAt",
+    order: "desc",
+  });
+  const uploadImage = useUploadOfferingImage();
+  const deleteImage = useDeleteOfferingImage();
 
   // Populate form with existing offering data
   useEffect(() => {
@@ -654,7 +680,7 @@ export default function ViewOfferingPage() {
           )}
         </SectionComponent>
 
-        {/* Cancellation Policy (Placeholder - Editable) */}
+        {/* Cancellation Policy */}
         <SectionComponent section="cancellation" title="Cancellation Policy">
           <div className="text-[#6B7280]">
             <p className="mb-2">
@@ -665,15 +691,69 @@ export default function ViewOfferingPage() {
           </div>
         </SectionComponent>
 
-        {/* Images (Placeholder - Editable) */}
-        <SectionComponent section="images" title="Trek Images">
-          <div className="text-[#6B7280]">
-            <p className="mb-2">
-              Image upload and management will be implemented with your image
-              hosting service.
-            </p>
-            <p className="text-sm italic">Feature coming soon...</p>
-          </div>
+        {/* Images Section */}
+        <SectionComponent section="images" title="Offering Images">
+          {editingSection === "images" ? (
+            <div className="space-y-6">
+              <ImageUploadZone
+                trekId={offering.trekId}
+                offeringId={offeringId}
+                onUpload={(data: CreateOfferingImageDto) =>
+                  uploadImage.mutateAsync(data)
+                }
+                isUploading={uploadImage.isPending}
+              />
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {/* Month Filter */}
+              <MonthSelector
+                value={selectedMonth}
+                onChange={setSelectedMonth}
+                label="Filter by Month"
+                allowClear
+              />
+
+              {/* Images Grid */}
+              {imagesLoading ? (
+                <div className="flex items-center justify-center py-12">
+                  <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E]"></div>
+                </div>
+              ) : imagesData && imagesData.images.length > 0 ? (
+                <div>
+                  <p className="text-sm text-gray-600 mb-4">
+                    {imagesData.total} image{imagesData.total > 1 ? "s" : ""}{" "}
+                    uploaded
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {imagesData.images.map((image) => (
+                      <ImageCard
+                        key={image.id}
+                        image={image}
+                        onDelete={(imageId) =>
+                          deleteImage.mutateAsync(imageId)
+                        }
+                        isDeleting={deleteImage.isPending}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-12 bg-[#F7F8F5] rounded-xl">
+                  <p className="text-gray-600 mb-4">
+                    No images uploaded yet
+                    {selectedMonth && " for this month"}
+                  </p>
+                  <Button
+                    variant="outline"
+                    onClick={() => startEditing("images")}
+                  >
+                    Upload Images
+                  </Button>
+                </div>
+              )}
+            </div>
+          )}
         </SectionComponent>
       </div>
 

@@ -11,7 +11,7 @@ interface ApprovalModalProps {
   itemName: string;
   itemType?: "trek" | "operator";
   type?: "approve" | "reject";
-  onApprove?: () => void;
+  onApprove?: (notes?: string) => void;
   onReject?: (reason: string) => void;
   isLoading?: boolean;
   onClose: () => void;
@@ -29,6 +29,7 @@ export function ApprovalModal({
   onClose,
 }: ApprovalModalProps) {
   const [rejectionReason, setRejectionReason] = useState("");
+  const [approvalNotes, setApprovalNotes] = useState("");
 
   if (!isOpen) return null;
 
@@ -43,7 +44,8 @@ export function ApprovalModal({
   };
 
   const handleApprove = () => {
-    onApprove?.();
+    onApprove?.(approvalNotes);
+    setApprovalNotes("");
     onClose();
   };
 

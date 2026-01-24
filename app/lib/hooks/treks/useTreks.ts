@@ -69,9 +69,9 @@ export function useUpdateTrek() {
 }
 
 /**
- * Hook to update trek status (admin)
+ * Hook to update trek status (operator/public)
  */
-export function useUpdateTrekStatus() {
+export function useOperatorUpdateTrekStatus() {
   const queryClient = useQueryClient();
 
   return useMutation({

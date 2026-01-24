@@ -25,18 +25,3 @@ export interface RequestTrekDto {
   altitude: number;
   mainImage: string;
 }
-
-export interface AdminUpdateTrekDto {
-  title?: string;
-  location?: string;
-  duration?: string;
-  difficulty?: TrekDifficulty;
-  description?: string;
-  altitude?: number;
-  mainImage?: string;
-}
-
-export interface UpdateTrekStatusDto {
-  status: TrekStatus;
-  rejectionReason?: string;
-}
