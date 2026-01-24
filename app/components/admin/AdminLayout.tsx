@@ -16,6 +16,7 @@ import {
   Payment,
   Settings,
   Logout,
+  Image as ImageIcon,
 } from '@mui/icons-material';
 import { useMe } from '@/app/lib/hooks';
 import { useAuthStore } from '@/app/lib/store';
@@ -30,6 +31,7 @@ const navItems = [
   { href: '/admin/operators', label: 'Operators', icon: Business },
   { href: '/admin/treks', label: 'Treks', icon: Terrain },
   { href: '/admin/offerings', label: 'Offerings', icon: LocalOffer },
+  { href: '/admin/offerings/images', label: 'Trek Images', icon: ImageIcon },
   { href: '/admin/bookings', label: 'Bookings', icon: BookOnline },
   { href: '/admin/reviews', label: 'Reviews', icon: RateReview },
   { href: '/admin/payouts', label: 'Payouts', icon: Payment },

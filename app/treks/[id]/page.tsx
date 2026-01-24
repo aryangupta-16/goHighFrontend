@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { useTrek } from '@/app/lib/hooks/treks/useTreks';
 import { useOfferingsByTrek } from '@/app/lib/hooks/offerings/useOfferings';
 import { useReviewsByTrek } from '@/app/lib/hooks/reviews/useReviews';
+import { useTrekImages } from '@/app/lib/hooks/offering-images';
 import TrekImageGallery from '@/app/components/treks/TrekImageGallery';
 import OperatorOfferingCard from '@/app/components/treks/OperatorOfferingCard';
 import { BookingModal } from '@/app/components/common/BookingModal';
@@ -22,6 +23,11 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
   const { data: apiTrek, isLoading: trekLoading, isError: trekError } = useTrek(id);
   const { data: offerings, isLoading: offeringsLoading } = useOfferingsByTrek(id);
   const { data: reviews } = useReviewsByTrek(id);
+  
+  // Fetch all operator images for hero carousel
+  const { data: trekImagesData } = useTrekImages(id, {
+    limit: 100,
+  });
   
   // Use only API data
   const trek = apiTrek;
@@ -71,7 +77,11 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
       {/* Image Gallery */}
-      <TrekImageGallery images={getImages()} trekName={trek.title} />
+      <TrekImageGallery 
+        images={getImages()} 
+        trekName={trek.title}
+        operatorImages={trekImagesData?.images || []}
+      />
 
       {/* Trek Overview */}
       <div className="max-w-7xl mx-auto px-4 py-12">
@@ -306,6 +316,8 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
             </div>
           )}
         </motion.div>
+
+
 
         {/* Reviews Section */}
         {reviews && reviews.length > 0 && (

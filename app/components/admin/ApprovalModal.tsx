@@ -10,7 +10,7 @@ interface ApprovalModalProps {
   title: string;
   itemName: string;
   type?: "approve" | "reject";
-  onApprove?: () => void;
+  onApprove?: (notes?: string) => void;
   onReject?: (reason: string) => void;
   isLoading?: boolean;
   onClose: () => void;
@@ -27,6 +27,7 @@ export function ApprovalModal({
   onClose,
 }: ApprovalModalProps) {
   const [rejectionReason, setRejectionReason] = useState("");
+  const [approvalNotes, setApprovalNotes] = useState("");
 
   if (!isOpen) return null;
 
@@ -41,7 +42,8 @@ export function ApprovalModal({
   };
 
   const handleApprove = () => {
-    onApprove?.();
+    onApprove?.(approvalNotes);
+    setApprovalNotes("");
     onClose();
   };
 
@@ -67,10 +69,21 @@ export function ApprovalModal({
                 />
               </div>
             ) : (
-              <p className="text-sm text-[#6B7280]">
-                Are you sure you want to approve this trek? This action will
-                make it visible to all users.
-              </p>
+              <div>
+                <p className="text-sm text-[#6B7280] mb-4">
+                  Are you sure you want to approve this? This action will
+                  make it active in the system.
+                </p>
+                <label className="block text-sm font-medium text-[#1C1E1A]">
+                  Notes (optional)
+                </label>
+                <Textarea
+                  placeholder="Add any approval notes..."
+                  value={approvalNotes}
+                  onChange={e => setApprovalNotes(e.target.value)}
+                  className="mt-2"
+                />
+              </div>
             )}
             <div className="flex gap-3">
               <Button

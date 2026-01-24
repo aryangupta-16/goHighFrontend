@@ -131,25 +131,25 @@ export default function OperatorDashboard() {
   const kpiCards = [
     {
       label: "Total Bookings",
-      value: dashboard.totalBookings.toString(),
-      trend: `${dashboard.confirmedBookings} confirmed`,
+      value: (dashboard?.totalBookings ?? 0).toString(),
+      trend: `${dashboard?.confirmedBookings ?? 0} confirmed`,
       icon: PeopleAlt,
     },
     {
       label: "Total Revenue",
-      value: `₹${dashboard.totalRevenue.toLocaleString()}`,
-      trend: `${dashboard.completedBookings} completed`,
+      value: `₹${(dashboard?.totalRevenue ?? 0).toLocaleString()}`,
+      trend: `${dashboard?.completedBookings ?? 0} completed`,
       icon: AttachMoney,
     },
     {
       label: "Active Offerings",
-      value: `${dashboard.activeOfferings}/${dashboard.totalOfferings}`,
-      trend: `${dashboard.totalReviews} reviews`,
+      value: `${dashboard?.activeOfferings ?? 0}/${dashboard?.totalOfferings ?? 0}`,
+      trend: `${dashboard?.totalReviews ?? 0} reviews`,
       icon: TrendingUp,
     },
     {
       label: "Pending Bookings",
-      value: dashboard.pendingBookings.toString(),
+      value: (dashboard?.pendingBookings ?? 0).toString(),
       trend: "Action needed",
       icon: EventAvailable,
     },
