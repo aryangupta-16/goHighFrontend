@@ -1,174 +1,174 @@
-"use client";
+'use client'
 
-import { useState, useEffect, useMemo } from "react";
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { ArrowBack, CheckCircle } from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Select } from "@/app/components/ui/Select";
-import { bookingService } from "@/app/lib/api/services/booking.service";
-import { offeringService } from "@/app/lib/api/services/offering.service";
+import { useState, useEffect, useMemo } from 'react'
+import { useRouter } from 'next/navigation'
+import { motion } from 'framer-motion'
+import { ArrowBack, CheckCircle } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { bookingService } from '@/app/lib/api/services/booking.service'
+import { offeringService } from '@/app/lib/api/services/offering.service'
 import type {
   CreateManualBookingDto,
   OfferingResponseDto,
   OfferingDateResponseDto,
-} from "@/app/lib/api/types";
+} from '@/app/lib/api/types'
 
 interface FormErrors {
-  offeringId?: string;
-  offeringDateId?: string;
-  travellerName?: string;
-  travellerEmail?: string;
-  travellerContact?: string;
-  emergencyContactName?: string;
-  emergencyContactNumber?: string;
-  headcount?: string;
+  offeringId?: string
+  offeringDateId?: string
+  travellerName?: string
+  travellerEmail?: string
+  travellerContact?: string
+  emergencyContactName?: string
+  emergencyContactNumber?: string
+  headcount?: string
 }
 
 export default function ManualBookingPage() {
-  const router = useRouter();
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showSuccess, setShowSuccess] = useState(false);
-  const [submitError, setSubmitError] = useState<string>("");
+  const router = useRouter()
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showSuccess, setShowSuccess] = useState(false)
+  const [submitError, setSubmitError] = useState<string>('')
 
   // Data states
-  const [offerings, setOfferings] = useState<OfferingResponseDto[]>([]);
+  const [offerings, setOfferings] = useState<OfferingResponseDto[]>([])
   const [offeringDates, setOfferingDates] = useState<OfferingDateResponseDto[]>(
     [],
-  );
-  const [loadingOfferings, setLoadingOfferings] = useState(true);
-  const [loadingDates, setLoadingDates] = useState(false);
+  )
+  const [loadingOfferings, setLoadingOfferings] = useState(true)
+  const [loadingDates, setLoadingDates] = useState(false)
 
   // Form states
   const [formData, setFormData] = useState<CreateManualBookingDto>({
-    offeringId: "",
-    offeringDateId: "",
-    travellerName: "",
-    travellerEmail: "",
-    travellerContact: "",
-    emergencyContactName: "",
-    emergencyContactNumber: "",
+    offeringId: '',
+    offeringDateId: '',
+    travellerName: '',
+    travellerEmail: '',
+    travellerContact: '',
+    emergencyContactName: '',
+    emergencyContactNumber: '',
     headcount: 1,
-  });
-  const [errors, setErrors] = useState<FormErrors>({});
+  })
+  const [errors, setErrors] = useState<FormErrors>({})
 
   // Load operator's offerings on mount
   useEffect(() => {
     const fetchOfferings = async () => {
       try {
-        setLoadingOfferings(true);
-        const data = await offeringService.getMyOfferings({ status: "active" });
-        setOfferings(data);
+        setLoadingOfferings(true)
+        const data = await offeringService.getMyOfferings({ status: 'active' })
+        setOfferings(data)
       } catch (error) {
-        console.error("Failed to load offerings:", error);
-        setSubmitError("Failed to load offerings. Please refresh the page.");
+        console.error('Failed to load offerings:', error)
+        setSubmitError('Failed to load offerings. Please refresh the page.')
       } finally {
-        setLoadingOfferings(false);
+        setLoadingOfferings(false)
       }
-    };
+    }
 
-    fetchOfferings();
-  }, []);
+    fetchOfferings()
+  }, [])
 
   // Load offering dates when offering is selected
   useEffect(() => {
     const fetchOfferingDates = async () => {
       if (!formData.offeringId) {
-        setOfferingDates([]);
-        return;
+        setOfferingDates([])
+        return
       }
 
       try {
-        setLoadingDates(true);
+        setLoadingDates(true)
         const dates = await offeringService.getOfferingDates(
           formData.offeringId,
-        );
+        )
         // Filter for available dates only
-        setOfferingDates(dates.filter(date => date.isAvailable));
+        setOfferingDates(dates.filter(date => date.isAvailable))
       } catch (error) {
-        console.error("Failed to load offering dates:", error);
-        setOfferingDates([]);
+        console.error('Failed to load offering dates:', error)
+        setOfferingDates([])
       } finally {
-        setLoadingDates(false);
+        setLoadingDates(false)
       }
-    };
+    }
 
-    fetchOfferingDates();
-  }, [formData.offeringId]);
+    fetchOfferingDates()
+  }, [formData.offeringId])
 
   // Selected offering details
   const selectedOffering = useMemo(
     () => offerings.find(o => o.id === formData.offeringId),
     [offerings, formData.offeringId],
-  );
+  )
 
   const selectedDate = useMemo(
     () => offeringDates.find(d => d.id === formData.offeringDateId),
     [offeringDates, formData.offeringDateId],
-  );
+  )
 
   const validateForm = (): boolean => {
-    const newErrors: FormErrors = {};
+    const newErrors: FormErrors = {}
 
     if (!formData.offeringId) {
-      newErrors.offeringId = "Please select an offering";
+      newErrors.offeringId = 'Please select an offering'
     }
 
     if (!formData.travellerName.trim()) {
-      newErrors.travellerName = "Traveller name is required";
+      newErrors.travellerName = 'Traveller name is required'
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!formData.travellerEmail.trim()) {
-      newErrors.travellerEmail = "Email is required";
+      newErrors.travellerEmail = 'Email is required'
     } else if (!emailRegex.test(formData.travellerEmail)) {
-      newErrors.travellerEmail = "Please enter a valid email address";
+      newErrors.travellerEmail = 'Please enter a valid email address'
     }
 
-    const phoneRegex = /^\+?[\d\s-()]+$/;
+    const phoneRegex = /^\+?[\d\s-()]+$/
     if (!formData.travellerContact.trim()) {
-      newErrors.travellerContact = "Contact number is required";
+      newErrors.travellerContact = 'Contact number is required'
     } else if (!phoneRegex.test(formData.travellerContact)) {
-      newErrors.travellerContact = "Please enter a valid contact number";
+      newErrors.travellerContact = 'Please enter a valid contact number'
     }
 
     if (formData.headcount < 1) {
-      newErrors.headcount = "Headcount must be at least 1";
+      newErrors.headcount = 'Headcount must be at least 1'
     }
 
     if (
       selectedOffering &&
       formData.headcount > selectedOffering.groupSizeMax
     ) {
-      newErrors.headcount = `Maximum group size is ${selectedOffering.groupSizeMax}`;
+      newErrors.headcount = `Maximum group size is ${selectedOffering.groupSizeMax}`
     }
 
     if (selectedDate && formData.headcount > selectedDate.availableSeats) {
-      newErrors.headcount = `Only ${selectedDate.availableSeats} seats available`;
+      newErrors.headcount = `Only ${selectedDate.availableSeats} seats available`
     }
 
     if (
       formData.emergencyContactNumber &&
       !phoneRegex.test(formData.emergencyContactNumber)
     ) {
-      newErrors.emergencyContactNumber = "Please enter a valid contact number";
+      newErrors.emergencyContactNumber = 'Please enter a valid contact number'
     }
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitError("");
+    e.preventDefault()
+    setSubmitError('')
 
     if (!validateForm()) {
-      return;
+      return
     }
 
     try {
-      setIsSubmitting(true);
+      setIsSubmitting(true)
 
       // Prepare data - only send offeringDateId if selected
       const bookingData: CreateManualBookingDto = {
@@ -177,52 +177,52 @@ export default function ManualBookingPage() {
         travellerEmail: formData.travellerEmail.trim(),
         travellerContact: formData.travellerContact.trim(),
         headcount: formData.headcount,
-      };
+      }
 
       if (formData.offeringDateId) {
-        bookingData.offeringDateId = formData.offeringDateId;
+        bookingData.offeringDateId = formData.offeringDateId
       }
 
       if (formData.emergencyContactName?.trim()) {
-        bookingData.emergencyContactName = formData.emergencyContactName.trim();
+        bookingData.emergencyContactName = formData.emergencyContactName.trim()
       }
 
       if (formData.emergencyContactNumber?.trim()) {
         bookingData.emergencyContactNumber =
-          formData.emergencyContactNumber.trim();
+          formData.emergencyContactNumber.trim()
       }
 
-      await bookingService.createManualBooking(bookingData);
+      await bookingService.createManualBooking(bookingData)
 
       // Show success state
-      setShowSuccess(true);
+      setShowSuccess(true)
 
       // Redirect after a brief moment
       setTimeout(() => {
-        router.push("/operator/bookings");
-      }, 2000);
+        router.push('/operator/bookings')
+      }, 2000)
     } catch (error) {
-      console.error("Failed to create manual booking:", error);
+      console.error('Failed to create manual booking:', error)
       setSubmitError(
         error instanceof Error
           ? error.message
-          : "Failed to create booking. Please try again.",
-      );
+          : 'Failed to create booking. Please try again.',
+      )
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   const handleInputChange = (
     field: keyof CreateManualBookingDto,
     value: string | number,
   ) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData(prev => ({ ...prev, [field]: value }))
     // Clear error for this field
     if (errors[field as keyof FormErrors]) {
-      setErrors(prev => ({ ...prev, [field]: undefined }));
+      setErrors(prev => ({ ...prev, [field]: undefined }))
     }
-  };
+  }
 
   if (showSuccess) {
     return (
@@ -239,7 +239,7 @@ export default function ManualBookingPage() {
           <p className="text-[#6B7280]">Redirecting to bookings page...</p>
         </motion.div>
       </div>
-    );
+    )
   }
 
   return (
@@ -294,16 +294,16 @@ export default function ManualBookingPage() {
                 label="Select Offering"
                 value={formData.offeringId}
                 onChange={value => {
-                  handleInputChange("offeringId", value);
+                  handleInputChange('offeringId', value)
                   // Reset date when offering changes
-                  setFormData(prev => ({ ...prev, offeringDateId: "" }));
+                  setFormData(prev => ({ ...prev, offeringDateId: '' }))
                 }}
                 options={[
                   {
-                    value: "",
+                    value: '',
                     label: loadingOfferings
-                      ? "Loading offerings..."
-                      : "Choose an offering",
+                      ? 'Loading offerings...'
+                      : 'Choose an offering',
                   },
                   ...offerings.map(offering => ({
                     value: offering.id,
@@ -318,24 +318,24 @@ export default function ManualBookingPage() {
               {selectedOffering && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
+                  animate={{ opacity: 1, height: 'auto' }}
                   className="bg-[#F7F8F5] rounded-xl p-4 space-y-2 text-sm"
                 >
                   <p>
-                    <span className="font-semibold text-[#1C1E1A]">Price:</span>{" "}
+                    <span className="font-semibold text-[#1C1E1A]">Price:</span>{' '}
                     ₹{selectedOffering.price.toLocaleString()}
                   </p>
                   <p>
                     <span className="font-semibold text-[#1C1E1A]">
                       Group Size:
-                    </span>{" "}
-                    {selectedOffering.groupSizeMin} -{" "}
+                    </span>{' '}
+                    {selectedOffering.groupSizeMin} -{' '}
                     {selectedOffering.groupSizeMax} people
                   </p>
                   <p>
                     <span className="font-semibold text-[#1C1E1A]">
                       Difficulty:
-                    </span>{" "}
+                    </span>{' '}
                     {selectedOffering.trekDifficulty}
                   </p>
                 </motion.div>
@@ -345,22 +345,22 @@ export default function ManualBookingPage() {
                 <Select
                   label="Departure Date (Optional)"
                   value={formData.offeringDateId}
-                  onChange={value => handleInputChange("offeringDateId", value)}
+                  onChange={value => handleInputChange('offeringDateId', value)}
                   options={[
                     {
-                      value: "",
+                      value: '',
                       label: loadingDates
-                        ? "Loading dates..."
-                        : "No specific date",
+                        ? 'Loading dates...'
+                        : 'No specific date',
                     },
                     ...offeringDates.map(date => ({
                       value: date.id,
                       label: `${new Date(date.departureDate).toLocaleDateString(
-                        "en-US",
+                        'en-US',
                         {
-                          month: "long",
-                          day: "numeric",
-                          year: "numeric",
+                          month: 'long',
+                          day: 'numeric',
+                          year: 'numeric',
                         },
                       )} - ${date.availableSeats} seats available`,
                     })),
@@ -385,7 +385,7 @@ export default function ManualBookingPage() {
                   label="Traveller Name"
                   value={formData.travellerName}
                   onChange={e =>
-                    handleInputChange("travellerName", e.target.value)
+                    handleInputChange('travellerName', e.target.value)
                   }
                   error={errors.travellerName}
                   placeholder="John Doe"
@@ -397,7 +397,7 @@ export default function ManualBookingPage() {
                   type="email"
                   value={formData.travellerEmail}
                   onChange={e =>
-                    handleInputChange("travellerEmail", e.target.value)
+                    handleInputChange('travellerEmail', e.target.value)
                   }
                   error={errors.travellerEmail}
                   placeholder="john@example.com"
@@ -409,7 +409,7 @@ export default function ManualBookingPage() {
                   type="tel"
                   value={formData.travellerContact}
                   onChange={e =>
-                    handleInputChange("travellerContact", e.target.value)
+                    handleInputChange('travellerContact', e.target.value)
                   }
                   error={errors.travellerContact}
                   placeholder="+91 98765 43210"
@@ -424,7 +424,7 @@ export default function ManualBookingPage() {
                   value={formData.headcount}
                   onChange={e =>
                     handleInputChange(
-                      "headcount",
+                      'headcount',
                       parseInt(e.target.value) || 1,
                     )
                   }
@@ -448,7 +448,7 @@ export default function ManualBookingPage() {
                   label="Emergency Contact Name"
                   value={formData.emergencyContactName}
                   onChange={e =>
-                    handleInputChange("emergencyContactName", e.target.value)
+                    handleInputChange('emergencyContactName', e.target.value)
                   }
                   error={errors.emergencyContactName}
                   placeholder="Jane Doe"
@@ -459,7 +459,7 @@ export default function ManualBookingPage() {
                   type="tel"
                   value={formData.emergencyContactNumber}
                   onChange={e =>
-                    handleInputChange("emergencyContactNumber", e.target.value)
+                    handleInputChange('emergencyContactNumber', e.target.value)
                   }
                   error={errors.emergencyContactNumber}
                   placeholder="+91 98765 43211"
@@ -494,12 +494,12 @@ export default function ManualBookingPage() {
                 disabled={isSubmitting || loadingOfferings}
                 className="w-full sm:flex-1"
               >
-                {isSubmitting ? "Creating Booking..." : "Create Booking"}
+                {isSubmitting ? 'Creating Booking...' : 'Create Booking'}
               </Button>
             </div>
           </form>
         </motion.div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,19 +1,19 @@
-import { TrekResponseDto } from '@/app/lib/api/types';
+import { TrekResponseDto } from '@/app/lib/api/types'
 
 // Compatibility type - maps to TrekResponseDto for list views
 export type Trek = TrekResponseDto & {
   // Additional UI-specific fields for components (not from backend)
-  images?: string[];
-  highlights?: string[];
-  bestSeasons?: string[];
-  trekType?: string[];
-  tags?: string[];
-  isPopular?: boolean;
-  experienceStyle?: string;
-};
+  images?: string[]
+  highlights?: string[]
+  bestSeasons?: string[]
+  trekType?: string[]
+  tags?: string[]
+  isPopular?: boolean
+  experienceStyle?: string
+}
 
 // For detail/profile pages
-export type TrekDetail = TrekResponseDto;
+export type TrekDetail = TrekResponseDto
 
 export const featuredTreks: Trek[] = [
   {
@@ -24,17 +24,22 @@ export const featuredTreks: Trek[] = [
     difficulty: 'hard',
     altitude: 11150,
     mainImage: '/assets/treks/chadar.jpg',
-    description: 'Walk on the frozen Zanskar River and experience one of the most unique winter treks in the world.',
+    description:
+      'Walk on the frozen Zanskar River and experience one of the most unique winter treks in the world.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/chadar.jpg', '/assets/treks/chadar-2.jpg', '/assets/treks/chadar-3.jpg'],
+    images: [
+      '/assets/treks/chadar.jpg',
+      '/assets/treks/chadar-2.jpg',
+      '/assets/treks/chadar-3.jpg',
+    ],
     highlights: ['Frozen waterfall', 'Ice caves', 'Zanskar River'],
     bestSeasons: ['Winter'],
     trekType: ['High altitude', 'Ice trek'],
     tags: ['High-altitude', 'Winter special', 'Unique experience'],
     isPopular: true,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '2',
@@ -44,17 +49,21 @@ export const featuredTreks: Trek[] = [
     difficulty: 'moderate',
     altitude: 14200,
     mainImage: '/assets/treks/valley-of-flowers.jpg',
-    description: 'Explore the UNESCO World Heritage Site blooming with hundreds of alpine flowers.',
+    description:
+      'Explore the UNESCO World Heritage Site blooming with hundreds of alpine flowers.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/valley-of-flowers.jpg', '/assets/treks/valley-of-flowers-2.jpg'],
+    images: [
+      '/assets/treks/valley-of-flowers.jpg',
+      '/assets/treks/valley-of-flowers-2.jpg',
+    ],
     highlights: ['Alpine meadows', 'Hemkund Sahib', 'Rare flora'],
     bestSeasons: ['Summer', 'Monsoon'],
     trekType: ['Valley trek', 'Scenic'],
     tags: ['UNESCO site', 'Beginner-friendly', 'Scenic views'],
     isPopular: true,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '3',
@@ -64,17 +73,22 @@ export const featuredTreks: Trek[] = [
     difficulty: 'hard',
     altitude: 15700,
     mainImage: '/assets/treks/roopkund.jpg',
-    description: 'Discover the mysterious skeletal lake surrounded by snow-capped peaks and lush meadows.',
+    description:
+      'Discover the mysterious skeletal lake surrounded by snow-capped peaks and lush meadows.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/roopkund.jpg', '/assets/treks/roopkund-2.jpg', '/assets/treks/roopkund-3.jpg'],
+    images: [
+      '/assets/treks/roopkund.jpg',
+      '/assets/treks/roopkund-2.jpg',
+      '/assets/treks/roopkund-3.jpg',
+    ],
     highlights: ['Mystery Lake', 'Bedni Bugyal', 'Oak forests'],
     bestSeasons: ['Summer', 'Autumn'],
     trekType: ['High altitude', 'Lake trek'],
     tags: ['Mystery lake', 'High-altitude', 'Summit views'],
     isPopular: true,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '4',
@@ -84,17 +98,21 @@ export const featuredTreks: Trek[] = [
     difficulty: 'moderate',
     altitude: 13750,
     mainImage: '/assets/treks/kashmir-lakes.jpg',
-    description: 'Trek through pristine alpine lakes, flower-filled meadows, and mountain passes.',
+    description:
+      'Trek through pristine alpine lakes, flower-filled meadows, and mountain passes.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/kashmir-lakes.jpg', '/assets/treks/kashmir-lakes-2.jpg'],
+    images: [
+      '/assets/treks/kashmir-lakes.jpg',
+      '/assets/treks/kashmir-lakes-2.jpg',
+    ],
     highlights: ['7 Alpine lakes', 'Gadsar Pass', 'Sonamarg views'],
     bestSeasons: ['Summer'],
     trekType: ['Lake trek', 'Pass crossing'],
     tags: ['7 Lakes', 'Scenic views', 'Moderate'],
     isPopular: true,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '5',
@@ -104,17 +122,21 @@ export const featuredTreks: Trek[] = [
     difficulty: 'moderate',
     altitude: 14100,
     mainImage: '/assets/treks/hampta-pass.jpg',
-    description: 'Cross from the lush Kullu Valley to the barren Lahaul Valley via the dramatic Hampta Pass.',
+    description:
+      'Cross from the lush Kullu Valley to the barren Lahaul Valley via the dramatic Hampta Pass.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/hampta-pass.jpg', '/assets/treks/hampta-pass-2.jpg'],
+    images: [
+      '/assets/treks/hampta-pass.jpg',
+      '/assets/treks/hampta-pass-2.jpg',
+    ],
     highlights: ['Chandratal Lake', 'Lush valleys', 'Mountain pass'],
     bestSeasons: ['Summer', 'Autumn'],
     trekType: ['Pass crossing', 'Valley trek'],
     tags: ['Weekend trek', 'Chandratal', 'Valley contrast'],
     isPopular: false,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '6',
@@ -124,17 +146,22 @@ export const featuredTreks: Trek[] = [
     difficulty: 'easy',
     altitude: 12500,
     mainImage: '/assets/treks/kedarkantha.jpg',
-    description: 'Perfect winter trek offering 360-degree views of Himalayan peaks from the summit.',
+    description:
+      'Perfect winter trek offering 360-degree views of Himalayan peaks from the summit.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/kedarkantha.jpg', '/assets/treks/kedarkantha-2.jpg', '/assets/treks/kedarkantha-3.jpg'],
+    images: [
+      '/assets/treks/kedarkantha.jpg',
+      '/assets/treks/kedarkantha-2.jpg',
+      '/assets/treks/kedarkantha-3.jpg',
+    ],
     highlights: ['Summit views', 'Snow trek', 'Pine forests'],
     bestSeasons: ['Winter'],
     trekType: ['Summit trek', 'Scenic'],
     tags: ['Beginner-friendly', 'Snow trek', 'Summit views'],
     isPopular: true,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '7',
@@ -144,7 +171,8 @@ export const featuredTreks: Trek[] = [
     difficulty: 'easy',
     altitude: 11700,
     mainImage: '/assets/treks/har-ki-dun.jpg',
-    description: 'Ancient valley trek through remote villages and stunning Himalayan landscapes.',
+    description:
+      'Ancient valley trek through remote villages and stunning Himalayan landscapes.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
@@ -154,7 +182,7 @@ export const featuredTreks: Trek[] = [
     trekType: ['Valley trek', 'Cultural'],
     tags: ['Beginner-friendly', 'Ancient villages', 'Family friendly'],
     isPopular: false,
-    experienceStyle: 'Mix'
+    experienceStyle: 'Mix',
   },
   {
     id: '8',
@@ -164,17 +192,21 @@ export const featuredTreks: Trek[] = [
     difficulty: 'expert',
     altitude: 17450,
     mainImage: '/assets/treks/pin-parvati.jpg',
-    description: 'One of the most challenging trans-Himalayan treks crossing from Kullu to Spiti.',
+    description:
+      'One of the most challenging trans-Himalayan treks crossing from Kullu to Spiti.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/pin-parvati.jpg', '/assets/treks/pin-parvati-2.jpg'],
+    images: [
+      '/assets/treks/pin-parvati.jpg',
+      '/assets/treks/pin-parvati-2.jpg',
+    ],
     highlights: ['Glacier crossing', 'Spiti Valley', 'Remote wilderness'],
     bestSeasons: ['Summer'],
     trekType: ['High altitude', 'Pass crossing', 'Glacier trek'],
     tags: ['Expert level', 'High-altitude', 'Challenging'],
     isPopular: false,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '9',
@@ -184,17 +216,22 @@ export const featuredTreks: Trek[] = [
     difficulty: 'moderate',
     altitude: 11930,
     mainImage: '/assets/treks/sandakphu.jpg',
-    description: 'Witness four of the world\'s highest peaks including Everest and Kanchenjunga.',
+    description:
+      "Witness four of the world's highest peaks including Everest and Kanchenjunga.",
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/sandakphu.jpg', '/assets/treks/sandakphu-2.jpg', '/assets/treks/sandakphu-3.jpg'],
+    images: [
+      '/assets/treks/sandakphu.jpg',
+      '/assets/treks/sandakphu-2.jpg',
+      '/assets/treks/sandakphu-3.jpg',
+    ],
     highlights: ['Everest views', 'Kanchenjunga', 'Rhododendron forests'],
     bestSeasons: ['Spring', 'Autumn'],
     trekType: ['Summit trek', 'Scenic'],
     tags: ['Everest views', 'Summit trek', 'Scenic views'],
     isPopular: true,
-    experienceStyle: 'Mix'
+    experienceStyle: 'Mix',
   },
   {
     id: '10',
@@ -204,7 +241,8 @@ export const featuredTreks: Trek[] = [
     difficulty: 'hard',
     altitude: 16200,
     mainImage: '/assets/treks/goechala.jpg',
-    description: 'Get up close to Kanchenjunga, the third highest peak in the world.',
+    description:
+      'Get up close to Kanchenjunga, the third highest peak in the world.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
@@ -214,7 +252,7 @@ export const featuredTreks: Trek[] = [
     trekType: ['High altitude', 'Scenic'],
     tags: ['Kanchenjunga', 'High-altitude', 'Remote'],
     isPopular: false,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '11',
@@ -224,7 +262,8 @@ export const featuredTreks: Trek[] = [
     difficulty: 'moderate',
     altitude: 13675,
     mainImage: '/assets/treks/dzongri.jpg',
-    description: 'Experience the pristine beauty of Sikkim with stunning mountain views.',
+    description:
+      'Experience the pristine beauty of Sikkim with stunning mountain views.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
@@ -234,7 +273,7 @@ export const featuredTreks: Trek[] = [
     trekType: ['Summit trek', 'Cultural'],
     tags: ['Cultural', 'Scenic views', 'Moderate'],
     isPopular: false,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '12',
@@ -244,7 +283,8 @@ export const featuredTreks: Trek[] = [
     difficulty: 'easy',
     altitude: 9350,
     mainImage: '/assets/treks/triund.jpg',
-    description: 'Perfect weekend trek near Dharamshala with stunning Dhauladhar range views.',
+    description:
+      'Perfect weekend trek near Dharamshala with stunning Dhauladhar range views.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
@@ -254,7 +294,7 @@ export const featuredTreks: Trek[] = [
     trekType: ['Valley trek', 'Scenic'],
     tags: ['Weekend trek', 'Beginner-friendly', 'Budget friendly'],
     isPopular: true,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '13',
@@ -274,7 +314,7 @@ export const featuredTreks: Trek[] = [
     trekType: ['Summit trek'],
     tags: ['Weekend trek', 'Beginner-friendly', 'All season'],
     isPopular: false,
-    experienceStyle: 'Camping'
+    experienceStyle: 'Camping',
   },
   {
     id: '14',
@@ -284,17 +324,21 @@ export const featuredTreks: Trek[] = [
     difficulty: 'moderate',
     altitude: 17060,
     mainImage: '/assets/treks/markha-valley.jpg',
-    description: 'Experience Ladakhi culture while trekking through remote villages and monasteries.',
+    description:
+      'Experience Ladakhi culture while trekking through remote villages and monasteries.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/markha-valley.jpg', '/assets/treks/markha-valley-2.jpg'],
+    images: [
+      '/assets/treks/markha-valley.jpg',
+      '/assets/treks/markha-valley-2.jpg',
+    ],
     highlights: ['Buddhist monasteries', 'Remote villages', 'Kang Yatse views'],
     bestSeasons: ['Summer', 'Autumn'],
     trekType: ['Valley trek', 'Cultural'],
     tags: ['Cultural', 'High-altitude', 'Monasteries'],
     isPopular: false,
-    experienceStyle: 'Mix'
+    experienceStyle: 'Mix',
   },
   {
     id: '15',
@@ -304,18 +348,22 @@ export const featuredTreks: Trek[] = [
     difficulty: 'expert',
     altitude: 20100,
     mainImage: '/assets/treks/stok-kangri.jpg',
-    description: 'Summit one of the highest trekkable peaks in India at over 6000 meters.',
+    description:
+      'Summit one of the highest trekkable peaks in India at over 6000 meters.',
     status: 'approved',
     createdAt: '2024-01-15T10:30:00Z',
     updatedAt: '2024-01-15T10:30:00Z',
-    images: ['/assets/treks/stok-kangri.jpg', '/assets/treks/stok-kangri-2.jpg'],
+    images: [
+      '/assets/treks/stok-kangri.jpg',
+      '/assets/treks/stok-kangri-2.jpg',
+    ],
     highlights: ['6000m summit', 'Technical climb', 'Panoramic views'],
     bestSeasons: ['Summer'],
     trekType: ['High altitude', 'Summit trek'],
     tags: ['Expert level', '6000m peak', 'Technical'],
     isPopular: false,
-    experienceStyle: 'Camping'
-  }
-];
+    experienceStyle: 'Camping',
+  },
+]
 
-export const allTreks: Trek[] = [...featuredTreks];
+export const allTreks: Trek[] = [...featuredTreks]

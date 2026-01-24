@@ -1,65 +1,63 @@
-"use client";
+'use client'
 
-import React, { useState, use } from "react";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { motion } from "framer-motion";
-import { useTrek } from "@/app/lib/hooks/treks/useTreks";
-import { useOfferingsByTrek } from "@/app/lib/hooks/offerings/useOfferings";
-import { useReviewsByTrek } from "@/app/lib/hooks/reviews/useReviews";
-import { useTrekImages } from "@/app/lib/hooks/offering-images";
-import TrekImageGallery from "@/app/components/treks/TrekImageGallery";
-import OperatorOfferingCard from "@/app/components/treks/OperatorOfferingCard";
-import { BookingModal } from "@/app/components/common/BookingModal";
+import React, { useState, use } from 'react'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { motion } from 'framer-motion'
+import { useTrek } from '@/app/lib/hooks/treks/useTreks'
+import { useOfferingsByTrek } from '@/app/lib/hooks/offerings/useOfferings'
+import { useReviewsByTrek } from '@/app/lib/hooks/reviews/useReviews'
+import { useTrekImages } from '@/app/lib/hooks/offering-images'
+import TrekImageGallery from '@/app/components/treks/TrekImageGallery'
+import OperatorOfferingCard from '@/app/components/treks/OperatorOfferingCard'
+import { BookingModal } from '@/app/components/common/BookingModal'
 
 interface TrekDetailPageProps {
   params: Promise<{
-    id: string;
-  }>;
+    id: string
+  }>
 }
 
 export default function TrekDetailPage({ params }: TrekDetailPageProps) {
-  const { id } = use(params);
+  const { id } = use(params)
   const {
     data: apiTrek,
     isLoading: trekLoading,
     isError: trekError,
-  } = useTrek(id);
+  } = useTrek(id)
   const { data: offerings, isLoading: offeringsLoading } =
-    useOfferingsByTrek(id);
-  const { data: reviews } = useReviewsByTrek(id);
+    useOfferingsByTrek(id)
+  const { data: reviews } = useReviewsByTrek(id)
 
   // Fetch all operator images for hero carousel
   const { data: trekImagesData } = useTrekImages(id, {
     limit: 100,
-  });
+  })
 
   // Use only API data
-  const trek = apiTrek;
+  const trek = apiTrek
 
   const [expandedOperatorId, setExpandedOperatorId] = useState<string | null>(
     null,
-  );
-  const [bookingModalOpen, setBookingModalOpen] = useState(false);
-  const [selectedOffering, setSelectedOffering] = useState<any>(null);
+  )
+  const [bookingModalOpen, setBookingModalOpen] = useState(false)
+  const [selectedOffering, setSelectedOffering] = useState<any>(null)
 
   if (!trekLoading && !trek) {
-    notFound();
+    notFound()
   }
 
   // Use only API offerings
-  const operatorOfferings = offerings || [];
+  const operatorOfferings = offerings || []
 
   const handleToggleOperator = (operatorId: string) => {
-    setExpandedOperatorId(
-      expandedOperatorId === operatorId ? null : operatorId,
-    );
-  };
+    setExpandedOperatorId(expandedOperatorId === operatorId ? null : operatorId)
+  }
 
   const handleBookNow = (offering: any) => {
-    setSelectedOffering(offering);
-    setBookingModalOpen(true);
-  };
+    setSelectedOffering(offering)
+    setBookingModalOpen(true)
+  }
 
   if (trekLoading) {
     return (
@@ -69,19 +67,19 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
           <p className="text-gray-600">Loading trek details...</p>
         </div>
       </div>
-    );
+    )
   }
 
-  if (!trek) return null;
+  if (!trek) return null
 
   // Helper to safely access optional fields for both API and mock data
-  const getImages = () => (trek as any).images || [trek.mainImage];
-  const getIsPopular = () => (trek as any).isPopular || false;
-  const getBestSeasons = () => (trek as any).bestSeasons || [];
-  const getHighlights = () => (trek as any).highlights || [];
-  const getTrekType = () => (trek as any).trekType || [];
-  const getExperienceStyle = () => (trek as any).experienceStyle || "";
-  const getTags = () => (trek as any).tags || [];
+  const getImages = () => (trek as any).images || [trek.mainImage]
+  const getIsPopular = () => (trek as any).isPopular || false
+  const getBestSeasons = () => (trek as any).bestSeasons || []
+  const getHighlights = () => (trek as any).highlights || []
+  const getTrekType = () => (trek as any).trekType || []
+  const getExperienceStyle = () => (trek as any).experienceStyle || ''
+  const getTags = () => (trek as any).tags || []
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -163,15 +161,15 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
             <div className="bg-[#F7F8F5] rounded-xl p-4">
               <div className="text-sm text-gray-600 mb-1">Max Altitude</div>
               <div className="text-lg font-bold text-[#1C1E1A]">
-                {trek.altitude.toLocaleString("en-IN")} ft
+                {trek.altitude.toLocaleString('en-IN')} ft
               </div>
             </div>
             <div className="bg-[#F7F8F5] rounded-xl p-4">
               <div className="text-sm text-gray-600 mb-1">Best Season</div>
               <div className="text-lg font-bold text-[#1C1E1A]">
                 {getBestSeasons().length > 0
-                  ? getBestSeasons().join(", ")
-                  : "All year"}
+                  ? getBestSeasons().join(', ')
+                  : 'All year'}
               </div>
             </div>
           </div>
@@ -285,7 +283,7 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
               <div>
                 <div className="text-sm text-gray-600 mb-1">Max Altitude</div>
                 <div className="font-bold text-[#1C1E1A]">
-                  ~{trek.altitude.toLocaleString("en-IN")} ft
+                  ~{trek.altitude.toLocaleString('en-IN')} ft
                 </div>
               </div>
             </div>
@@ -330,8 +328,8 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
                 <div className="text-sm text-gray-600 mb-1">Best Months</div>
                 <div className="font-bold text-[#1C1E1A]">
                   {getBestSeasons().length > 0
-                    ? getBestSeasons().join(", ")
-                    : "All year"}
+                    ? getBestSeasons().join(', ')
+                    : 'All year'}
                 </div>
               </div>
             </div>
@@ -381,22 +379,22 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
             <div className="space-y-4">
               {operatorOfferings.map((offering: any) => {
                 // Create operator object from API offering data
-                if (!offering.operatorName) return null;
+                if (!offering.operatorName) return null
 
                 const operator = {
                   id: offering.operatorId,
                   operatorName: offering.operatorName,
                   operatorLogo: offering.operatorLogo,
-                  email: "",
-                  contactNumber: "",
-                  operatingRegion: offering.trekLocation || "",
-                  established: "",
+                  email: '',
+                  contactNumber: '',
+                  operatingRegion: offering.trekLocation || '',
+                  established: '',
                   totalOfferings: 0,
                   totalReviews: offering.reviewCount || 0,
                   averageRating: 0,
-                  status: "approved" as const,
+                  status: 'approved' as const,
                   specializations: [],
-                };
+                }
 
                 return (
                   <OperatorOfferingCard
@@ -406,11 +404,11 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
                     isExpanded={expandedOperatorId === offering.operatorId}
                     onToggle={() => handleToggleOperator(offering.operatorId)}
                     onBook={(offering, selectedDate) => {
-                      setSelectedOffering({ ...offering, selectedDate });
-                      setBookingModalOpen(true);
+                      setSelectedOffering({ ...offering, selectedDate })
+                      setBookingModalOpen(true)
                     }}
                   />
-                );
+                )
               })}
             </div>
           ) : (
@@ -462,11 +460,11 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
                       </h4>
                       <p className="text-sm text-gray-500">
                         {new Date(review.createdAt).toLocaleDateString(
-                          "en-IN",
+                          'en-IN',
                           {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
                           },
                         )}
                       </p>
@@ -475,7 +473,7 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
                       {[...Array(5)].map((_, i) => (
                         <svg
                           key={i}
-                          className={`w-5 h-5 ${i < review.rating ? "text-yellow-400" : "text-gray-300"}`}
+                          className={`w-5 h-5 ${i < review.rating ? 'text-yellow-400' : 'text-gray-300'}`}
                           fill="currentColor"
                           viewBox="0 0 20 20"
                         >
@@ -511,11 +509,11 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
           onClose={() => setBookingModalOpen(false)}
           offeringId={selectedOffering.id}
           offeringPrice={selectedOffering.price}
-          trekTitle={trek?.title || ""}
-          operatorName={selectedOffering.operatorName || ""}
+          trekTitle={trek?.title || ''}
+          operatorName={selectedOffering.operatorName || ''}
           selectedDate={selectedOffering.selectedDate}
         />
       )}
     </div>
-  );
+  )
 }

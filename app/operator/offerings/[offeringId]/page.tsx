@@ -1,84 +1,81 @@
-"use client";
+'use client'
 
-import { useState, useEffect, useMemo } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useState, useEffect, useMemo } from 'react'
+import { useParams, useRouter } from 'next/navigation'
 import {
   ArrowBackRounded,
   ExpandMoreRounded,
   SaveRounded,
   EditRounded,
   CloseRounded,
-} from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Textarea } from "@/app/components/ui/Textarea";
-import { Toast } from "@/app/components/ui/Toast";
-import { ImageUploadZone } from "@/app/components/ui/ImageUploadZone";
-import { ImageCard } from "@/app/components/ui/ImageCard";
-import { MonthSelector } from "@/app/components/ui/MonthSelector";
+} from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { Toast } from '@/app/components/ui/Toast'
+import { ImageUploadZone } from '@/app/components/ui/ImageUploadZone'
+import { ImageCard } from '@/app/components/ui/ImageCard'
+import { MonthSelector } from '@/app/components/ui/MonthSelector'
 import {
   useOffering,
   useUpdateOffering,
-} from "@/app/lib/hooks/offerings/useOfferings";
+} from '@/app/lib/hooks/offerings/useOfferings'
 import {
   useMyOfferingImages,
   useUploadOfferingImage,
   useDeleteOfferingImage,
-} from "@/app/lib/hooks/offering-images";
+} from '@/app/lib/hooks/offering-images'
 import type {
   UpdateOfferingDto,
   ItineraryItem,
   CreateOfferingImageDto,
-} from "@/app/lib/api/types";
+} from '@/app/lib/api/types'
 
-type Section = "general" | "operator" | "cancellation" | "images";
+type Section = 'general' | 'operator' | 'cancellation' | 'images'
 
 export default function ViewOfferingPage() {
-  const params = useParams();
-  const router = useRouter();
-  const offeringId = params.offeringId as string;
+  const params = useParams()
+  const router = useRouter()
+  const offeringId = params.offeringId as string
 
   const [expandedSection, setExpandedSection] = useState<Section | null>(
-    "general",
-  );
-  const [editingSection, setEditingSection] = useState<Section | null>(null);
+    'general',
+  )
+  const [editingSection, setEditingSection] = useState<Section | null>(null)
 
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState("");
-  const [toastVariant, setToastVariant] = useState<"success" | "error">(
-    "success",
-  );
+  const [showToast, setShowToast] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
+  const [toastVariant, setToastVariant] = useState<'success' | 'error'>(
+    'success',
+  )
 
-  const { data: offering, isLoading, error } = useOffering(offeringId);
-  const updateOffering = useUpdateOffering();
+  const { data: offering, isLoading, error } = useOffering(offeringId)
+  const updateOffering = useUpdateOffering()
 
   // Form state for operator-specific info
   const [operatorData, setOperatorData] = useState({
-    price: "",
-    groupSizeMin: "",
-    groupSizeMax: "",
-    stayType: "",
-  });
+    price: '',
+    groupSizeMin: '',
+    groupSizeMax: '',
+    stayType: '',
+  })
 
   const [itinerary, setItinerary] = useState<ItineraryItem[]>([
-    { day: 1, title: "", description: "" },
-  ]);
-  const [inclusions, setInclusions] = useState<string[]>([""]);
-  const [exclusions, setExclusions] = useState<string[]>([""]);
+    { day: 1, title: '', description: '' },
+  ])
+  const [inclusions, setInclusions] = useState<string[]>([''])
+  const [exclusions, setExclusions] = useState<string[]>([''])
 
   // Image management state
-  const [selectedMonth, setSelectedMonth] = useState<number | undefined>();
-  const {
-    data: imagesData,
-    isLoading: imagesLoading,
-  } = useMyOfferingImages({
+  const [selectedMonth, setSelectedMonth] = useState<number | undefined>()
+  const { data: imagesData, isLoading: imagesLoading } = useMyOfferingImages({
     offeringId,
     month: selectedMonth,
-    sortBy: "createdAt",
-    order: "desc",
-  });
-  const uploadImage = useUploadOfferingImage();
-  const deleteImage = useDeleteOfferingImage();
+    sortBy: 'createdAt',
+    order: 'desc',
+  })
+  const uploadImage = useUploadOfferingImage()
+  const deleteImage = useDeleteOfferingImage()
 
   // Populate form with existing offering data
   useEffect(() => {
@@ -87,76 +84,76 @@ export default function ViewOfferingPage() {
         price: offering.price.toString(),
         groupSizeMin: offering.groupSizeMin.toString(),
         groupSizeMax: offering.groupSizeMax.toString(),
-        stayType: offering.stayType || "",
-      });
+        stayType: offering.stayType || '',
+      })
 
       // Handle itinerary
       if (offering.itinerary) {
         if (Array.isArray(offering.itinerary)) {
           const itineraryData = offering.itinerary.map(
             (item: ItineraryItem | string, index: number) => {
-              if (typeof item === "string") {
-                return { day: index + 1, title: "", description: item };
+              if (typeof item === 'string') {
+                return { day: index + 1, title: '', description: item }
               }
-              return item;
+              return item
             },
-          );
+          )
           setItinerary(
             itineraryData.length > 0
               ? itineraryData
-              : [{ day: 1, title: "", description: "" }],
-          );
-        } else if (typeof offering.itinerary === "object") {
+              : [{ day: 1, title: '', description: '' }],
+          )
+        } else if (typeof offering.itinerary === 'object') {
           const itineraryArray: ItineraryItem[] = Object.entries(
             offering.itinerary,
           )
             .map(([key, value]: [string, any], index: number) => ({
               day: index + 1,
-              title: value?.title || "",
-              description: value?.description || "",
+              title: value?.title || '',
+              description: value?.description || '',
             }))
-            .sort((a, b) => a.day - b.day);
+            .sort((a, b) => a.day - b.day)
           setItinerary(
             itineraryArray.length > 0
               ? itineraryArray
-              : [{ day: 1, title: "", description: "" }],
-          );
+              : [{ day: 1, title: '', description: '' }],
+          )
         }
       }
 
       setInclusions(
         offering.inclusions && offering.inclusions.length > 0
           ? offering.inclusions
-          : [""],
-      );
+          : [''],
+      )
       setExclusions(
         offering.exclusions && offering.exclusions.length > 0
           ? offering.exclusions
-          : [""],
-      );
+          : [''],
+      )
     }
-  }, [offering]);
+  }, [offering])
 
   const toggleSection = (section: Section) => {
-    setExpandedSection(expandedSection === section ? null : section);
-  };
+    setExpandedSection(expandedSection === section ? null : section)
+  }
 
   const startEditing = (section: Section) => {
-    setEditingSection(section);
-  };
+    setEditingSection(section)
+  }
 
   const cancelEditing = () => {
-    setEditingSection(null);
+    setEditingSection(null)
     // Reset to original values
     if (offering) {
       setOperatorData({
         price: offering.price.toString(),
         groupSizeMin: offering.groupSizeMin.toString(),
         groupSizeMax: offering.groupSizeMax.toString(),
-        stayType: offering.stayType || "",
-      });
+        stayType: offering.stayType || '',
+      })
     }
-  };
+  }
 
   const handleSaveOperatorInfo = async () => {
     try {
@@ -165,49 +162,47 @@ export default function ViewOfferingPage() {
         groupSizeMin: Number(operatorData.groupSizeMin),
         groupSizeMax: Number(operatorData.groupSizeMax),
         stayType: operatorData.stayType,
-        itinerary: itinerary.filter(
-          item => item.title || item.description,
-        ),
-        inclusions: inclusions.filter(item => item.trim() !== ""),
-        exclusions: exclusions.filter(item => item.trim() !== ""),
-      };
+        itinerary: itinerary.filter(item => item.title || item.description),
+        inclusions: inclusions.filter(item => item.trim() !== ''),
+        exclusions: exclusions.filter(item => item.trim() !== ''),
+      }
 
-      await updateOffering.mutateAsync({ id: offeringId, data: updateData });
-      setToastMessage("Operator information updated successfully!");
-      setToastVariant("success");
-      setShowToast(true);
-      setEditingSection(null);
+      await updateOffering.mutateAsync({ id: offeringId, data: updateData })
+      setToastMessage('Operator information updated successfully!')
+      setToastVariant('success')
+      setShowToast(true)
+      setEditingSection(null)
     } catch (error) {
-      setToastMessage("Failed to update offering. Please try again.");
-      setToastVariant("error");
-      setShowToast(true);
+      setToastMessage('Failed to update offering. Please try again.')
+      setToastVariant('error')
+      setShowToast(true)
     }
-  };
+  }
 
   const handleItineraryChange = (
     index: number,
     field: keyof ItineraryItem,
     value: string | number,
   ) => {
-    const updated = [...itinerary];
-    updated[index] = { ...updated[index], [field]: value };
-    setItinerary(updated);
-  };
+    const updated = [...itinerary]
+    updated[index] = { ...updated[index], [field]: value }
+    setItinerary(updated)
+  }
 
   const addItineraryDay = () => {
     setItinerary([
       ...itinerary,
-      { day: itinerary.length + 1, title: "", description: "" },
-    ]);
-  };
+      { day: itinerary.length + 1, title: '', description: '' },
+    ])
+  }
 
   const removeItineraryDay = (index: number) => {
     if (itinerary.length > 1) {
-      const updated = itinerary.filter((_, i) => i !== index);
-      const renumbered = updated.map((item, i) => ({ ...item, day: i + 1 }));
-      setItinerary(renumbered);
+      const updated = itinerary.filter((_, i) => i !== index)
+      const renumbered = updated.map((item, i) => ({ ...item, day: i + 1 }))
+      setItinerary(renumbered)
     }
-  };
+  }
 
   const handleListChange = (
     list: string[],
@@ -215,17 +210,17 @@ export default function ViewOfferingPage() {
     index: number,
     value: string,
   ) => {
-    const updated = [...list];
-    updated[index] = value;
-    setList(updated);
-  };
+    const updated = [...list]
+    updated[index] = value
+    setList(updated)
+  }
 
   const addListItem = (
     list: string[],
     setList: React.Dispatch<React.SetStateAction<string[]>>,
   ) => {
-    setList([...list, ""]);
-  };
+    setList([...list, ''])
+  }
 
   const removeListItem = (
     list: string[],
@@ -233,9 +228,9 @@ export default function ViewOfferingPage() {
     index: number,
   ) => {
     if (list.length > 1) {
-      setList(list.filter((_, i) => i !== index));
+      setList(list.filter((_, i) => i !== index))
     }
-  };
+  }
 
   if (isLoading) {
     return (
@@ -245,7 +240,7 @@ export default function ViewOfferingPage() {
           <p className="text-[#6B7280] mt-4">Loading offering...</p>
         </div>
       </div>
-    );
+    )
   }
 
   if (error || !offering) {
@@ -258,7 +253,7 @@ export default function ViewOfferingPage() {
           </Button>
         </div>
       </div>
-    );
+    )
   }
 
   const SectionComponent = ({
@@ -266,13 +261,13 @@ export default function ViewOfferingPage() {
     title,
     children,
   }: {
-    section: Section;
-    title: string;
-    children: React.ReactNode;
+    section: Section
+    title: string
+    children: React.ReactNode
   }) => {
-    const isExpanded = expandedSection === section;
-    const isEditing = editingSection === section;
-    const canEdit = section !== "general";
+    const isExpanded = expandedSection === section
+    const isEditing = editingSection === section
+    const canEdit = section !== 'general'
 
     return (
       <div className="rounded-2xl bg-white shadow-sm overflow-hidden">
@@ -282,7 +277,7 @@ export default function ViewOfferingPage() {
         >
           <h2 className="text-xl font-bold text-[#1C1E1A]">{title}</h2>
           <ExpandMoreRounded
-            className={`text-[#6B7280] transition-transform ${isExpanded ? "rotate-180" : ""}`}
+            className={`text-[#6B7280] transition-transform ${isExpanded ? 'rotate-180' : ''}`}
           />
         </button>
 
@@ -317,7 +312,7 @@ export default function ViewOfferingPage() {
                   disabled={updateOffering.isPending}
                 >
                   <SaveRounded fontSize="small" className="mr-2" />
-                  {updateOffering.isPending ? "Saving..." : "Save Changes"}
+                  {updateOffering.isPending ? 'Saving...' : 'Save Changes'}
                 </Button>
               </div>
             )}
@@ -326,8 +321,8 @@ export default function ViewOfferingPage() {
           </div>
         )}
       </div>
-    );
-  };
+    )
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -379,9 +374,9 @@ export default function ViewOfferingPage() {
               </label>
               <span
                 className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-                  offering.status === "active"
-                    ? "bg-[#E6F2EC] text-[#2F6F4E]"
-                    : "bg-[#F3F4F6] text-[#6B7280]"
+                  offering.status === 'active'
+                    ? 'bg-[#E6F2EC] text-[#2F6F4E]'
+                    : 'bg-[#F3F4F6] text-[#6B7280]'
                 }`}
               >
                 {offering.status}
@@ -395,7 +390,7 @@ export default function ViewOfferingPage() {
           section="operator"
           title="Operator-Specific Information"
         >
-          {editingSection === "operator" ? (
+          {editingSection === 'operator' ? (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -489,7 +484,7 @@ export default function ViewOfferingPage() {
                         placeholder="Day Title"
                         value={day.title}
                         onChange={e =>
-                          handleItineraryChange(index, "title", e.target.value)
+                          handleItineraryChange(index, 'title', e.target.value)
                         }
                       />
                       <Textarea
@@ -498,7 +493,7 @@ export default function ViewOfferingPage() {
                         onChange={e =>
                           handleItineraryChange(
                             index,
-                            "description",
+                            'description',
                             e.target.value,
                           )
                         }
@@ -621,7 +616,7 @@ export default function ViewOfferingPage() {
                     Stay Type
                   </label>
                   <p className="text-[#6B7280]">
-                    {offering.stayType || "Not specified"}
+                    {offering.stayType || 'Not specified'}
                   </p>
                 </div>
                 <div>
@@ -693,7 +688,7 @@ export default function ViewOfferingPage() {
 
         {/* Images Section */}
         <SectionComponent section="images" title="Offering Images">
-          {editingSection === "images" ? (
+          {editingSection === 'images' ? (
             <div className="space-y-6">
               <ImageUploadZone
                 trekId={offering.trekId}
@@ -722,17 +717,15 @@ export default function ViewOfferingPage() {
               ) : imagesData && imagesData.images.length > 0 ? (
                 <div>
                   <p className="text-sm text-gray-600 mb-4">
-                    {imagesData.total} image{imagesData.total > 1 ? "s" : ""}{" "}
+                    {imagesData.total} image{imagesData.total > 1 ? 's' : ''}{' '}
                     uploaded
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {imagesData.images.map((image) => (
+                    {imagesData.images.map(image => (
                       <ImageCard
                         key={image.id}
                         image={image}
-                        onDelete={(imageId) =>
-                          deleteImage.mutateAsync(imageId)
-                        }
+                        onDelete={imageId => deleteImage.mutateAsync(imageId)}
                         isDeleting={deleteImage.isPending}
                       />
                     ))}
@@ -742,11 +735,11 @@ export default function ViewOfferingPage() {
                 <div className="text-center py-12 bg-[#F7F8F5] rounded-xl">
                   <p className="text-gray-600 mb-4">
                     No images uploaded yet
-                    {selectedMonth && " for this month"}
+                    {selectedMonth && ' for this month'}
                   </p>
                   <Button
                     variant="outline"
-                    onClick={() => startEditing("images")}
+                    onClick={() => startEditing('images')}
                   >
                     Upload Images
                   </Button>
@@ -765,5 +758,5 @@ export default function ViewOfferingPage() {
         />
       )}
     </div>
-  );
+  )
 }

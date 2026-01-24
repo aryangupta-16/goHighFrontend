@@ -1,22 +1,22 @@
-"use client";
+'use client'
 
-import { useRouter } from "next/navigation";
-import { Button } from "@/app/components/ui/Button";
+import { useRouter } from 'next/navigation'
+import { Button } from '@/app/components/ui/Button'
 import {
   ArrowBack,
   Mail,
   Phone,
   CalendarMonth,
   People,
-} from "@mui/icons-material";
-import type { BookingResponseDto } from "@/app/lib/api/types/booking";
+} from '@mui/icons-material'
+import type { BookingResponseDto } from '@/app/lib/api/types/booking'
 
 interface BookingDetailsProps {
-  booking: BookingResponseDto;
+  booking: BookingResponseDto
 }
 
 export function BookingDetails({ booking }: BookingDetailsProps) {
-  const router = useRouter();
+  const router = useRouter()
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -110,7 +110,7 @@ export function BookingDetails({ booking }: BookingDetailsProps) {
                   </label>
                   <p className="text-2xl font-bold text-[#2F6F4E]">
                     {booking.headcount} person
-                    {booking.headcount !== 1 ? "s" : ""}
+                    {booking.headcount !== 1 ? 's' : ''}
                   </p>
                 </div>
                 <div>
@@ -120,14 +120,14 @@ export function BookingDetails({ booking }: BookingDetailsProps) {
                   <p className="text-2xl font-bold text-[#1C1E1A]">
                     {booking.departureDate
                       ? new Date(booking.departureDate).toLocaleDateString(
-                          "en-IN",
+                          'en-IN',
                           {
-                            day: "numeric",
-                            month: "long",
-                            year: "numeric",
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric',
                           },
                         )
-                      : "TBD"}
+                      : 'TBD'}
                   </p>
                 </div>
               </div>
@@ -168,5 +168,5 @@ export function BookingDetails({ booking }: BookingDetailsProps) {
         </div>
       </div>
     </div>
-  );
+  )
 }

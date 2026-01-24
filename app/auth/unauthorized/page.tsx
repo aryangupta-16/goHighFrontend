@@ -1,11 +1,11 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded";
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import WarningAmberRoundedIcon from '@mui/icons-material/WarningAmberRounded'
 
 export default function UnauthorizedPage() {
-  const router = useRouter();
+  const router = useRouter()
 
   return (
     <div className="space-y-6 text-center">
@@ -56,7 +56,7 @@ export default function UnauthorizedPage() {
       {/* Help link */}
       <div className="pt-6 border-t border-gray-200">
         <p className="text-sm text-[#6B7280]">
-          Need help?{" "}
+          Need help?{' '}
           <Link
             href="/help"
             className="text-[#2F6F4E] hover:text-[#265940] font-semibold"
@@ -66,5 +66,5 @@ export default function UnauthorizedPage() {
         </p>
       </div>
     </div>
-  );
+  )
 }

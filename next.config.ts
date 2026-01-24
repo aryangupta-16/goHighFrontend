@@ -1,4 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   images: {
@@ -18,16 +18,17 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'placehold.co',
-      },{
+      },
+      {
         protocol: 'https',
         hostname: 'example.com',
       },
       {
         protocol: 'https',
         hostname: 'zjfvnlsvixuhapitvwmf.supabase.co',
-      }
+      },
     ],
   },
-};
+}
 
-export default nextConfig;
+export default nextConfig

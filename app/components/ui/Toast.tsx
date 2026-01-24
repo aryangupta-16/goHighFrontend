@@ -1,74 +1,74 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
-import { CheckCircle, Error, Warning, Info, Close } from "@mui/icons-material";
+import { useEffect, useState } from 'react'
+import { CheckCircle, Error, Warning, Info, Close } from '@mui/icons-material'
 
-export type ToastVariant = "success" | "error" | "warning" | "info";
+export type ToastVariant = 'success' | 'error' | 'warning' | 'info'
 
 interface ToastProps {
-  message: string;
-  variant?: ToastVariant;
-  duration?: number;
-  onClose?: () => void;
-  isOpen?: boolean;
+  message: string
+  variant?: ToastVariant
+  duration?: number
+  onClose?: () => void
+  isOpen?: boolean
 }
 
 const variantConfig = {
   success: {
-    bg: "bg-[#E6F2EC]",
-    border: "border-[#2F6F4E]",
-    text: "text-[#2F6F4E]",
+    bg: 'bg-[#E6F2EC]',
+    border: 'border-[#2F6F4E]',
+    text: 'text-[#2F6F4E]',
     icon: CheckCircle,
   },
   error: {
-    bg: "bg-[#FEE2E2]",
-    border: "border-[#DC2626]",
-    text: "text-[#DC2626]",
+    bg: 'bg-[#FEE2E2]',
+    border: 'border-[#DC2626]',
+    text: 'text-[#DC2626]',
     icon: Error,
   },
   warning: {
-    bg: "bg-[#FFF7ED]",
-    border: "border-[#B45309]",
-    text: "text-[#B45309]",
+    bg: 'bg-[#FFF7ED]',
+    border: 'border-[#B45309]',
+    text: 'text-[#B45309]',
     icon: Warning,
   },
   info: {
-    bg: "bg-[#DBEAFE]",
-    border: "border-[#0284C7]",
-    text: "text-[#0284C7]",
+    bg: 'bg-[#DBEAFE]',
+    border: 'border-[#0284C7]',
+    text: 'text-[#0284C7]',
     icon: Info,
   },
-};
+}
 
 export function Toast({
   message,
-  variant = "success",
+  variant = 'success',
   duration = 4000,
   onClose,
   isOpen = true,
 }: ToastProps) {
-  const [show, setShow] = useState(isOpen);
+  const [show, setShow] = useState(isOpen)
 
   useEffect(() => {
-    setShow(isOpen);
+    setShow(isOpen)
 
     if (isOpen && duration > 0) {
       const timer = setTimeout(() => {
-        setShow(false);
-        onClose?.();
-      }, duration);
+        setShow(false)
+        onClose?.()
+      }, duration)
 
-      return () => clearTimeout(timer);
+      return () => clearTimeout(timer)
     }
-  }, [isOpen, duration, onClose]);
+  }, [isOpen, duration, onClose])
 
-  const config = variantConfig[variant];
-  const IconComponent = config.icon;
+  const config = variantConfig[variant]
+  const IconComponent = config.icon
 
   return (
     <div
       className={`fixed top-4 right-4 z-50 transform transition-all duration-300 ease-out ${
-        show ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"
+        show ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
       }`}
     >
       <div
@@ -80,8 +80,8 @@ export function Toast({
         </div>
         <button
           onClick={() => {
-            setShow(false);
-            onClose?.();
+            setShow(false)
+            onClose?.()
           }}
           className="flex-shrink-0 ml-2"
           aria-label="Close toast"
@@ -90,5 +90,5 @@ export function Toast({
         </button>
       </div>
     </div>
-  );
+  )
 }

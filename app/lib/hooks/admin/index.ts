@@ -1,2 +1,2 @@
 // Export all admin hooks
-export * from './useAdmin';
+export * from './useAdmin'

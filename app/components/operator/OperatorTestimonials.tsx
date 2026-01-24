@@ -1,46 +1,46 @@
-"use client";
+'use client'
 
-import { motion } from "framer-motion";
-import { Star, Place, EmojiEvents, FormatQuote } from "@mui/icons-material";
+import { motion } from 'framer-motion'
+import { Star, Place, EmojiEvents, FormatQuote } from '@mui/icons-material'
 
 const testimonials = [
   {
-    id: "1",
-    operatorName: "Indiahikes",
-    operatorLocation: "Pan-India",
+    id: '1',
+    operatorName: 'Indiahikes',
+    operatorLocation: 'Pan-India',
     rating: 4.9,
     yearsExperience: 12,
     testimonial:
-      "GoHigh has transformed how we reach adventure enthusiasts. The platform is intuitive, and the support team genuinely cares about our success. Our bookings increased by 40% in just 3 months!",
-    founder: "Arjun Majumdar",
-    role: "Founder",
-    gradient: "from-blue-500 to-cyan-500",
+      'GoHigh has transformed how we reach adventure enthusiasts. The platform is intuitive, and the support team genuinely cares about our success. Our bookings increased by 40% in just 3 months!',
+    founder: 'Arjun Majumdar',
+    role: 'Founder',
+    gradient: 'from-blue-500 to-cyan-500',
   },
   {
-    id: "2",
-    operatorName: "Trek The Himalayas",
-    operatorLocation: "Uttarakhand & HP",
+    id: '2',
+    operatorName: 'Trek The Himalayas',
+    operatorLocation: 'Uttarakhand & HP',
     rating: 4.8,
     yearsExperience: 10,
     testimonial:
-      "Finally, a platform that understands trek operators! The booking management system saves us hours every week, and we love how it helps us maintain our quality standards.",
-    founder: "Sandeep Garg",
-    role: "Co-founder",
-    gradient: "from-purple-500 to-pink-500",
+      'Finally, a platform that understands trek operators! The booking management system saves us hours every week, and we love how it helps us maintain our quality standards.',
+    founder: 'Sandeep Garg',
+    role: 'Co-founder',
+    gradient: 'from-purple-500 to-pink-500',
   },
   {
-    id: "3",
-    operatorName: "Bikat Adventures",
-    operatorLocation: "Sikkim",
+    id: '3',
+    operatorName: 'Bikat Adventures',
+    operatorLocation: 'Sikkim',
     rating: 4.9,
     yearsExperience: 8,
     testimonial:
-      "As a smaller operator, getting visibility was always a challenge. GoHigh leveled the playing field for us. We now compete with larger companies and our bookings have tripled!",
-    founder: "Tashi Sherpa",
-    role: "Director",
-    gradient: "from-green-500 to-emerald-500",
+      'As a smaller operator, getting visibility was always a challenge. GoHigh leveled the playing field for us. We now compete with larger companies and our bookings have tripled!',
+    founder: 'Tashi Sherpa',
+    role: 'Director',
+    gradient: 'from-green-500 to-emerald-500',
   },
-];
+]
 
 export default function OperatorTestimonials() {
   return (
@@ -153,7 +153,7 @@ export default function OperatorTestimonials() {
         >
           <div className="inline-flex items-center gap-2 bg-white rounded-full px-6 py-3 shadow-md">
             <div className="flex -space-x-2">
-              {[1, 2, 3, 4, 5].map((i) => (
+              {[1, 2, 3, 4, 5].map(i => (
                 <div
                   key={i}
                   className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-blue-500 border-2 border-white"
@@ -161,15 +161,15 @@ export default function OperatorTestimonials() {
               ))}
             </div>
             <span className="text-gray-700 font-medium ml-2">
-              Join{" "}
+              Join{' '}
               <span className="text-[#2F6F4E] font-bold">
                 150+ verified operators
-              </span>{" "}
+              </span>{' '}
               growing with us
             </span>
           </div>
         </motion.div>
       </div>
     </section>
-  );
+  )
 }

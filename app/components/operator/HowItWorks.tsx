@@ -1,42 +1,42 @@
-"use client";
+'use client'
 
-import { motion } from "framer-motion";
-import { PersonAdd, List, BarChart, Rocket } from "@mui/icons-material";
+import { motion } from 'framer-motion'
+import { PersonAdd, List, BarChart, Rocket } from '@mui/icons-material'
 
 const steps = [
   {
     icon: PersonAdd,
-    number: "01",
-    title: "Register & Verify",
+    number: '01',
+    title: 'Register & Verify',
     description:
-      "Sign up and complete your operator profile. Upload required documents for quick verification.",
-    gradient: "from-blue-500 to-cyan-500",
+      'Sign up and complete your operator profile. Upload required documents for quick verification.',
+    gradient: 'from-blue-500 to-cyan-500',
   },
   {
     icon: List,
-    number: "02",
-    title: "List Your Treks",
+    number: '02',
+    title: 'List Your Treks',
     description:
-      "Add your trek offerings with details, pricing, and itineraries. Make them discoverable to thousands.",
-    gradient: "from-purple-500 to-pink-500",
+      'Add your trek offerings with details, pricing, and itineraries. Make them discoverable to thousands.',
+    gradient: 'from-purple-500 to-pink-500',
   },
   {
     icon: BarChart,
-    number: "03",
-    title: "Manage Bookings",
+    number: '03',
+    title: 'Manage Bookings',
     description:
-      "Track reservations, communicate with customers, and manage your schedule from one dashboard.",
-    gradient: "from-orange-500 to-red-500",
+      'Track reservations, communicate with customers, and manage your schedule from one dashboard.',
+    gradient: 'from-orange-500 to-red-500',
   },
   {
     icon: Rocket,
-    number: "04",
-    title: "Grow Your Business",
+    number: '04',
+    title: 'Grow Your Business',
     description:
-      "Leverage analytics, customer reviews, and our marketing support to scale your operations.",
-    gradient: "from-green-500 to-emerald-500",
+      'Leverage analytics, customer reviews, and our marketing support to scale your operations.',
+    gradient: 'from-green-500 to-emerald-500',
   },
-];
+]
 
 export default function HowItWorks() {
   return (
@@ -120,5 +120,5 @@ export default function HowItWorks() {
         </div>
       </div>
     </section>
-  );
+  )
 }

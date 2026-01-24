@@ -1,20 +1,20 @@
-"use client";
+'use client'
 
-import React from "react";
+import React from 'react'
 
-export type AdminTab = "dashboard" | "operators" | "travellers" | "requests";
+export type AdminTab = 'dashboard' | 'operators' | 'travellers' | 'requests'
 
 interface AdminSidebarProps {
-  active: AdminTab;
-  onSelect: (tab: AdminTab) => void;
+  active: AdminTab
+  onSelect: (tab: AdminTab) => void
 }
 
 const tabs: { key: AdminTab; label: string }[] = [
-  { key: "dashboard", label: "Dashboard" },
-  { key: "operators", label: "Operators" },
-  { key: "travellers", label: "Travellers" },
-  { key: "requests", label: "Pending Requests" },
-];
+  { key: 'dashboard', label: 'Dashboard' },
+  { key: 'operators', label: 'Operators' },
+  { key: 'travellers', label: 'Travellers' },
+  { key: 'requests', label: 'Pending Requests' },
+]
 
 export function AdminSidebar({ active, onSelect }: AdminSidebarProps) {
   return (
@@ -24,8 +24,8 @@ export function AdminSidebar({ active, onSelect }: AdminSidebarProps) {
         <p className="text-sm text-[#6B7280]">Manage GoHigh platform</p>
       </div>
       <nav className="space-y-1 px-2 py-2">
-        {tabs.map((t) => {
-          const isActive = t.key === active;
+        {tabs.map(t => {
+          const isActive = t.key === active
           return (
             <button
               key={t.key}
@@ -33,15 +33,15 @@ export function AdminSidebar({ active, onSelect }: AdminSidebarProps) {
               onClick={() => onSelect(t.key)}
               className={`w-full text-left px-3 py-2 rounded-md font-semibold transition-all ${
                 isActive
-                  ? "bg-[#E6F2EC] text-[#1C1E1A]"
-                  : "text-[#374151] hover:bg-[#F5FBF8]"
+                  ? 'bg-[#E6F2EC] text-[#1C1E1A]'
+                  : 'text-[#374151] hover:bg-[#F5FBF8]'
               }`}
             >
               {t.label}
             </button>
-          );
+          )
         })}
       </nav>
     </aside>
-  );
+  )
 }

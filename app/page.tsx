@@ -1,7 +1,7 @@
-import HeroSection from "./components/home/HeroSection";
-import FeaturedTreks from "./components/home/FeaturedTreks";
-import FeaturedOperators from "./components/home/FeaturedOperators";
-import BrowseAll from "./components/home/BrowseAll";
+import HeroSection from './components/home/HeroSection'
+import FeaturedTreks from './components/home/FeaturedTreks'
+import FeaturedOperators from './components/home/FeaturedOperators'
+import BrowseAll from './components/home/BrowseAll'
 
 export default function Home() {
   return (
@@ -11,5 +11,5 @@ export default function Home() {
       <FeaturedOperators />
       <BrowseAll />
     </main>
-  );
+  )
 }

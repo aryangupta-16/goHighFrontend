@@ -1,1 +1,1 @@
-export * from './useOfferings';
+export * from './useOfferings'

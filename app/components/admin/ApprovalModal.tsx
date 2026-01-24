@@ -1,53 +1,53 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import { Button } from "@/app/components/ui/Button";
-import { Textarea } from "@/app/components/ui/Textarea";
-import { Check, X } from "@mui/icons-material";
+import React, { useState } from 'react'
+import { Button } from '@/app/components/ui/Button'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { Check, X } from '@mui/icons-material'
 
 interface ApprovalModalProps {
-  isOpen: boolean;
-  title: string;
-  itemName: string;
-  itemType?: "trek" | "operator";
-  type?: "approve" | "reject";
-  onApprove?: (notes?: string) => void;
-  onReject?: (reason: string) => void;
-  isLoading?: boolean;
-  onClose: () => void;
+  isOpen: boolean
+  title: string
+  itemName: string
+  itemType?: 'trek' | 'operator'
+  type?: 'approve' | 'reject'
+  onApprove?: (notes?: string) => void
+  onReject?: (reason: string) => void
+  isLoading?: boolean
+  onClose: () => void
 }
 
 export function ApprovalModal({
   isOpen,
   title,
   itemName,
-  itemType = "trek",
-  type = "reject",
+  itemType = 'trek',
+  type = 'reject',
   onApprove,
   onReject,
   isLoading = false,
   onClose,
 }: ApprovalModalProps) {
-  const [rejectionReason, setRejectionReason] = useState("");
-  const [approvalNotes, setApprovalNotes] = useState("");
+  const [rejectionReason, setRejectionReason] = useState('')
+  const [approvalNotes, setApprovalNotes] = useState('')
 
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   const handleReject = () => {
     if (!rejectionReason.trim()) {
-      alert("Please provide a rejection reason");
-      return;
+      alert('Please provide a rejection reason')
+      return
     }
-    onReject?.(rejectionReason);
-    setRejectionReason("");
-    onClose();
-  };
+    onReject?.(rejectionReason)
+    setRejectionReason('')
+    onClose()
+  }
 
   const handleApprove = () => {
-    onApprove?.(approvalNotes);
-    setApprovalNotes("");
-    onClose();
-  };
+    onApprove?.(approvalNotes)
+    setApprovalNotes('')
+    onClose()
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
@@ -58,7 +58,7 @@ export function ApprovalModal({
         {/* Content */}
         <div className="mt-6">
           <div className="space-y-4">
-            {type === "reject" ? (
+            {type === 'reject' ? (
               <div>
                 <label className="block text-sm font-medium text-[#1C1E1A]">
                   Rejection Reason <span className="text-[#DC2626]">*</span>
@@ -85,14 +85,14 @@ export function ApprovalModal({
               >
                 Cancel
               </Button>
-              {type === "reject" ? (
+              {type === 'reject' ? (
                 <Button
                   variant="primary"
                   onClick={handleReject}
                   disabled={isLoading || !rejectionReason.trim()}
                   className="flex-1 bg-[#DC2626] hover:bg-[#B91C1C]"
                 >
-                  {isLoading ? "Rejecting..." : "Reject"}
+                  {isLoading ? 'Rejecting...' : 'Reject'}
                 </Button>
               ) : (
                 <Button
@@ -101,7 +101,7 @@ export function ApprovalModal({
                   disabled={isLoading}
                   className="flex-1 bg-[#2F6F4E] hover:bg-[#1F5139]"
                 >
-                  {isLoading ? "Approving..." : "Approve"}
+                  {isLoading ? 'Approving...' : 'Approve'}
                 </Button>
               )}
             </div>
@@ -109,7 +109,7 @@ export function ApprovalModal({
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-export default ApprovalModal;
+export default ApprovalModal

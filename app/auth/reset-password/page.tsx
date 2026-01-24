@@ -1,45 +1,45 @@
-"use client";
+'use client'
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { Input } from "@/app/components/ui/Input";
-import { Button } from "@/app/components/ui/Button";
-import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
-import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
-import LockIcon from "@mui/icons-material/Lock";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { Input } from '@/app/components/ui/Input'
+import { Button } from '@/app/components/ui/Button'
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
+import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
+import LockIcon from '@mui/icons-material/Lock'
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 
 export default function ResetPasswordPage() {
-  const router = useRouter();
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
+  const router = useRouter()
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
+    e.preventDefault()
+    setError('')
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
-      return;
+      setError('Passwords do not match')
+      return
     }
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters");
-      return;
+      setError('Password must be at least 8 characters')
+      return
     }
 
-    setIsLoading(true);
+    setIsLoading(true)
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsLoading(false);
+    await new Promise(resolve => setTimeout(resolve, 1500))
+    setIsLoading(false)
 
     // Redirect to login with success message
-    router.push("/auth/login?reset=success");
-  };
+    router.push('/auth/login?reset=success')
+  }
 
   return (
     <div className="space-y-6">
@@ -71,10 +71,10 @@ export default function ResetPasswordPage() {
         <div className="relative">
           <Input
             label="New password"
-            type={showPassword ? "text" : "password"}
+            type={showPassword ? 'text' : 'password'}
             placeholder="Enter new password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={e => setPassword(e.target.value)}
             required
             className="pr-12"
           />
@@ -94,10 +94,10 @@ export default function ResetPasswordPage() {
         <div className="relative">
           <Input
             label="Confirm new password"
-            type={showConfirmPassword ? "text" : "password"}
+            type={showConfirmPassword ? 'text' : 'password'}
             placeholder="Re-enter new password"
             value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
+            onChange={e => setConfirmPassword(e.target.value)}
             required
             className="pr-12"
           />
@@ -122,7 +122,7 @@ export default function ResetPasswordPage() {
           <ul className="space-y-1">
             <li
               className={`text-sm flex items-center gap-2 ${
-                password.length >= 8 ? "text-green-600" : "text-[#6B7280]"
+                password.length >= 8 ? 'text-green-600' : 'text-[#6B7280]'
               }`}
             >
               <CheckCircleOutlineIcon className="w-4 h-4" />
@@ -130,7 +130,7 @@ export default function ResetPasswordPage() {
             </li>
             <li
               className={`text-sm flex items-center gap-2 ${
-                /[A-Z]/.test(password) ? "text-green-600" : "text-[#6B7280]"
+                /[A-Z]/.test(password) ? 'text-green-600' : 'text-[#6B7280]'
               }`}
             >
               <CheckCircleOutlineIcon className="w-4 h-4" />
@@ -138,7 +138,7 @@ export default function ResetPasswordPage() {
             </li>
             <li
               className={`text-sm flex items-center gap-2 ${
-                /[0-9]/.test(password) ? "text-green-600" : "text-[#6B7280]"
+                /[0-9]/.test(password) ? 'text-green-600' : 'text-[#6B7280]'
               }`}
             >
               <CheckCircleOutlineIcon className="w-4 h-4" />
@@ -152,5 +152,5 @@ export default function ResetPasswordPage() {
         </Button>
       </form>
     </div>
-  );
+  )
 }

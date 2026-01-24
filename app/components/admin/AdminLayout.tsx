@@ -1,9 +1,9 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { useRouter, usePathname } from "next/navigation";
+import React, { useState } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import { useRouter, usePathname } from 'next/navigation'
 import {
   Menu,
   Close,
@@ -18,35 +18,35 @@ import {
   Settings,
   Logout,
   Image as ImageIcon,
-} from "@mui/icons-material";
-import { useMe } from "@/app/lib/hooks";
-import { useAuthStore } from "@/app/lib/store";
+} from '@mui/icons-material'
+import { useMe } from '@/app/lib/hooks'
+import { useAuthStore } from '@/app/lib/store'
 
 interface AdminLayoutProps {
-  children: React.ReactNode;
+  children: React.ReactNode
 }
 
 const navItems = [
-  { href: "/admin", label: "Dashboard", icon: Dashboard },
-  { href: "/admin/users", label: "Users", icon: People },
-  { href: "/admin/operators", label: "Operators", icon: Business },
-  { href: "/admin/treks", label: "Treks", icon: Terrain },
-  { href: "/admin/offerings", label: "Offerings", icon: LocalOffer },
-  { href: "/admin/offerings/images", label: "Trek Images", icon: ImageIcon },
-  { href: "/admin/bookings", label: "Bookings", icon: BookOnline },
-  { href: "/admin/reviews", label: "Reviews", icon: RateReview },
-  { href: "/admin/payouts", label: "Payouts", icon: Payment },
-];
+  { href: '/admin', label: 'Dashboard', icon: Dashboard },
+  { href: '/admin/users', label: 'Users', icon: People },
+  { href: '/admin/operators', label: 'Operators', icon: Business },
+  { href: '/admin/treks', label: 'Treks', icon: Terrain },
+  { href: '/admin/offerings', label: 'Offerings', icon: LocalOffer },
+  { href: '/admin/offerings/images', label: 'Trek Images', icon: ImageIcon },
+  { href: '/admin/bookings', label: 'Bookings', icon: BookOnline },
+  { href: '/admin/reviews', label: 'Reviews', icon: RateReview },
+  { href: '/admin/payouts', label: 'Payouts', icon: Payment },
+]
 
 export function AdminLayout({ children }: AdminLayoutProps) {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const router = useRouter();
-  const pathname = usePathname();
-  const { data: user, isLoading } = useMe();
-  const clearAuth = useAuthStore(state => state.clearAuth);
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const router = useRouter()
+  const pathname = usePathname()
+  const { data: user, isLoading } = useMe()
+  const clearAuth = useAuthStore(state => state.clearAuth)
 
   // Check if user is admin
-  if (!isLoading && user?.role !== "admin") {
+  if (!isLoading && user?.role !== 'admin') {
     return (
       <div className="flex h-screen items-center justify-center bg-[#F7F8F5]">
         <div className="text-center">
@@ -62,20 +62,20 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           </Link>
         </div>
       </div>
-    );
+    )
   }
 
   const handleLogout = () => {
-    clearAuth();
-    router.push("/auth/login");
-  };
+    clearAuth()
+    router.push('/auth/login')
+  }
 
   return (
     <div className="flex h-screen bg-[#F7F8F5]">
       {/* Sidebar */}
       <aside
         className={`fixed left-0 top-0 z-40 h-full w-64 transform bg-white shadow-lg transition-transform duration-300 ease-in-out md:relative md:translate-x-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Logo */}
@@ -97,9 +97,9 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         {/* Navigation */}
         <nav className="space-y-1 p-4">
           {navItems.map(item => {
-            const Icon = item.icon;
+            const Icon = item.icon
             const isActive =
-              pathname === item.href || pathname.startsWith(item.href + "/");
+              pathname === item.href || pathname.startsWith(item.href + '/')
 
             return (
               <Link
@@ -107,15 +107,15 @@ export function AdminLayout({ children }: AdminLayoutProps) {
                 href={item.href}
                 className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-[#2F6F4E] text-white"
-                    : "text-[#6B7280] hover:bg-[#F3F4F6]"
+                    ? 'bg-[#2F6F4E] text-white'
+                    : 'text-[#6B7280] hover:bg-[#F3F4F6]'
                 }`}
                 onClick={() => setSidebarOpen(false)}
               >
                 <Icon className="h-5 w-5" />
                 {item.label}
               </Link>
-            );
+            )
           })}
         </nav>
 
@@ -184,7 +184,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         />
       )}
     </div>
-  );
+  )
 }
 
-export default AdminLayout;
+export default AdminLayout

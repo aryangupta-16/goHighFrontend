@@ -1,36 +1,44 @@
-'use client';
+'use client'
 
-import React, { useState } from 'react';
-import { AdminHeader } from '@/app/components/admin/AdminHeader';
-import { Input } from '@/app/components/ui/Input';
-import { Select } from '@/app/components/ui/Select';
-import { DataTable, DataTableColumn } from '@/app/components/ui/Table';
-import { StatusBadge } from '@/app/components/admin/StatusBadge';
-import { useAdminPayouts, useUpdatePayoutStatus, useProcessPayout } from '@/app/lib/hooks';
-import type { PayoutItem } from '@/app/lib/api/types';
-import { Visibility, Send } from '@mui/icons-material';
-import { Button } from '@/app/components/ui/Button';
+import React, { useState } from 'react'
+import { AdminHeader } from '@/app/components/admin/AdminHeader'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { StatusBadge } from '@/app/components/admin/StatusBadge'
+import {
+  useAdminPayouts,
+  useUpdatePayoutStatus,
+  useProcessPayout,
+} from '@/app/lib/hooks'
+import type { PayoutItem } from '@/app/lib/api/types'
+import { Visibility, Send } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
 
 export default function AdminPayoutsPage() {
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
-  const [search, setSearch] = useState('');
-  const [status, setStatus] = useState<string>('');
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(10)
+  const [search, setSearch] = useState('')
+  const [status, setStatus] = useState<string>('')
 
-  const { data: payoutsData, isLoading, error } = useAdminPayouts({
+  const {
+    data: payoutsData,
+    isLoading,
+    error,
+  } = useAdminPayouts({
     page,
     limit,
     status: (status as any) || undefined,
-  });
+  })
 
-  const { mutate: updateStatus } = useUpdatePayoutStatus();
-  const { mutate: processPayout } = useProcessPayout();
+  const { mutate: updateStatus } = useUpdatePayoutStatus()
+  const { mutate: processPayout } = useProcessPayout()
 
   const columns: DataTableColumn<PayoutItem>[] = [
     {
       id: 'operatorName',
       label: 'Operator',
-      render: (payout) => (
+      render: payout => (
         <div>
           <p className="font-medium text-[#1C1E1A]">{payout.operatorName}</p>
           <p className="text-sm text-[#6B7280]">{payout.period}</p>
@@ -40,19 +48,21 @@ export default function AdminPayoutsPage() {
     {
       id: 'amount',
       label: 'Amount',
-      render: (payout) => (
-        <span className="font-medium text-[#1C1E1A]">₹{payout.amount.toLocaleString()}</span>
+      render: payout => (
+        <span className="font-medium text-[#1C1E1A]">
+          ₹{payout.amount.toLocaleString()}
+        </span>
       ),
     },
     {
       id: 'status',
       label: 'Status',
-      render: (payout) => <StatusBadge status={payout.status as any} />,
+      render: payout => <StatusBadge status={payout.status as any} />,
     },
     {
       id: 'createdAt',
       label: 'Created',
-      render: (payout) => (
+      render: payout => (
         <span className="text-sm text-[#6B7280]">
           {new Date(payout.createdAt).toLocaleDateString()}
         </span>
@@ -61,7 +71,7 @@ export default function AdminPayoutsPage() {
     {
       id: 'actions',
       label: 'Actions',
-      render: (payout) => (
+      render: payout => (
         <div className="flex items-center gap-2">
           <Button variant="secondary" className="gap-2 text-xs">
             <Visibility className="h-4 w-4" />
@@ -87,7 +97,7 @@ export default function AdminPayoutsPage() {
         </div>
       ),
     },
-  ];
+  ]
 
   if (error) {
     return (
@@ -97,12 +107,15 @@ export default function AdminPayoutsPage() {
           Failed to load payouts. Please try again.
         </div>
       </div>
-    );
+    )
   }
 
   return (
     <div className="space-y-6">
-      <AdminHeader title="Payouts" subtitle="Process and track operator payments" />
+      <AdminHeader
+        title="Payouts"
+        subtitle="Process and track operator payments"
+      />
 
       {/* Filters */}
       <div className="rounded-lg border border-[#E5E7EB] bg-white p-6">
@@ -111,17 +124,17 @@ export default function AdminPayoutsPage() {
             label="Search"
             placeholder="Operator name"
             value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
+            onChange={e => {
+              setSearch(e.target.value)
+              setPage(1)
             }}
           />
           <Select
             label="Status"
             value={status}
-            onChange={(value) => {
-              setStatus(value);
-              setPage(1);
+            onChange={value => {
+              setStatus(value)
+              setPage(1)
             }}
             options={[
               { value: '', label: 'All Statuses' },
@@ -134,9 +147,9 @@ export default function AdminPayoutsPage() {
           <Select
             label="Per Page"
             value={limit.toString()}
-            onChange={(value) => {
-              setLimit(parseInt(value));
-              setPage(1);
+            onChange={value => {
+              setLimit(parseInt(value))
+              setPage(1)
             }}
             options={[
               { value: '10', label: '10' },
@@ -157,5 +170,5 @@ export default function AdminPayoutsPage() {
         />
       </div>
     </div>
-  );
+  )
 }

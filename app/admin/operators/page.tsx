@@ -1,50 +1,48 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { AdminHeader } from "@/app/components/admin/AdminHeader";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Select } from "@/app/components/ui/Select";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { StatusBadge } from "@/app/components/admin/StatusBadge";
-import { ApprovalModal } from "@/app/components/admin/ApprovalModal";
+import React, { useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { AdminHeader } from '@/app/components/admin/AdminHeader'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { StatusBadge } from '@/app/components/admin/StatusBadge'
+import { ApprovalModal } from '@/app/components/admin/ApprovalModal'
 import {
   useAdminOperators,
   useUpdateOperatorStatus,
   useVerifyOperator,
-} from "@/app/lib/hooks";
-import type { OperatorItem } from "@/app/lib/api/types";
-import { Visibility, TrendingUp, Check, Close } from "@mui/icons-material";
-import { Toast } from "@/app/components/ui/Toast";
+} from '@/app/lib/hooks'
+import type { OperatorItem } from '@/app/lib/api/types'
+import { Visibility, TrendingUp, Check, Close } from '@mui/icons-material'
+import { Toast } from '@/app/components/ui/Toast'
 
 export default function AdminOperatorsPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
-  const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [status, setStatus] = useState<string>(
-    searchParams.get("status") || "",
-  );
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(10)
+  const [search, setSearch] = useState(searchParams.get('search') || '')
+  const [status, setStatus] = useState<string>(searchParams.get('status') || '')
   const [isVerified, setIsVerified] = useState<string>(
-    searchParams.get("isVerified") || "",
-  );
+    searchParams.get('isVerified') || '',
+  )
   const [approvalModal, setApprovalModal] = useState<{
-    isOpen: boolean;
-    operatorId: string | null;
-    operatorName: string | null;
-    type: "verify" | "approve" | "reject";
+    isOpen: boolean
+    operatorId: string | null
+    operatorName: string | null
+    type: 'verify' | 'approve' | 'reject'
   }>({
     isOpen: false,
     operatorId: null,
     operatorName: null,
-    type: "verify",
-  });
+    type: 'verify',
+  })
   const [toast, setToast] = useState<{
-    message: string;
-    type: "success" | "error";
-  } | null>(null);
+    message: string
+    type: 'success' | 'error'
+  } | null>(null)
 
   const {
     data: operatorsData,
@@ -56,13 +54,12 @@ export default function AdminOperatorsPage() {
     limit,
     search: search || undefined,
     status: (status as any) || undefined,
-    isVerified: isVerified ? isVerified === "true" : undefined,
-  });
+    isVerified: isVerified ? isVerified === 'true' : undefined,
+  })
 
   const { mutate: updateStatus, isPending: isUpdatingStatus } =
-    useUpdateOperatorStatus();
-  const { mutate: verifyOperator, isPending: isVerifying } =
-    useVerifyOperator();
+    useUpdateOperatorStatus()
+  const { mutate: verifyOperator, isPending: isVerifying } = useVerifyOperator()
 
   const handleStatusUpdate = (operatorId: string, newStatus: string) => {
     updateStatus(
@@ -75,20 +72,20 @@ export default function AdminOperatorsPage() {
       {
         onSuccess: () => {
           setToast({
-            message: "Operator status updated successfully",
-            type: "success",
-          });
-          refetch();
+            message: 'Operator status updated successfully',
+            type: 'success',
+          })
+          refetch()
         },
         onError: () => {
           setToast({
-            message: "Failed to update operator status",
-            type: "error",
-          });
+            message: 'Failed to update operator status',
+            type: 'error',
+          })
         },
       },
-    );
-  };
+    )
+  }
 
   const handleVerifyOperator = (
     operatorId: string,
@@ -106,28 +103,28 @@ export default function AdminOperatorsPage() {
       {
         onSuccess: () => {
           setToast({
-            message: "Operator verification updated",
-            type: "success",
-          });
+            message: 'Operator verification updated',
+            type: 'success',
+          })
           setApprovalModal({
             isOpen: false,
             operatorId: null,
             operatorName: null,
-            type: "verify",
-          });
-          refetch();
+            type: 'verify',
+          })
+          refetch()
         },
         onError: () => {
-          setToast({ message: "Failed to verify operator", type: "error" });
+          setToast({ message: 'Failed to verify operator', type: 'error' })
         },
       },
-    );
-  };
+    )
+  }
 
   const columns: DataTableColumn<OperatorItem>[] = [
     {
-      id: "companyName",
-      label: "Company",
+      id: 'companyName',
+      label: 'Company',
       render: operator => (
         <div>
           <p className="font-medium text-[#1C1E1A]">{operator.companyName}</p>
@@ -136,20 +133,20 @@ export default function AdminOperatorsPage() {
       ),
     },
     {
-      id: "status",
-      label: "Status",
+      id: 'status',
+      label: 'Status',
       render: operator => <StatusBadge status={operator.status as any} />,
     },
     {
-      id: "verified",
-      label: "Verified",
+      id: 'verified',
+      label: 'Verified',
       render: operator => (
-        <StatusBadge status={operator.isVerified ? "approved" : "pending"} />
+        <StatusBadge status={operator.isVerified ? 'approved' : 'pending'} />
       ),
     },
     {
-      id: "stats",
-      label: "Stats",
+      id: 'stats',
+      label: 'Stats',
       render: operator => (
         <div className="text-sm text-[#6B7280]">
           <p>{operator.totalTreks} treks</p>
@@ -158,20 +155,20 @@ export default function AdminOperatorsPage() {
       ),
     },
     {
-      id: "rating",
-      label: "Rating",
+      id: 'rating',
+      label: 'Rating',
       render: operator => (
         <div className="flex items-center gap-1">
           <TrendingUp className="h-4 w-4 text-[#F59E0B]" />
           <span className="font-medium text-[#1C1E1A]">
-            {operator.rating ? operator.rating.toFixed(1) : "N/A"}
+            {operator.rating ? operator.rating.toFixed(1) : 'N/A'}
           </span>
         </div>
       ),
     },
     {
-      id: "actions",
-      label: "Actions",
+      id: 'actions',
+      label: 'Actions',
       render: operator => (
         <div className="flex items-center gap-2">
           <Button
@@ -190,7 +187,7 @@ export default function AdminOperatorsPage() {
                   isOpen: true,
                   operatorId: operator.id,
                   operatorName: operator.companyName,
-                  type: "verify",
+                  type: 'verify',
                 })
               }
               disabled={isVerifying}
@@ -200,7 +197,7 @@ export default function AdminOperatorsPage() {
               Verify
             </Button>
           )}
-          {operator.status === "pending" && (
+          {operator.status === 'pending' && (
             <>
               <Button
                 variant="primary"
@@ -209,7 +206,7 @@ export default function AdminOperatorsPage() {
                     isOpen: true,
                     operatorId: operator.id,
                     operatorName: operator.companyName,
-                    type: "approve",
+                    type: 'approve',
                   })
                 }
                 disabled={isUpdatingStatus}
@@ -225,7 +222,7 @@ export default function AdminOperatorsPage() {
                     isOpen: true,
                     operatorId: operator.id,
                     operatorName: operator.companyName,
-                    type: "reject",
+                    type: 'reject',
                   })
                 }
                 disabled={isUpdatingStatus}
@@ -239,7 +236,7 @@ export default function AdminOperatorsPage() {
         </div>
       ),
     },
-  ];
+  ]
 
   if (error) {
     return (
@@ -249,7 +246,7 @@ export default function AdminOperatorsPage() {
           Failed to load operators. Please try again.
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -275,49 +272,49 @@ export default function AdminOperatorsPage() {
             placeholder="Company name or email"
             value={search}
             onChange={e => {
-              setSearch(e.target.value);
-              setPage(1);
+              setSearch(e.target.value)
+              setPage(1)
             }}
           />
           <Select
             label="Status"
             value={status}
             onChange={value => {
-              setStatus(value);
-              setPage(1);
+              setStatus(value)
+              setPage(1)
             }}
             options={[
-              { value: "", label: "All Statuses" },
-              { value: "pending", label: "Pending" },
-              { value: "approved", label: "Approved" },
-              { value: "rejected", label: "Rejected" },
-              { value: "suspended", label: "Suspended" },
+              { value: '', label: 'All Statuses' },
+              { value: 'pending', label: 'Pending' },
+              { value: 'approved', label: 'Approved' },
+              { value: 'rejected', label: 'Rejected' },
+              { value: 'suspended', label: 'Suspended' },
             ]}
           />
           <Select
             label="Verification"
             value={isVerified}
             onChange={value => {
-              setIsVerified(value);
-              setPage(1);
+              setIsVerified(value)
+              setPage(1)
             }}
             options={[
-              { value: "", label: "All" },
-              { value: "true", label: "Verified" },
-              { value: "false", label: "Not Verified" },
+              { value: '', label: 'All' },
+              { value: 'true', label: 'Verified' },
+              { value: 'false', label: 'Not Verified' },
             ]}
           />
           <Select
             label="Per Page"
             value={limit.toString()}
             onChange={value => {
-              setLimit(parseInt(value));
-              setPage(1);
+              setLimit(parseInt(value))
+              setPage(1)
             }}
             options={[
-              { value: "10", label: "10" },
-              { value: "25", label: "25" },
-              { value: "50", label: "50" },
+              { value: '10', label: '10' },
+              { value: '25', label: '25' },
+              { value: '50', label: '50' },
             ]}
           />
         </div>
@@ -337,30 +334,30 @@ export default function AdminOperatorsPage() {
       <ApprovalModal
         isOpen={approvalModal.isOpen}
         title={
-          approvalModal.type === "verify"
-            ? "Verify Operator"
-            : approvalModal.type === "approve"
-              ? "Approve Operator"
-              : "Reject Operator"
+          approvalModal.type === 'verify'
+            ? 'Verify Operator'
+            : approvalModal.type === 'approve'
+              ? 'Approve Operator'
+              : 'Reject Operator'
         }
-        itemName={approvalModal.operatorName || ""}
+        itemName={approvalModal.operatorName || ''}
         itemType="operator"
-        type={approvalModal.type === "verify" ? "approve" : approvalModal.type}
+        type={approvalModal.type === 'verify' ? 'approve' : approvalModal.type}
         onApprove={() => {
           if (approvalModal.operatorId) {
-            if (approvalModal.type === "verify") {
-              handleVerifyOperator(approvalModal.operatorId, true);
+            if (approvalModal.type === 'verify') {
+              handleVerifyOperator(approvalModal.operatorId, true)
             } else {
-              handleStatusUpdate(approvalModal.operatorId, "approved");
+              handleStatusUpdate(approvalModal.operatorId, 'approved')
             }
           }
         }}
         onReject={reason => {
           if (approvalModal.operatorId) {
-            if (approvalModal.type === "verify") {
-              handleVerifyOperator(approvalModal.operatorId, false, reason);
-            } else if (approvalModal.type === "reject") {
-              handleStatusUpdate(approvalModal.operatorId, "rejected");
+            if (approvalModal.type === 'verify') {
+              handleVerifyOperator(approvalModal.operatorId, false, reason)
+            } else if (approvalModal.type === 'reject') {
+              handleStatusUpdate(approvalModal.operatorId, 'rejected')
             }
           }
         }}
@@ -370,10 +367,10 @@ export default function AdminOperatorsPage() {
             isOpen: false,
             operatorId: null,
             operatorName: null,
-            type: "verify",
+            type: 'verify',
           })
         }
       />
     </div>
-  );
+  )
 }

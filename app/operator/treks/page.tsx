@@ -1,47 +1,47 @@
-"use client";
+'use client'
 
-import { useMemo, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo, useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   AddRounded,
   CalendarMonthRounded,
   DeleteOutline,
   VisibilityOutlined,
   SearchRounded,
-} from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Select } from "@/app/components/ui/Select";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { ConfirmModal } from "@/app/components/common/ConfirmModal";
+} from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { ConfirmModal } from '@/app/components/common/ConfirmModal'
 import {
   useMyOfferings,
   useDeleteOffering,
-} from "@/app/lib/hooks/offerings/useOfferings";
-import type { OfferingResponseDto } from "@/app/lib/api/types";
+} from '@/app/lib/hooks/offerings/useOfferings'
+import type { OfferingResponseDto } from '@/app/lib/api/types'
 
 export default function TreksInventoryPage() {
-  const router = useRouter();
+  const router = useRouter()
   const [offeringToDelete, setOfferingToDelete] =
-    useState<OfferingResponseDto | null>(null);
+    useState<OfferingResponseDto | null>(null)
 
   // Filter and pagination state
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
-  const [status, setStatus] = useState<"active" | "draft" | "paused" | "">(
-    "active",
-  );
-  const [search, setSearch] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(10)
+  const [status, setStatus] = useState<'active' | 'draft' | 'paused' | ''>(
+    'active',
+  )
+  const [search, setSearch] = useState('')
+  const [debouncedSearch, setDebouncedSearch] = useState('')
 
   // Debounce search input
   useEffect(() => {
     const timer = setTimeout(() => {
-      setDebouncedSearch(search);
-      setPage(1); // Reset to first page on search
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [search]);
+      setDebouncedSearch(search)
+      setPage(1) // Reset to first page on search
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [search])
 
   const {
     data: offerings = [],
@@ -52,26 +52,26 @@ export default function TreksInventoryPage() {
     limit,
     status: status || undefined,
     search: debouncedSearch || undefined,
-  });
+  })
 
-  const deleteOffering = useDeleteOffering();
+  const deleteOffering = useDeleteOffering()
 
   const handleDelete = async () => {
-    if (!offeringToDelete) return;
+    if (!offeringToDelete) return
 
     try {
-      await deleteOffering.mutateAsync(offeringToDelete.id);
-      setOfferingToDelete(null);
+      await deleteOffering.mutateAsync(offeringToDelete.id)
+      setOfferingToDelete(null)
     } catch (error) {
-      console.error("Failed to delete offering:", error);
+      console.error('Failed to delete offering:', error)
     }
-  };
+  }
 
   const offeringColumns: DataTableColumn<OfferingResponseDto>[] = useMemo(
     () => [
       {
-        id: "trekTitle",
-        label: "Trek Name",
+        id: 'trekTitle',
+        label: 'Trek Name',
         render: row => (
           <div>
             <p className="font-semibold text-[#1C1E1A]">{row.trekTitle}</p>
@@ -80,8 +80,8 @@ export default function TreksInventoryPage() {
         ),
       },
       {
-        id: "price",
-        label: "Price",
+        id: 'price',
+        label: 'Price',
         render: row => (
           <span className="font-semibold text-[#2F6F4E]">
             ₹{row.price.toLocaleString()}
@@ -89,34 +89,34 @@ export default function TreksInventoryPage() {
         ),
       },
       {
-        id: "groupSizeMax",
-        label: "Group Size",
+        id: 'groupSizeMax',
+        label: 'Group Size',
         render: row => <span>Max {row.groupSizeMax}</span>,
       },
       {
-        id: "status",
-        label: "Status",
+        id: 'status',
+        label: 'Status',
         render: row => {
           const statusConfig = {
             active: {
-              bg: "bg-[#E6F2EC]",
-              text: "text-[#2F6F4E]",
-              label: "Active",
+              bg: 'bg-[#E6F2EC]',
+              text: 'text-[#2F6F4E]',
+              label: 'Active',
             },
             draft: {
-              bg: "bg-[#F3F4F6]",
-              text: "text-[#6B7280]",
-              label: "Draft",
+              bg: 'bg-[#F3F4F6]',
+              text: 'text-[#6B7280]',
+              label: 'Draft',
             },
             paused: {
-              bg: "bg-[#FEF3C7]",
-              text: "text-[#92400E]",
-              label: "Paused",
+              bg: 'bg-[#FEF3C7]',
+              text: 'text-[#92400E]',
+              label: 'Paused',
             },
-          };
+          }
           const config =
             statusConfig[row.status as keyof typeof statusConfig] ||
-            statusConfig.draft;
+            statusConfig.draft
 
           return (
             <span
@@ -124,12 +124,12 @@ export default function TreksInventoryPage() {
             >
               {config.label}
             </span>
-          );
+          )
         },
       },
       {
-        id: "actions",
-        label: "Actions",
+        id: 'actions',
+        label: 'Actions',
         render: row => (
           <div className="flex items-center gap-2">
             <Button
@@ -143,7 +143,9 @@ export default function TreksInventoryPage() {
             <Button
               variant="outline"
               className="px-3 py-1 text-sm text-[#2F6F4E] border-[#2F6F4E] hover:bg-[#E6F2EC]"
-              onClick={() => router.push(`/operator/offerings/${row.id}/manage-dates`)}
+              onClick={() =>
+                router.push(`/operator/offerings/${row.id}/manage-dates`)
+              }
             >
               <CalendarMonthRounded fontSize="small" className="mr-1" />
               Manage Dates
@@ -162,7 +164,7 @@ export default function TreksInventoryPage() {
       },
     ],
     [router, deleteOffering.isPending],
-  );
+  )
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -185,7 +187,7 @@ export default function TreksInventoryPage() {
             <Button
               variant="outline"
               className="px-6 py-3 flex items-center gap-2"
-              onClick={() => router.push("/operator/treks/request")}
+              onClick={() => router.push('/operator/treks/request')}
             >
               <AddRounded className="w-5 h-5" />
               Request a Trek
@@ -193,7 +195,7 @@ export default function TreksInventoryPage() {
             <Button
               variant="outline"
               className="px-6 py-3 flex items-center gap-2"
-              onClick={() => router.push("/operator/treks/add")}
+              onClick={() => router.push('/operator/treks/add')}
             >
               <AddRounded className="w-5 h-5" />
               Add New Offering
@@ -214,7 +216,7 @@ export default function TreksInventoryPage() {
               <p className="text-sm text-[#6B7280] mt-2">
                 {error instanceof Error
                   ? error.message
-                  : "Please try again later"}
+                  : 'Please try again later'}
               </p>
               <Button className="mt-4" onClick={() => window.location.reload()}>
                 Retry
@@ -246,15 +248,15 @@ export default function TreksInventoryPage() {
                     {/* Status Filter */}
                     <Select
                       options={[
-                        { value: "", label: "All Statuses" },
-                        { value: "active", label: "Active" },
-                        { value: "draft", label: "Draft" },
-                        { value: "paused", label: "Paused" },
+                        { value: '', label: 'All Statuses' },
+                        { value: 'active', label: 'Active' },
+                        { value: 'draft', label: 'Draft' },
+                        { value: 'paused', label: 'Paused' },
                       ]}
                       value={status}
                       onChange={value => {
-                        setStatus(value as "active" | "draft" | "paused" | "");
-                        setPage(1); // Reset to first page on filter change
+                        setStatus(value as 'active' | 'draft' | 'paused' | '')
+                        setPage(1) // Reset to first page on filter change
                       }}
                     />
                   </div>
@@ -276,15 +278,15 @@ export default function TreksInventoryPage() {
                     </span>
                     <Select
                       options={[
-                        { value: "5", label: "5" },
-                        { value: "10", label: "10" },
-                        { value: "25", label: "25" },
-                        { value: "50", label: "50" },
+                        { value: '5', label: '5' },
+                        { value: '10', label: '10' },
+                        { value: '25', label: '25' },
+                        { value: '50', label: '50' },
                       ]}
                       value={limit.toString()}
                       onChange={value => {
-                        setLimit(Number(value));
-                        setPage(1);
+                        setLimit(Number(value))
+                        setPage(1)
                       }}
                     />
                   </div>
@@ -323,7 +325,7 @@ export default function TreksInventoryPage() {
         description={
           offeringToDelete
             ? `Are you sure you want to delete the offering for ${offeringToDelete.trekTitle}? This action cannot be undone.`
-            : ""
+            : ''
         }
         confirmLabel="Delete"
         cancelLabel="Cancel"
@@ -331,5 +333,5 @@ export default function TreksInventoryPage() {
         onClose={() => setOfferingToDelete(null)}
       />
     </div>
-  );
+  )
 }

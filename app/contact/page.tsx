@@ -1,41 +1,41 @@
-"use client";
+'use client'
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Input } from "@/app/components/ui/Input";
-import { Textarea } from "@/app/components/ui/Textarea";
-import { Select } from "@/app/components/ui/Select";
-import { Button } from "@/app/components/ui/Button";
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { Input } from '@/app/components/ui/Input'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { Select } from '@/app/components/ui/Select'
+import { Button } from '@/app/components/ui/Button'
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
+import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined'
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined'
+import AccessTimeIcon from '@mui/icons-material/AccessTime'
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email"),
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Please enter a valid email'),
   phone: z.string().optional(),
-  subject: z.string().min(1, "Please select a subject"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
+  subject: z.string().min(1, 'Please select a subject'),
+  message: z.string().min(10, 'Message must be at least 10 characters'),
+})
 
-type ContactFormData = z.infer<typeof contactSchema>;
+type ContactFormData = z.infer<typeof contactSchema>
 
 const SUBJECT_OPTIONS = [
-  { value: "general", label: "General Inquiry" },
-  { value: "booking", label: "Booking Support" },
-  { value: "trek-operator", label: "Trek Operator Partnership" },
-  { value: "safety", label: "Safety & Guidelines" },
-  { value: "cancellation", label: "Cancellation & Refunds" },
-  { value: "feedback", label: "Feedback & Suggestions" },
-  { value: "other", label: "Other" },
-];
+  { value: 'general', label: 'General Inquiry' },
+  { value: 'booking', label: 'Booking Support' },
+  { value: 'trek-operator', label: 'Trek Operator Partnership' },
+  { value: 'safety', label: 'Safety & Guidelines' },
+  { value: 'cancellation', label: 'Cancellation & Refunds' },
+  { value: 'feedback', label: 'Feedback & Suggestions' },
+  { value: 'other', label: 'Other' },
+]
 
 export default function ContactPage() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitSuccess, setSubmitSuccess] = useState(false)
 
   const {
     register,
@@ -45,18 +45,18 @@ export default function ContactPage() {
     reset,
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
-  });
+  })
 
   const onSubmit = async (data: ContactFormData) => {
-    setIsSubmitting(true);
+    setIsSubmitting(true)
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    console.log("Contact form submitted:", data);
-    setIsSubmitting(false);
-    setSubmitSuccess(true);
-    reset();
-    setTimeout(() => setSubmitSuccess(false), 5000);
-  };
+    await new Promise(resolve => setTimeout(resolve, 1500))
+    console.log('Contact form submitted:', data)
+    setIsSubmitting(false)
+    setSubmitSuccess(true)
+    reset()
+    setTimeout(() => setSubmitSuccess(false), 5000)
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -64,7 +64,9 @@ export default function ContactPage() {
       <div className="bg-gradient-to-br from-[#2F6F4E] to-[#1D4A33] text-white">
         <div className="mx-auto max-w-[1200px] px-5 py-16 md:py-24">
           <div className="text-center max-w-2xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              Get in Touch
+            </h1>
             <p className="text-lg text-white/90">
               Have questions about our treks? Need support? We're here to help
               you plan your next adventure.
@@ -155,8 +157,8 @@ export default function ContactPage() {
                 Quick Help
               </h3>
               <p className="text-sm text-[#6B7280] mb-4">
-                Looking for immediate answers? Check out our FAQ section or
-                help center.
+                Looking for immediate answers? Check out our FAQ section or help
+                center.
               </p>
               <div className="space-y-2">
                 <a
@@ -202,14 +204,14 @@ export default function ContactPage() {
                     label="Full Name"
                     placeholder="John Doe"
                     error={errors.name?.message}
-                    {...register("name")}
+                    {...register('name')}
                   />
                   <Input
                     label="Email Address"
                     type="email"
                     placeholder="john@example.com"
                     error={errors.email?.message}
-                    {...register("email")}
+                    {...register('email')}
                   />
                 </div>
 
@@ -218,13 +220,13 @@ export default function ContactPage() {
                     label="Phone Number (Optional)"
                     type="tel"
                     placeholder="+91 98765 43210"
-                    {...register("phone")}
+                    {...register('phone')}
                   />
                   <Select
                     label="Subject"
                     options={SUBJECT_OPTIONS}
                     error={errors.subject?.message}
-                    onChange={(value) => setValue("subject", value)}
+                    onChange={value => setValue('subject', value)}
                   />
                 </div>
 
@@ -233,7 +235,7 @@ export default function ContactPage() {
                   placeholder="Tell us how we can help you..."
                   rows={6}
                   error={errors.message?.message}
-                  {...register("message")}
+                  {...register('message')}
                 />
 
                 <Button
@@ -242,7 +244,7 @@ export default function ContactPage() {
                   fullWidth
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? "Sending..." : "Send Message"}
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </Button>
               </form>
             </div>
@@ -250,5 +252,5 @@ export default function ContactPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

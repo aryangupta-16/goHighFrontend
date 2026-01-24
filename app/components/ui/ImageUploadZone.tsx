@@ -1,29 +1,34 @@
-"use client";
+'use client'
 
-import React, { useState, useCallback } from "react";
-import { CloudUploadRounded, CloseRounded, CheckCircleRounded, ErrorRounded } from "@mui/icons-material";
-import { Button } from "./Button";
-import { Input } from "./Input";
-import { MonthSelector } from "./MonthSelector";
-import { uploadImageToSupabase } from "@/app/lib/supabase";
-import type { CreateOfferingImageDto } from "@/app/lib/api/types";
+import React, { useState, useCallback } from 'react'
+import {
+  CloudUploadRounded,
+  CloseRounded,
+  CheckCircleRounded,
+  ErrorRounded,
+} from '@mui/icons-material'
+import { Button } from './Button'
+import { Input } from './Input'
+import { MonthSelector } from './MonthSelector'
+import { uploadImageToSupabase } from '@/app/lib/supabase'
+import type { CreateOfferingImageDto } from '@/app/lib/api/types'
 
 interface ImageUploadZoneProps {
-  trekId: string;
-  offeringId: string;
-  onUpload: (data: CreateOfferingImageDto) => Promise<void | any>;
-  isUploading?: boolean;
-  className?: string;
+  trekId: string
+  offeringId: string
+  onUpload: (data: CreateOfferingImageDto) => Promise<void | any>
+  isUploading?: boolean
+  className?: string
 }
 
 interface ImagePreview {
-  url: string;
-  file: File;
-  caption: string;
-  month?: number;
-  uploadStatus?: "pending" | "uploading" | "success" | "error";
-  uploadedUrl?: string;
-  error?: string;
+  url: string
+  file: File
+  caption: string
+  month?: number
+  uploadStatus?: 'pending' | 'uploading' | 'success' | 'error'
+  uploadedUrl?: string
+  error?: string
 }
 
 export function ImageUploadZone({
@@ -31,105 +36,105 @@ export function ImageUploadZone({
   offeringId,
   onUpload,
   isUploading = false,
-  className = "",
+  className = '',
 }: ImageUploadZoneProps) {
-  const [isDragging, setIsDragging] = useState(false);
-  const [previews, setPreviews] = useState<ImagePreview[]>([]);
-  const [selectedMonth, setSelectedMonth] = useState<number | undefined>();
-  const [caption, setCaption] = useState("");
-  const [internalUploading, setInternalUploading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false)
+  const [previews, setPreviews] = useState<ImagePreview[]>([])
+  const [selectedMonth, setSelectedMonth] = useState<number | undefined>()
+  const [caption, setCaption] = useState('')
+  const [internalUploading, setInternalUploading] = useState(false)
 
   const handleDragEnter = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(true);
-  }, []);
+    e.preventDefault()
+    e.stopPropagation()
+    setIsDragging(true)
+  }, [])
 
   const handleDragLeave = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-  }, []);
+    e.preventDefault()
+    e.stopPropagation()
+    setIsDragging(false)
+  }, [])
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-  }, []);
+    e.preventDefault()
+    e.stopPropagation()
+  }, [])
 
   const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
+    e.preventDefault()
+    e.stopPropagation()
+    setIsDragging(false)
 
-    const files = Array.from(e.dataTransfer.files).filter((file) =>
-      file.type.startsWith("image/"),
-    );
-    handleFiles(files);
-  }, []);
+    const files = Array.from(e.dataTransfer.files).filter(file =>
+      file.type.startsWith('image/'),
+    )
+    handleFiles(files)
+  }, [])
 
   const handleFileSelect = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      const files = Array.from(e.target.files || []);
-      handleFiles(files);
+      const files = Array.from(e.target.files || [])
+      handleFiles(files)
     },
     [],
-  );
+  )
 
   const handleFiles = (files: File[]) => {
-    const newPreviews: ImagePreview[] = files.map((file) => ({
-      uploadStatus: "pending",
+    const newPreviews: ImagePreview[] = files.map(file => ({
+      uploadStatus: 'pending',
       url: URL.createObjectURL(file),
       file,
-      caption: "",
+      caption: '',
       month: selectedMonth,
-    }));
-    setPreviews((prev) => [...prev, ...newPreviews]);
-  };
+    }))
+    setPreviews(prev => [...prev, ...newPreviews])
+  }
 
   const removePreview = (index: number) => {
-    setPreviews((prev) => {
-      const newPreviews = [...prev];
-      URL.revokeObjectURL(newPreviews[index].url);
-      newPreviews.splice(index, 1);
-      return newPreviews;
-    });
-  };
+    setPreviews(prev => {
+      const newPreviews = [...prev]
+      URL.revokeObjectURL(newPreviews[index].url)
+      newPreviews.splice(index, 1)
+      return newPreviews
+    })
+  }
 
   const updatePreview = (
     index: number,
-    field: "caption" | "month",
+    field: 'caption' | 'month',
     value: string | number | undefined,
   ) => {
-    setPreviews((prev) => {
-      const newPreviews = [...prev];
-      if (field === "caption") {
-        newPreviews[index].caption = value as string;
+    setPreviews(prev => {
+      const newPreviews = [...prev]
+      if (field === 'caption') {
+        newPreviews[index].caption = value as string
       } else {
-        newPreviews[index].month = value as number | undefined;
+        newPreviews[index].month = value as number | undefined
       }
-      return newPreviews;
-    });
-  };
+      return newPreviews
+    })
+  }
 
   const handleUploadAll = async () => {
-    if (!trekId || !offeringId || previews.length === 0) return;
+    if (!trekId || !offeringId || previews.length === 0) return
 
-    setInternalUploading(true);
+    setInternalUploading(true)
 
     try {
       // Upload each image to Supabase first, then to backend
       for (let i = 0; i < previews.length; i++) {
-        const preview = previews[i];
+        const preview = previews[i]
 
         // Skip if already uploaded successfully
-        if (preview.uploadStatus === "success") continue;
+        if (preview.uploadStatus === 'success') continue
 
         // Update status to uploading
-        setPreviews((prev) =>
+        setPreviews(prev =>
           prev.map((p, idx) =>
-            idx === i ? { ...p, uploadStatus: "uploading" as const } : p,
+            idx === i ? { ...p, uploadStatus: 'uploading' as const } : p,
           ),
-        );
+        )
 
         try {
           // Upload to Supabase Storage
@@ -137,22 +142,22 @@ export function ImageUploadZone({
             file: preview.file,
             trekId,
             offeringId,
-          });
+          })
 
           if (uploadResult.error || !uploadResult.url) {
             // Mark as error
-            setPreviews((prev) =>
+            setPreviews(prev =>
               prev.map((p, idx) =>
                 idx === i
                   ? {
                       ...p,
-                      uploadStatus: "error" as const,
-                      error: uploadResult.error || "Upload failed",
+                      uploadStatus: 'error' as const,
+                      error: uploadResult.error || 'Upload failed',
                     }
                   : p,
               ),
-            );
-            continue;
+            )
+            continue
           }
 
           // Upload metadata to backend
@@ -162,62 +167,60 @@ export function ImageUploadZone({
             imageUrl: uploadResult.url,
             month: preview.month,
             caption: preview.caption || undefined,
-          };
+          }
 
-          await onUpload(uploadData);
+          await onUpload(uploadData)
 
           // Mark as success
-          setPreviews((prev) =>
+          setPreviews(prev =>
             prev.map((p, idx) =>
               idx === i
                 ? {
                     ...p,
-                    uploadStatus: "success" as const,
+                    uploadStatus: 'success' as const,
                     uploadedUrl: uploadResult.url,
                   }
                 : p,
             ),
-          );
+          )
         } catch (error) {
           // Mark as error
-          setPreviews((prev) =>
+          setPreviews(prev =>
             prev.map((p, idx) =>
               idx === i
                 ? {
                     ...p,
-                    uploadStatus: "error" as const,
+                    uploadStatus: 'error' as const,
                     error:
-                      error instanceof Error
-                        ? error.message
-                        : "Upload failed",
+                      error instanceof Error ? error.message : 'Upload failed',
                   }
                 : p,
             ),
-          );
+          )
         }
       }
 
       // Clear only successful uploads
       const failedPreviews = previews.filter(
-        (p) => p.uploadStatus === "error" || p.uploadStatus === "pending",
-      );
+        p => p.uploadStatus === 'error' || p.uploadStatus === 'pending',
+      )
 
       if (failedPreviews.length === 0) {
         // All successful, clear everything
-        previews.forEach((preview) => URL.revokeObjectURL(preview.url));
-        setPreviews([]);
-        setCaption("");
-        setSelectedMonth(undefined);
+        previews.forEach(preview => URL.revokeObjectURL(preview.url))
+        setPreviews([])
+        setCaption('')
+        setSelectedMonth(undefined)
       } else {
         // Keep failed uploads for retry
-        setPreviews(failedPreviews);
+        setPreviews(failedPreviews)
       }
     } catch (error) {
-      console.error("Upload error:", error);
+      console.error('Upload error:', error)
     } finally {
-      setInternalUploading(false);
+      setInternalUploading(false)
     }
-  };
+  }
 
   return (
     <div className={`space-y-4 ${className}`}>
@@ -229,8 +232,8 @@ export function ImageUploadZone({
         onDrop={handleDrop}
         className={`relative border-2 border-dashed rounded-xl p-8 transition-all ${
           isDragging
-            ? "border-[#2F6F4E] bg-[#E6F2EC]"
-            : "border-gray-300 bg-[#F7F8F5]"
+            ? 'border-[#2F6F4E] bg-[#E6F2EC]'
+            : 'border-gray-300 bg-[#F7F8F5]'
         }`}
       >
         <input
@@ -273,7 +276,7 @@ export function ImageUploadZone({
           <Input
             label="Default Caption (optional)"
             value={caption}
-            onChange={(e) => setCaption(e.target.value)}
+            onChange={e => setCaption(e.target.value)}
             placeholder="Add a default caption for all images..."
             maxLength={200}
           />
@@ -286,22 +289,19 @@ export function ImageUploadZone({
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-lg font-semibold text-[#1C1E1A]">
-                Preview ({previews.length} image{previews.length > 1 ? "s" : ""}
+                Preview ({previews.length} image{previews.length > 1 ? 's' : ''}
                 )
               </h3>
               {internalUploading && (
                 <p className="text-sm text-gray-600 mt-1">
-                  Uploading{" "}
-                  {
-                    previews.filter((p) => p.uploadStatus === "uploading")
-                      .length
-                  }{" "}
+                  Uploading{' '}
+                  {previews.filter(p => p.uploadStatus === 'uploading').length}{' '}
                   of {previews.length}...
                 </p>
               )}
-              {previews.some((p) => p.uploadStatus === "error") && (
+              {previews.some(p => p.uploadStatus === 'error') && (
                 <p className="text-sm text-red-600 mt-1">
-                  {previews.filter((p) => p.uploadStatus === "error").length}{" "}
+                  {previews.filter(p => p.uploadStatus === 'error').length}{' '}
                   upload(s) failed. They will be kept for retry.
                 </p>
               )}
@@ -329,7 +329,7 @@ export function ImageUploadZone({
                 className="bg-white rounded-xl overflow-hidden shadow-md relative"
               >
                 {/* Upload Status Overlay */}
-                {preview.uploadStatus === "uploading" && (
+                {preview.uploadStatus === 'uploading' && (
                   <div className="absolute inset-0 bg-black/50 flex items-center justify-center z-10">
                     <div className="text-center text-white">
                       <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-2"></div>
@@ -338,13 +338,13 @@ export function ImageUploadZone({
                   </div>
                 )}
 
-                {preview.uploadStatus === "success" && (
+                {preview.uploadStatus === 'success' && (
                   <div className="absolute top-3 right-3 z-10">
                     <CheckCircleRounded className="text-green-500 bg-white rounded-full" />
                   </div>
                 )}
 
-                {preview.uploadStatus === "error" && (
+                {preview.uploadStatus === 'error' && (
                   <div className="absolute inset-0 bg-red-500/10 border-2 border-red-500 flex items-center justify-center z-10">
                     <div className="text-center text-red-700 p-4">
                       <ErrorRounded className="w-12 h-12 mx-auto mb-2" />
@@ -363,7 +363,7 @@ export function ImageUploadZone({
                     alt={`Preview ${index + 1}`}
                     className="w-full h-full object-cover"
                   />
-                  {preview.uploadStatus !== "uploading" && (
+                  {preview.uploadStatus !== 'uploading' && (
                     <button
                       onClick={() => removePreview(index)}
                       className="absolute top-3 right-3 bg-white text-[#DC2626] p-2 rounded-full hover:bg-[#FEE2E2] transition-colors shadow-lg"
@@ -377,19 +377,19 @@ export function ImageUploadZone({
                 <div className="p-4 space-y-3">
                   <MonthSelector
                     value={preview.month}
-                    onChange={(month) => updatePreview(index, "month", month)}
+                    onChange={month => updatePreview(index, 'month', month)}
                     label="Month"
                     allowClear
                   />
                   <Input
                     label="Caption"
                     value={preview.caption}
-                    onChange={(e) =>
-                      updatePreview(index, "caption", e.target.value)
+                    onChange={e =>
+                      updatePreview(index, 'caption', e.target.value)
                     }
                     placeholder="Add a caption..."
                     maxLength={200}
-                    disabled={preview.uploadStatus === "uploading"}
+                    disabled={preview.uploadStatus === 'uploading'}
                   />
                 </div>
               </div>
@@ -398,5 +398,5 @@ export function ImageUploadZone({
         </div>
       )}
     </div>
-  );
+  )
 }

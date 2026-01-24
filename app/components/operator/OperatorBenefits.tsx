@@ -1,6 +1,6 @@
-"use client";
+'use client'
 
-import { motion } from "framer-motion";
+import { motion } from 'framer-motion'
 import {
   People,
   Shield,
@@ -8,52 +8,52 @@ import {
   TrendingUp,
   CreditCard,
   Headphones,
-} from "@mui/icons-material";
+} from '@mui/icons-material'
 
 const benefits = [
   {
     icon: People,
-    title: "Reach More Trekkers",
+    title: 'Reach More Trekkers',
     description:
-      "Connect with thousands of adventure seekers actively searching for treks. Expand beyond Instagram and offline marketing.",
-    gradient: "from-blue-500 to-cyan-500",
+      'Connect with thousands of adventure seekers actively searching for treks. Expand beyond Instagram and offline marketing.',
+    gradient: 'from-blue-500 to-cyan-500',
   },
   {
     icon: Shield,
-    title: "Verified & Trusted",
+    title: 'Verified & Trusted',
     description:
-      "Get your operator badge and build credibility. Our verification process helps customers trust your services.",
-    gradient: "from-green-500 to-emerald-500",
+      'Get your operator badge and build credibility. Our verification process helps customers trust your services.',
+    gradient: 'from-green-500 to-emerald-500',
   },
   {
     icon: CalendarMonth,
-    title: "Easy Booking Management",
+    title: 'Easy Booking Management',
     description:
-      "Streamline your operations with our intuitive booking system. Manage schedules, capacity, and customer details in one place.",
-    gradient: "from-purple-500 to-pink-500",
+      'Streamline your operations with our intuitive booking system. Manage schedules, capacity, and customer details in one place.',
+    gradient: 'from-purple-500 to-pink-500',
   },
   {
     icon: CreditCard,
-    title: "Secure Payments",
+    title: 'Secure Payments',
     description:
-      "Get paid faster with our secure payment gateway. No hidden fees, transparent pricing, and timely payouts.",
-    gradient: "from-orange-500 to-red-500",
+      'Get paid faster with our secure payment gateway. No hidden fees, transparent pricing, and timely payouts.',
+    gradient: 'from-orange-500 to-red-500',
   },
   {
     icon: TrendingUp,
-    title: "Analytics & Insights",
+    title: 'Analytics & Insights',
     description:
-      "Track your performance with detailed analytics. Understand your customers and optimize your offerings.",
-    gradient: "from-yellow-500 to-orange-500",
+      'Track your performance with detailed analytics. Understand your customers and optimize your offerings.',
+    gradient: 'from-yellow-500 to-orange-500',
   },
   {
     icon: Headphones,
-    title: "24/7 Support",
+    title: '24/7 Support',
     description:
-      "Our dedicated support team is always available to help you succeed. Get assistance whenever you need it.",
-    gradient: "from-indigo-500 to-purple-500",
+      'Our dedicated support team is always available to help you succeed. Get assistance whenever you need it.',
+    gradient: 'from-indigo-500 to-purple-500',
   },
-];
+]
 
 export default function OperatorBenefits() {
   return (
@@ -123,5 +123,5 @@ export default function OperatorBenefits() {
         </div>
       </div>
     </section>
-  );
+  )
 }

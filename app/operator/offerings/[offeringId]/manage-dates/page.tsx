@@ -1,7 +1,7 @@
-"use client";
+'use client'
 
-import { useState, useMemo } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useState, useMemo } from 'react'
+import { useParams, useRouter } from 'next/navigation'
 import {
   ArrowBackRounded,
   AddRounded,
@@ -11,133 +11,127 @@ import {
   GroupRounded,
   EventAvailableRounded,
   EventBusyRounded,
-} from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
+} from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
 import {
   useOffering,
   useOfferingDates,
   useCreateOfferingDate,
-} from "@/app/lib/hooks/offerings/useOfferings";
-import { useOperatorBookings } from "@/app/lib/hooks/bookings/useBookings";
+} from '@/app/lib/hooks/offerings/useOfferings'
+import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
 import type {
   OfferingDateResponseDto,
   BookingResponseDto,
-} from "@/app/lib/api/types";
+} from '@/app/lib/api/types'
 
-type GroupStatus = "open" | "full";
+type GroupStatus = 'open' | 'full'
 
 interface GroupWithStatus extends OfferingDateResponseDto {
-  status: GroupStatus;
+  status: GroupStatus
 }
 
 export default function ManageDatesPage() {
-  const params = useParams();
-  const router = useRouter();
-  const offeringId = params.offeringId as string;
+  const params = useParams()
+  const router = useRouter()
+  const offeringId = params.offeringId as string
 
   // Modal states
-  const [showAddModal, setShowAddModal] = useState(false);
-  const [showViewModal, setShowViewModal] = useState(false);
-  const [selectedDate, setSelectedDate] = useState<GroupWithStatus | null>(
-    null,
-  );
+  const [showAddModal, setShowAddModal] = useState(false)
+  const [showViewModal, setShowViewModal] = useState(false)
+  const [selectedDate, setSelectedDate] = useState<GroupWithStatus | null>(null)
 
   // Calendar state
-  const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [currentMonth, setCurrentMonth] = useState(new Date())
 
   // Form state for add modal
   const [newDate, setNewDate] = useState({
-    departureDate: "",
-    totalSeats: "",
-  });
-  const [formError, setFormError] = useState("");
+    departureDate: '',
+    totalSeats: '',
+  })
+  const [formError, setFormError] = useState('')
 
   // Fetch data
-  const { data: offering, isLoading: offeringLoading } =
-    useOffering(offeringId);
+  const { data: offering, isLoading: offeringLoading } = useOffering(offeringId)
   const { data: dates = [], isLoading: datesLoading } =
-    useOfferingDates(offeringId);
-  const { data: allBookings = [] } = useOperatorBookings();
-  const createDate = useCreateOfferingDate();
+    useOfferingDates(offeringId)
+  const { data: allBookings = [] } = useOperatorBookings()
+  const createDate = useCreateOfferingDate()
 
   // Transform dates with status
   const groupsWithStatus: GroupWithStatus[] = useMemo(() => {
-
-    console.log(dates,"upcoming dates");
+    console.log(dates, 'upcoming dates')
     return dates.map(date => {
-      const status: GroupStatus = date.availableSeats === 0 ? "full" : "open";
-      return { ...date, status };
-    });
-  }, [dates]);
+      const status: GroupStatus = date.availableSeats === 0 ? 'full' : 'open'
+      return { ...date, status }
+    })
+  }, [dates])
 
   // Get bookings for selected date
   const dateBookings = useMemo(() => {
-    if (!selectedDate) return [];
-    return allBookings.filter(
-      (booking) => {
-          console.log(booking.offeringDateId, " ", selectedDate.id);
-          return booking.offeringDateId === selectedDate.id;
-        }
-    );
-  }, [allBookings, selectedDate]);
+    if (!selectedDate) return []
+    return allBookings.filter(booking => {
+      console.log(booking.offeringDateId, ' ', selectedDate.id)
+      return booking.offeringDateId === selectedDate.id
+    })
+  }, [allBookings, selectedDate])
 
   // Calendar helpers
   const getDaysInMonth = (date: Date) => {
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    const firstDay = new Date(year, month, 1);
-    const lastDay = new Date(year, month + 1, 0);
-    const daysInMonth = lastDay.getDate();
-    const startingDayOfWeek = firstDay.getDay();
+    const year = date.getFullYear()
+    const month = date.getMonth()
+    const firstDay = new Date(year, month, 1)
+    const lastDay = new Date(year, month + 1, 0)
+    const daysInMonth = lastDay.getDate()
+    const startingDayOfWeek = firstDay.getDay()
 
-    return { daysInMonth, startingDayOfWeek, year, month };
-  };
+    return { daysInMonth, startingDayOfWeek, year, month }
+  }
 
   const isDateMarked = (day: number) => {
-    const year = currentMonth.getFullYear();
-    const month = currentMonth.getMonth();
-    const dateStr = new Date(year, month, day).toISOString().split("T")[0];
+    const year = currentMonth.getFullYear()
+    const month = currentMonth.getMonth()
+    const dateStr = new Date(year, month, day).toISOString().split('T')[0]
 
     return groupsWithStatus.some(
-      group => group.departureDate.split("T")[0] === dateStr,
-    );
-  };
+      group => group.departureDate.split('T')[0] === dateStr,
+    )
+  }
 
   const getDateStatus = (day: number): GroupStatus | null => {
-    const year = currentMonth.getFullYear();
-    const month = currentMonth.getMonth();
-    const dateStr = new Date(year, month, day).toISOString().split("T")[0];
+    const year = currentMonth.getFullYear()
+    const month = currentMonth.getMonth()
+    const dateStr = new Date(year, month, day).toISOString().split('T')[0]
 
     const group = groupsWithStatus.find(
-      g => g.departureDate.split("T")[0] === dateStr,
-    );
-    return group?.status || null;
-  };
+      g => g.departureDate.split('T')[0] === dateStr,
+    )
+    return group?.status || null
+  }
 
   const handleAddDate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormError("");
+    e.preventDefault()
+    setFormError('')
 
     if (!newDate.departureDate) {
-      setFormError("Departure date is required");
-      return;
+      setFormError('Departure date is required')
+      return
     }
 
-    const seats = Number(newDate.totalSeats);
+    const seats = Number(newDate.totalSeats)
     if (!newDate.totalSeats || seats <= 0) {
-      setFormError("Total seats must be greater than 0");
-      return;
+      setFormError('Total seats must be greater than 0')
+      return
     }
 
-    const selectedDate = new Date(newDate.departureDate);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const selectedDate = new Date(newDate.departureDate)
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
 
     if (selectedDate < today) {
-      setFormError("Departure date cannot be in the past");
-      return;
+      setFormError('Departure date cannot be in the past')
+      return
     }
 
     try {
@@ -145,50 +139,49 @@ export default function ManageDatesPage() {
         offeringId,
         departureDate: newDate.departureDate,
         totalSeats: seats,
-      });
-      setShowAddModal(false);
-      setNewDate({ departureDate: "", totalSeats: "" });
+      })
+      setShowAddModal(false)
+      setNewDate({ departureDate: '', totalSeats: '' })
     } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
+      const err = error as { response?: { data?: { message?: string } } }
       setFormError(
-        err?.response?.data?.message ||
-          "Failed to add date. Please try again.",
-      );
+        err?.response?.data?.message || 'Failed to add date. Please try again.',
+      )
     }
-  };
+  }
 
   const handleViewDate = (date: GroupWithStatus) => {
-    setSelectedDate(date);
-    setShowViewModal(true);
-  };
+    setSelectedDate(date)
+    setShowViewModal(true)
+  }
 
   // Columns for upcoming dates table
   const dateColumns: DataTableColumn<GroupWithStatus>[] = useMemo(
     () => [
       {
-        id: "departureDate",
-        label: "Departure Date",
+        id: 'departureDate',
+        label: 'Departure Date',
         render: row => {
-          const date = new Date(row.departureDate);
+          const date = new Date(row.departureDate)
           return (
             <div>
               <p className="font-semibold text-[#1C1E1A]">
-                {date.toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
+                {date.toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
                 })}
               </p>
               <p className="text-sm text-[#6B7280]">
-                {date.toLocaleDateString("en-US", { weekday: "long" })}
+                {date.toLocaleDateString('en-US', { weekday: 'long' })}
               </p>
             </div>
-          );
+          )
         },
       },
       {
-        id: "seats",
-        label: "Seats",
+        id: 'seats',
+        label: 'Seats',
         render: row => (
           <div className="flex items-center gap-2">
             <GroupRounded className="text-[#6B7280]" fontSize="small" />
@@ -202,25 +195,25 @@ export default function ManageDatesPage() {
         ),
       },
       {
-        id: "status",
-        label: "Status",
+        id: 'status',
+        label: 'Status',
         render: row => {
           const statusConfig = {
             open: {
-              bg: "bg-[#E6F2EC]",
-              text: "text-[#2F6F4E]",
+              bg: 'bg-[#E6F2EC]',
+              text: 'text-[#2F6F4E]',
               icon: EventAvailableRounded,
-              label: "Open",
+              label: 'Open',
             },
             full: {
-              bg: "bg-[#FEF3C7]",
-              text: "text-[#92400E]",
+              bg: 'bg-[#FEF3C7]',
+              text: 'text-[#92400E]',
               icon: EventBusyRounded,
-              label: "Full",
+              label: 'Full',
             },
-          };
-          const config = statusConfig[row.status];
-          const Icon = config.icon;
+          }
+          const config = statusConfig[row.status]
+          const Icon = config.icon
 
           return (
             <span
@@ -229,12 +222,12 @@ export default function ManageDatesPage() {
               <Icon fontSize="small" />
               {config.label}
             </span>
-          );
+          )
         },
       },
       {
-        id: "actions",
-        label: "Actions",
+        id: 'actions',
+        label: 'Actions',
         render: row => (
           <Button
             variant="outline"
@@ -247,26 +240,24 @@ export default function ManageDatesPage() {
       },
     ],
     [],
-  );
+  )
 
   // Columns for bookings table in view modal
   const bookingColumns: DataTableColumn<BookingResponseDto>[] = useMemo(
     () => [
       {
-        id: "travellerName",
-        label: "Traveller Name",
+        id: 'travellerName',
+        label: 'Traveller Name',
         render: row => (
           <div>
             <p className="font-semibold text-[#1C1E1A]">{row.travellerName}</p>
-            <p className="text-sm text-[#6B7280]">
-              {row.bookingNumber}
-            </p>
+            <p className="text-sm text-[#6B7280]">{row.bookingNumber}</p>
           </div>
         ),
       },
       {
-        id: "contact",
-        label: "Contact",
+        id: 'contact',
+        label: 'Contact',
         render: row => (
           <div>
             <p className="text-sm text-[#1C1E1A]">{row.travellerContact}</p>
@@ -275,8 +266,8 @@ export default function ManageDatesPage() {
         ),
       },
       {
-        id: "headcount",
-        label: "Group Size",
+        id: 'headcount',
+        label: 'Group Size',
         render: row => (
           <div className="flex items-center gap-2">
             <GroupRounded className="text-[#6B7280]" fontSize="small" />
@@ -287,18 +278,18 @@ export default function ManageDatesPage() {
         ),
       },
       {
-        id: "status",
-        label: "Status",
+        id: 'status',
+        label: 'Status',
         render: row => {
           const statusConfig = {
-            pending: { bg: "bg-[#FEF3C7]", text: "text-[#92400E]" },
-            confirmed: { bg: "bg-[#E6F2EC]", text: "text-[#2F6F4E]" },
-            cancelled: { bg: "bg-[#FEE2E2]", text: "text-[#DC2626]" },
-            completed: { bg: "bg-[#E0E7FF]", text: "text-[#4338CA]" },
-          };
+            pending: { bg: 'bg-[#FEF3C7]', text: 'text-[#92400E]' },
+            confirmed: { bg: 'bg-[#E6F2EC]', text: 'text-[#2F6F4E]' },
+            cancelled: { bg: 'bg-[#FEE2E2]', text: 'text-[#DC2626]' },
+            completed: { bg: 'bg-[#E0E7FF]', text: 'text-[#4338CA]' },
+          }
           const config =
             statusConfig[row.status as keyof typeof statusConfig] ||
-            statusConfig.pending;
+            statusConfig.pending
 
           return (
             <span
@@ -306,12 +297,12 @@ export default function ManageDatesPage() {
             >
               {row.status}
             </span>
-          );
+          )
         },
       },
     ],
     [],
-  );
+  )
 
   if (offeringLoading || datesLoading) {
     return (
@@ -321,7 +312,7 @@ export default function ManageDatesPage() {
           <p className="text-[#6B7280] mt-4">Loading...</p>
         </div>
       </div>
-    );
+    )
   }
 
   if (!offering) {
@@ -334,16 +325,16 @@ export default function ManageDatesPage() {
           </Button>
         </div>
       </div>
-    );
+    )
   }
 
   const { daysInMonth, startingDayOfWeek, year, month } =
-    getDaysInMonth(currentMonth);
+    getDaysInMonth(currentMonth)
 
   const sortedGroups = [...groupsWithStatus].sort(
     (a, b) =>
       new Date(a.departureDate).getTime() - new Date(b.departureDate).getTime(),
-  );
+  )
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -366,10 +357,7 @@ export default function ManageDatesPage() {
               <p className="text-[#6B7280] mt-1">{offering.trekTitle}</p>
             </div>
           </div>
-          <Button
-            className="px-6 py-3"
-            onClick={() => setShowAddModal(true)}
-          >
+          <Button className="px-6 py-3" onClick={() => setShowAddModal(true)}>
             <AddRounded className="mr-2" />
             Add New Date
           </Button>
@@ -379,9 +367,9 @@ export default function ManageDatesPage() {
         <div className="rounded-2xl bg-white p-6 shadow-sm">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-[#1C1E1A]">
-              {currentMonth.toLocaleDateString("en-US", {
-                month: "long",
-                year: "numeric",
+              {currentMonth.toLocaleDateString('en-US', {
+                month: 'long',
+                year: 'numeric',
               })}
             </h2>
             <div className="flex gap-2">
@@ -390,7 +378,9 @@ export default function ManageDatesPage() {
                 className="p-2"
                 onClick={() =>
                   setCurrentMonth(
-                    new Date(currentMonth.setMonth(currentMonth.getMonth() - 1)),
+                    new Date(
+                      currentMonth.setMonth(currentMonth.getMonth() - 1),
+                    ),
                   )
                 }
               >
@@ -408,7 +398,9 @@ export default function ManageDatesPage() {
                 className="p-2"
                 onClick={() =>
                   setCurrentMonth(
-                    new Date(currentMonth.setMonth(currentMonth.getMonth() + 1)),
+                    new Date(
+                      currentMonth.setMonth(currentMonth.getMonth() + 1),
+                    ),
                   )
                 }
               >
@@ -420,7 +412,7 @@ export default function ManageDatesPage() {
           {/* Calendar Grid */}
           <div className="grid grid-cols-7 gap-2">
             {/* Day headers */}
-            {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
+            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
               <div
                 key={day}
                 className="text-center font-semibold text-[#6B7280] py-2"
@@ -436,17 +428,17 @@ export default function ManageDatesPage() {
 
             {/* Calendar days */}
             {Array.from({ length: daysInMonth }).map((_, index) => {
-              const day = index + 1;
-              const isMarked = isDateMarked(day);
-              const status = getDateStatus(day);
+              const day = index + 1
+              const isMarked = isDateMarked(day)
+              const status = getDateStatus(day)
 
               return (
                 <div
                   key={day}
                   className={`
                     relative p-2 text-center rounded-lg border transition-all
-                    ${isMarked ? "border-[#2F6F4E] bg-[#E6F2EC]" : "border-[#E5E7EB] hover:border-[#2F6F4E]"}
-                    ${status === "full" ? "bg-[#FEF3C7]" : ""}
+                    ${isMarked ? 'border-[#2F6F4E] bg-[#E6F2EC]' : 'border-[#E5E7EB] hover:border-[#2F6F4E]'}
+                    ${status === 'full' ? 'bg-[#FEF3C7]' : ''}
                   `}
                 >
                   <span className="text-sm font-medium text-[#1C1E1A]">
@@ -456,13 +448,13 @@ export default function ManageDatesPage() {
                     <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
                       <div
                         className={`w-1.5 h-1.5 rounded-full ${
-                          status === "full" ? "bg-[#92400E]" : "bg-[#2F6F4E]"
+                          status === 'full' ? 'bg-[#92400E]' : 'bg-[#2F6F4E]'
                         }`}
                       />
                     </div>
                   )}
                 </div>
-              );
+              )
             })}
           </div>
         </div>
@@ -486,14 +478,12 @@ export default function ManageDatesPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-[#1C1E1A]">
-                Add New Date
-              </h3>
+              <h3 className="text-xl font-bold text-[#1C1E1A]">Add New Date</h3>
               <button
                 onClick={() => {
-                  setShowAddModal(false);
-                  setNewDate({ departureDate: "", totalSeats: "" });
-                  setFormError("");
+                  setShowAddModal(false)
+                  setNewDate({ departureDate: '', totalSeats: '' })
+                  setFormError('')
                 }}
                 className="text-[#6B7280] hover:text-[#1C1E1A]"
               >
@@ -516,7 +506,7 @@ export default function ManageDatesPage() {
                     }))
                   }
                   required
-                  min={new Date().toISOString().split("T")[0]}
+                  min={new Date().toISOString().split('T')[0]}
                 />
               </div>
 
@@ -528,7 +518,10 @@ export default function ManageDatesPage() {
                   type="number"
                   value={newDate.totalSeats}
                   onChange={e =>
-                    setNewDate(prev => ({ ...prev, totalSeats: e.target.value }))
+                    setNewDate(prev => ({
+                      ...prev,
+                      totalSeats: e.target.value,
+                    }))
                   }
                   placeholder="e.g., 15"
                   required
@@ -548,9 +541,9 @@ export default function ManageDatesPage() {
                   variant="outline"
                   className="flex-1"
                   onClick={() => {
-                    setShowAddModal(false);
-                    setNewDate({ departureDate: "", totalSeats: "" });
-                    setFormError("");
+                    setShowAddModal(false)
+                    setNewDate({ departureDate: '', totalSeats: '' })
+                    setFormError('')
                   }}
                 >
                   Cancel
@@ -560,7 +553,7 @@ export default function ManageDatesPage() {
                   className="flex-1"
                   disabled={createDate.isPending}
                 >
-                  {createDate.isPending ? "Adding..." : "Add Date"}
+                  {createDate.isPending ? 'Adding...' : 'Add Date'}
                 </Button>
               </div>
             </form>
@@ -573,13 +566,11 @@ export default function ManageDatesPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-4xl w-full p-6 my-8">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-[#1C1E1A]">
-                Date Details
-              </h3>
+              <h3 className="text-xl font-bold text-[#1C1E1A]">Date Details</h3>
               <button
                 onClick={() => {
-                  setShowViewModal(false);
-                  setSelectedDate(null);
+                  setShowViewModal(false)
+                  setSelectedDate(null)
                 }}
                 className="text-[#6B7280] hover:text-[#1C1E1A]"
               >
@@ -593,11 +584,11 @@ export default function ManageDatesPage() {
                 <p className="text-sm text-[#6B7280] mb-1">Departure Date</p>
                 <p className="font-semibold text-[#1C1E1A]">
                   {new Date(selectedDate.departureDate).toLocaleDateString(
-                    "en-US",
+                    'en-US',
                     {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
+                      month: 'long',
+                      day: 'numeric',
+                      year: 'numeric',
                     },
                   )}
                 </p>
@@ -605,7 +596,7 @@ export default function ManageDatesPage() {
               <div>
                 <p className="text-sm text-[#6B7280] mb-1">Seats</p>
                 <p className="font-semibold text-[#1C1E1A]">
-                  {selectedDate.availableSeats} / {selectedDate.totalSeats}{" "}
+                  {selectedDate.availableSeats} / {selectedDate.totalSeats}{' '}
                   available
                 </p>
                 <p className="text-sm text-[#6B7280]">
@@ -616,17 +607,17 @@ export default function ManageDatesPage() {
                 <p className="text-sm text-[#6B7280] mb-1">Status</p>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
-                    selectedDate.status === "open"
-                      ? "bg-[#E6F2EC] text-[#2F6F4E]"
-                      : "bg-[#FEF3C7] text-[#92400E]"
+                    selectedDate.status === 'open'
+                      ? 'bg-[#E6F2EC] text-[#2F6F4E]'
+                      : 'bg-[#FEF3C7] text-[#92400E]'
                   }`}
                 >
-                  {selectedDate.status === "open" ? (
+                  {selectedDate.status === 'open' ? (
                     <EventAvailableRounded fontSize="small" />
                   ) : (
                     <EventBusyRounded fontSize="small" />
                   )}
-                  {selectedDate.status === "open" ? "Open" : "Full"}
+                  {selectedDate.status === 'open' ? 'Open' : 'Full'}
                 </span>
               </div>
             </div>
@@ -654,8 +645,8 @@ export default function ManageDatesPage() {
               <Button
                 variant="outline"
                 onClick={() => {
-                  setShowViewModal(false);
-                  setSelectedDate(null);
+                  setShowViewModal(false)
+                  setSelectedDate(null)
                 }}
               >
                 Close
@@ -665,5 +656,5 @@ export default function ManageDatesPage() {
         </div>
       )}
     </div>
-  );
+  )
 }

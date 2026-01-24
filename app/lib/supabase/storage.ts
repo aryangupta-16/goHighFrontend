@@ -1,17 +1,17 @@
-import { supabase } from "./client";
+import { supabase } from './client'
 
-const BUCKET_NAME = process.env.NEXT_PUBLIC_SUPABASE_BUCKET || "offering-images";
+const BUCKET_NAME = process.env.NEXT_PUBLIC_SUPABASE_BUCKET || 'offering-images'
 
 export interface UploadImageOptions {
-  file: File;
-  trekId: string;
-  offeringId: string;
+  file: File
+  trekId: string
+  offeringId: string
 }
 
 export interface UploadImageResult {
-  url: string;
-  path: string;
-  error?: string;
+  url: string
+  path: string
+  error?: string
 }
 
 /**
@@ -19,9 +19,9 @@ export interface UploadImageResult {
  */
 function sanitizeFilename(filename: string): string {
   return filename
-    .replace(/[^a-zA-Z0-9.-]/g, "_")
-    .replace(/_+/g, "_")
-    .toLowerCase();
+    .replace(/[^a-zA-Z0-9.-]/g, '_')
+    .replace(/_+/g, '_')
+    .toLowerCase()
 }
 
 /**
@@ -35,44 +35,44 @@ export async function uploadImageToSupabase({
 }: UploadImageOptions): Promise<UploadImageResult> {
   try {
     // Create a unique filename with timestamp
-    const timestamp = Date.now();
-    const sanitizedName = sanitizeFilename(file.name);
-    const fileName = `${timestamp}-${sanitizedName}`;
-    const filePath = `${trekId}/${offeringId}/${fileName}`;
+    const timestamp = Date.now()
+    const sanitizedName = sanitizeFilename(file.name)
+    const fileName = `${timestamp}-${sanitizedName}`
+    const filePath = `${trekId}/${offeringId}/${fileName}`
 
     // Upload the file
     const { data, error } = await supabase.storage
       .from(BUCKET_NAME)
       .upload(filePath, file, {
-        cacheControl: "3600",
+        cacheControl: '3600',
         upsert: false,
-      });
+      })
 
     if (error) {
-      console.error("Supabase upload error:", error);
+      console.error('Supabase upload error:', error)
       return {
-        url: "",
+        url: '',
         path: filePath,
         error: error.message,
-      };
+      }
     }
 
     // Get public URL
     const {
       data: { publicUrl },
-    } = supabase.storage.from(BUCKET_NAME).getPublicUrl(data.path);
+    } = supabase.storage.from(BUCKET_NAME).getPublicUrl(data.path)
 
     return {
       url: publicUrl,
       path: data.path,
-    };
+    }
   } catch (error) {
-    console.error("Upload error:", error);
+    console.error('Upload error:', error)
     return {
-      url: "",
-      path: "",
-      error: error instanceof Error ? error.message : "Upload failed",
-    };
+      url: '',
+      path: '',
+      error: error instanceof Error ? error.message : 'Upload failed',
+    }
   }
 }
 
@@ -83,15 +83,15 @@ export async function uploadMultipleImages(
   files: UploadImageOptions[],
   onProgress?: (current: number, total: number) => void,
 ): Promise<UploadImageResult[]> {
-  const results: UploadImageResult[] = [];
+  const results: UploadImageResult[] = []
 
   for (let i = 0; i < files.length; i++) {
-    const result = await uploadImageToSupabase(files[i]);
-    results.push(result);
-    onProgress?.(i + 1, files.length);
+    const result = await uploadImageToSupabase(files[i])
+    results.push(result)
+    onProgress?.(i + 1, files.length)
   }
 
-  return results;
+  return results
 }
 
 /**
@@ -101,19 +101,19 @@ export async function deleteImageFromSupabase(
   path: string,
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { error } = await supabase.storage.from(BUCKET_NAME).remove([path]);
+    const { error } = await supabase.storage.from(BUCKET_NAME).remove([path])
 
     if (error) {
-      console.error("Supabase delete error:", error);
-      return { success: false, error: error.message };
+      console.error('Supabase delete error:', error)
+      return { success: false, error: error.message }
     }
 
-    return { success: true };
+    return { success: true }
   } catch (error) {
-    console.error("Delete error:", error);
+    console.error('Delete error:', error)
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Delete failed",
-    };
+      error: error instanceof Error ? error.message : 'Delete failed',
+    }
   }
 }

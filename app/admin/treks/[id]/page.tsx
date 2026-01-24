@@ -1,55 +1,55 @@
-"use client";
+'use client'
 
-import React, { useState, useEffect } from "react";
-import { useParams, useRouter } from "next/navigation";
-import { AdminHeader } from "@/app/components/admin/AdminHeader";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Select } from "@/app/components/ui/Select";
-import { StatusBadge } from "@/app/components/admin/StatusBadge";
-import { Divider } from "@/app/components/ui/Divider";
-import { Toast } from "@/app/components/ui/Toast";
-import { ArrowBack, Save } from "@mui/icons-material";
-import { useAdminTrek, useUpdateTrek } from "@/app/lib/hooks";
-import type { TrekDetailDto, AdminUpdateTrekDto } from "@/app/lib/api/types";
+import React, { useState, useEffect } from 'react'
+import { useParams, useRouter } from 'next/navigation'
+import { AdminHeader } from '@/app/components/admin/AdminHeader'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { StatusBadge } from '@/app/components/admin/StatusBadge'
+import { Divider } from '@/app/components/ui/Divider'
+import { Toast } from '@/app/components/ui/Toast'
+import { ArrowBack, Save } from '@mui/icons-material'
+import { useAdminTrek, useUpdateTrek } from '@/app/lib/hooks'
+import type { TrekDetailDto, AdminUpdateTrekDto } from '@/app/lib/api/types'
 
 export default function TrekViewPage() {
-  const router = useRouter();
-  const params = useParams();
-  const trekId = params.id as string;
+  const router = useRouter()
+  const params = useParams()
+  const trekId = params.id as string
 
   // Fetch trek data from admin endpoint
-  const { data: trek, isLoading, error } = useAdminTrek(trekId);
-  const { mutate: updateTrek, isPending: isUpdating } = useUpdateTrek();
+  const { data: trek, isLoading, error } = useAdminTrek(trekId)
+  const { mutate: updateTrek, isPending: isUpdating } = useUpdateTrek()
 
   // Local state for editable fields
-  const [formData, setFormData] = useState<AdminUpdateTrekDto>({});
+  const [formData, setFormData] = useState<AdminUpdateTrekDto>({})
   const [toast, setToast] = useState<{
-    message: string;
-    variant?: "success" | "error";
-  } | null>(null);
-  const [isEditing, setIsEditing] = useState(false);
+    message: string
+    variant?: 'success' | 'error'
+  } | null>(null)
+  const [isEditing, setIsEditing] = useState(false)
   // Initialize form data when trek loads
   useEffect(() => {
     if (trek) {
       setFormData({
-        title: trek.title || "",
-        location: trek.location || "",
-        duration: trek.duration || "",
-        difficulty: trek.difficulty || "easy",
-        description: trek.description || "",
+        title: trek.title || '',
+        location: trek.location || '',
+        duration: trek.duration || '',
+        difficulty: trek.difficulty || 'easy',
+        description: trek.description || '',
         altitude: trek.altitude || 0,
-        mainImage: trek.mainImage || "",
-      });
+        mainImage: trek.mainImage || '',
+      })
     }
-  }, [trek]);
+  }, [trek])
 
   const handleInputChange = (field: keyof AdminUpdateTrekDto, value: any) => {
     setFormData(prev => ({
       ...prev,
       [field]: value,
-    }));
-  };
+    }))
+  }
 
   const handleSave = () => {
     updateTrek(
@@ -57,19 +57,19 @@ export default function TrekViewPage() {
       {
         onSuccess: () => {
           setToast({
-            message: "Trek updated successfully!",
-            variant: "success",
-          });
-          setIsEditing(false);
-          setTimeout(() => setToast(null), 3000);
+            message: 'Trek updated successfully!',
+            variant: 'success',
+          })
+          setIsEditing(false)
+          setTimeout(() => setToast(null), 3000)
         },
         onError: () => {
-          setToast({ message: "Failed to update trek", variant: "error" });
-          setTimeout(() => setToast(null), 3000);
+          setToast({ message: 'Failed to update trek', variant: 'error' })
+          setTimeout(() => setToast(null), 3000)
         },
       },
-    );
-  };
+    )
+  }
 
   const hasChanges =
     trek &&
@@ -82,14 +82,14 @@ export default function TrekViewPage() {
         description: trek.description,
         altitude: trek.altitude,
         mainImage: trek.mainImage,
-      });
+      })
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <p className="text-[#6B7280]">Loading trek details...</p>
       </div>
-    );
+    )
   }
 
   if (error || !trek) {
@@ -109,27 +109,27 @@ export default function TrekViewPage() {
           <p className="text-[#1C1E1A] font-semibold mb-2">Trek Not Found</p>
           <p className="text-[#6B7280]">
             {error
-              ? "Error loading trek data"
+              ? 'Error loading trek data'
               : "The trek you're looking for doesn't exist."}
           </p>
         </div>
       </div>
-    );
+    )
   }
 
   const difficultyOptions = [
-    { value: "easy", label: "Easy" },
-    { value: "moderate", label: "Moderate" },
-    { value: "hard", label: "Hard" },
-    { value: "expert", label: "Expert" },
-  ];
+    { value: 'easy', label: 'Easy' },
+    { value: 'moderate', label: 'Moderate' },
+    { value: 'hard', label: 'Hard' },
+    { value: 'expert', label: 'Expert' },
+  ]
 
   const statusOptions = [
-    { value: "pending", label: "Pending" },
-    { value: "approved", label: "Approved" },
-    { value: "rejected", label: "Rejected" },
-    { value: "suspended", label: "Suspended" },
-  ];
+    { value: 'pending', label: 'Pending' },
+    { value: 'approved', label: 'Approved' },
+    { value: 'rejected', label: 'Rejected' },
+    { value: 'suspended', label: 'Suspended' },
+  ]
 
   return (
     <div className="space-y-8">
@@ -162,18 +162,18 @@ export default function TrekViewPage() {
               <Button
                 variant="secondary"
                 onClick={() => {
-                  setIsEditing(false);
+                  setIsEditing(false)
                   // Reset form to original data
                   if (trek) {
                     setFormData({
-                      title: trek.title || "",
-                      location: trek.location || "",
-                      duration: trek.duration || "",
-                      difficulty: trek.difficulty || "easy",
-                      description: trek.description || "",
+                      title: trek.title || '',
+                      location: trek.location || '',
+                      duration: trek.duration || '',
+                      difficulty: trek.difficulty || 'easy',
+                      description: trek.description || '',
                       altitude: trek.altitude || 0,
-                      mainImage: trek.mainImage || "",
-                    });
+                      mainImage: trek.mainImage || '',
+                    })
                   }
                 }}
                 disabled={isUpdating}
@@ -188,7 +188,7 @@ export default function TrekViewPage() {
                 isLoading={isUpdating}
               >
                 <Save className="h-4 w-4" />
-                {isUpdating ? "Saving..." : "Save Changes"}
+                {isUpdating ? 'Saving...' : 'Save Changes'}
               </Button>
             </>
           ) : (
@@ -228,8 +228,8 @@ export default function TrekViewPage() {
               {/* Title */}
               <Input
                 label="Trek Title"
-                value={formData.title || ""}
-                onChange={e => handleInputChange("title", e.target.value)}
+                value={formData.title || ''}
+                onChange={e => handleInputChange('title', e.target.value)}
                 placeholder="Enter trek title"
                 disabled={!isEditing}
               />
@@ -237,8 +237,8 @@ export default function TrekViewPage() {
               {/* Location */}
               <Input
                 label="Location"
-                value={formData.location || ""}
-                onChange={e => handleInputChange("location", e.target.value)}
+                value={formData.location || ''}
+                onChange={e => handleInputChange('location', e.target.value)}
                 placeholder="Enter location"
                 disabled={!isEditing}
               />
@@ -246,8 +246,8 @@ export default function TrekViewPage() {
               {/* Duration */}
               <Input
                 label="Duration"
-                value={formData.duration || ""}
-                onChange={e => handleInputChange("duration", e.target.value)}
+                value={formData.duration || ''}
+                onChange={e => handleInputChange('duration', e.target.value)}
                 placeholder="e.g., 6 days / 5 nights"
                 disabled={!isEditing}
               />
@@ -256,9 +256,9 @@ export default function TrekViewPage() {
               <Input
                 label="Altitude (meters)"
                 type="number"
-                value={formData.altitude?.toString() || ""}
+                value={formData.altitude?.toString() || ''}
                 onChange={e =>
-                  handleInputChange("altitude", parseInt(e.target.value) || 0)
+                  handleInputChange('altitude', parseInt(e.target.value) || 0)
                 }
                 placeholder="e.g., 3800"
                 disabled={!isEditing}
@@ -267,8 +267,8 @@ export default function TrekViewPage() {
               {/* Main Image URL */}
               <Input
                 label="Main Image URL"
-                value={formData.mainImage || ""}
-                onChange={e => handleInputChange("mainImage", e.target.value)}
+                value={formData.mainImage || ''}
+                onChange={e => handleInputChange('mainImage', e.target.value)}
                 placeholder="https://example.com/image.jpg"
                 disabled={!isEditing}
               />
@@ -279,13 +279,13 @@ export default function TrekViewPage() {
                   Description
                 </label>
                 <textarea
-                  value={formData.description || ""}
+                  value={formData.description || ''}
                   onChange={e =>
-                    handleInputChange("description", e.target.value)
+                    handleInputChange('description', e.target.value)
                   }
                   placeholder="Enter detailed description"
                   disabled={!isEditing}
-                  className={`w-full px-4 py-3 bg-white border-2 border-[#E5E7EB] rounded-xl text-[#1C1E1A] placeholder:text-[#6B7280] focus:outline-none focus:border-[#2F6F4E] focus:bg-white transition-all duration-200 resize-none ${!isEditing ? "disabled:opacity-75 disabled:cursor-not-allowed" : ""}`}
+                  className={`w-full px-4 py-3 bg-white border-2 border-[#E5E7EB] rounded-xl text-[#1C1E1A] placeholder:text-[#6B7280] focus:outline-none focus:border-[#2F6F4E] focus:bg-white transition-all duration-200 resize-none ${!isEditing ? 'disabled:opacity-75 disabled:cursor-not-allowed' : ''}`}
                   rows={6}
                 />
               </div>
@@ -302,9 +302,9 @@ export default function TrekViewPage() {
               {/* Difficulty */}
               <Select
                 label="Difficulty Level"
-                value={formData.difficulty || "easy"}
+                value={formData.difficulty || 'easy'}
                 options={difficultyOptions}
-                onChange={value => handleInputChange("difficulty", value)}
+                onChange={value => handleInputChange('difficulty', value)}
                 disabled={!isEditing}
               />
 
@@ -316,16 +316,16 @@ export default function TrekViewPage() {
                 <div className="flex items-center gap-2 px-4 py-3 bg-[#F7F8F5] rounded-xl">
                   <span
                     className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold capitalize ${
-                      formData.difficulty === "easy"
-                        ? "bg-green-100 text-green-800"
-                        : formData.difficulty === "moderate"
-                          ? "bg-yellow-100 text-yellow-800"
-                          : formData.difficulty === "hard"
-                            ? "bg-orange-100 text-orange-800"
-                            : "bg-red-100 text-red-800"
+                      formData.difficulty === 'easy'
+                        ? 'bg-green-100 text-green-800'
+                        : formData.difficulty === 'moderate'
+                          ? 'bg-yellow-100 text-yellow-800'
+                          : formData.difficulty === 'hard'
+                            ? 'bg-orange-100 text-orange-800'
+                            : 'bg-red-100 text-red-800'
                     }`}
                   >
-                    {formData.difficulty || "easy"}
+                    {formData.difficulty || 'easy'}
                   </span>
                 </div>
               </div>
@@ -362,12 +362,12 @@ export default function TrekViewPage() {
                   Created At
                 </p>
                 <p className="text-sm text-[#1C1E1A] mt-1">
-                  {new Date(trek.createdAt).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
+                  {new Date(trek.createdAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
                   })}
                 </p>
               </div>
@@ -379,12 +379,12 @@ export default function TrekViewPage() {
                   Last Updated
                 </p>
                 <p className="text-sm text-[#1C1E1A] mt-1">
-                  {new Date(trek.updatedAt).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
+                  {new Date(trek.updatedAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
                   })}
                 </p>
               </div>
@@ -418,7 +418,7 @@ export default function TrekViewPage() {
                   Operator
                 </p>
                 <p className="text-sm text-[#1C1E1A] mt-1">
-                  {trek.operatorName || "N/A"}
+                  {trek.operatorName || 'N/A'}
                 </p>
               </div>
               <Divider />
@@ -443,7 +443,7 @@ export default function TrekViewPage() {
                 </p>
                 <p className="text-sm text-[#1C1E1A] mt-1 flex items-center gap-2">
                   <span className="text-lg font-bold text-[#F59E0B]">
-                    {trek.rating?.toFixed(1) || "N/A"}
+                    {trek.rating?.toFixed(1) || 'N/A'}
                   </span>
                   <span className="text-xs text-[#6B7280]">
                     ({trek.reviewCount} reviews)
@@ -582,5 +582,5 @@ export default function TrekViewPage() {
         </div>
       )}
     </div>
-  );
+  )
 }

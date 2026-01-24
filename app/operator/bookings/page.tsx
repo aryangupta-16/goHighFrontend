@@ -1,69 +1,69 @@
-"use client";
+'use client'
 
-import { useMemo } from "react";
-import { useRouter } from "next/navigation";
-import { Button } from "@/app/components/ui/Button";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { useOperatorBookings } from "@/app/lib/hooks/bookings/useBookings";
-import type { BookingResponseDto } from "@/app/lib/api/types";
+import { useMemo } from 'react'
+import { useRouter } from 'next/navigation'
+import { Button } from '@/app/components/ui/Button'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
+import type { BookingResponseDto } from '@/app/lib/api/types'
 
 export default function BookingsPage() {
-  const router = useRouter();
-  const { data: bookings = [], isLoading, error } = useOperatorBookings();
+  const router = useRouter()
+  const { data: bookings = [], isLoading, error } = useOperatorBookings()
 
   const handleBookingClick = (bookingId: string) => {
-    router.push(`/operator/bookings/${bookingId}`);
-  };
+    router.push(`/operator/bookings/${bookingId}`)
+  }
 
   const bookingColumns: DataTableColumn<BookingResponseDto>[] = useMemo(
     () => [
       {
-        id: "bookingNumber",
-        label: "Booking ID",
+        id: 'bookingNumber',
+        label: 'Booking ID',
         render: row => <span className="text-sm">#{row.bookingNumber}</span>,
       },
       {
-        id: "trekTitle",
-        label: "Trek Name",
+        id: 'trekTitle',
+        label: 'Trek Name',
         render: row => <span className="font-medium">{row.trekTitle}</span>,
       },
       {
-        id: "travellerName",
-        label: "Traveller Name",
+        id: 'travellerName',
+        label: 'Traveller Name',
         render: row => <span>{row.travellerName}</span>,
       },
       {
-        id: "departureDate",
-        label: "Departure Date",
+        id: 'departureDate',
+        label: 'Departure Date',
         render: row =>
           row.departureDate
-            ? new Date(row.departureDate).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
+            ? new Date(row.departureDate).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
               })
-            : "N/A",
+            : 'N/A',
       },
       {
-        id: "headcount",
-        label: "Travelers",
+        id: 'headcount',
+        label: 'Travelers',
         render: row => (
           <span className="font-semibold text-[#2F6F4E]">{row.headcount}</span>
         ),
       },
       {
-        id: "createdAt",
-        label: "Booked On",
+        id: 'createdAt',
+        label: 'Booked On',
         render: row =>
-          new Date(row.createdAt).toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
+          new Date(row.createdAt).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
           }),
       },
     ],
     [],
-  );
+  )
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -83,7 +83,7 @@ export default function BookingsPage() {
             </p>
           </div>
           <Button
-            onClick={() => router.push("/operator/bookings/manual")}
+            onClick={() => router.push('/operator/bookings/manual')}
             className="whitespace-nowrap"
           >
             Create Manual Booking
@@ -103,7 +103,7 @@ export default function BookingsPage() {
               <p className="text-sm text-[#6B7280] mt-2">
                 {error instanceof Error
                   ? error.message
-                  : "Please try again later"}
+                  : 'Please try again later'}
               </p>
               <Button className="mt-4" onClick={() => window.location.reload()}>
                 Retry
@@ -116,8 +116,8 @@ export default function BookingsPage() {
                   All Bookings
                 </h3>
                 <span className="text-sm text-[#6B7280]">
-                  {bookings.length}{" "}
-                  {bookings.length === 1 ? "booking" : "bookings"}
+                  {bookings.length}{' '}
+                  {bookings.length === 1 ? 'booking' : 'bookings'}
                 </span>
               </div>
               <DataTable
@@ -134,5 +134,5 @@ export default function BookingsPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

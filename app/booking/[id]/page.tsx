@@ -1,15 +1,15 @@
-"use client";
+'use client'
 
-import { useParams, useRouter } from "next/navigation";
-import { useBookingById } from "@/app/lib/hooks/bookings/useBookings";
-import { Button } from "@/app/components/ui/Button";
-import { BookingDetails } from "@/app/components/common/BookingDetails";
+import { useParams, useRouter } from 'next/navigation'
+import { useBookingById } from '@/app/lib/hooks/bookings/useBookings'
+import { Button } from '@/app/components/ui/Button'
+import { BookingDetails } from '@/app/components/common/BookingDetails'
 
 export default function BookingDetailsPage() {
-  const params = useParams();
-  const router = useRouter();
-  const bookingId = params.id as string;
-  const { data: booking, isLoading, error } = useBookingById(bookingId);
+  const params = useParams()
+  const router = useRouter()
+  const bookingId = params.id as string
+  const { data: booking, isLoading, error } = useBookingById(bookingId)
 
   if (isLoading) {
     return (
@@ -19,7 +19,7 @@ export default function BookingDetailsPage() {
           <p className="text-[#6B7280]">Loading booking details...</p>
         </div>
       </div>
-    );
+    )
   }
 
   if (error || !booking) {
@@ -28,7 +28,7 @@ export default function BookingDetailsPage() {
         <div className="text-center space-y-4 max-w-md px-4">
           <p className="text-lg text-[#DC2626]">Failed to load booking</p>
           <p className="text-sm text-[#6B7280]">
-            {error instanceof Error ? error.message : "Please try again later"}
+            {error instanceof Error ? error.message : 'Please try again later'}
           </p>
           <div className="flex gap-2 justify-center">
             <Button variant="outline" onClick={() => router.back()}>
@@ -38,8 +38,8 @@ export default function BookingDetailsPage() {
           </div>
         </div>
       </div>
-    );
+    )
   }
 
-  return <BookingDetails booking={booking} />;
+  return <BookingDetails booking={booking} />
 }

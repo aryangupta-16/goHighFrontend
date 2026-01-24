@@ -1,7 +1,7 @@
-"use client";
+'use client'
 
-import { useMemo } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   TrendingUp,
   AttachMoney,
@@ -9,41 +9,41 @@ import {
   RateReview,
   ArrowForward,
   AccessTime,
-} from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { useOperatorDashboard } from "@/app/lib/hooks/operators/useOperators";
+} from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { useOperatorDashboard } from '@/app/lib/hooks/operators/useOperators'
 
 type TopTrekRow = {
-  trekTitle: string;
-  bookingCount: number;
-  revenue: number;
-};
+  trekTitle: string
+  bookingCount: number
+  revenue: number
+}
 
 type UpcomingDeparture = {
-  date: string;
-  trekTitle: string;
-  bookedSeats: number;
-  totalSeats: number;
-};
+  date: string
+  trekTitle: string
+  bookedSeats: number
+  totalSeats: number
+}
 
 function Sparkline() {
   const path = useMemo(() => {
     // Placeholder points for sparkline - can be enhanced with actual data later
-    const sparklinePoints = [40, 52, 48, 60, 72, 68, 80, 75, 90];
-    const max = Math.max(...sparklinePoints);
-    const min = Math.min(...sparklinePoints);
-    const range = max - min || 1;
-    const width = 200;
-    const height = 60;
+    const sparklinePoints = [40, 52, 48, 60, 72, 68, 80, 75, 90]
+    const max = Math.max(...sparklinePoints)
+    const min = Math.min(...sparklinePoints)
+    const range = max - min || 1
+    const width = 200
+    const height = 60
     return sparklinePoints
       .map((v, i) => {
-        const x = (i / (sparklinePoints.length - 1)) * width;
-        const y = height - ((v - min) / range) * height;
-        return `${i === 0 ? "M" : "L"}${x},${y}`;
+        const x = (i / (sparklinePoints.length - 1)) * width
+        const y = height - ((v - min) / range) * height
+        return `${i === 0 ? 'M' : 'L'}${x},${y}`
       })
-      .join(" ");
-  }, []);
+      .join(' ')
+  }, [])
 
   return (
     <svg viewBox="0 0 200 60" className="w-full h-16" role="presentation">
@@ -62,7 +62,7 @@ function Sparkline() {
         strokeLinecap="round"
       />
     </svg>
-  );
+  )
 }
 
 function RevenueBars({ topTreks }: { topTreks: TopTrekRow[] }) {
@@ -71,10 +71,10 @@ function RevenueBars({ topTreks }: { topTreks: TopTrekRow[] }) {
       <div className="text-sm text-[#6B7280] text-center py-4">
         No revenue data available
       </div>
-    );
+    )
   }
 
-  const totalRevenue = topTreks.reduce((sum, t) => sum + t.revenue, 0);
+  const totalRevenue = topTreks.reduce((sum, t) => sum + t.revenue, 0)
 
   return (
     <div className="space-y-3">
@@ -82,7 +82,7 @@ function RevenueBars({ topTreks }: { topTreks: TopTrekRow[] }) {
         const percentage =
           totalRevenue > 0
             ? ((trek.revenue / totalRevenue) * 100).toFixed(1)
-            : 0;
+            : 0
         return (
           <div key={trek.trekTitle} className="space-y-1">
             <div className="flex justify-between text-sm text-[#4B5563]">
@@ -96,15 +96,15 @@ function RevenueBars({ topTreks }: { topTreks: TopTrekRow[] }) {
               />
             </div>
           </div>
-        );
+        )
       })}
     </div>
-  );
+  )
 }
 
 export default function OperatorDashboard() {
-  const router = useRouter();
-  const { data: dashboard, isLoading, error } = useOperatorDashboard();
+  const router = useRouter()
+  const { data: dashboard, isLoading, error } = useOperatorDashboard()
 
   if (isLoading) {
     return (
@@ -114,7 +114,7 @@ export default function OperatorDashboard() {
           <p className="text-[#6B7280]">Loading dashboard...</p>
         </div>
       </div>
-    );
+    )
   }
 
   if (error || !dashboard) {
@@ -123,67 +123,67 @@ export default function OperatorDashboard() {
         <div className="text-center space-y-4 max-w-md px-4">
           <p className="text-lg text-[#DC2626]">Failed to load dashboard</p>
           <p className="text-sm text-[#6B7280]">
-            {error instanceof Error ? error.message : "Please try again later"}
+            {error instanceof Error ? error.message : 'Please try again later'}
           </p>
           <Button onClick={() => window.location.reload()}>Retry</Button>
         </div>
       </div>
-    );
+    )
   }
 
-  const totalBookings = dashboard.totalBookings ?? 0;
-  const totalRevenue = dashboard.totalRevenue ?? 0;
-  const activeOfferings = dashboard.activeOfferings ?? 0;
-  const totalOfferings = dashboard.totalOfferings ?? 0;
-  const totalReviews = dashboard.totalReviews ?? 0;
-  const averageRating = dashboard.averageRating ?? 0;
-  const topTreks = dashboard.topTreks || [];
-  const upcomingDepartures = dashboard.upcomingDepartures || [];
+  const totalBookings = dashboard.totalBookings ?? 0
+  const totalRevenue = dashboard.totalRevenue ?? 0
+  const activeOfferings = dashboard.activeOfferings ?? 0
+  const totalOfferings = dashboard.totalOfferings ?? 0
+  const totalReviews = dashboard.totalReviews ?? 0
+  const averageRating = dashboard.averageRating ?? 0
+  const topTreks = dashboard.topTreks || []
+  const upcomingDepartures = dashboard.upcomingDepartures || []
 
   const kpiCards = [
     {
-      label: "Total Bookings",
+      label: 'Total Bookings',
       value: totalBookings.toString(),
       trend: `${upcomingDepartures.length} upcoming departures`,
       icon: PeopleAlt,
     },
     {
-      label: "Total Revenue",
+      label: 'Total Revenue',
       value: `₹${totalRevenue.toLocaleString()}`,
-      trend: "Lifetime revenue",
+      trend: 'Lifetime revenue',
       icon: AttachMoney,
     },
     {
-      label: "Active Offerings",
+      label: 'Active Offerings',
       value: `${activeOfferings}/${totalOfferings}`,
       trend: `${totalOfferings} total offerings`,
       icon: TrendingUp,
     },
     {
-      label: "Reviews",
+      label: 'Reviews',
       value: totalReviews.toString(),
       trend: `Avg rating ${averageRating.toFixed(1)}`,
       icon: RateReview,
     },
-  ];
+  ]
 
   const trekColumns: DataTableColumn<TopTrekRow>[] = [
-    { id: "trekTitle", label: "Trek" },
+    { id: 'trekTitle', label: 'Trek' },
     {
-      id: "bookingCount",
-      label: "Bookings",
+      id: 'bookingCount',
+      label: 'Bookings',
       render: row => <span>{row.bookingCount}</span>,
     },
     {
-      id: "revenue",
-      label: "Revenue",
+      id: 'revenue',
+      label: 'Revenue',
       render: row => (
         <span className="font-semibold text-[#2F6F4E]">
           ₹{row.revenue.toLocaleString()}
         </span>
       ),
     },
-  ];
+  ]
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -206,7 +206,7 @@ export default function OperatorDashboard() {
             <Button
               variant="outline"
               className="px-6 py-3"
-              onClick={() => router.push("/operator/treks/add")}
+              onClick={() => router.push('/operator/treks/add')}
             >
               Add a Trek
             </Button>
@@ -272,7 +272,7 @@ export default function OperatorDashboard() {
               <Button
                 variant="outline"
                 className="px-4 py-2"
-                onClick={() => router.push("/operator/treks-inventory")}
+                onClick={() => router.push('/operator/treks-inventory')}
               >
                 View all
               </Button>
@@ -306,10 +306,10 @@ export default function OperatorDashboard() {
                       </p>
                       <p className="text-sm text-[#6B7280] flex items-center gap-1">
                         <AccessTime fontSize="small" />
-                        {new Date(dep.date).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
+                        {new Date(dep.date).toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                          year: 'numeric',
                         })}
                       </p>
                     </div>
@@ -328,5 +328,5 @@ export default function OperatorDashboard() {
         </div>
       </div>
     </div>
-  );
+  )
 }

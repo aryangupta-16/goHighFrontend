@@ -1,29 +1,31 @@
-'use client';
+'use client'
 
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { featuredOperators } from '@/app/data/operators';
-import { useOperators } from '@/app/lib/hooks/operators/useOperators';
-import FilterSidebar, { FilterState } from '@/app/components/operators/FilterSidebar';
-import MobileFilterDrawer from '@/app/components/operators/MobileFilterDrawer';
-import OperatorListCard from '@/app/components/operators/OperatorListCard';
+import React, { useState, useMemo } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { featuredOperators } from '@/app/data/operators'
+import { useOperators } from '@/app/lib/hooks/operators/useOperators'
+import FilterSidebar, {
+  FilterState,
+} from '@/app/components/operators/FilterSidebar'
+import MobileFilterDrawer from '@/app/components/operators/MobileFilterDrawer'
+import OperatorListCard from '@/app/components/operators/OperatorListCard'
 
-type SortOption = 'recommended' | 'rating' | 'experience' | 'trips';
+type SortOption = 'recommended' | 'rating' | 'experience' | 'trips'
 
 export default function OperatorsPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('recommended');
-  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
-  
+  const [searchQuery, setSearchQuery] = useState('')
+  const [sortBy, setSortBy] = useState<SortOption>('recommended')
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
+
   // Stabilize params to prevent query key changes
-  const queryParams = useMemo(() => ({ status: 'approved' as const }), []);
-  
+  const queryParams = useMemo(() => ({ status: 'approved' as const }), [])
+
   // Fetch operators from API
-  const { data: apiOperators, isLoading, isError } = useOperators(queryParams);
+  const { data: apiOperators, isLoading, isError } = useOperators(queryParams)
   // Use only API data
-  const allOperators = apiOperators?.operators || [];
-  
-  console.log('Operators fetched:', allOperators, isLoading, isError);
+  const allOperators = apiOperators?.operators || []
+
+  console.log('Operators fetched:', allOperators, isLoading, isError)
   const [filters, setFilters] = useState<FilterState>({
     regions: [],
     experienceType: [],
@@ -31,8 +33,8 @@ export default function OperatorsPage() {
     difficultyFocus: [],
     groupSize: [],
     tripStyle: [],
-    yearsExperience: []
-  });
+    yearsExperience: [],
+  })
 
   // Reset filters
   const handleResetFilters = () => {
@@ -43,49 +45,55 @@ export default function OperatorsPage() {
       difficultyFocus: [],
       groupSize: [],
       tripStyle: [],
-      yearsExperience: []
-    });
-  };
+      yearsExperience: [],
+    })
+  }
 
   // Filter and sort operators
   const filteredAndSortedOperators = useMemo(() => {
-    let result = [...allOperators];
+    let result = [...allOperators]
 
     // Search filter
     if (searchQuery) {
-      result = result.filter(op =>
-        op.operatorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (op.operatingRegion && op.operatingRegion.toLowerCase().includes(searchQuery.toLowerCase()))
-      );
+      result = result.filter(
+        op =>
+          op.operatorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          (op.operatingRegion &&
+            op.operatingRegion
+              .toLowerCase()
+              .includes(searchQuery.toLowerCase())),
+      )
     }
 
     // Rating filter
     if (filters.rating === '4.5+ only') {
-      result = result.filter(op => op.averageRating >= 4.5);
+      result = result.filter(op => op.averageRating >= 4.5)
     } else if (filters.rating === '4.0+ only') {
-      result = result.filter(op => op.averageRating >= 4.0);
+      result = result.filter(op => op.averageRating >= 4.0)
     }
 
     // Sort
     result.sort((a, b) => {
       switch (sortBy) {
         case 'rating':
-          return b.averageRating - a.averageRating;
+          return b.averageRating - a.averageRating
         case 'experience':
           // Sort by established year (older = more experience)
-          const aYear = a.established ? parseInt(a.established) : 9999;
-          const bYear = b.established ? parseInt(b.established) : 9999;
-          return aYear - bYear;
+          const aYear = a.established ? parseInt(a.established) : 9999
+          const bYear = b.established ? parseInt(b.established) : 9999
+          return aYear - bYear
         case 'trips':
-          return b.totalOfferings - a.totalOfferings;
+          return b.totalOfferings - a.totalOfferings
         case 'recommended':
         default:
-          return b.averageRating * b.totalReviews - a.averageRating * a.totalReviews; // Weighted by reviews
+          return (
+            b.averageRating * b.totalReviews - a.averageRating * a.totalReviews
+          ) // Weighted by reviews
       }
-    });
+    })
 
-    return result;
-  }, [allOperators, searchQuery, filters, sortBy]); // ✅ Added allOperators dependency
+    return result
+  }, [allOperators, searchQuery, filters, sortBy]) // ✅ Added allOperators dependency
 
   // Count active filters
   const activeFilterCount = useMemo(() => {
@@ -97,8 +105,8 @@ export default function OperatorsPage() {
       filters.groupSize.length +
       filters.tripStyle.length +
       filters.yearsExperience.length
-    );
-  }, [filters]);
+    )
+  }, [filters])
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -110,7 +118,9 @@ export default function OperatorsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-3xl sm:text-4xl font-bold mb-3">Verified Operators</h1>
+            <h1 className="text-3xl sm:text-4xl font-bold mb-3">
+              Verified Operators
+            </h1>
             <p className="text-lg text-white/90">
               Discover trusted trek operators across India
             </p>
@@ -140,7 +150,7 @@ export default function OperatorsPage() {
                   type="text"
                   placeholder="Search operators..."
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={e => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent transition-all"
                 />
                 <svg
@@ -149,7 +159,12 @@ export default function OperatorsPage() {
                   stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
                 </svg>
               </div>
 
@@ -160,8 +175,18 @@ export default function OperatorsPage() {
                   onClick={() => setIsFilterDrawerOpen(true)}
                   className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white rounded-lg border border-gray-200 shadow-sm"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                    />
                   </svg>
                   <span className="font-medium">Filters</span>
                   {activeFilterCount > 0 && (
@@ -173,13 +198,17 @@ export default function OperatorsPage() {
 
                 {/* Results Count */}
                 <div className="text-sm text-gray-600">
-                  Showing <span className="font-semibold text-[#1C1E1A]">{filteredAndSortedOperators.length}</span> operators
+                  Showing{' '}
+                  <span className="font-semibold text-[#1C1E1A]">
+                    {filteredAndSortedOperators.length}
+                  </span>{' '}
+                  operators
                 </div>
 
                 {/* Sort Dropdown */}
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  onChange={e => setSortBy(e.target.value as SortOption)}
                   className="px-4 py-2 bg-white rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] text-sm font-medium cursor-pointer"
                 >
                   <option value="recommended">Recommended</option>
@@ -197,33 +226,65 @@ export default function OperatorsPage() {
                   className="flex flex-wrap gap-2 mt-4"
                 >
                   {filters.regions.map(region => (
-                    <span key={region} className="inline-flex items-center gap-1 px-3 py-1 bg-white rounded-full text-sm border border-gray-200">
+                    <span
+                      key={region}
+                      className="inline-flex items-center gap-1 px-3 py-1 bg-white rounded-full text-sm border border-gray-200"
+                    >
                       {region}
                       <button
-                        onClick={() => setFilters({
-                          ...filters,
-                          regions: filters.regions.filter(r => r !== region)
-                        })}
+                        onClick={() =>
+                          setFilters({
+                            ...filters,
+                            regions: filters.regions.filter(r => r !== region),
+                          })
+                        }
                         className="hover:text-red-500"
                       >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                          />
                         </svg>
                       </button>
                     </span>
                   ))}
                   {filters.tripStyle.map(style => (
-                    <span key={style} className="inline-flex items-center gap-1 px-3 py-1 bg-white rounded-full text-sm border border-gray-200">
+                    <span
+                      key={style}
+                      className="inline-flex items-center gap-1 px-3 py-1 bg-white rounded-full text-sm border border-gray-200"
+                    >
                       {style}
                       <button
-                        onClick={() => setFilters({
-                          ...filters,
-                          tripStyle: filters.tripStyle.filter(s => s !== style)
-                        })}
+                        onClick={() =>
+                          setFilters({
+                            ...filters,
+                            tripStyle: filters.tripStyle.filter(
+                              s => s !== style,
+                            ),
+                          })
+                        }
                         className="hover:text-red-500"
                       >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M6 18L18 6M6 6l12 12"
+                          />
                         </svg>
                       </button>
                     </span>
@@ -236,46 +297,67 @@ export default function OperatorsPage() {
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-96 bg-white rounded-2xl animate-pulse" />
+                  <div
+                    key={i}
+                    className="h-96 bg-white rounded-2xl animate-pulse"
+                  />
                 ))}
               </div>
             ) : (
               <AnimatePresence mode="wait">
                 {filteredAndSortedOperators.length > 0 ? (
-                <motion.div
-                  key="operators-grid"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-                >
-                  {filteredAndSortedOperators.map((operator, index) => (
-                    <OperatorListCard key={operator.id} operator={operator} index={index} />
-                  ))}
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="no-results"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="text-center py-16"
-                >
-                  <div className="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-4">
-                    <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-bold text-[#1C1E1A] mb-2">No operators found</h3>
-                  <p className="text-gray-600 mb-6">Try adjusting your filters or search terms</p>
-                  <button
-                    onClick={handleResetFilters}
-                    className="px-6 py-2 bg-[#2F6F4E] text-white rounded-lg font-medium hover:bg-[#265940] transition-colors"
+                  <motion.div
+                    key="operators-grid"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
                   >
-                    Reset Filters
-                  </button>
-                </motion.div>
-              )}
+                    {filteredAndSortedOperators.map((operator, index) => (
+                      <OperatorListCard
+                        key={operator.id}
+                        operator={operator}
+                        index={index}
+                      />
+                    ))}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="no-results"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="text-center py-16"
+                  >
+                    <div className="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-4">
+                      <svg
+                        className="w-10 h-10 text-gray-400"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                        />
+                      </svg>
+                    </div>
+                    <h3 className="text-xl font-bold text-[#1C1E1A] mb-2">
+                      No operators found
+                    </h3>
+                    <p className="text-gray-600 mb-6">
+                      Try adjusting your filters or search terms
+                    </p>
+                    <button
+                      onClick={handleResetFilters}
+                      className="px-6 py-2 bg-[#2F6F4E] text-white rounded-lg font-medium hover:bg-[#265940] transition-colors"
+                    >
+                      Reset Filters
+                    </button>
+                  </motion.div>
+                )}
               </AnimatePresence>
             )}
           </div>
@@ -291,5 +373,5 @@ export default function OperatorsPage() {
         onReset={handleResetFilters}
       />
     </div>
-  );
+  )
 }

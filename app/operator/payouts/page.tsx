@@ -1,41 +1,41 @@
-"use client";
+'use client'
 
-import { useMemo } from "react";
+import { useMemo } from 'react'
 import {
   TrendingUp,
   AttachMoney,
   CheckCircle,
   AccessTime,
   ErrorOutline,
-} from "@mui/icons-material";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { payoutsData, Payout } from "@/app/data/payouts";
+} from '@mui/icons-material'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { payoutsData, Payout } from '@/app/data/payouts'
 
 export default function PayoutsPage() {
-  const totalRevenue = payoutsData.reduce((sum, p) => sum + p.amount, 0);
+  const totalRevenue = payoutsData.reduce((sum, p) => sum + p.amount, 0)
   const processedAmount = payoutsData
-    .filter(p => p.status === "processed")
-    .reduce((sum, p) => sum + p.amount, 0);
+    .filter(p => p.status === 'processed')
+    .reduce((sum, p) => sum + p.amount, 0)
   const pendingAmount = payoutsData
-    .filter(p => p.status === "pending")
-    .reduce((sum, p) => sum + p.amount, 0);
+    .filter(p => p.status === 'pending')
+    .reduce((sum, p) => sum + p.amount, 0)
 
   const payoutColumns: DataTableColumn<Payout>[] = useMemo(
     () => [
-      { id: "id", label: "Payout ID" },
+      { id: 'id', label: 'Payout ID' },
       {
-        id: "periodStart",
-        label: "Period",
+        id: 'periodStart',
+        label: 'Period',
         render: row => (
           <span className="text-sm text-[#1C1E1A]">
             {row.periodStart} - {row.periodEnd}
           </span>
         ),
       },
-      { id: "bookings", label: "Bookings", align: "center" },
+      { id: 'bookings', label: 'Bookings', align: 'center' },
       {
-        id: "amount",
-        label: "Amount",
+        id: 'amount',
+        label: 'Amount',
         render: row => (
           <span className="font-semibold text-[#2F6F4E]">
             ₹{row.amount.toLocaleString()}
@@ -43,32 +43,32 @@ export default function PayoutsPage() {
         ),
       },
       {
-        id: "status",
-        label: "Status",
+        id: 'status',
+        label: 'Status',
         render: row => (
           <span
             className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
-              row.status === "processed"
-                ? "bg-[#E6F2EC] text-[#2F6F4E]"
-                : row.status === "pending"
-                  ? "bg-[#FFF7ED] text-[#B45309]"
-                  : row.status === "cancelled"
-                    ? "bg-[#F3F4F6] text-[#374151]"
-                    : "bg-[#FEE2E2] text-[#DC2626]"
+              row.status === 'processed'
+                ? 'bg-[#E6F2EC] text-[#2F6F4E]'
+                : row.status === 'pending'
+                  ? 'bg-[#FFF7ED] text-[#B45309]'
+                  : row.status === 'cancelled'
+                    ? 'bg-[#F3F4F6] text-[#374151]'
+                    : 'bg-[#FEE2E2] text-[#DC2626]'
             }`}
           >
-            {row.status === "processed" && <CheckCircle className="w-4 h-4" />}
-            {row.status === "pending" && <AccessTime className="w-4 h-4" />}
-            {row.status === "failed" && <ErrorOutline className="w-4 h-4" />}
+            {row.status === 'processed' && <CheckCircle className="w-4 h-4" />}
+            {row.status === 'pending' && <AccessTime className="w-4 h-4" />}
+            {row.status === 'failed' && <ErrorOutline className="w-4 h-4" />}
             {row.status.charAt(0).toUpperCase() + row.status.slice(1)}
           </span>
         ),
       },
-      { id: "date", label: "Date" },
-      { id: "bankAccount", label: "Bank Account" },
+      { id: 'date', label: 'Date' },
+      { id: 'bankAccount', label: 'Bank Account' },
     ],
     [],
-  );
+  )
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -113,7 +113,7 @@ export default function PayoutsPage() {
               ₹{processedAmount.toLocaleString()}
             </div>
             <p className="text-sm text-[#2F6F4E] mt-2">
-              {payoutsData.filter(p => p.status === "processed").length}{" "}
+              {payoutsData.filter(p => p.status === 'processed').length}{' '}
               completed
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function PayoutsPage() {
               ₹{pendingAmount.toLocaleString()}
             </div>
             <p className="text-sm text-[#FFA500] mt-2">
-              {payoutsData.filter(p => p.status === "pending").length} in
+              {payoutsData.filter(p => p.status === 'pending').length} in
               progress
             </p>
           </div>
@@ -205,5 +205,5 @@ export default function PayoutsPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

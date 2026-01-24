@@ -1,37 +1,37 @@
-"use client";
+'use client'
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useCreateBooking } from "@/app/lib/hooks/bookings/useBookings";
-import { useOfferingDates } from "@/app/lib/hooks/offerings/useOfferings";
-import { useMe } from "@/app/lib/hooks/auth/useAuth";
-import { useUIStore } from "@/app/lib/store";
-import { Input } from "@/app/components/ui/Input";
-import { Button } from "@/app/components/ui/Button";
-import type { OfferingDateResponseDto } from "@/app/lib/api/types";
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { useCreateBooking } from '@/app/lib/hooks/bookings/useBookings'
+import { useOfferingDates } from '@/app/lib/hooks/offerings/useOfferings'
+import { useMe } from '@/app/lib/hooks/auth/useAuth'
+import { useUIStore } from '@/app/lib/store'
+import { Input } from '@/app/components/ui/Input'
+import { Button } from '@/app/components/ui/Button'
+import type { OfferingDateResponseDto } from '@/app/lib/api/types'
 
 const bookingSchema = z.object({
-  travellerName: z.string().min(1, "Name is required"),
-  travellerEmail: z.string().email("Invalid email address"),
-  travellerContact: z.string().min(10, "Valid contact number required"),
+  travellerName: z.string().min(1, 'Name is required'),
+  travellerEmail: z.string().email('Invalid email address'),
+  travellerContact: z.string().min(10, 'Valid contact number required'),
   emergencyContactName: z.string().optional(),
   emergencyContactNumber: z.string().optional(),
-  headcount: z.number().min(1, "At least 1 traveller required"),
-});
+  headcount: z.number().min(1, 'At least 1 traveller required'),
+})
 
-type BookingFormData = z.infer<typeof bookingSchema>;
+type BookingFormData = z.infer<typeof bookingSchema>
 
 interface BookingModalProps {
-  open: boolean;
-  onClose: () => void;
-  offeringId: string;
-  offeringPrice: number;
-  trekTitle: string;
-  operatorName: string;
-  selectedDate?: string; // departureDate from the card
+  open: boolean
+  onClose: () => void
+  offeringId: string
+  offeringPrice: number
+  trekTitle: string
+  operatorName: string
+  selectedDate?: string // departureDate from the card
 }
 
 export function BookingModal({
@@ -43,28 +43,28 @@ export function BookingModal({
   operatorName,
   selectedDate,
 }: BookingModalProps) {
-  const router = useRouter();
-  const [selectedDateId, setSelectedDateId] = useState<string>("");
+  const router = useRouter()
+  const [selectedDateId, setSelectedDateId] = useState<string>('')
   const { data: offeringDates, isLoading: datesLoading } =
-    useOfferingDates(offeringId);
-  const { data: currentUser, isLoading: userLoading } = useMe();
-  const availableDates = offeringDates || [];
+    useOfferingDates(offeringId)
+  const { data: currentUser, isLoading: userLoading } = useMe()
+  const availableDates = offeringDates || []
 
   // Auto-select the date if passed from card
   useEffect(() => {
     if (selectedDate && availableDates.length > 0) {
       const matchingDate = availableDates.find(
         d => d.departureDate === selectedDate,
-      );
+      )
       if (matchingDate) {
-        setSelectedDateId(matchingDate.id);
+        setSelectedDateId(matchingDate.id)
       }
     }
-  }, [selectedDate, availableDates]);
+  }, [selectedDate, availableDates])
 
-  const [headcount, setHeadcount] = useState(1);
-  const createBooking = useCreateBooking();
-  const addToast = useUIStore(state => state.addToast);
+  const [headcount, setHeadcount] = useState(1)
+  const createBooking = useCreateBooking()
+  const addToast = useUIStore(state => state.addToast)
 
   const {
     register,
@@ -77,25 +77,25 @@ export function BookingModal({
     resolver: zodResolver(bookingSchema),
     defaultValues: {
       headcount: 1,
-      travellerName: "",
-      travellerEmail: "",
-      travellerContact: "",
+      travellerName: '',
+      travellerEmail: '',
+      travellerContact: '',
     },
-  });
+  })
 
   // Prefill form with user data when loaded
   useEffect(() => {
     if (currentUser && !userLoading) {
       if (currentUser.name) {
-        setValue("travellerName", currentUser.name);
+        setValue('travellerName', currentUser.name)
       }
       if (currentUser.email) {
-        setValue("travellerEmail", currentUser.email);
+        setValue('travellerEmail', currentUser.email)
       }
     }
-  }, [currentUser, userLoading, setValue]);
+  }, [currentUser, userLoading, setValue])
 
-  const watchedHeadcount = watch("headcount", 1);
+  const watchedHeadcount = watch('headcount', 1)
 
   const onSubmit = async (data: BookingFormData) => {
     try {
@@ -103,33 +103,33 @@ export function BookingModal({
         offeringId,
         offeringDateId: selectedDateId || undefined,
         ...data,
-      });
+      })
 
       addToast({
-        message: "Booking created successfully!",
-        variant: "success",
-      });
+        message: 'Booking created successfully!',
+        variant: 'success',
+      })
 
-      reset();
-      onClose();
+      reset()
+      onClose()
 
       // Route to the booking details page
       if (booking?.bookingId) {
         setTimeout(() => {
-          router.push(`/traveller/bookings/${booking.bookingId}`);
-        }, 100);
+          router.push(`/traveller/bookings/${booking.bookingId}`)
+        }, 100)
       }
     } catch (error: any) {
       addToast({
-        message: error.response?.data?.message || "Failed to create booking",
-        variant: "error",
-      });
+        message: error.response?.data?.message || 'Failed to create booking',
+        variant: 'error',
+      })
     }
-  };
+  }
 
-  if (!open) return null;
+  if (!open) return null
 
-  const totalPrice = offeringPrice * watchedHeadcount;
+  const totalPrice = offeringPrice * watchedHeadcount
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -181,18 +181,18 @@ export function BookingModal({
                     disabled={!date.isAvailable}
                     className={`p-3 rounded-lg border-2 text-sm transition-all ${
                       selectedDateId === date.id
-                        ? "border-[#2F6F4E] bg-[#2F6F4E]/5"
+                        ? 'border-[#2F6F4E] bg-[#2F6F4E]/5'
                         : date.isAvailable
-                          ? "border-gray-200 hover:border-[#2F6F4E]"
-                          : "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed"
+                          ? 'border-gray-200 hover:border-[#2F6F4E]'
+                          : 'border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed'
                     }`}
                   >
                     <div className="font-semibold text-[#1C1E1A]">
                       {new Date(date.departureDate).toLocaleDateString(
-                        "en-IN",
+                        'en-IN',
                         {
-                          day: "numeric",
-                          month: "short",
+                          day: 'numeric',
+                          month: 'short',
                         },
                       )}
                     </div>
@@ -211,7 +211,7 @@ export function BookingModal({
 
             <Input
               label="Full Name"
-              {...register("travellerName")}
+              {...register('travellerName')}
               error={errors.travellerName?.message}
               placeholder="Enter your full name"
             />
@@ -219,14 +219,14 @@ export function BookingModal({
             <Input
               label="Email"
               type="email"
-              {...register("travellerEmail")}
+              {...register('travellerEmail')}
               error={errors.travellerEmail?.message}
               placeholder="your@email.com"
             />
 
             <Input
               label="Contact Number"
-              {...register("travellerContact")}
+              {...register('travellerContact')}
               error={errors.travellerContact?.message}
               placeholder="+91 XXXXXXXXXX"
             />
@@ -235,7 +235,7 @@ export function BookingModal({
               label="Number of Travellers"
               type="number"
               min="1"
-              {...register("headcount", { valueAsNumber: true })}
+              {...register('headcount', { valueAsNumber: true })}
               error={errors.headcount?.message}
             />
           </div>
@@ -248,14 +248,14 @@ export function BookingModal({
 
             <Input
               label="Emergency Contact Name"
-              {...register("emergencyContactName")}
+              {...register('emergencyContactName')}
               error={errors.emergencyContactName?.message}
               placeholder="Name of emergency contact"
             />
 
             <Input
               label="Emergency Contact Number"
-              {...register("emergencyContactNumber")}
+              {...register('emergencyContactNumber')}
               error={errors.emergencyContactNumber?.message}
               placeholder="+91 XXXXXXXXXX"
             />
@@ -297,11 +297,11 @@ export function BookingModal({
               className="flex-1"
               disabled={createBooking.isPending}
             >
-              {createBooking.isPending ? "Creating..." : "Confirm Booking"}
+              {createBooking.isPending ? 'Creating...' : 'Confirm Booking'}
             </Button>
           </div>
         </form>
       </div>
     </div>
-  );
+  )
 }

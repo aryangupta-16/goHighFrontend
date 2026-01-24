@@ -1,9 +1,9 @@
-'use client';
+'use client'
 
-import React from 'react';
-import { AdminHeader } from '@/app/components/admin/AdminHeader';
-import { DashboardMetrics } from '@/app/components/admin/DashboardMetrics';
-import { PendingApprovals } from '@/app/components/admin/PendingApprovals';
+import React from 'react'
+import { AdminHeader } from '@/app/components/admin/AdminHeader'
+import { DashboardMetrics } from '@/app/components/admin/DashboardMetrics'
+import { PendingApprovals } from '@/app/components/admin/PendingApprovals'
 
 export default function AdminPage() {
   return (
@@ -27,9 +27,10 @@ export default function AdminPage() {
       {/* Coming Soon Notice */}
       <section className="rounded-lg border border-[#E5E7EB] bg-white p-8 text-center">
         <p className="text-sm text-[#6B7280]">
-          Navigate using the sidebar menu to manage users, operators, treks, offerings, bookings, reviews, and payouts.
+          Navigate using the sidebar menu to manage users, operators, treks,
+          offerings, bookings, reviews, and payouts.
         </p>
       </section>
     </div>
-  );
+  )
 }

@@ -1,46 +1,44 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import { AdminHeader } from "@/app/components/admin/AdminHeader";
-import { Input } from "@/app/components/ui/Input";
-import { Select } from "@/app/components/ui/Select";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { StatusBadge } from "@/app/components/admin/StatusBadge";
-import { ApprovalModal } from "@/app/components/admin/ApprovalModal";
-import { useAdminTreks, useUpdateTrekStatus } from "@/app/lib/hooks";
-import type { TrekItem } from "@/app/lib/api/types";
-import { Visibility, TrendingUp, Check, Close } from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Toast } from "@/app/components/ui/Toast";
+import React, { useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { AdminHeader } from '@/app/components/admin/AdminHeader'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { StatusBadge } from '@/app/components/admin/StatusBadge'
+import { ApprovalModal } from '@/app/components/admin/ApprovalModal'
+import { useAdminTreks, useUpdateTrekStatus } from '@/app/lib/hooks'
+import type { TrekItem } from '@/app/lib/api/types'
+import { Visibility, TrendingUp, Check, Close } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Toast } from '@/app/components/ui/Toast'
 
 export default function AdminTreksPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
-  const [search, setSearch] = useState(searchParams.get("search") || "");
-  const [status, setStatus] = useState<string>(
-    searchParams.get("status") || "",
-  );
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(10)
+  const [search, setSearch] = useState(searchParams.get('search') || '')
+  const [status, setStatus] = useState<string>(searchParams.get('status') || '')
   const [difficulty, setDifficulty] = useState<string>(
-    searchParams.get("difficulty") || "",
-  );
+    searchParams.get('difficulty') || '',
+  )
   const [approvalModal, setApprovalModal] = useState<{
-    isOpen: boolean;
-    trekId: string | null;
-    trekName: string | null;
-    type: "approve" | "reject";
+    isOpen: boolean
+    trekId: string | null
+    trekName: string | null
+    type: 'approve' | 'reject'
   }>({
     isOpen: false,
     trekId: null,
     trekName: null,
-    type: "reject",
-  });
+    type: 'reject',
+  })
   const [toast, setToast] = useState<{
-    message: string;
-    type: "success" | "error";
-  } | null>(null);
+    message: string
+    type: 'success' | 'error'
+  } | null>(null)
 
   const {
     data: treksData,
@@ -53,15 +51,15 @@ export default function AdminTreksPage() {
     search: search || undefined,
     status: (status as any) || undefined,
     difficulty: (difficulty as any) || undefined,
-  });
+  })
 
   const { mutate: updateStatus, isPending: isUpdatingStatus } =
-    useUpdateTrekStatus();
+    useUpdateTrekStatus()
 
   const columns: DataTableColumn<TrekItem>[] = [
     {
-      id: "title",
-      label: "Trek",
+      id: 'title',
+      label: 'Trek',
       render: trek => (
         <div>
           <p className="font-medium text-[#1C1E1A]">{trek.title}</p>
@@ -70,20 +68,20 @@ export default function AdminTreksPage() {
       ),
     },
     {
-      id: "difficulty",
-      label: "Difficulty",
+      id: 'difficulty',
+      label: 'Difficulty',
       render: trek => (
         <span className="capitalize text-[#4B5563]">{trek.difficulty}</span>
       ),
     },
     {
-      id: "status",
-      label: "Status",
+      id: 'status',
+      label: 'Status',
       render: trek => <StatusBadge status={trek.status as any} />,
     },
     {
-      id: "stats",
-      label: "Stats",
+      id: 'stats',
+      label: 'Stats',
       render: trek => (
         <div className="text-sm text-[#6B7280]">
           <p>{trek.bookingCount} bookings</p>
@@ -91,20 +89,20 @@ export default function AdminTreksPage() {
       ),
     },
     {
-      id: "rating",
-      label: "Rating",
+      id: 'rating',
+      label: 'Rating',
       render: trek => (
         <div className="flex items-center gap-1">
           <TrendingUp className="h-4 w-4 text-[#F59E0B]" />
           <span className="font-medium text-[#1C1E1A]">
-            {trek.rating ? trek.rating.toFixed(1) : "N/A"}
+            {trek.rating ? trek.rating.toFixed(1) : 'N/A'}
           </span>
         </div>
       ),
     },
     {
-      id: "actions",
-      label: "Actions",
+      id: 'actions',
+      label: 'Actions',
       render: trek => (
         <div className="flex items-center gap-2">
           <Button
@@ -115,7 +113,7 @@ export default function AdminTreksPage() {
             <Visibility className="h-4 w-4" />
             View
           </Button>
-          {trek.status === "pending" && (
+          {trek.status === 'pending' && (
             <>
               <Button
                 variant="primary"
@@ -124,7 +122,7 @@ export default function AdminTreksPage() {
                     isOpen: true,
                     trekId: trek.id,
                     trekName: trek.title,
-                    type: "approve",
+                    type: 'approve',
                   })
                 }
                 disabled={isUpdatingStatus}
@@ -140,7 +138,7 @@ export default function AdminTreksPage() {
                     isOpen: true,
                     trekId: trek.id,
                     trekName: trek.title,
-                    type: "reject",
+                    type: 'reject',
                   })
                 }
                 disabled={isUpdatingStatus}
@@ -154,7 +152,7 @@ export default function AdminTreksPage() {
         </div>
       ),
     },
-  ];
+  ]
 
   if (error) {
     return (
@@ -164,7 +162,7 @@ export default function AdminTreksPage() {
           Failed to load treks. Please try again.
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -190,51 +188,51 @@ export default function AdminTreksPage() {
             placeholder="Trek title or location"
             value={search}
             onChange={e => {
-              setSearch(e.target.value);
-              setPage(1);
+              setSearch(e.target.value)
+              setPage(1)
             }}
           />
           <Select
             label="Status"
             value={status}
             onChange={value => {
-              setStatus(value);
-              setPage(1);
+              setStatus(value)
+              setPage(1)
             }}
             options={[
-              { value: "", label: "All Statuses" },
-              { value: "pending", label: "Pending" },
-              { value: "approved", label: "Approved" },
-              { value: "rejected", label: "Rejected" },
-              { value: "suspended", label: "Suspended" },
+              { value: '', label: 'All Statuses' },
+              { value: 'pending', label: 'Pending' },
+              { value: 'approved', label: 'Approved' },
+              { value: 'rejected', label: 'Rejected' },
+              { value: 'suspended', label: 'Suspended' },
             ]}
           />
           <Select
             label="Difficulty"
             value={difficulty}
             onChange={value => {
-              setDifficulty(value);
-              setPage(1);
+              setDifficulty(value)
+              setPage(1)
             }}
             options={[
-              { value: "", label: "All Levels" },
-              { value: "easy", label: "Easy" },
-              { value: "moderate", label: "Moderate" },
-              { value: "hard", label: "Hard" },
-              { value: "expert", label: "Expert" },
+              { value: '', label: 'All Levels' },
+              { value: 'easy', label: 'Easy' },
+              { value: 'moderate', label: 'Moderate' },
+              { value: 'hard', label: 'Hard' },
+              { value: 'expert', label: 'Expert' },
             ]}
           />
           <Select
             label="Per Page"
             value={limit.toString()}
             onChange={value => {
-              setLimit(parseInt(value));
-              setPage(1);
+              setLimit(parseInt(value))
+              setPage(1)
             }}
             options={[
-              { value: "10", label: "10" },
-              { value: "25", label: "25" },
-              { value: "50", label: "50" },
+              { value: '10', label: '10' },
+              { value: '25', label: '25' },
+              { value: '50', label: '50' },
             ]}
           />
         </div>
@@ -254,9 +252,9 @@ export default function AdminTreksPage() {
       <ApprovalModal
         isOpen={approvalModal.isOpen}
         title={
-          approvalModal.type === "approve" ? "Approve Trek" : "Reject Trek"
+          approvalModal.type === 'approve' ? 'Approve Trek' : 'Reject Trek'
         }
-        itemName={approvalModal.trekName || ""}
+        itemName={approvalModal.trekName || ''}
         itemType="trek"
         type={approvalModal.type}
         onApprove={() => {
@@ -264,30 +262,30 @@ export default function AdminTreksPage() {
             updateStatus(
               {
                 id: approvalModal.trekId,
-                data: { status: "approved" },
+                data: { status: 'approved' },
               },
               {
                 onSuccess: () => {
                   setToast({
-                    message: "Trek approved successfully",
-                    type: "success",
-                  });
+                    message: 'Trek approved successfully',
+                    type: 'success',
+                  })
                   setApprovalModal({
                     isOpen: false,
                     trekId: null,
                     trekName: null,
-                    type: "reject",
-                  });
-                  refetch();
+                    type: 'reject',
+                  })
+                  refetch()
                 },
                 onError: () => {
                   setToast({
-                    message: "Failed to approve trek",
-                    type: "error",
-                  });
+                    message: 'Failed to approve trek',
+                    type: 'error',
+                  })
                 },
               },
-            );
+            )
           }
         }}
         onReject={reason => {
@@ -295,24 +293,24 @@ export default function AdminTreksPage() {
             updateStatus(
               {
                 id: approvalModal.trekId,
-                data: { status: "rejected", rejectionReason: reason },
+                data: { status: 'rejected', rejectionReason: reason },
               },
               {
                 onSuccess: () => {
-                  setToast({ message: "Trek rejected", type: "success" });
+                  setToast({ message: 'Trek rejected', type: 'success' })
                   setApprovalModal({
                     isOpen: false,
                     trekId: null,
                     trekName: null,
-                    type: "reject",
-                  });
-                  refetch();
+                    type: 'reject',
+                  })
+                  refetch()
                 },
                 onError: () => {
-                  setToast({ message: "Failed to reject trek", type: "error" });
+                  setToast({ message: 'Failed to reject trek', type: 'error' })
                 },
               },
-            );
+            )
           }
         }}
         isLoading={isUpdatingStatus}
@@ -321,10 +319,10 @@ export default function AdminTreksPage() {
             isOpen: false,
             trekId: null,
             trekName: null,
-            type: "reject",
+            type: 'reject',
           })
         }
       />
     </div>
-  );
+  )
 }

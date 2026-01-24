@@ -1,17 +1,17 @@
-import { apiClient } from "../client";
+import { apiClient } from '../client'
 import type {
   CreateBookingDto,
   CreateManualBookingDto,
   CreateBookingResponseDto,
   CancelBookingResponseDto,
   BookingResponseDto,
-} from "@/app/lib/api/types";
+} from '@/app/lib/api/types'
 
 export const bookingService = {
   // Get booking by ID
   getBookingById: async (id: string): Promise<BookingResponseDto> => {
-    const response = await apiClient.get<BookingResponseDto>(`/booking/${id}`);
-    return response.data;
+    const response = await apiClient.get<BookingResponseDto>(`/booking/${id}`)
+    return response.data
   },
 
   // Create booking (authenticated traveller)
@@ -19,31 +19,31 @@ export const bookingService = {
     data: CreateBookingDto,
   ): Promise<CreateBookingResponseDto> => {
     const response = await apiClient.post<CreateBookingResponseDto>(
-      "/booking",
+      '/booking',
       data,
-    );
-    return response.data;
+    )
+    return response.data
   },
 
   // Get my bookings (authenticated traveller)
   getMyBookings: async (): Promise<BookingResponseDto[]> => {
-    const response = await apiClient.get<BookingResponseDto[]>("/booking/my");
-    return response.data;
+    const response = await apiClient.get<BookingResponseDto[]>('/booking/my')
+    return response.data
   },
 
   // Get operator bookings (authenticated operator)
   getOperatorBookings: async (): Promise<BookingResponseDto[]> => {
     const response =
-      await apiClient.get<BookingResponseDto[]>("/booking/operator");
-    return response.data;
+      await apiClient.get<BookingResponseDto[]>('/booking/operator')
+    return response.data
   },
 
   // Cancel booking (authenticated user)
   cancelBooking: async (id: string): Promise<CancelBookingResponseDto> => {
     const response = await apiClient.put<CancelBookingResponseDto>(
       `/booking/${id}/cancel`,
-    );
-    return response.data;
+    )
+    return response.data
   },
 
   // Create manual booking (authenticated operator)
@@ -51,9 +51,9 @@ export const bookingService = {
     data: CreateManualBookingDto,
   ): Promise<CreateBookingResponseDto> => {
     const response = await apiClient.post<CreateBookingResponseDto>(
-      "/operator/bookings/manual",
+      '/operator/bookings/manual',
       data,
-    );
-    return response.data;
+    )
+    return response.data
   },
-};
+}
