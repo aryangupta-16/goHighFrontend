@@ -1,83 +1,83 @@
-"use client";
+'use client'
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { AddRounded, DeleteOutline } from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Textarea } from "@/app/components/ui/Textarea";
-import { Select } from "@/app/components/ui/Select";
-import { Toast } from "@/app/components/ui/Toast";
-import { useAvailableTreks } from "@/app/lib/hooks/offerings/useOfferings";
-import { useCreateOffering } from "@/app/lib/hooks/offerings/useOfferings";
-import type { CreateOfferingDto } from "@/app/lib/api/types";
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { AddRounded, DeleteOutline } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { Select } from '@/app/components/ui/Select'
+import { Toast } from '@/app/components/ui/Toast'
+import { useAvailableTreks } from '@/app/lib/hooks/offerings/useOfferings'
+import { useCreateOffering } from '@/app/lib/hooks/offerings/useOfferings'
+import type { CreateOfferingDto } from '@/app/lib/api/types'
 
 interface ItineraryDay {
-  day: number;
-  title: string;
-  description: string;
+  day: number
+  title: string
+  description: string
 }
 
 export function TrekAddForm() {
-  const router = useRouter();
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState("");
-  const [toastVariant, setToastVariant] = useState<"success" | "error">(
-    "success",
-  );
+  const router = useRouter()
+  const [showToast, setShowToast] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
+  const [toastVariant, setToastVariant] = useState<'success' | 'error'>(
+    'success',
+  )
 
-  const { data: treksData, isLoading: treksLoading } = useAvailableTreks();
-  const createOffering = useCreateOffering();
+  const { data: treksData, isLoading: treksLoading } = useAvailableTreks()
+  const createOffering = useCreateOffering()
 
   // Ensure treks is always an array
-  const treks = Array.isArray(treksData) ? treksData : [];
+  const treks = Array.isArray(treksData) ? treksData : []
 
   const [formData, setFormData] = useState({
-    trekId: "",
-    price: "",
-    groupSizeMin: "",
-    groupSizeMax: "",
-    stayType: "",
-  });
+    trekId: '',
+    price: '',
+    groupSizeMin: '',
+    groupSizeMax: '',
+    stayType: '',
+  })
 
   const [itinerary, setItinerary] = useState<ItineraryDay[]>([
-    { day: 1, title: "", description: "" },
-  ]);
-  const [inclusions, setInclusions] = useState<string[]>([""]);
-  const [exclusions, setExclusions] = useState<string[]>([""]);
+    { day: 1, title: '', description: '' },
+  ])
+  const [inclusions, setInclusions] = useState<string[]>([''])
+  const [exclusions, setExclusions] = useState<string[]>([''])
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target
     setFormData(prev => ({
       ...prev,
       [name]: value,
-    }));
-  };
+    }))
+  }
 
   const handleItineraryChange = (
     index: number,
     field: keyof ItineraryDay,
     value: string | number,
   ) => {
-    const updated = [...itinerary];
-    updated[index] = { ...updated[index], [field]: value };
-    setItinerary(updated);
-  };
+    const updated = [...itinerary]
+    updated[index] = { ...updated[index], [field]: value }
+    setItinerary(updated)
+  }
 
   const addItineraryDay = () => {
     setItinerary([
       ...itinerary,
-      { day: itinerary.length + 1, title: "", description: "" },
-    ]);
-  };
+      { day: itinerary.length + 1, title: '', description: '' },
+    ])
+  }
 
   const removeItineraryDay = (index: number) => {
     if (itinerary.length > 1) {
-      setItinerary(itinerary.filter((_, i) => i !== index));
+      setItinerary(itinerary.filter((_, i) => i !== index))
     }
-  };
+  }
 
   const handleListChange = (
     list: string[],
@@ -85,17 +85,17 @@ export function TrekAddForm() {
     index: number,
     value: string,
   ) => {
-    const updated = [...list];
-    updated[index] = value;
-    setList(updated);
-  };
+    const updated = [...list]
+    updated[index] = value
+    setList(updated)
+  }
 
   const addListItem = (
     list: string[],
     setList: React.Dispatch<React.SetStateAction<string[]>>,
   ) => {
-    setList([...list, ""]);
-  };
+    setList([...list, ''])
+  }
 
   const removeListItem = (
     list: string[],
@@ -103,58 +103,58 @@ export function TrekAddForm() {
     index: number,
   ) => {
     if (list.length > 1) {
-      setList(list.filter((_, i) => i !== index));
+      setList(list.filter((_, i) => i !== index))
     }
-  };
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
 
     // Validation
     if (!formData.trekId) {
-      setToastMessage("Please select a trek");
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+      setToastMessage('Please select a trek')
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
-    const groupSizeMin = parseInt(formData.groupSizeMin);
-    const groupSizeMax = parseInt(formData.groupSizeMax);
+    const groupSizeMin = parseInt(formData.groupSizeMin)
+    const groupSizeMax = parseInt(formData.groupSizeMax)
 
     if (groupSizeMin > groupSizeMax) {
       setToastMessage(
-        "Minimum group size cannot be greater than maximum group size",
-      );
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+        'Minimum group size cannot be greater than maximum group size',
+      )
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
     const filteredItinerary = itinerary.filter(
       day => day.title.trim() && day.description.trim(),
-    );
-    const filteredInclusions = inclusions.filter(item => item.trim());
-    const filteredExclusions = exclusions.filter(item => item.trim());
+    )
+    const filteredInclusions = inclusions.filter(item => item.trim())
+    const filteredExclusions = exclusions.filter(item => item.trim())
 
     if (filteredItinerary.length === 0) {
-      setToastMessage("Please add at least one itinerary day");
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+      setToastMessage('Please add at least one itinerary day')
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
     if (filteredInclusions.length === 0) {
-      setToastMessage("Please add at least one inclusion");
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+      setToastMessage('Please add at least one inclusion')
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
     if (filteredExclusions.length === 0) {
-      setToastMessage("Please add at least one exclusion");
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+      setToastMessage('Please add at least one exclusion')
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
     const offeringData: CreateOfferingDto = {
@@ -166,25 +166,25 @@ export function TrekAddForm() {
       itinerary: filteredItinerary,
       inclusions: filteredInclusions,
       exclusions: filteredExclusions,
-    };
+    }
 
     try {
-      await createOffering.mutateAsync(offeringData);
-      setToastMessage("Offering created successfully!");
-      setToastVariant("success");
-      setShowToast(true);
+      await createOffering.mutateAsync(offeringData)
+      setToastMessage('Offering created successfully!')
+      setToastVariant('success')
+      setShowToast(true)
       setTimeout(() => {
-        router.push("/operator/treks");
-      }, 1500);
+        router.push('/operator/treks')
+      }, 1500)
     } catch (error) {
-      console.error("Failed to create offering:", error);
+      console.error('Failed to create offering:', error)
       setToastMessage(
-        error instanceof Error ? error.message : "Failed to create offering",
-      );
-      setToastVariant("error");
-      setShowToast(true);
+        error instanceof Error ? error.message : 'Failed to create offering',
+      )
+      setToastVariant('error')
+      setShowToast(true)
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -231,7 +231,7 @@ export function TrekAddForm() {
                 <Select
                   label=""
                   options={[
-                    { value: "", label: "Choose a trek" },
+                    { value: '', label: 'Choose a trek' },
                     ...treks.map(trek => ({
                       value: trek.id,
                       label: `${trek.title} - ${trek.location}`,
@@ -348,7 +348,7 @@ export function TrekAddForm() {
                     placeholder="Day title (e.g., Base camp arrival)"
                     value={day.title}
                     onChange={e =>
-                      handleItineraryChange(index, "title", e.target.value)
+                      handleItineraryChange(index, 'title', e.target.value)
                     }
                   />
                   <Textarea
@@ -357,7 +357,7 @@ export function TrekAddForm() {
                     onChange={e =>
                       handleItineraryChange(
                         index,
-                        "description",
+                        'description',
                         e.target.value,
                       )
                     }
@@ -469,7 +469,7 @@ export function TrekAddForm() {
               className="flex-1"
               disabled={createOffering.isPending}
             >
-              {createOffering.isPending ? "Creating..." : "Create Offering"}
+              {createOffering.isPending ? 'Creating...' : 'Create Offering'}
             </Button>
             <Button
               type="button"
@@ -483,5 +483,5 @@ export function TrekAddForm() {
         </form>
       </div>
     </div>
-  );
+  )
 }

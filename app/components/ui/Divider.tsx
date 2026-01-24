@@ -9,5 +9,5 @@ export function Divider({ text = undefined }: { text?: string }) {
       )}
       <div className="flex-grow border-t border-gray-200"></div>
     </div>
-  );
+  )
 }

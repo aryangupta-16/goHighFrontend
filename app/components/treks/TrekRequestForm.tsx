@@ -1,161 +1,161 @@
-"use client";
+'use client'
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { CloudUploadRounded } from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Textarea } from "@/app/components/ui/Textarea";
-import { Select } from "@/app/components/ui/Select";
-import { Toast } from "@/app/components/ui/Toast";
-import { useRequestTrek } from "@/app/lib/hooks/treks/useTreks";
-import type { RequestTrekDto } from "@/app/lib/api/types";
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { CloudUploadRounded } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { Select } from '@/app/components/ui/Select'
+import { Toast } from '@/app/components/ui/Toast'
+import { useRequestTrek } from '@/app/lib/hooks/treks/useTreks'
+import type { RequestTrekDto } from '@/app/lib/api/types'
 
 const DIFFICULTY_OPTIONS = [
-  { value: "easy", label: "Easy" },
-  { value: "moderate", label: "Moderate" },
-  { value: "hard", label: "Hard" },
-  { value: "expert", label: "Expert" },
-];
+  { value: 'easy', label: 'Easy' },
+  { value: 'moderate', label: 'Moderate' },
+  { value: 'hard', label: 'Hard' },
+  { value: 'expert', label: 'Expert' },
+]
 
 export function TrekRequestForm() {
-  const router = useRouter();
-  const requestTrek = useRequestTrek();
+  const router = useRouter()
+  const requestTrek = useRequestTrek()
 
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState("");
-  const [toastVariant, setToastVariant] = useState<"success" | "error">(
-    "success",
-  );
+  const [showToast, setShowToast] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
+  const [toastVariant, setToastVariant] = useState<'success' | 'error'>(
+    'success',
+  )
 
   const [formData, setFormData] = useState<RequestTrekDto>({
-    title: "",
-    location: "",
-    duration: "",
-    difficulty: "moderate",
-    description: "",
+    title: '',
+    location: '',
+    duration: '',
+    difficulty: 'moderate',
+    description: '',
     altitude: 0,
-    mainImage: "",
-  });
+    mainImage: '',
+  })
 
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [imagePreview, setImagePreview] = useState<string>("");
+  const [errors, setErrors] = useState<Record<string, string>>({})
+  const [imagePreview, setImagePreview] = useState<string>('')
 
   const validateForm = (): boolean => {
-    const newErrors: Record<string, string> = {};
+    const newErrors: Record<string, string> = {}
 
     if (!formData.title.trim()) {
-      newErrors.title = "Trek title is required";
+      newErrors.title = 'Trek title is required'
     }
 
     if (!formData.location.trim()) {
-      newErrors.location = "Location is required";
+      newErrors.location = 'Location is required'
     }
 
     if (!formData.duration.trim()) {
-      newErrors.duration = "Duration is required";
+      newErrors.duration = 'Duration is required'
     }
 
     if (!formData.description.trim()) {
-      newErrors.description = "Description is required";
+      newErrors.description = 'Description is required'
     }
 
     if (formData.description.length < 50) {
-      newErrors.description = "Description must be at least 50 characters";
+      newErrors.description = 'Description must be at least 50 characters'
     }
 
     if (formData.altitude <= 0) {
-      newErrors.altitude = "Altitude must be greater than 0";
+      newErrors.altitude = 'Altitude must be greater than 0'
     }
 
     if (!formData.mainImage.trim()) {
-      newErrors.mainImage = "Image URL is required";
+      newErrors.mainImage = 'Image URL is required'
     }
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    const { name, value } = e.target;
-    const parsedValue = name === "altitude" ? parseInt(value, 10) || 0 : value;
+    const { name, value } = e.target
+    const parsedValue = name === 'altitude' ? parseInt(value, 10) || 0 : value
 
     setFormData(prev => ({
       ...prev,
       [name]: parsedValue,
-    }));
+    }))
 
     // Clear error for this field when user starts typing
     if (errors[name]) {
       setErrors(prev => {
-        const newErrors = { ...prev };
-        delete newErrors[name];
-        return newErrors;
-      });
+        const newErrors = { ...prev }
+        delete newErrors[name]
+        return newErrors
+      })
     }
-  };
+  }
 
   const handleSelectChange = (value: string, field: string) => {
     setFormData(prev => ({
       ...prev,
       [field]: value,
-    }));
-  };
+    }))
+  }
 
   const handleImageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const url = e.target.value;
+    const url = e.target.value
     setFormData(prev => ({
       ...prev,
       mainImage: url,
-    }));
+    }))
 
     if (url) {
-      setImagePreview(url);
+      setImagePreview(url)
     } else {
-      setImagePreview("");
+      setImagePreview('')
     }
 
     // Clear error when user enters image
     if (errors.mainImage) {
       setErrors(prev => {
-        const newErrors = { ...prev };
-        delete newErrors.mainImage;
-        return newErrors;
-      });
+        const newErrors = { ...prev }
+        delete newErrors.mainImage
+        return newErrors
+      })
     }
-  };
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
 
     if (!validateForm()) {
-      return;
+      return
     }
 
     try {
-      await requestTrek.mutateAsync(formData);
+      await requestTrek.mutateAsync(formData)
       setToastMessage(
-        "Trek request submitted successfully! Please wait for admin approval.",
-      );
-      setToastVariant("success");
-      setShowToast(true);
+        'Trek request submitted successfully! Please wait for admin approval.',
+      )
+      setToastVariant('success')
+      setShowToast(true)
 
       setTimeout(() => {
-        router.push("/operator/treks");
-      }, 2000);
+        router.push('/operator/treks')
+      }, 2000)
     } catch (error) {
-      console.error("Failed to request trek:", error);
+      console.error('Failed to request trek:', error)
       setToastMessage(
         error instanceof Error
           ? error.message
-          : "Failed to submit trek request",
-      );
-      setToastVariant("error");
-      setShowToast(true);
+          : 'Failed to submit trek request',
+      )
+      setToastVariant('error')
+      setShowToast(true)
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F7F8F5] via-[#FFFFFF] to-[#F0F3ED]">
@@ -199,7 +199,7 @@ export function TrekRequestForm() {
                     onChange={handleInputChange}
                     placeholder="e.g., Kedarkantha Trek"
                     className={`w-full ${
-                      errors.title ? "border-[#DC2626]" : ""
+                      errors.title ? 'border-[#DC2626]' : ''
                     }`}
                   />
                   {errors.title && (
@@ -221,7 +221,7 @@ export function TrekRequestForm() {
                     onChange={handleInputChange}
                     placeholder="e.g., Uttarakhand, India"
                     className={`w-full ${
-                      errors.location ? "border-[#DC2626]" : ""
+                      errors.location ? 'border-[#DC2626]' : ''
                     }`}
                   />
                   {errors.location && (
@@ -243,7 +243,7 @@ export function TrekRequestForm() {
                     onChange={handleInputChange}
                     placeholder="e.g., 6 days / 5 nights"
                     className={`w-full ${
-                      errors.duration ? "border-[#DC2626]" : ""
+                      errors.duration ? 'border-[#DC2626]' : ''
                     }`}
                   />
                   {errors.duration && (
@@ -261,7 +261,7 @@ export function TrekRequestForm() {
                   <Select
                     options={DIFFICULTY_OPTIONS}
                     value={formData.difficulty}
-                    onChange={value => handleSelectChange(value, "difficulty")}
+                    onChange={value => handleSelectChange(value, 'difficulty')}
                   />
                 </div>
 
@@ -273,11 +273,11 @@ export function TrekRequestForm() {
                   <Input
                     type="number"
                     name="altitude"
-                    value={formData.altitude || ""}
+                    value={formData.altitude || ''}
                     onChange={handleInputChange}
                     placeholder="e.g., 3800"
                     className={`w-full ${
-                      errors.altitude ? "border-[#DC2626]" : ""
+                      errors.altitude ? 'border-[#DC2626]' : ''
                     }`}
                   />
                   {errors.altitude && (
@@ -307,7 +307,7 @@ export function TrekRequestForm() {
                   placeholder="Provide a detailed description of the trek, including highlights, best season, and what to expect..."
                   rows={6}
                   className={`w-full ${
-                    errors.description ? "border-[#DC2626]" : ""
+                    errors.description ? 'border-[#DC2626]' : ''
                   }`}
                 />
                 <div className="flex items-center justify-between mt-2">
@@ -317,8 +317,8 @@ export function TrekRequestForm() {
                   <span
                     className={`text-xs font-medium ${
                       formData.description.length < 50
-                        ? "text-[#DC2626]"
-                        : "text-[#2F6F4E]"
+                        ? 'text-[#DC2626]'
+                        : 'text-[#2F6F4E]'
                     }`}
                   >
                     {formData.description.length}/50
@@ -352,7 +352,7 @@ export function TrekRequestForm() {
                     onChange={handleImageInputChange}
                     placeholder="Enter image URL (e.g., https://...)"
                     className={`w-full pl-10 ${
-                      errors.mainImage ? "border-[#DC2626]" : ""
+                      errors.mainImage ? 'border-[#DC2626]' : ''
                     }`}
                   />
                 </div>
@@ -369,7 +369,7 @@ export function TrekRequestForm() {
                       src={imagePreview}
                       alt="Trek preview"
                       className="w-full h-48 object-cover"
-                      onError={() => setImagePreview("")}
+                      onError={() => setImagePreview('')}
                     />
                   </div>
                 )}
@@ -397,8 +397,8 @@ export function TrekRequestForm() {
                 disabled={requestTrek.isPending}
               >
                 {requestTrek.isPending
-                  ? "Submitting..."
-                  : "Submit Trek Request"}
+                  ? 'Submitting...'
+                  : 'Submit Trek Request'}
               </Button>
             </div>
           </form>
@@ -445,5 +445,5 @@ export function TrekRequestForm() {
         onClose={() => setShowToast(false)}
       />
     </div>
-  );
+  )
 }

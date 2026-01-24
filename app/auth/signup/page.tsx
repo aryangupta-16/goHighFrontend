@@ -1,36 +1,36 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, Suspense } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Input } from "@/app/components/ui/Input";
-import { Button } from "@/app/components/ui/Button";
-import { OAuthButton } from "@/app/components/ui/OAuthButton";
-import { Divider } from "@/app/components/ui/Divider";
-import { useSignupTraveller, useSignupOperator } from "@/app/lib/hooks";
-import { useUIStore } from "@/app/lib/store";
-import { signupSchema, type SignupFormData } from "../validation";
-import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
-import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useState, Suspense } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Input } from '@/app/components/ui/Input'
+import { Button } from '@/app/components/ui/Button'
+import { OAuthButton } from '@/app/components/ui/OAuthButton'
+import { Divider } from '@/app/components/ui/Divider'
+import { useSignupTraveller, useSignupOperator } from '@/app/lib/hooks'
+import { useUIStore } from '@/app/lib/store'
+import { signupSchema, type SignupFormData } from '../validation'
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
+import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
 
-type UserRole = "traveller" | "operator";
+type UserRole = 'traveller' | 'operator'
 
 function SignupForm() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [role, setRole] = useState<UserRole | null>(null);
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [role, setRole] = useState<UserRole | null>(null)
 
   const { mutate: signupTraveller, isPending: isTravellerPending } =
-    useSignupTraveller();
+    useSignupTraveller()
   const { mutate: signupOperator, isPending: isOperatorPending } =
-    useSignupOperator();
-  const addToast = useUIStore(state => state.addToast);
+    useSignupOperator()
+  const addToast = useUIStore(state => state.addToast)
 
-  const isPending = isTravellerPending || isOperatorPending;
+  const isPending = isTravellerPending || isOperatorPending
 
   const {
     register,
@@ -38,44 +38,44 @@ function SignupForm() {
     formState: { errors },
   } = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
-  });
+  })
 
   useEffect(() => {
-    const roleParam = searchParams.get("role");
-    if (roleParam === "operator" || roleParam === "traveller") {
-      setRole(roleParam);
+    const roleParam = searchParams.get('role')
+    if (roleParam === 'operator' || roleParam === 'traveller') {
+      setRole(roleParam)
     }
-  }, [searchParams]);
+  }, [searchParams])
 
   const onSubmit = (data: SignupFormData) => {
     if (!role) {
       addToast({
-        message: "Please select your account type",
-        variant: "error",
-      });
-      return;
+        message: 'Please select your account type',
+        variant: 'error',
+      })
+      return
     }
 
     const signupData = {
       name: data.name,
       email: data.email,
       password: data.password,
-    };
+    }
 
     const onError = (error: any) => {
       addToast({
         message:
-          error?.response?.data?.message || "Signup failed. Please try again.",
-        variant: "error",
-      });
-    };
-
-    if (role === "operator") {
-      signupOperator(signupData, { onError });
-    } else {
-      signupTraveller(signupData, { onError });
+          error?.response?.data?.message || 'Signup failed. Please try again.',
+        variant: 'error',
+      })
     }
-  };
+
+    if (role === 'operator') {
+      signupOperator(signupData, { onError })
+    } else {
+      signupTraveller(signupData, { onError })
+    }
+  }
 
   return (
     <div className="space-y-6">
@@ -87,7 +87,7 @@ function SignupForm() {
         <p className="text-[#6B7280]">
           {role
             ? `Sign up as ${role.charAt(0).toUpperCase() + role.slice(1)}`
-            : "Start your journey with GoHigh today"}
+            : 'Start your journey with GoHigh today'}
         </p>
       </div>
 
@@ -100,8 +100,8 @@ function SignupForm() {
             </label>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { label: "Traveller", value: "traveller" as const },
-                { label: "Operator", value: "operator" as const },
+                { label: 'Traveller', value: 'traveller' as const },
+                { label: 'Operator', value: 'operator' as const },
               ].map(option => (
                 <button
                   key={option.value}
@@ -143,7 +143,7 @@ function SignupForm() {
               type="text"
               placeholder="John Doe"
               error={errors.name?.message}
-              {...register("name")}
+              {...register('name')}
             />
 
             <Input
@@ -151,16 +151,16 @@ function SignupForm() {
               type="email"
               placeholder="you@example.com"
               error={errors.email?.message}
-              {...register("email")}
+              {...register('email')}
             />
 
             <div className="relative">
               <Input
                 label="Password"
-                type={showPassword ? "text" : "password"}
+                type={showPassword ? 'text' : 'password'}
                 placeholder="At least 8 characters"
                 error={errors.password?.message}
-                {...register("password")}
+                {...register('password')}
               />
               <button
                 type="button"
@@ -178,10 +178,10 @@ function SignupForm() {
             <div className="relative">
               <Input
                 label="Confirm password"
-                type={showConfirmPassword ? "text" : "password"}
+                type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="Re-enter password"
                 error={errors.confirmPassword?.message}
-                {...register("confirmPassword")}
+                {...register('confirmPassword')}
               />
               <button
                 type="button"
@@ -201,18 +201,18 @@ function SignupForm() {
               <input
                 type="checkbox"
                 id="terms"
-                {...register("agreedToTerms")}
+                {...register('agreedToTerms')}
                 className="w-4 h-4 mt-0.5 rounded border-gray-300 text-[#2F6F4E] focus:ring-[#2F6F4E]"
               />
               <label htmlFor="terms" className="text-sm text-[#6B7280]">
-                I agree to the{" "}
+                I agree to the{' '}
                 <Link
                   href="/terms"
                   className="text-[#2F6F4E] hover:text-[#265940] font-medium"
                 >
                   Terms of Service
-                </Link>{" "}
-                and{" "}
+                </Link>{' '}
+                and{' '}
                 <Link
                   href="/privacy"
                   className="text-[#2F6F4E] hover:text-[#265940] font-medium"
@@ -233,13 +233,13 @@ function SignupForm() {
               fullWidth
               disabled={isPending}
             >
-              {isPending ? "Creating account..." : "Create account"}
+              {isPending ? 'Creating account...' : 'Create account'}
             </Button>
           </form>
 
           {/* Sign in link */}
           <p className="text-center text-sm text-[#6B7280]">
-            Already have an account?{" "}
+            Already have an account?{' '}
             <Link
               href="/auth/login"
               className="text-[#2F6F4E] hover:text-[#265940] font-semibold"
@@ -250,7 +250,7 @@ function SignupForm() {
         </>
       )}
     </div>
-  );
+  )
 }
 
 export default function SignupPage() {
@@ -258,5 +258,5 @@ export default function SignupPage() {
     <Suspense fallback={<div className="text-center">Loading...</div>}>
       <SignupForm />
     </Suspense>
-  );
+  )
 }

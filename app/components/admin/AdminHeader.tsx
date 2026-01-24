@@ -1,11 +1,11 @@
-'use client';
+'use client'
 
-import React from 'react';
+import React from 'react'
 
 interface AdminHeaderProps {
-  title: string;
-  subtitle?: string;
-  children?: React.ReactNode;
+  title: string
+  subtitle?: string
+  children?: React.ReactNode
 }
 
 export function AdminHeader({ title, subtitle, children }: AdminHeaderProps) {
@@ -17,7 +17,7 @@ export function AdminHeader({ title, subtitle, children }: AdminHeaderProps) {
       </div>
       {children && <div className="flex items-center gap-4">{children}</div>}
     </div>
-  );
+  )
 }
 
-export default AdminHeader;
+export default AdminHeader

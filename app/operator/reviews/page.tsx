@@ -1,37 +1,42 @@
-"use client";
+'use client'
 
-import { useState } from "react";
-import { Star, Reply as ReplyIcon } from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Textarea } from "@/app/components/ui/Textarea";
-import { useOperatorProfile } from "@/app/lib/hooks/operators/useOperators";
-import { useReviewsByOperator, useRespondToReview } from "@/app/lib/hooks/reviews/useReviews";
-import type { ReviewResponseDto } from "@/app/lib/api/types";
+import { useState } from 'react'
+import { Star, Reply as ReplyIcon } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { useOperatorProfile } from '@/app/lib/hooks/operators/useOperators'
+import {
+  useReviewsByOperator,
+  useRespondToReview,
+} from '@/app/lib/hooks/reviews/useReviews'
+import type { ReviewResponseDto } from '@/app/lib/api/types'
 
 export default function OperatorReviewsPage() {
-  const [respondingTo, setRespondingTo] = useState<string | null>(null);
-  const [responseText, setResponseText] = useState("");
+  const [respondingTo, setRespondingTo] = useState<string | null>(null)
+  const [responseText, setResponseText] = useState('')
 
-  const { data: profile } = useOperatorProfile();
-  const { data: reviews = [], isLoading, error } = useReviewsByOperator(
-    profile?.operatorId || ""
-  );
-  const respondToReview = useRespondToReview();
+  const { data: profile } = useOperatorProfile()
+  const {
+    data: reviews = [],
+    isLoading,
+    error,
+  } = useReviewsByOperator(profile?.operatorId || '')
+  const respondToReview = useRespondToReview()
 
   const handleSubmitResponse = async (reviewId: string) => {
-    if (!responseText.trim()) return;
+    if (!responseText.trim()) return
 
     try {
       await respondToReview.mutateAsync({
         reviewId,
         data: { operatorResponse: responseText },
-      });
-      setRespondingTo(null);
-      setResponseText("");
+      })
+      setRespondingTo(null)
+      setResponseText('')
     } catch (error) {
-      console.error("Failed to respond to review:", error);
+      console.error('Failed to respond to review:', error)
     }
-  };
+  }
 
   const renderStars = (rating: number) => {
     return (
@@ -40,14 +45,14 @@ export default function OperatorReviewsPage() {
           <Star
             key={i}
             className={`w-5 h-5 ${
-              i < rating ? "text-[#FFA500]" : "text-[#E5E7EB]"
+              i < rating ? 'text-[#FFA500]' : 'text-[#E5E7EB]'
             }`}
-            sx={{ fill: i < rating ? "#FFA500" : "#E5E7EB" }}
+            sx={{ fill: i < rating ? '#FFA500' : '#E5E7EB' }}
           />
         ))}
       </div>
-    );
-  };
+    )
+  }
 
   if (!profile) {
     return (
@@ -57,7 +62,7 @@ export default function OperatorReviewsPage() {
           <p className="text-[#6B7280]">Loading profile...</p>
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -88,7 +93,9 @@ export default function OperatorReviewsPage() {
             <div className="rounded-2xl border border-[#E5E7EB] bg-white p-12 text-center">
               <p className="text-lg text-[#DC2626]">Failed to load reviews</p>
               <p className="text-sm text-[#6B7280] mt-2">
-                {error instanceof Error ? error.message : "Please try again later"}
+                {error instanceof Error
+                  ? error.message
+                  : 'Please try again later'}
               </p>
               <Button className="mt-4" onClick={() => window.location.reload()}>
                 Retry
@@ -102,7 +109,7 @@ export default function OperatorReviewsPage() {
               </p>
             </div>
           ) : (
-            reviews.map((review) => (
+            reviews.map(review => (
               <div
                 key={review.id}
                 className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm space-y-4"
@@ -117,11 +124,11 @@ export default function OperatorReviewsPage() {
                       {renderStars(review.rating)}
                     </div>
                     <p className="text-sm text-[#6B7280]">
-                      {review.trekTitle} •{" "}
-                      {new Date(review.createdAt).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
+                      {review.trekTitle} •{' '}
+                      {new Date(review.createdAt).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        year: 'numeric',
                       })}
                     </p>
                   </div>
@@ -130,7 +137,7 @@ export default function OperatorReviewsPage() {
                 {/* Review Content */}
                 <div>
                   <p className="text-[#4B5563] leading-relaxed">
-                    {review.comment || "No comment provided"}
+                    {review.comment || 'No comment provided'}
                   </p>
                 </div>
 
@@ -152,7 +159,7 @@ export default function OperatorReviewsPage() {
                     <Textarea
                       placeholder="Write your response..."
                       value={responseText}
-                      onChange={(e) => setResponseText(e.target.value)}
+                      onChange={e => setResponseText(e.target.value)}
                       rows={4}
                       className="w-full"
                     />
@@ -160,15 +167,19 @@ export default function OperatorReviewsPage() {
                       <Button
                         variant="secondary"
                         onClick={() => handleSubmitResponse(review.id)}
-                        disabled={!responseText.trim() || respondToReview.isPending}
+                        disabled={
+                          !responseText.trim() || respondToReview.isPending
+                        }
                       >
-                        {respondToReview.isPending ? "Submitting..." : "Submit Response"}
+                        {respondToReview.isPending
+                          ? 'Submitting...'
+                          : 'Submit Response'}
                       </Button>
                       <Button
                         variant="outline"
                         onClick={() => {
-                          setRespondingTo(null);
-                          setResponseText("");
+                          setRespondingTo(null)
+                          setResponseText('')
                         }}
                         disabled={respondToReview.isPending}
                       >
@@ -192,5 +203,5 @@ export default function OperatorReviewsPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

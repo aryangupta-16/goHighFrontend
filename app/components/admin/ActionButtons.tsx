@@ -1,20 +1,20 @@
-'use client';
+'use client'
 
-import React from 'react';
-import { Button } from '@/app/components/ui/Button';
-import { CheckCircle, Cancel, Pause } from '@mui/icons-material';
+import React from 'react'
+import { Button } from '@/app/components/ui/Button'
+import { CheckCircle, Cancel, Pause } from '@mui/icons-material'
 
 interface ActionButtonsProps {
-  status: string;
-  onApprove?: () => void;
-  onReject?: () => void;
-  onSuspend?: () => void;
-  onActivate?: () => void;
-  onPublish?: () => void;
-  approveLoading?: boolean;
-  rejectLoading?: boolean;
-  suspendLoading?: boolean;
-  activateLoading?: boolean;
+  status: string
+  onApprove?: () => void
+  onReject?: () => void
+  onSuspend?: () => void
+  onActivate?: () => void
+  onPublish?: () => void
+  approveLoading?: boolean
+  rejectLoading?: boolean
+  suspendLoading?: boolean
+  activateLoading?: boolean
 }
 
 export function ActionButtons({
@@ -29,9 +29,9 @@ export function ActionButtons({
   suspendLoading = false,
   activateLoading = false,
 }: ActionButtonsProps) {
-  const isPending = status === 'pending';
-  const isActive = status === 'active' || status === 'approved';
-  const isSuspended = status === 'suspended' || status === 'inactive';
+  const isPending = status === 'pending'
+  const isActive = status === 'active' || status === 'approved'
+  const isSuspended = status === 'suspended' || status === 'inactive'
 
   return (
     <div className="flex flex-wrap gap-3">
@@ -88,7 +88,7 @@ export function ActionButtons({
         </Button>
       )}
     </div>
-  );
+  )
 }
 
-export default ActionButtons;
+export default ActionButtons

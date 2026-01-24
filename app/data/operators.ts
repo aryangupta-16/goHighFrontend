@@ -1,10 +1,10 @@
-import { OperatorListItemDto, OperatorDetailDto } from '@/app/lib/api/types';
+import { OperatorListItemDto, OperatorDetailDto } from '@/app/lib/api/types'
 
 // Compatibility type - maps to OperatorListItemDto for list views
-export type Operator = OperatorListItemDto;
+export type Operator = OperatorListItemDto
 
 // For detail/profile pages
-export type OperatorDetail = OperatorDetailDto;
+export type OperatorDetail = OperatorDetailDto
 
 export const featuredOperators: Operator[] = [
   {
@@ -175,6 +175,6 @@ export const featuredOperators: Operator[] = [
     established: '2016',
     verifiedAt: null,
   },
-];
+]
 
-export const allOperators: Operator[] = [...featuredOperators];
+export const allOperators: Operator[] = [...featuredOperators]

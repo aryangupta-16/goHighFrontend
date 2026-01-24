@@ -1,1 +1,1 @@
-export * from './useTreks';
+export * from './useTreks'

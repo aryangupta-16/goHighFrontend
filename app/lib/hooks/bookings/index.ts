@@ -1,1 +1,1 @@
-export * from './useBookings';
+export * from './useBookings'

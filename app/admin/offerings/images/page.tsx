@@ -1,32 +1,32 @@
-"use client";
+'use client'
 
-import { useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
+import { useState, useMemo } from 'react'
+import { useRouter } from 'next/navigation'
 import {
   DeleteOutline,
   FilterListRounded,
   SearchRounded,
   ImageRounded,
-} from "@mui/icons-material";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { Input } from "@/app/components/ui/Input";
-import { MonthSelector } from "@/app/components/ui/MonthSelector";
-import { ConfirmModal } from "@/app/components/common/ConfirmModal";
+} from '@mui/icons-material'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { Input } from '@/app/components/ui/Input'
+import { MonthSelector } from '@/app/components/ui/MonthSelector'
+import { ConfirmModal } from '@/app/components/common/ConfirmModal'
 import {
   useAdminAllOfferingImages,
   useAdminDeleteOfferingImage,
-} from "@/app/lib/hooks/offering-images";
-import type { OfferingImageResponseDto } from "@/app/lib/api/types";
-import Image from "next/image";
+} from '@/app/lib/hooks/offering-images'
+import type { OfferingImageResponseDto } from '@/app/lib/api/types'
+import Image from 'next/image'
 
 export default function AdminOfferingImagesPage() {
-  const router = useRouter();
-  const [page, setPage] = useState(1);
-  const [limit] = useState(12);
-  const [selectedMonth, setSelectedMonth] = useState<number | undefined>();
-  const [search, setSearch] = useState("");
+  const router = useRouter()
+  const [page, setPage] = useState(1)
+  const [limit] = useState(12)
+  const [selectedMonth, setSelectedMonth] = useState<number | undefined>()
+  const [search, setSearch] = useState('')
   const [imageToDelete, setImageToDelete] =
-    useState<OfferingImageResponseDto | null>(null);
+    useState<OfferingImageResponseDto | null>(null)
 
   const {
     data: imagesData,
@@ -36,47 +36,47 @@ export default function AdminOfferingImagesPage() {
     page,
     limit,
     month: selectedMonth,
-    sortBy: "createdAt",
-    order: "desc",
-  });
+    sortBy: 'createdAt',
+    order: 'desc',
+  })
 
-  const deleteImage = useAdminDeleteOfferingImage();
+  const deleteImage = useAdminDeleteOfferingImage()
 
   const handleDelete = async () => {
-    if (!imageToDelete) return;
+    if (!imageToDelete) return
 
     try {
-      await deleteImage.mutateAsync(imageToDelete.id);
-      setImageToDelete(null);
+      await deleteImage.mutateAsync(imageToDelete.id)
+      setImageToDelete(null)
     } catch (error) {
-      console.error("Failed to delete image:", error);
+      console.error('Failed to delete image:', error)
     }
-  };
+  }
 
   // Filter images by search
   const filteredImages = useMemo(() => {
-    if (!imagesData?.images) return [];
-    if (!search) return imagesData.images;
+    if (!imagesData?.images) return []
+    if (!search) return imagesData.images
 
-    const searchLower = search.toLowerCase();
+    const searchLower = search.toLowerCase()
     return imagesData.images.filter(
-      (image) =>
+      image =>
         image.trek?.title.toLowerCase().includes(searchLower) ||
         image.uploadedBy?.name.toLowerCase().includes(searchLower) ||
         image.caption?.toLowerCase().includes(searchLower),
-    );
-  }, [imagesData?.images, search]);
+    )
+  }, [imagesData?.images, search])
 
   const columns: DataTableColumn<OfferingImageResponseDto>[] = useMemo(
     () => [
       {
-        id: "image",
-        label: "Image",
-        render: (row) => (
+        id: 'image',
+        label: 'Image',
+        render: row => (
           <div className="relative w-20 h-14 rounded-lg overflow-hidden bg-gray-200">
             <Image
               src={row.imageUrl}
-              alt={row.caption || "Trek image"}
+              alt={row.caption || 'Trek image'}
               fill
               className="object-cover"
               sizes="80px"
@@ -85,78 +85,80 @@ export default function AdminOfferingImagesPage() {
         ),
       },
       {
-        id: "trek",
-        label: "Trek",
-        render: (row) => (
+        id: 'trek',
+        label: 'Trek',
+        render: row => (
           <div>
             <p className="font-semibold text-[#1C1E1A]">
-              {row.trek?.title || "N/A"}
+              {row.trek?.title || 'N/A'}
             </p>
             <p className="text-sm text-gray-600">{row.trek?.location}</p>
           </div>
         ),
       },
       {
-        id: "operator",
-        label: "Operator",
-        render: (row) => (
+        id: 'operator',
+        label: 'Operator',
+        render: row => (
           <span className="text-sm text-gray-700">
-            {row.uploadedBy?.name || "N/A"}
+            {row.uploadedBy?.name || 'N/A'}
           </span>
         ),
       },
       {
-        id: "month",
-        label: "Month",
-        render: (row) => {
-          if (!row.month) return <span className="text-gray-400">—</span>;
+        id: 'month',
+        label: 'Month',
+        render: row => {
+          if (!row.month) return <span className="text-gray-400">—</span>
           const monthNames = [
-            "Jan",
-            "Feb",
-            "Mar",
-            "Apr",
-            "May",
-            "Jun",
-            "Jul",
-            "Aug",
-            "Sep",
-            "Oct",
-            "Nov",
-            "Dec",
-          ];
+            'Jan',
+            'Feb',
+            'Mar',
+            'Apr',
+            'May',
+            'Jun',
+            'Jul',
+            'Aug',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dec',
+          ]
           return (
             <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[#E6F2EC] text-[#2F6F4E]">
               {monthNames[row.month - 1]}
             </span>
-          );
+          )
         },
       },
       {
-        id: "caption",
-        label: "Caption",
-        render: (row) => (
+        id: 'caption',
+        label: 'Caption',
+        render: row => (
           <p className="text-sm text-gray-700 max-w-xs truncate">
-            {row.caption || <span className="text-gray-400 italic">No caption</span>}
+            {row.caption || (
+              <span className="text-gray-400 italic">No caption</span>
+            )}
           </p>
         ),
       },
       {
-        id: "uploadedAt",
-        label: "Uploaded",
-        render: (row) => (
+        id: 'uploadedAt',
+        label: 'Uploaded',
+        render: row => (
           <span className="text-sm text-gray-600">
-            {new Date(row.createdAt).toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
+            {new Date(row.createdAt).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
             })}
           </span>
         ),
       },
       {
-        id: "actions",
-        label: "Actions",
-        render: (row) => (
+        id: 'actions',
+        label: 'Actions',
+        render: row => (
           <button
             onClick={() => setImageToDelete(row)}
             disabled={deleteImage.isPending}
@@ -169,7 +171,7 @@ export default function AdminOfferingImagesPage() {
       },
     ],
     [deleteImage.isPending],
-  );
+  )
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -202,7 +204,7 @@ export default function AdminOfferingImagesPage() {
               <SearchRounded className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <Input
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={e => setSearch(e.target.value)}
                 placeholder="Search by trek, operator, or caption..."
                 className="pl-10"
               />
@@ -252,7 +254,9 @@ export default function AdminOfferingImagesPage() {
             </div>
           ) : error ? (
             <div className="text-center py-24">
-              <p className="text-lg text-[#DC2626] mb-4">Failed to load images</p>
+              <p className="text-lg text-[#DC2626] mb-4">
+                Failed to load images
+              </p>
             </div>
           ) : filteredImages.length === 0 ? (
             <div className="text-center py-24">
@@ -260,8 +264,8 @@ export default function AdminOfferingImagesPage() {
               <p className="text-lg text-gray-700 mb-2">No images found</p>
               <p className="text-gray-600">
                 {search || selectedMonth
-                  ? "Try adjusting your filters"
-                  : "Images will appear here once operators upload them"}
+                  ? 'Try adjusting your filters'
+                  : 'Images will appear here once operators upload them'}
               </p>
             </div>
           ) : (
@@ -272,7 +276,7 @@ export default function AdminOfferingImagesPage() {
               {imagesData && imagesData.totalPages > 1 && (
                 <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200">
                   <button
-                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                    onClick={() => setPage(p => Math.max(1, p - 1))}
                     disabled={page === 1}
                     className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
@@ -283,7 +287,7 @@ export default function AdminOfferingImagesPage() {
                   </span>
                   <button
                     onClick={() =>
-                      setPage((p) => Math.min(imagesData.totalPages, p + 1))
+                      setPage(p => Math.min(imagesData.totalPages, p + 1))
                     }
                     disabled={page === imagesData.totalPages}
                     className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -303,10 +307,10 @@ export default function AdminOfferingImagesPage() {
         onClose={() => setImageToDelete(null)}
         onConfirm={handleDelete}
         title="Delete Image"
-        description={`Are you sure you want to delete this image${imageToDelete?.trek ? ` from ${imageToDelete.trek.title}` : ""}? This action cannot be undone.`}
+        description={`Are you sure you want to delete this image${imageToDelete?.trek ? ` from ${imageToDelete.trek.title}` : ''}? This action cannot be undone.`}
         confirmLabel="Delete"
         cancelLabel="Cancel"
       />
     </div>
-  );
+  )
 }

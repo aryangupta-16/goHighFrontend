@@ -1,40 +1,40 @@
-"use client";
+'use client'
 
-import React, { useMemo } from "react";
+import React, { useMemo } from 'react'
 import {
   ChevronLeftRounded,
   ChevronRightRounded,
   EventAvailableRounded,
   EventBusyRounded,
-} from "@mui/icons-material";
-import { Button } from "./Button";
+} from '@mui/icons-material'
+import { Button } from './Button'
 
 interface CalendarDate {
-  date: Date;
-  isCurrentMonth: boolean;
-  isToday: boolean;
-  isMarked?: boolean;
-  markColor?: string;
+  date: Date
+  isCurrentMonth: boolean
+  isToday: boolean
+  isMarked?: boolean
+  markColor?: string
   events?: Array<{
-    id: string;
-    title: string;
-    color: string;
-  }>;
+    id: string
+    title: string
+    color: string
+  }>
 }
 
 interface CalendarProps {
-  currentDate: Date;
-  onDateChange: (date: Date) => void;
+  currentDate: Date
+  onDateChange: (date: Date) => void
   markedDates?: Array<{
-    date: string;
-    color?: string;
+    date: string
+    color?: string
     events?: Array<{
-      id: string;
-      title: string;
-      color: string;
-    }>;
-  }>;
-  onDateClick?: (date: Date) => void;
+      id: string
+      title: string
+      color: string
+    }>
+  }>
+  onDateClick?: (date: Date) => void
 }
 
 export function Calendar({
@@ -43,27 +43,27 @@ export function Calendar({
   markedDates = [],
   onDateClick,
 }: CalendarProps) {
-  const daysOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
   const calendarDays = useMemo(() => {
-    const year = currentDate.getFullYear();
-    const month = currentDate.getMonth();
+    const year = currentDate.getFullYear()
+    const month = currentDate.getMonth()
 
-    const firstDayOfMonth = new Date(year, month, 1);
-    const lastDayOfMonth = new Date(year, month + 1, 0);
-    const firstDayOfWeek = firstDayOfMonth.getDay();
-    const daysInMonth = lastDayOfMonth.getDate();
+    const firstDayOfMonth = new Date(year, month, 1)
+    const lastDayOfMonth = new Date(year, month + 1, 0)
+    const firstDayOfWeek = firstDayOfMonth.getDay()
+    const daysInMonth = lastDayOfMonth.getDate()
 
-    const days: CalendarDate[] = [];
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const days: CalendarDate[] = []
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
 
     // Previous month days
-    const prevMonthLastDay = new Date(year, month, 0).getDate();
+    const prevMonthLastDay = new Date(year, month, 0).getDate()
     for (let i = firstDayOfWeek - 1; i >= 0; i--) {
-      const date = new Date(year, month - 1, prevMonthLastDay - i);
-      const dateStr = date.toISOString().split("T")[0];
-      const marked = markedDates.find(m => m.date === dateStr);
+      const date = new Date(year, month - 1, prevMonthLastDay - i)
+      const dateStr = date.toISOString().split('T')[0]
+      const marked = markedDates.find(m => m.date === dateStr)
 
       days.push({
         date,
@@ -72,15 +72,15 @@ export function Calendar({
         isMarked: !!marked,
         markColor: marked?.color,
         events: marked?.events,
-      });
+      })
     }
 
     // Current month days
     for (let day = 1; day <= daysInMonth; day++) {
-      const date = new Date(year, month, day);
-      const dateStr = date.toISOString().split("T")[0];
-      const marked = markedDates.find(m => m.date === dateStr);
-      const isToday = date.getTime() === today.getTime();
+      const date = new Date(year, month, day)
+      const dateStr = date.toISOString().split('T')[0]
+      const marked = markedDates.find(m => m.date === dateStr)
+      const isToday = date.getTime() === today.getTime()
 
       days.push({
         date,
@@ -89,15 +89,15 @@ export function Calendar({
         isMarked: !!marked,
         markColor: marked?.color,
         events: marked?.events,
-      });
+      })
     }
 
     // Next month days
-    const remainingDays = 42 - days.length; // 6 weeks * 7 days
+    const remainingDays = 42 - days.length // 6 weeks * 7 days
     for (let day = 1; day <= remainingDays; day++) {
-      const date = new Date(year, month + 1, day);
-      const dateStr = date.toISOString().split("T")[0];
-      const marked = markedDates.find(m => m.date === dateStr);
+      const date = new Date(year, month + 1, day)
+      const dateStr = date.toISOString().split('T')[0]
+      const marked = markedDates.find(m => m.date === dateStr)
 
       days.push({
         date,
@@ -106,38 +106,38 @@ export function Calendar({
         isMarked: !!marked,
         markColor: marked?.color,
         events: marked?.events,
-      });
+      })
     }
 
-    return days;
-  }, [currentDate, markedDates]);
+    return days
+  }, [currentDate, markedDates])
 
   const handlePreviousMonth = () => {
     const newDate = new Date(
       currentDate.getFullYear(),
       currentDate.getMonth() - 1,
       1,
-    );
-    onDateChange(newDate);
-  };
+    )
+    onDateChange(newDate)
+  }
 
   const handleNextMonth = () => {
     const newDate = new Date(
       currentDate.getFullYear(),
       currentDate.getMonth() + 1,
       1,
-    );
-    onDateChange(newDate);
-  };
+    )
+    onDateChange(newDate)
+  }
 
   const handleToday = () => {
-    onDateChange(new Date());
-  };
+    onDateChange(new Date())
+  }
 
-  const monthYear = currentDate.toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
+  const monthYear = currentDate.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  })
 
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
@@ -145,11 +145,7 @@ export function Calendar({
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-[#1C1E1A]">{monthYear}</h2>
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            className="px-3 py-2"
-            onClick={handleToday}
-          >
+          <Button variant="outline" className="px-3 py-2" onClick={handleToday}>
             Today
           </Button>
           <Button
@@ -184,31 +180,32 @@ export function Calendar({
       {/* Calendar Grid */}
       <div className="grid grid-cols-7 gap-2">
         {calendarDays.map((day, index) => {
-          const hasEvents = day.events && day.events.length > 0;
-          const isPast =
-            day.date < new Date(new Date().setHours(0, 0, 0, 0));
+          const hasEvents = day.events && day.events.length > 0
+          const isPast = day.date < new Date(new Date().setHours(0, 0, 0, 0))
 
           return (
             <button
               key={index}
-              onClick={() => onDateClick && day.isCurrentMonth && onDateClick(day.date)}
+              onClick={() =>
+                onDateClick && day.isCurrentMonth && onDateClick(day.date)
+              }
               disabled={!day.isCurrentMonth || isPast}
               className={`
                 relative min-h-[80px] p-2 rounded-lg border transition-all
                 ${
                   day.isCurrentMonth
-                    ? "bg-white border-[#E5E7EB] hover:border-[#2F6F4E] hover:shadow-md"
-                    : "bg-[#F7F8F5] border-transparent text-[#9CA3AF]"
+                    ? 'bg-white border-[#E5E7EB] hover:border-[#2F6F4E] hover:shadow-md'
+                    : 'bg-[#F7F8F5] border-transparent text-[#9CA3AF]'
                 }
-                ${day.isToday ? "border-2 border-[#2F6F4E] bg-[#E6F2EC]" : ""}
-                ${isPast && day.isCurrentMonth ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-                ${!day.isCurrentMonth ? "cursor-default" : ""}
+                ${day.isToday ? 'border-2 border-[#2F6F4E] bg-[#E6F2EC]' : ''}
+                ${isPast && day.isCurrentMonth ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
+                ${!day.isCurrentMonth ? 'cursor-default' : ''}
               `}
             >
               <div className="flex flex-col h-full">
                 <span
                   className={`text-sm font-medium ${
-                    day.isToday ? "text-[#2F6F4E] font-bold" : ""
+                    day.isToday ? 'text-[#2F6F4E] font-bold' : ''
                   }`}
                 >
                   {day.date.getDate()}
@@ -221,11 +218,11 @@ export function Calendar({
                       <div
                         key={event.id}
                         className={`text-xs px-1 py-0.5 rounded truncate ${
-                          event.color === "green"
-                            ? "bg-[#E6F2EC] text-[#2F6F4E]"
-                            : event.color === "yellow"
-                              ? "bg-[#FEF3C7] text-[#92400E]"
-                              : "bg-[#FEE2E2] text-[#DC2626]"
+                          event.color === 'green'
+                            ? 'bg-[#E6F2EC] text-[#2F6F4E]'
+                            : event.color === 'yellow'
+                              ? 'bg-[#FEF3C7] text-[#92400E]'
+                              : 'bg-[#FEE2E2] text-[#DC2626]'
                         }`}
                         title={event.title}
                       >
@@ -245,28 +242,25 @@ export function Calendar({
                   <div className="mt-auto flex justify-center">
                     <div
                       className={`w-2 h-2 rounded-full ${
-                        day.markColor === "green"
-                          ? "bg-[#2F6F4E]"
-                          : day.markColor === "yellow"
-                            ? "bg-[#F59E0B]"
-                            : "bg-[#DC2626]"
+                        day.markColor === 'green'
+                          ? 'bg-[#2F6F4E]'
+                          : day.markColor === 'yellow'
+                            ? 'bg-[#F59E0B]'
+                            : 'bg-[#DC2626]'
                       }`}
                     />
                   </div>
                 )}
               </div>
             </button>
-          );
+          )
         })}
       </div>
 
       {/* Legend */}
       <div className="mt-6 pt-4 border-t border-[#E5E7EB] flex items-center gap-6 text-sm">
         <div className="flex items-center gap-2">
-          <EventAvailableRounded
-            fontSize="small"
-            className="text-[#2F6F4E]"
-          />
+          <EventAvailableRounded fontSize="small" className="text-[#2F6F4E]" />
           <span className="text-[#6B7280]">Open</span>
         </div>
         <div className="flex items-center gap-2">
@@ -279,5 +273,5 @@ export function Calendar({
         </div>
       </div>
     </div>
-  );
+  )
 }

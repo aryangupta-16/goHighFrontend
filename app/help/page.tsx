@@ -197,7 +197,9 @@ export default function HelpPage() {
               </ul>
             </div>
             <div>
-              <h3 className="font-bold text-[#1C1E1A] mb-4">Account & Profile</h3>
+              <h3 className="font-bold text-[#1C1E1A] mb-4">
+                Account & Profile
+              </h3>
               <ul className="space-y-3">
                 <li>
                   <a
@@ -252,5 +254,5 @@ export default function HelpPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -1,28 +1,34 @@
-'use client';
+'use client'
 
-import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { useOperators } from '@/app/lib/hooks/operators/useOperators';
-import OperatorCard from './OperatorCard';
-import Link from 'next/link';
+import React, { useMemo } from 'react'
+import { motion } from 'framer-motion'
+import { useOperators } from '@/app/lib/hooks/operators/useOperators'
+import OperatorCard from './OperatorCard'
+import Link from 'next/link'
 
 export default function FeaturedOperators() {
   // Fetch operators from API with approved status and isVerified filter
-  const queryParams = useMemo(() => ({ 
-    status: 'approved' as const, 
-    isVerified: true,
-    limit: 6 
-  }), []);
+  const queryParams = useMemo(
+    () => ({
+      status: 'approved' as const,
+      isVerified: true,
+      limit: 6,
+    }),
+    [],
+  )
 
-  const { data: apiData, isLoading, isError } = useOperators(queryParams);
-  const operators = apiData?.operators || [];
+  const { data: apiData, isLoading, isError } = useOperators(queryParams)
+  const operators = apiData?.operators || []
 
   // Sort by rating to show best operators first
   const featuredOperators = useMemo(() => {
     return [...operators]
-      .sort((a, b) => b.averageRating * b.totalReviews - a.averageRating * a.totalReviews)
-      .slice(0, 6);
-  }, [operators]);
+      .sort(
+        (a, b) =>
+          b.averageRating * b.totalReviews - a.averageRating * a.totalReviews,
+      )
+      .slice(0, 6)
+  }, [operators])
 
   return (
     <section className="py-20 bg-white">
@@ -36,13 +42,16 @@ export default function FeaturedOperators() {
           className="text-center mb-16"
         >
           <div className="inline-block bg-[#2F6F4E]/10 rounded-full px-4 py-2 mb-4">
-            <span className="text-[#2F6F4E] font-semibold text-sm">TRUSTED PARTNERS</span>
+            <span className="text-[#2F6F4E] font-semibold text-sm">
+              TRUSTED PARTNERS
+            </span>
           </div>
           <h2 className="text-4xl sm:text-5xl font-bold text-[#1C1E1A] mb-4">
             Expert Trek Operators
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Connect with verified operators who bring years of experience and local expertise to your adventure
+            Connect with verified operators who bring years of experience and
+            local expertise to your adventure
           </p>
         </motion.div>
 
@@ -56,7 +65,9 @@ export default function FeaturedOperators() {
         {/* Error State */}
         {isError && !isLoading && (
           <div className="text-center py-12">
-            <p className="text-lg text-[#DC2626] mb-4">Failed to load operators</p>
+            <p className="text-lg text-[#DC2626] mb-4">
+              Failed to load operators
+            </p>
             <p className="text-[#6B7280]">Please try again later</p>
           </div>
         )}
@@ -65,7 +76,11 @@ export default function FeaturedOperators() {
         {!isLoading && !isError && featuredOperators.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {featuredOperators.map((operator, index) => (
-              <OperatorCard key={operator.id} operator={operator} index={index} />
+              <OperatorCard
+                key={operator.id}
+                operator={operator}
+                index={index}
+              />
             ))}
           </div>
         )}
@@ -73,7 +88,9 @@ export default function FeaturedOperators() {
         {/* Empty State */}
         {!isLoading && !isError && featuredOperators.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-lg text-[#6B7280]">No verified operators available at the moment</p>
+            <p className="text-lg text-[#6B7280]">
+              No verified operators available at the moment
+            </p>
           </div>
         )}
 
@@ -92,18 +109,23 @@ export default function FeaturedOperators() {
               className="group bg-[#2F6F4E] text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 inline-flex items-center gap-2"
             >
               <span>View All Operators</span>
-              <svg 
-                className="w-5 h-5 group-hover:translate-x-1 transition-transform" 
-                fill="none" 
-                stroke="currentColor" 
+              <svg
+                className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
               </svg>
             </motion.button>
           </Link>
         </motion.div>
       </div>
     </section>
-  );
+  )
 }

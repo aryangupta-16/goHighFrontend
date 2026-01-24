@@ -1,7 +1,7 @@
-"use client";
+'use client'
 
-import { TrekEditForm } from "@/app/components/treks/TrekEditForm";
+import { TrekEditForm } from '@/app/components/treks/TrekEditForm'
 
 export default function EditOfferingPage() {
-  return <TrekEditForm />;
+  return <TrekEditForm />
 }

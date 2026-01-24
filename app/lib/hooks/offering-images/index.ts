@@ -1,1 +1,1 @@
-export * from './useOfferingImages';
+export * from './useOfferingImages'

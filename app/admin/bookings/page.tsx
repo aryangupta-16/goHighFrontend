@@ -1,21 +1,21 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import { AdminHeader } from "@/app/components/admin/AdminHeader";
-import { Input } from "@/app/components/ui/Input";
-import { Select } from "@/app/components/ui/Select";
-import { DataTable, DataTableColumn } from "@/app/components/ui/Table";
-import { StatusBadge } from "@/app/components/admin/StatusBadge";
-import { useAdminBookings, useUpdateBookingStatus } from "@/app/lib/hooks";
-import type { BookingItem } from "@/app/lib/api/types";
-import { Visibility } from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
+import React, { useState } from 'react'
+import { AdminHeader } from '@/app/components/admin/AdminHeader'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { StatusBadge } from '@/app/components/admin/StatusBadge'
+import { useAdminBookings, useUpdateBookingStatus } from '@/app/lib/hooks'
+import type { BookingItem } from '@/app/lib/api/types'
+import { Visibility } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
 
 export default function AdminBookingsPage() {
-  const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<string>("");
+  const [page, setPage] = useState(1)
+  const [limit, setLimit] = useState(10)
+  const [search, setSearch] = useState('')
+  const [status, setStatus] = useState<string>('')
 
   const {
     data: bookingsData,
@@ -25,12 +25,12 @@ export default function AdminBookingsPage() {
     page,
     limit,
     status: (status as any) || undefined,
-  });
+  })
 
   const columns: DataTableColumn<BookingItem>[] = [
     {
-      id: "bookingNumber",
-      label: "Booking",
+      id: 'bookingNumber',
+      label: 'Booking',
       render: booking => (
         <div>
           <p className="font-medium text-[#1C1E1A]">{booking.bookingNumber}</p>
@@ -39,8 +39,8 @@ export default function AdminBookingsPage() {
       ),
     },
     {
-      id: "travelerName",
-      label: "Traveler",
+      id: 'travelerName',
+      label: 'Traveler',
       render: booking => (
         <div className="text-sm">
           <p className="font-medium text-[#1C1E1A]">{booking.travelerName}</p>
@@ -49,8 +49,8 @@ export default function AdminBookingsPage() {
       ),
     },
     {
-      id: "departureDate",
-      label: "Departure",
+      id: 'departureDate',
+      label: 'Departure',
       render: booking => (
         <span className="text-sm text-[#6B7280]">
           {new Date(booking.departureDate).toLocaleDateString()}
@@ -58,17 +58,17 @@ export default function AdminBookingsPage() {
       ),
     },
     {
-      id: "amount",
-      label: "Amount",
+      id: 'amount',
+      label: 'Amount',
       render: booking => (
         <span className="font-medium text-[#1C1E1A]">
-          ₹{booking.amount ? booking.amount.toLocaleString() : "0"}
+          ₹{booking.amount ? booking.amount.toLocaleString() : '0'}
         </span>
       ),
     },
     {
-      id: "actions",
-      label: "Actions",
+      id: 'actions',
+      label: 'Actions',
       render: booking => (
         <Button variant="secondary" className="gap-2 text-xs">
           <Visibility className="h-4 w-4" />
@@ -76,7 +76,7 @@ export default function AdminBookingsPage() {
         </Button>
       ),
     },
-  ];
+  ]
 
   if (error) {
     return (
@@ -86,7 +86,7 @@ export default function AdminBookingsPage() {
           Failed to load bookings. Please try again.
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -104,36 +104,36 @@ export default function AdminBookingsPage() {
             placeholder="Booking number or traveler name"
             value={search}
             onChange={e => {
-              setSearch(e.target.value);
-              setPage(1);
+              setSearch(e.target.value)
+              setPage(1)
             }}
           />
           <Select
             label="Status"
             value={status}
             onChange={value => {
-              setStatus(value);
-              setPage(1);
+              setStatus(value)
+              setPage(1)
             }}
             options={[
-              { value: "", label: "All Statuses" },
-              { value: "pending", label: "Pending" },
-              { value: "confirmed", label: "Confirmed" },
-              { value: "completed", label: "Completed" },
-              { value: "cancelled", label: "Cancelled" },
+              { value: '', label: 'All Statuses' },
+              { value: 'pending', label: 'Pending' },
+              { value: 'confirmed', label: 'Confirmed' },
+              { value: 'completed', label: 'Completed' },
+              { value: 'cancelled', label: 'Cancelled' },
             ]}
           />
           <Select
             label="Per Page"
             value={limit.toString()}
             onChange={value => {
-              setLimit(parseInt(value));
-              setPage(1);
+              setLimit(parseInt(value))
+              setPage(1)
             }}
             options={[
-              { value: "10", label: "10" },
-              { value: "25", label: "25" },
-              { value: "50", label: "50" },
+              { value: '10', label: '10' },
+              { value: '25', label: '25' },
+              { value: '50', label: '50' },
             ]}
           />
         </div>
@@ -149,5 +149,5 @@ export default function AdminBookingsPage() {
         />
       </div>
     </div>
-  );
+  )
 }

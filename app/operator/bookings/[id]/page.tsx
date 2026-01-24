@@ -1,14 +1,14 @@
-"use client";
+'use client'
 
-import { useParams } from "next/navigation";
-import { useBookingById } from "@/app/lib/hooks/bookings/useBookings";
-import { BookingDetails } from "@/app/components/common/BookingDetails";
-import { Button } from "@/app/components/ui/Button";
+import { useParams } from 'next/navigation'
+import { useBookingById } from '@/app/lib/hooks/bookings/useBookings'
+import { BookingDetails } from '@/app/components/common/BookingDetails'
+import { Button } from '@/app/components/ui/Button'
 
 export default function OperatorBookingDetailsPage() {
-  const params = useParams();
-  const bookingId = params.id as string;
-  const { data: booking, isLoading, error } = useBookingById(bookingId);
+  const params = useParams()
+  const bookingId = params.id as string
+  const { data: booking, isLoading, error } = useBookingById(bookingId)
 
   if (isLoading) {
     return (
@@ -18,7 +18,7 @@ export default function OperatorBookingDetailsPage() {
           <p className="text-[#6B7280]">Loading booking details...</p>
         </div>
       </div>
-    );
+    )
   }
 
   if (error || !booking) {
@@ -27,15 +27,15 @@ export default function OperatorBookingDetailsPage() {
         <div className="text-center space-y-4 max-w-md px-4">
           <p className="text-lg text-[#DC2626]">Failed to load booking</p>
           <p className="text-sm text-[#6B7280]">
-            {error instanceof Error ? error.message : "Please try again later"}
+            {error instanceof Error ? error.message : 'Please try again later'}
           </p>
           <div className="flex gap-2 justify-center">
             <Button onClick={() => window.location.reload()}>Retry</Button>
           </div>
         </div>
       </div>
-    );
+    )
   }
 
-  return <BookingDetails booking={booking} />;
+  return <BookingDetails booking={booking} />
 }

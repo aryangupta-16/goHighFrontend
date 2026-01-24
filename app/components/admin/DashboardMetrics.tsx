@@ -1,6 +1,6 @@
-'use client';
+'use client'
 
-import React from 'react';
+import React from 'react'
 import {
   TrendingUp,
   AttachMoney,
@@ -9,15 +9,15 @@ import {
   BookOnline,
   RateReview,
   Payment,
-} from '@mui/icons-material';
-import { useAdminDashboard } from '@/app/lib/hooks';
+} from '@mui/icons-material'
+import { useAdminDashboard } from '@/app/lib/hooks'
 
 interface KPICardProps {
-  title: string;
-  value: string | number;
-  subtitle?: string;
-  icon: React.ReactNode;
-  trend?: string;
+  title: string
+  value: string | number
+  subtitle?: string
+  icon: React.ReactNode
+  trend?: string
 }
 
 function KPICard({ title, value, subtitle, icon, trend }: KPICardProps) {
@@ -27,19 +27,23 @@ function KPICard({ title, value, subtitle, icon, trend }: KPICardProps) {
         <div>
           <p className="text-sm font-medium text-[#6B7280]">{title}</p>
           <p className="mt-2 text-3xl font-bold text-[#1C1E1A]">{value}</p>
-          {subtitle && <p className="mt-1 text-xs text-[#6B7280]">{subtitle}</p>}
-          {trend && <p className="mt-2 text-xs font-medium text-[#10B981]">↑ {trend}</p>}
+          {subtitle && (
+            <p className="mt-1 text-xs text-[#6B7280]">{subtitle}</p>
+          )}
+          {trend && (
+            <p className="mt-2 text-xs font-medium text-[#10B981]">↑ {trend}</p>
+          )}
         </div>
         <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#F0FDF4]">
           <div className="text-[#2F6F4E]">{icon}</div>
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 export function DashboardMetrics() {
-  const { data: dashboard, isLoading, error } = useAdminDashboard();
+  const { data: dashboard, isLoading, error } = useAdminDashboard()
 
   if (isLoading) {
     return (
@@ -48,7 +52,7 @@ export function DashboardMetrics() {
           <div key={i} className="h-32 animate-pulse rounded-lg bg-[#E5E7EB]" />
         ))}
       </div>
-    );
+    )
   }
 
   if (error || !dashboard) {
@@ -56,7 +60,7 @@ export function DashboardMetrics() {
       <div className="rounded-lg bg-[#FEE2E2] p-4 text-[#DC2626]">
         Failed to load dashboard metrics
       </div>
-    );
+    )
   }
 
   const cards = [
@@ -108,11 +112,11 @@ export function DashboardMetrics() {
       subtitle: 'This year',
       icon: <TrendingUp className="h-6 w-6" />,
     },
-  ];
+  ]
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      {cards.map((card) => (
+      {cards.map(card => (
         <KPICard
           key={card.title}
           title={card.title}
@@ -122,7 +126,7 @@ export function DashboardMetrics() {
         />
       ))}
     </div>
-  );
+  )
 }
 
-export default DashboardMetrics;
+export default DashboardMetrics

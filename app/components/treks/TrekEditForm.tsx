@@ -1,44 +1,44 @@
-"use client";
+'use client'
 
-import { useState, useEffect } from "react";
-import { useRouter, useParams } from "next/navigation";
-import { AddRounded, DeleteOutline } from "@mui/icons-material";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Textarea } from "@/app/components/ui/Textarea";
-import { Toast } from "@/app/components/ui/Toast";
+import { useState, useEffect } from 'react'
+import { useRouter, useParams } from 'next/navigation'
+import { AddRounded, DeleteOutline } from '@mui/icons-material'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { Toast } from '@/app/components/ui/Toast'
 import {
   useOffering,
   useUpdateOffering,
-} from "@/app/lib/hooks/offerings/useOfferings";
-import type { UpdateOfferingDto, ItineraryItem } from "@/app/lib/api/types";
+} from '@/app/lib/hooks/offerings/useOfferings'
+import type { UpdateOfferingDto, ItineraryItem } from '@/app/lib/api/types'
 
 export function TrekEditForm() {
-  const router = useRouter();
-  const params = useParams();
-  const id = params.id as string;
+  const router = useRouter()
+  const params = useParams()
+  const id = params.id as string
 
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState("");
-  const [toastVariant, setToastVariant] = useState<"success" | "error">(
-    "success",
-  );
+  const [showToast, setShowToast] = useState(false)
+  const [toastMessage, setToastMessage] = useState('')
+  const [toastVariant, setToastVariant] = useState<'success' | 'error'>(
+    'success',
+  )
 
-  const { data: offering, isLoading } = useOffering(id);
-  const updateOffering = useUpdateOffering();
+  const { data: offering, isLoading } = useOffering(id)
+  const updateOffering = useUpdateOffering()
 
   const [formData, setFormData] = useState({
-    price: "",
-    groupSizeMin: "",
-    groupSizeMax: "",
-    stayType: "",
-  });
+    price: '',
+    groupSizeMin: '',
+    groupSizeMax: '',
+    stayType: '',
+  })
 
   const [itinerary, setItinerary] = useState<ItineraryItem[]>([
-    { day: 1, title: "", description: "" },
-  ]);
-  const [inclusions, setInclusions] = useState<string[]>([""]);
-  const [exclusions, setExclusions] = useState<string[]>([""]);
+    { day: 1, title: '', description: '' },
+  ])
+  const [inclusions, setInclusions] = useState<string[]>([''])
+  const [exclusions, setExclusions] = useState<string[]>([''])
 
   // Populate form with existing offering data
   useEffect(() => {
@@ -47,97 +47,97 @@ export function TrekEditForm() {
         price: offering.price.toString(),
         groupSizeMin: offering.groupSizeMin.toString(),
         groupSizeMax: offering.groupSizeMax.toString(),
-        stayType: offering.stayType || "",
-      });
+        stayType: offering.stayType || '',
+      })
 
       // Handle itinerary - convert object format (day1, day2, etc) to array
       if (offering.itinerary) {
         if (Array.isArray(offering.itinerary)) {
           const itineraryData = offering.itinerary.map(
             (item: ItineraryItem | string, index: number) => {
-              if (typeof item === "string") {
-                return { day: index + 1, title: "", description: item };
+              if (typeof item === 'string') {
+                return { day: index + 1, title: '', description: item }
               }
-              return item;
+              return item
             },
-          );
+          )
           setItinerary(
             itineraryData.length > 0
               ? itineraryData
-              : [{ day: 1, title: "", description: "" }],
-          );
-        } else if (typeof offering.itinerary === "object") {
+              : [{ day: 1, title: '', description: '' }],
+          )
+        } else if (typeof offering.itinerary === 'object') {
           // Handle object format like { day1: { title, description }, day2: { ... } }
           const itineraryArray: ItineraryItem[] = Object.entries(
             offering.itinerary,
           )
             .map(([key, value]: [string, any], index: number) => ({
               day: index + 1,
-              title: value?.title || "",
-              description: value?.description || "",
+              title: value?.title || '',
+              description: value?.description || '',
             }))
-            .sort((a, b) => a.day - b.day);
+            .sort((a, b) => a.day - b.day)
           setItinerary(
             itineraryArray.length > 0
               ? itineraryArray
-              : [{ day: 1, title: "", description: "" }],
-          );
+              : [{ day: 1, title: '', description: '' }],
+          )
         }
       } else {
-        setItinerary([{ day: 1, title: "", description: "" }]);
+        setItinerary([{ day: 1, title: '', description: '' }])
       }
 
       // Handle inclusions
       setInclusions(
         offering.inclusions && offering.inclusions.length > 0
           ? offering.inclusions
-          : [""],
-      );
+          : [''],
+      )
 
       // Handle exclusions
       setExclusions(
         offering.exclusions && offering.exclusions.length > 0
           ? offering.exclusions
-          : [""],
-      );
+          : [''],
+      )
     }
-  }, [offering]);
+  }, [offering])
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target
     setFormData(prev => ({
       ...prev,
       [name]: value,
-    }));
-  };
+    }))
+  }
 
   const handleItineraryChange = (
     index: number,
     field: keyof ItineraryItem,
     value: string | number,
   ) => {
-    const updated = [...itinerary];
-    updated[index] = { ...updated[index], [field]: value };
-    setItinerary(updated);
-  };
+    const updated = [...itinerary]
+    updated[index] = { ...updated[index], [field]: value }
+    setItinerary(updated)
+  }
 
   const addItineraryDay = () => {
     setItinerary([
       ...itinerary,
-      { day: itinerary.length + 1, title: "", description: "" },
-    ]);
-  };
+      { day: itinerary.length + 1, title: '', description: '' },
+    ])
+  }
 
   const removeItineraryDay = (index: number) => {
     if (itinerary.length > 1) {
-      const updated = itinerary.filter((_, i) => i !== index);
+      const updated = itinerary.filter((_, i) => i !== index)
       // Re-number days
-      const renumbered = updated.map((item, i) => ({ ...item, day: i + 1 }));
-      setItinerary(renumbered);
+      const renumbered = updated.map((item, i) => ({ ...item, day: i + 1 }))
+      setItinerary(renumbered)
     }
-  };
+  }
 
   const handleListChange = (
     list: string[],
@@ -145,17 +145,17 @@ export function TrekEditForm() {
     index: number,
     value: string,
   ) => {
-    const updated = [...list];
-    updated[index] = value;
-    setList(updated);
-  };
+    const updated = [...list]
+    updated[index] = value
+    setList(updated)
+  }
 
   const addListItem = (
     list: string[],
     setList: React.Dispatch<React.SetStateAction<string[]>>,
   ) => {
-    setList([...list, ""]);
-  };
+    setList([...list, ''])
+  }
 
   const removeListItem = (
     list: string[],
@@ -163,39 +163,39 @@ export function TrekEditForm() {
     index: number,
   ) => {
     if (list.length > 1) {
-      setList(list.filter((_, i) => i !== index));
+      setList(list.filter((_, i) => i !== index))
     }
-  };
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
 
     // Validation
     const filteredItinerary = itinerary.filter(
       day => day.title.trim() && day.description.trim(),
-    );
-    const filteredInclusions = inclusions.filter(item => item.trim());
-    const filteredExclusions = exclusions.filter(item => item.trim());
+    )
+    const filteredInclusions = inclusions.filter(item => item.trim())
+    const filteredExclusions = exclusions.filter(item => item.trim())
 
     if (filteredItinerary.length === 0) {
-      setToastMessage("Please add at least one itinerary day");
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+      setToastMessage('Please add at least one itinerary day')
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
     if (filteredInclusions.length === 0) {
-      setToastMessage("Please add at least one inclusion");
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+      setToastMessage('Please add at least one inclusion')
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
     if (filteredExclusions.length === 0) {
-      setToastMessage("Please add at least one exclusion");
-      setToastVariant("error");
-      setShowToast(true);
-      return;
+      setToastMessage('Please add at least one exclusion')
+      setToastVariant('error')
+      setShowToast(true)
+      return
     }
 
     const offeringData: UpdateOfferingDto = {
@@ -206,25 +206,25 @@ export function TrekEditForm() {
       itinerary: filteredItinerary,
       inclusions: filteredInclusions,
       exclusions: filteredExclusions,
-    };
+    }
 
     try {
-      await updateOffering.mutateAsync({ id, data: offeringData });
-      setToastMessage("Offering updated successfully!");
-      setToastVariant("success");
-      setShowToast(true);
+      await updateOffering.mutateAsync({ id, data: offeringData })
+      setToastMessage('Offering updated successfully!')
+      setToastVariant('success')
+      setShowToast(true)
       setTimeout(() => {
-        router.push("/operator/treks");
-      }, 1500);
+        router.push('/operator/treks')
+      }, 1500)
     } catch (error) {
-      console.error("Failed to update offering:", error);
+      console.error('Failed to update offering:', error)
       setToastMessage(
-        error instanceof Error ? error.message : "Failed to update offering",
-      );
-      setToastVariant("error");
-      setShowToast(true);
+        error instanceof Error ? error.message : 'Failed to update offering',
+      )
+      setToastVariant('error')
+      setShowToast(true)
     }
-  };
+  }
 
   if (isLoading) {
     return (
@@ -234,7 +234,7 @@ export function TrekEditForm() {
           <p className="mt-4 text-[#6B7280]">Loading offering details...</p>
         </div>
       </div>
-    );
+    )
   }
 
   if (!offering) {
@@ -248,14 +248,14 @@ export function TrekEditForm() {
             The offering you're looking for doesn't exist.
           </p>
           <Button
-            onClick={() => router.push("/operator/treks")}
+            onClick={() => router.push('/operator/treks')}
             className="mt-4"
           >
             Back to Inventory
           </Button>
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -417,7 +417,7 @@ export function TrekEditForm() {
                     placeholder="Day title (e.g., Base camp arrival)"
                     value={day.title}
                     onChange={e =>
-                      handleItineraryChange(index, "title", e.target.value)
+                      handleItineraryChange(index, 'title', e.target.value)
                     }
                   />
                   <Textarea
@@ -426,7 +426,7 @@ export function TrekEditForm() {
                     onChange={e =>
                       handleItineraryChange(
                         index,
-                        "description",
+                        'description',
                         e.target.value,
                       )
                     }
@@ -538,7 +538,7 @@ export function TrekEditForm() {
               className="flex-1"
               disabled={updateOffering.isPending}
             >
-              {updateOffering.isPending ? "Updating..." : "Update Offering"}
+              {updateOffering.isPending ? 'Updating...' : 'Update Offering'}
             </Button>
             <Button
               type="button"
@@ -552,5 +552,5 @@ export function TrekEditForm() {
         </form>
       </div>
     </div>
-  );
+  )
 }

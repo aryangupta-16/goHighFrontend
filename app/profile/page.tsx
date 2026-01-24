@@ -1,21 +1,25 @@
-'use client';
+'use client'
 
-import { useState } from 'react';
-import { useMe, useChangePassword, useLogout } from '@/app/lib/hooks/auth/useAuth';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import PersonIcon from '@mui/icons-material/Person';
-import EmailIcon from '@mui/icons-material/Email';
-import PhoneIcon from '@mui/icons-material/Phone';
-import LockIcon from '@mui/icons-material/Lock';
-import LogoutIcon from '@mui/icons-material/Logout';
-import { Input } from '@/app/components/ui/Input';
-import { Button } from '@/app/components/ui/Button';
-import { useUIStore } from '@/app/lib/store';
-import { ConfirmModal } from '@/app/components/common/ConfirmModal';
+import { useState } from 'react'
+import {
+  useMe,
+  useChangePassword,
+  useLogout,
+} from '@/app/lib/hooks/auth/useAuth'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import PersonIcon from '@mui/icons-material/Person'
+import EmailIcon from '@mui/icons-material/Email'
+import PhoneIcon from '@mui/icons-material/Phone'
+import LockIcon from '@mui/icons-material/Lock'
+import LogoutIcon from '@mui/icons-material/Logout'
+import { Input } from '@/app/components/ui/Input'
+import { Button } from '@/app/components/ui/Button'
+import { useUIStore } from '@/app/lib/store'
+import { ConfirmModal } from '@/app/components/common/ConfirmModal'
 
 const changePasswordSchema = z
   .object({
@@ -23,20 +27,20 @@ const changePasswordSchema = z
     newPassword: z.string().min(8, 'Password must be at least 8 characters'),
     confirmPassword: z.string().min(1, 'Please confirm your password'),
   })
-  .refine((data) => data.newPassword === data.confirmPassword, {
+  .refine(data => data.newPassword === data.confirmPassword, {
     message: "Passwords don't match",
     path: ['confirmPassword'],
-  });
+  })
 
-type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
+type ChangePasswordFormData = z.infer<typeof changePasswordSchema>
 
 function ProfilePageContent() {
-  const { data: user, isLoading } = useMe();
-  const changePassword = useChangePassword();
-  const logout = useLogout();
-  const addToast = useUIStore((state) => state.addToast);
-  const [showPasswordForm, setShowPasswordForm] = useState(false);
-  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const { data: user, isLoading } = useMe()
+  const changePassword = useChangePassword()
+  const logout = useLogout()
+  const addToast = useUIStore(state => state.addToast)
+  const [showPasswordForm, setShowPasswordForm] = useState(false)
+  const [showLogoutModal, setShowLogoutModal] = useState(false)
 
   const {
     register,
@@ -45,28 +49,31 @@ function ProfilePageContent() {
     reset,
   } = useForm<ChangePasswordFormData>({
     resolver: zodResolver(changePasswordSchema),
-  });
+  })
 
   const onPasswordChange = async (data: ChangePasswordFormData) => {
     try {
       await changePassword.mutateAsync({
         oldPassword: data.oldPassword,
         newPassword: data.newPassword,
-      });
-      addToast({ message: 'Password changed successfully!', variant: 'success' });
-      reset();
-      setShowPasswordForm(false);
+      })
+      addToast({
+        message: 'Password changed successfully!',
+        variant: 'success',
+      })
+      reset()
+      setShowPasswordForm(false)
     } catch (error: any) {
       addToast({
         message: error.response?.data?.message || 'Failed to change password',
         variant: 'error',
-      });
+      })
     }
-  };
+  }
 
   const handleLogout = () => {
-    logout.mutate();
-  };
+    logout.mutate()
+  }
 
   if (isLoading) {
     return (
@@ -76,34 +83,34 @@ function ProfilePageContent() {
           <p className="text-gray-600">Loading profile...</p>
         </div>
       </div>
-    );
+    )
   }
 
   if (!user) {
-    return null;
+    return null
   }
 
   const getRoleBadgeColor = (role: string) => {
     switch (role) {
       case 'operator':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-blue-100 text-blue-700'
       case 'admin':
-        return 'bg-purple-100 text-purple-700';
+        return 'bg-purple-100 text-purple-700'
       default:
-        return 'bg-green-100 text-green-700';
+        return 'bg-green-100 text-green-700'
     }
-  };
+  }
 
   const getRoleLabel = (role: string) => {
     switch (role) {
       case 'operator':
-        return 'Trek Operator';
+        return 'Trek Operator'
       case 'admin':
-        return 'Administrator';
+        return 'Administrator'
       default:
-        return 'Traveller';
+        return 'Traveller'
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8F5] py-12">
@@ -111,7 +118,9 @@ function ProfilePageContent() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-[#1C1E1A] mb-2">My Profile</h1>
-          <p className="text-gray-600">Manage your account settings and preferences</p>
+          <p className="text-gray-600">
+            Manage your account settings and preferences
+          </p>
         </div>
 
         {/* Profile Card */}
@@ -136,10 +145,12 @@ function ProfilePageContent() {
               )}
             </div>
             <div className="flex-1">
-              <h2 className="text-2xl font-bold text-[#1C1E1A] mb-2">{user.name}</h2>
+              <h2 className="text-2xl font-bold text-[#1C1E1A] mb-2">
+                {user.name}
+              </h2>
               <span
                 className={`inline-block px-3 py-1 rounded-full text-sm font-semibold ${getRoleBadgeColor(
-                  user.role
+                  user.role,
                 )}`}
               >
                 {getRoleLabel(user.role)}
@@ -149,7 +160,9 @@ function ProfilePageContent() {
 
           {/* Profile Information */}
           <div className="space-y-6">
-            <h3 className="text-xl font-bold text-[#1C1E1A] mb-4">Account Information</h3>
+            <h3 className="text-xl font-bold text-[#1C1E1A] mb-4">
+              Account Information
+            </h3>
 
             <div className="grid md:grid-cols-2 gap-6">
               {/* Email */}
@@ -171,7 +184,9 @@ function ProfilePageContent() {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm text-gray-500 mb-1">Phone Number</p>
-                    <p className="font-semibold text-[#1C1E1A]">{user.phoneNumber}</p>
+                    <p className="font-semibold text-[#1C1E1A]">
+                      {user.phoneNumber}
+                    </p>
                   </div>
                 </div>
               )}
@@ -183,7 +198,9 @@ function ProfilePageContent() {
                 </div>
                 <div className="flex-1">
                   <p className="text-sm text-gray-500 mb-1">Account Type</p>
-                  <p className="font-semibold text-[#1C1E1A]">{getRoleLabel(user.role)}</p>
+                  <p className="font-semibold text-[#1C1E1A]">
+                    {getRoleLabel(user.role)}
+                  </p>
                 </div>
               </div>
             </div>
@@ -191,14 +208,20 @@ function ProfilePageContent() {
 
           {/* Quick Links */}
           <div className="mt-8 pt-8 border-t border-gray-200">
-            <h3 className="text-lg font-bold text-[#1C1E1A] mb-4">Quick Links</h3>
+            <h3 className="text-lg font-bold text-[#1C1E1A] mb-4">
+              Quick Links
+            </h3>
             <div className="grid md:grid-cols-2 gap-4">
               {user.role === 'traveller' && (
                 <>
                   <Link href="/traveller/bookings">
                     <div className="p-4 border-2 border-gray-200 rounded-xl hover:border-[#2F6F4E] transition-colors cursor-pointer">
-                      <h4 className="font-semibold text-[#1C1E1A] mb-1">My Bookings</h4>
-                      <p className="text-sm text-gray-600">View and manage your trek bookings</p>
+                      <h4 className="font-semibold text-[#1C1E1A] mb-1">
+                        My Bookings
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        View and manage your trek bookings
+                      </p>
                     </div>
                   </Link>
                 </>
@@ -207,14 +230,22 @@ function ProfilePageContent() {
                 <>
                   <Link href="/operator/dashboard">
                     <div className="p-4 border-2 border-gray-200 rounded-xl hover:border-[#2F6F4E] transition-colors cursor-pointer">
-                      <h4 className="font-semibold text-[#1C1E1A] mb-1">Dashboard</h4>
-                      <p className="text-sm text-gray-600">View your operator dashboard</p>
+                      <h4 className="font-semibold text-[#1C1E1A] mb-1">
+                        Dashboard
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        View your operator dashboard
+                      </p>
                     </div>
                   </Link>
                   <Link href="/operator/treks-inventory">
                     <div className="p-4 border-2 border-gray-200 rounded-xl hover:border-[#2F6F4E] transition-colors cursor-pointer">
-                      <h4 className="font-semibold text-[#1C1E1A] mb-1">Treks & Inventory</h4>
-                      <p className="text-sm text-gray-600">Manage your trek offerings</p>
+                      <h4 className="font-semibold text-[#1C1E1A] mb-1">
+                        Treks & Inventory
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Manage your trek offerings
+                      </p>
                     </div>
                   </Link>
                 </>
@@ -251,7 +282,10 @@ function ProfilePageContent() {
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit(onPasswordChange)} className="space-y-4">
+            <form
+              onSubmit={handleSubmit(onPasswordChange)}
+              className="space-y-4"
+            >
               <Input
                 type="password"
                 label="Current Password"
@@ -281,8 +315,8 @@ function ProfilePageContent() {
                   type="button"
                   variant="outline"
                   onClick={() => {
-                    setShowPasswordForm(false);
-                    reset();
+                    setShowPasswordForm(false)
+                    reset()
                   }}
                   className="flex-1"
                 >
@@ -308,7 +342,9 @@ function ProfilePageContent() {
           transition={{ delay: 0.2 }}
           className="bg-white rounded-2xl shadow-lg p-8"
         >
-          <h3 className="text-xl font-bold text-[#1C1E1A] mb-4">Account Actions</h3>
+          <h3 className="text-xl font-bold text-[#1C1E1A] mb-4">
+            Account Actions
+          </h3>
           <button
             onClick={() => setShowLogoutModal(true)}
             className="flex items-center gap-3 w-full p-4 border-2 border-red-200 rounded-xl hover:border-red-400 hover:bg-red-50 transition-colors text-red-600"
@@ -333,9 +369,9 @@ function ProfilePageContent() {
         cancelLabel="Cancel"
       />
     </div>
-  );
+  )
 }
 
 export default function ProfilePage() {
-  return <ProfilePageContent />;
+  return <ProfilePageContent />
 }

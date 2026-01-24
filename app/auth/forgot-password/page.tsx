@@ -1,13 +1,16 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Input } from "@/app/components/ui/Input";
-import { Button } from "@/app/components/ui/Button";
-import { forgotPasswordSchema, type ForgotPasswordFormData } from "../validation";
-import LockIcon from "@mui/icons-material/Lock";
-import InfoIcon from "@mui/icons-material/Info";
+import Link from 'next/link'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Input } from '@/app/components/ui/Input'
+import { Button } from '@/app/components/ui/Button'
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordFormData,
+} from '../validation'
+import LockIcon from '@mui/icons-material/Lock'
+import InfoIcon from '@mui/icons-material/Info'
 
 export default function ForgotPasswordPage() {
   const {
@@ -16,12 +19,12 @@ export default function ForgotPasswordPage() {
     formState: { errors },
   } = useForm<ForgotPasswordFormData>({
     resolver: zodResolver(forgotPasswordSchema),
-  });
+  })
 
   const onSubmit = (data: ForgotPasswordFormData) => {
     // API not implemented yet
-    console.log("Forgot password request:", data);
-  };
+    console.log('Forgot password request:', data)
+  }
 
   return (
     <div className="space-y-6">
@@ -52,7 +55,7 @@ export default function ForgotPasswordPage() {
               Feature Coming Soon
             </p>
             <p className="text-sm text-[#92400E]">
-              Password reset functionality is currently under development. 
+              Password reset functionality is currently under development.
               Please contact support if you need to reset your password.
             </p>
           </div>
@@ -60,14 +63,17 @@ export default function ForgotPasswordPage() {
       </div>
 
       {/* Form (disabled for now) */}
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 opacity-50 pointer-events-none">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-4 opacity-50 pointer-events-none"
+      >
         <Input
           label="Email address"
           type="email"
           placeholder="you@example.com"
           error={errors.email?.message}
           disabled
-          {...register("email")}
+          {...register('email')}
         />
 
         <Button type="submit" variant="primary" fullWidth disabled>
@@ -87,9 +93,7 @@ export default function ForgotPasswordPage() {
 
       {/* Contact support */}
       <div className="text-center pt-4 border-t border-gray-200">
-        <p className="text-sm text-[#6B7280] mb-2">
-          Need immediate help?
-        </p>
+        <p className="text-sm text-[#6B7280] mb-2">Need immediate help?</p>
         <Link
           href="/contact"
           className="text-sm text-[#2F6F4E] hover:text-[#265940] font-semibold"
@@ -98,5 +102,5 @@ export default function ForgotPasswordPage() {
         </Link>
       </div>
     </div>
-  );
+  )
 }

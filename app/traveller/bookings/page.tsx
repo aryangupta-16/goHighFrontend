@@ -1,42 +1,42 @@
-"use client";
+'use client'
 
-import { useMyBookings } from "@/app/lib/hooks/bookings/useBookings";
-import { useCancelBooking } from "@/app/lib/hooks/bookings/useBookings";
-import { useState } from "react";
-import { motion } from "framer-motion";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ConfirmModal } from "@/app/components/common/ConfirmModal";
-import { useUIStore } from "@/app/lib/store";
+import { useMyBookings } from '@/app/lib/hooks/bookings/useBookings'
+import { useCancelBooking } from '@/app/lib/hooks/bookings/useBookings'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { ConfirmModal } from '@/app/components/common/ConfirmModal'
+import { useUIStore } from '@/app/lib/store'
 
 export default function TravellerBookingsPage() {
-  const router = useRouter();
-  const { data: bookings, isLoading } = useMyBookings();
-  const cancelBooking = useCancelBooking();
-  const [cancellingId, setCancellingId] = useState<string | null>(null);
-  const addToast = useUIStore(state => state.addToast);
+  const router = useRouter()
+  const { data: bookings, isLoading } = useMyBookings()
+  const cancelBooking = useCancelBooking()
+  const [cancellingId, setCancellingId] = useState<string | null>(null)
+  const addToast = useUIStore(state => state.addToast)
 
   const handleCancelBooking = async (id: string) => {
     try {
-      await cancelBooking.mutateAsync(id);
+      await cancelBooking.mutateAsync(id)
       addToast({
-        message: "Booking cancelled successfully",
-        variant: "success",
-      });
-      setCancellingId(null);
+        message: 'Booking cancelled successfully',
+        variant: 'success',
+      })
+      setCancellingId(null)
     } catch (error) {
-      addToast({ message: "Failed to cancel booking", variant: "error" });
+      addToast({ message: 'Failed to cancel booking', variant: 'error' })
     }
-  };
+  }
 
   const handleBookingClick = (bookingId: string, e: React.MouseEvent) => {
     // Prevent routing if clicking on action buttons
-    if ((e.target as HTMLElement).closest("button")) {
-      e.stopPropagation();
-      return;
+    if ((e.target as HTMLElement).closest('button')) {
+      e.stopPropagation()
+      return
     }
-    router.push(`/traveller/bookings/${bookingId}`);
-  };
+    router.push(`/traveller/bookings/${bookingId}`)
+  }
 
   if (isLoading) {
     return (
@@ -46,7 +46,7 @@ export default function TravellerBookingsPage() {
           <p className="text-gray-600">Loading bookings...</p>
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -87,12 +87,12 @@ export default function TravellerBookingsPage() {
                           {booking.departureDate
                             ? new Date(
                                 booking.departureDate,
-                              ).toLocaleDateString("en-IN", {
-                                day: "numeric",
-                                month: "short",
-                                year: "numeric",
+                              ).toLocaleDateString('en-IN', {
+                                day: 'numeric',
+                                month: 'short',
+                                year: 'numeric',
                               })
-                            : "TBD"}
+                            : 'TBD'}
                         </span>
                       </div>
                       <div>
@@ -111,10 +111,10 @@ export default function TravellerBookingsPage() {
                         <span className="text-gray-500 block">Booked On</span>
                         <span className="font-semibold text-[#1C1E1A]">
                           {new Date(booking.createdAt).toLocaleDateString(
-                            "en-IN",
+                            'en-IN',
                             {
-                              day: "numeric",
-                              month: "short",
+                              day: 'numeric',
+                              month: 'short',
                             },
                           )}
                         </span>
@@ -192,5 +192,5 @@ export default function TravellerBookingsPage() {
         />
       )} */}
     </div>
-  );
+  )
 }

@@ -1,38 +1,38 @@
-"use client";
+'use client'
 
-import { motion } from "framer-motion";
-import { TrendingUp, People, Star, AttachMoney } from "@mui/icons-material";
+import { motion } from 'framer-motion'
+import { TrendingUp, People, Star, AttachMoney } from '@mui/icons-material'
 
 const stats = [
   {
     icon: People,
-    value: "150+",
-    label: "Active Operators",
-    description: "Growing community of trek organizers",
-    gradient: "from-blue-500 to-cyan-500",
+    value: '150+',
+    label: 'Active Operators',
+    description: 'Growing community of trek organizers',
+    gradient: 'from-blue-500 to-cyan-500',
   },
   {
     icon: TrendingUp,
-    value: "50K+",
-    label: "Bookings Facilitated",
-    description: "Connecting trekkers with operators",
-    gradient: "from-green-500 to-emerald-500",
+    value: '50K+',
+    label: 'Bookings Facilitated',
+    description: 'Connecting trekkers with operators',
+    gradient: 'from-green-500 to-emerald-500',
   },
   {
     icon: Star,
-    value: "4.8/5",
-    label: "Average Rating",
-    description: "High customer satisfaction",
-    gradient: "from-yellow-500 to-orange-500",
+    value: '4.8/5',
+    label: 'Average Rating',
+    description: 'High customer satisfaction',
+    gradient: 'from-yellow-500 to-orange-500',
   },
   {
     icon: AttachMoney,
-    value: "₹5Cr+",
-    label: "Total Revenue",
-    description: "Generated for our partners",
-    gradient: "from-purple-500 to-pink-500",
+    value: '₹5Cr+',
+    label: 'Total Revenue',
+    description: 'Generated for our partners',
+    gradient: 'from-purple-500 to-pink-500',
   },
-];
+]
 
 export default function OperatorStats() {
   return (
@@ -127,11 +127,11 @@ export default function OperatorStats() {
           <p className="text-white text-lg">
             <span className="font-bold text-yellow-300">
               95% of our operators
-            </span>{" "}
+            </span>{' '}
             report increased bookings within the first 3 months
           </p>
         </motion.div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,18 +1,18 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { DeleteOutline, EditRounded } from "@mui/icons-material";
-import { getMonthName, getMonthBadgeColor } from "./MonthSelector";
-import type { OfferingImageResponseDto } from "@/app/lib/api/types";
+import React, { useState } from 'react'
+import Image from 'next/image'
+import { DeleteOutline, EditRounded } from '@mui/icons-material'
+import { getMonthName, getMonthBadgeColor } from './MonthSelector'
+import type { OfferingImageResponseDto } from '@/app/lib/api/types'
 
 interface ImageCardProps {
-  image: OfferingImageResponseDto;
-  onDelete?: (imageId: string) => void;
-  onEditCaption?: (imageId: string, caption: string) => void;
-  showOperator?: boolean;
-  isDeleting?: boolean;
-  className?: string;
+  image: OfferingImageResponseDto
+  onDelete?: (imageId: string) => void
+  onEditCaption?: (imageId: string, caption: string) => void
+  showOperator?: boolean
+  isDeleting?: boolean
+  className?: string
 }
 
 export function ImageCard({
@@ -21,18 +21,18 @@ export function ImageCard({
   onEditCaption,
   showOperator = false,
   isDeleting = false,
-  className = "",
+  className = '',
 }: ImageCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isEditingCaption, setIsEditingCaption] = useState(false);
-  const [captionText, setCaptionText] = useState(image.caption || "");
+  const [isHovered, setIsHovered] = useState(false)
+  const [isEditingCaption, setIsEditingCaption] = useState(false)
+  const [captionText, setCaptionText] = useState(image.caption || '')
 
   const handleSaveCaption = () => {
     if (onEditCaption) {
-      onEditCaption(image.id, captionText);
-      setIsEditingCaption(false);
+      onEditCaption(image.id, captionText)
+      setIsEditingCaption(false)
     }
-  };
+  }
 
   return (
     <div
@@ -44,7 +44,7 @@ export function ImageCard({
       <div className="relative aspect-video w-full bg-gray-200">
         <Image
           src={image.imageUrl}
-          alt={image.caption || "Trek image"}
+          alt={image.caption || 'Trek image'}
           fill
           className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -56,7 +56,7 @@ export function ImageCard({
             <span
               className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border-2 ${getMonthBadgeColor(image.month)}`}
             >
-              {getMonthName(image.month, "short")}
+              {getMonthName(image.month, 'short')}
             </span>
           </div>
         )}
@@ -94,7 +94,7 @@ export function ImageCard({
           <div className="space-y-2">
             <textarea
               value={captionText}
-              onChange={(e) => setCaptionText(e.target.value)}
+              onChange={e => setCaptionText(e.target.value)}
               maxLength={200}
               rows={2}
               className="w-full px-3 py-2 border-2 border-[#E5E7EB] rounded-lg text-sm focus:border-[#2F6F4E] focus:outline-none resize-none"
@@ -107,8 +107,8 @@ export function ImageCard({
               <div className="flex gap-2">
                 <button
                   onClick={() => {
-                    setCaptionText(image.caption || "");
-                    setIsEditingCaption(false);
+                    setCaptionText(image.caption || '')
+                    setIsEditingCaption(false)
                   }}
                   className="px-3 py-1 text-sm text-gray-700 hover:bg-gray-100 rounded-lg"
                 >
@@ -126,7 +126,10 @@ export function ImageCard({
         ) : (
           <>
             {image.caption && (
-              <p className="text-sm text-gray-700 mb-2 line-clamp-2" title={image.caption}>
+              <p
+                className="text-sm text-gray-700 mb-2 line-clamp-2"
+                title={image.caption}
+              >
                 {image.caption}
               </p>
             )}
@@ -154,5 +157,5 @@ export function ImageCard({
         )}
       </div>
     </div>
-  );
+  )
 }

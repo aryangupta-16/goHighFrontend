@@ -1,69 +1,69 @@
-"use client";
+'use client'
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
-import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
-import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
+import MenuRoundedIcon from '@mui/icons-material/MenuRounded'
+import PersonOutlineIcon from '@mui/icons-material/PersonOutline'
+import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded'
 import {
   Navigation,
   TRAVELLER_NAV_ITEMS,
   OPERATOR_NAV_ITEMS,
-} from "./Navigation";
-import { useAuth, useLogout } from "@/app/lib/hooks";
+} from './Navigation'
+import { useAuth, useLogout } from '@/app/lib/hooks'
 
 export function Header() {
-  const pathname = usePathname();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [showUserMenu, setShowUserMenu] = useState(false);
+  const pathname = usePathname()
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
+  const [showUserMenu, setShowUserMenu] = useState(false)
 
-  const { user, isAuthenticated } = useAuth();
-  const { mutate: logout, isPending: isLoggingOut } = useLogout();
+  const { user, isAuthenticated } = useAuth()
+  const { mutate: logout, isPending: isLoggingOut } = useLogout()
 
   // Determine navigation based on user role
-  const isOperator = user?.role === "operator";
-  const isAdmin = user?.role === "admin";
-  const navItems = isOperator ? OPERATOR_NAV_ITEMS : TRAVELLER_NAV_ITEMS;
+  const isOperator = user?.role === 'operator'
+  const isAdmin = user?.role === 'admin'
+  const navItems = isOperator ? OPERATOR_NAV_ITEMS : TRAVELLER_NAV_ITEMS
 
   // Hide header on admin pages - they have their own AdminLayout
-  const shouldHideHeader = isAdmin && pathname?.startsWith('/admin');
+  const shouldHideHeader = isAdmin && pathname?.startsWith('/admin')
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 8);
-    };
+      setIsScrolled(window.scrollY > 8)
+    }
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   // Close user menu when clicking outside
   useEffect(() => {
-    const handleClickOutside = () => setShowUserMenu(false);
+    const handleClickOutside = () => setShowUserMenu(false)
     if (showUserMenu) {
-      document.addEventListener("click", handleClickOutside);
-      return () => document.removeEventListener("click", handleClickOutside);
+      document.addEventListener('click', handleClickOutside)
+      return () => document.removeEventListener('click', handleClickOutside)
     }
-  }, [showUserMenu]);
+  }, [showUserMenu])
 
   const handleLogout = () => {
-    logout();
-    setShowUserMenu(false);
-  };
+    logout()
+    setShowUserMenu(false)
+  }
 
   // Return null after all hooks have been called
   if (shouldHideHeader) {
-    return null;
+    return null
   }
 
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
-        isScrolled ? "bg-white/95 shadow-[0_1px_0_#E5E7EB]" : "bg-white"
+        isScrolled ? 'bg-white/95 shadow-[0_1px_0_#E5E7EB]' : 'bg-white'
       }`}
     >
       <div className="px-5 py-3.5 flex items-center justify-between">
@@ -81,7 +81,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <Navigation items={navItems} activePath={pathname || "/"} />
+          <Navigation items={navItems} activePath={pathname || '/'} />
         </div>
 
         {/* Actions */}
@@ -98,13 +98,13 @@ export function Header() {
               {/* User Menu - Desktop */}
               <div className="hidden sm:flex items-center gap-3">
                 <span className="text-sm text-[#6B7280]">
-                  Hi, {user?.name?.split(" ")[0] || "User"}
+                  Hi, {user?.name?.split(' ')[0] || 'User'}
                 </span>
                 <div className="relative">
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowUserMenu(!showUserMenu);
+                    onClick={e => {
+                      e.stopPropagation()
+                      setShowUserMenu(!showUserMenu)
                     }}
                     className="flex items-center gap-2 px-3 py-2 rounded-md border border-[#E5E7EB] hover:border-[#2F6F4E] transition-colors"
                     aria-label="User menu"
@@ -112,7 +112,11 @@ export function Header() {
                   >
                     <PersonOutlineIcon sx={{ fontSize: 20 }} />
                     <span className="text-sm">
-                      {user?.role === "admin" ? "Admin" : user?.role === "operator" ? "Operator" : "Traveller"}
+                      {user?.role === 'admin'
+                        ? 'Admin'
+                        : user?.role === 'operator'
+                          ? 'Operator'
+                          : 'Traveller'}
                     </span>
                   </button>
 
@@ -121,9 +125,9 @@ export function Header() {
                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-[#E5E7EB] py-2 z-50">
                       <Link
                         href={
-                          user?.role === "operator"
-                            ? "/operator/dashboard"
-                            : "/"
+                          user?.role === 'operator'
+                            ? '/operator/dashboard'
+                            : '/'
                         }
                         className="block px-4 py-2 text-sm text-[#1C1E1A] hover:bg-[#F7F8F5] transition-colors"
                         onClick={() => setShowUserMenu(false)}
@@ -144,7 +148,7 @@ export function Header() {
                         className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2"
                       >
                         <LogoutRoundedIcon sx={{ fontSize: 18 }} />
-                        {isLoggingOut ? "Logging out..." : "Logout"}
+                        {isLoggingOut ? 'Logging out...' : 'Logout'}
                       </button>
                     </div>
                   )}
@@ -173,7 +177,7 @@ export function Header() {
           {/* Mobile Menu Toggle */}
           <button
             className="md:hidden text-[#374151]"
-            onClick={() => setIsMobileOpen((v) => !v)}
+            onClick={() => setIsMobileOpen(v => !v)}
             aria-label="Toggle menu"
             aria-expanded={isMobileOpen}
           >
@@ -186,7 +190,7 @@ export function Header() {
       {isMobileOpen && (
         <div className="md:hidden border-t border-[#E5E7EB] bg-white">
           <nav className="flex flex-col px-5 py-4">
-            {navItems.map((item) => (
+            {navItems.map(item => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -202,7 +206,7 @@ export function Header() {
             {isAuthenticated ? (
               <>
                 <div className="py-2 text-sm text-[#6B7280]">
-                  Signed in as{" "}
+                  Signed in as{' '}
                   <span className="font-medium text-[#1C1E1A]">
                     {user?.name}
                   </span>
@@ -216,14 +220,14 @@ export function Header() {
                 </Link>
                 <button
                   onClick={() => {
-                    handleLogout();
-                    setIsMobileOpen(false);
+                    handleLogout()
+                    setIsMobileOpen(false)
                   }}
                   disabled={isLoggingOut}
                   className="py-3 text-left text-red-600 text-[0.95rem] flex items-center gap-2"
                 >
                   <LogoutRoundedIcon sx={{ fontSize: 18 }} />
-                  {isLoggingOut ? "Logging out..." : "Logout"}
+                  {isLoggingOut ? 'Logging out...' : 'Logout'}
                 </button>
               </>
             ) : (
@@ -257,5 +261,5 @@ export function Header() {
         </div>
       )}
     </header>
-  );
+  )
 }

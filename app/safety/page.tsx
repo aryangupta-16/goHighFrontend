@@ -1,10 +1,10 @@
-"use client"
+'use client'
 
-import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
-import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
-import PhoneInTalkIcon from "@mui/icons-material/PhoneInTalk";
-import GroupsIcon from "@mui/icons-material/Groups";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import VerifiedUserIcon from '@mui/icons-material/VerifiedUser'
+import LocalHospitalIcon from '@mui/icons-material/LocalHospital'
+import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk'
+import GroupsIcon from '@mui/icons-material/Groups'
+import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 
 export default function SafetyPage() {
   return (
@@ -30,7 +30,10 @@ export default function SafetyPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-[#E6F2EC] rounded-full mb-4">
-              <VerifiedUserIcon className="text-[#2F6F4E]" sx={{ fontSize: 32 }} />
+              <VerifiedUserIcon
+                className="text-[#2F6F4E]"
+                sx={{ fontSize: 32 }}
+              />
             </div>
             <h3 className="font-bold text-[#1C1E1A] mb-2">
               Verified Operators
@@ -41,7 +44,10 @@ export default function SafetyPage() {
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-[#E6F2EC] rounded-full mb-4">
-              <LocalHospitalIcon className="text-[#2F6F4E]" sx={{ fontSize: 32 }} />
+              <LocalHospitalIcon
+                className="text-[#2F6F4E]"
+                sx={{ fontSize: 32 }}
+              />
             </div>
             <h3 className="font-bold text-[#1C1E1A] mb-2">Medical Kits</h3>
             <p className="text-sm text-[#6B7280]">
@@ -50,7 +56,10 @@ export default function SafetyPage() {
           </div>
           <div className="bg-white rounded-2xl p-6 border border-[#E5E7EB] text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 bg-[#E6F2EC] rounded-full mb-4">
-              <PhoneInTalkIcon className="text-[#2F6F4E]" sx={{ fontSize: 32 }} />
+              <PhoneInTalkIcon
+                className="text-[#2F6F4E]"
+                sx={{ fontSize: 32 }}
+              />
             </div>
             <h3 className="font-bold text-[#1C1E1A] mb-2">24/7 Support</h3>
             <p className="text-sm text-[#6B7280]">
@@ -159,9 +168,7 @@ export default function SafetyPage() {
               </p>
             </div>
             <div>
-              <h3 className="font-bold text-[#1C1E1A] mb-2">
-                2. Proper Gear
-              </h3>
+              <h3 className="font-bold text-[#1C1E1A] mb-2">2. Proper Gear</h3>
               <p className="text-[#6B7280]">
                 Carry appropriate clothing, footwear, and equipment as
                 recommended by your operator.
@@ -198,5 +205,5 @@ export default function SafetyPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

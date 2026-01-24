@@ -151,14 +151,14 @@ export default function CancellationPage() {
                 Need help with a cancellation?
               </p>
               <p className="text-[#6B7280] text-sm">
-                Contact our support team at{" "}
+                Contact our support team at{' '}
                 <a
                   href="mailto:support@gohigh.com"
                   className="text-[#2F6F4E] underline"
                 >
                   support@gohigh.com
-                </a>{" "}
-                or call us at{" "}
+                </a>{' '}
+                or call us at{' '}
                 <a
                   href="tel:+911234567890"
                   className="text-[#2F6F4E] underline"
@@ -171,5 +171,5 @@ export default function CancellationPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

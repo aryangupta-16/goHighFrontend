@@ -34,15 +34,11 @@ export default function PrivacyPage() {
                 <li>
                   Personal information: name, email, phone number, date of birth
                 </li>
-                <li>
-                  Account credentials: username, password (encrypted)
-                </li>
+                <li>Account credentials: username, password (encrypted)</li>
                 <li>
                   Booking details: trek selections, dates, payment information
                 </li>
-                <li>
-                  Communication data: messages, reviews, feedback
-                </li>
+                <li>Communication data: messages, reviews, feedback</li>
                 <li>
                   Usage data: browsing history, search queries, preferences
                 </li>
@@ -60,18 +56,10 @@ export default function PrivacyPage() {
                 <li>Processing bookings and payments</li>
                 <li>Sending booking confirmations and updates</li>
                 <li>Providing customer support</li>
-                <li>
-                  Personalizing your experience and recommendations
-                </li>
-                <li>
-                  Sending promotional emails (with your consent)
-                </li>
-                <li>
-                  Improving our platform and services
-                </li>
-                <li>
-                  Preventing fraud and ensuring security
-                </li>
+                <li>Personalizing your experience and recommendations</li>
+                <li>Sending promotional emails (with your consent)</li>
+                <li>Improving our platform and services</li>
+                <li>Preventing fraud and ensuring security</li>
               </ul>
             </section>
 
@@ -147,14 +135,12 @@ export default function PrivacyPage() {
                 <li>Access your personal information</li>
                 <li>Correct inaccurate data</li>
                 <li>Request deletion of your data</li>
-                <li>
-                  Opt-out of marketing communications
-                </li>
+                <li>Opt-out of marketing communications</li>
                 <li>Export your data</li>
                 <li>Lodge a complaint with regulatory authorities</li>
               </ul>
               <p className="text-[#6B7280] mt-3">
-                To exercise these rights, contact us at{" "}
+                To exercise these rights, contact us at{' '}
                 <a
                   href="mailto:privacy@gohigh.com"
                   className="text-[#2F6F4E] underline"
@@ -216,7 +202,7 @@ export default function PrivacyPage() {
                 Questions or Concerns?
               </p>
               <p className="text-[#6B7280] text-sm">
-                Contact our Data Protection Officer at{" "}
+                Contact our Data Protection Officer at{' '}
                 <a
                   href="mailto:privacy@gohigh.com"
                   className="text-[#2F6F4E] underline"
@@ -229,5 +215,5 @@ export default function PrivacyPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

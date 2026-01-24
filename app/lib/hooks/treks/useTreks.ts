@@ -1,20 +1,20 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { trekService } from "@/app/lib/api/services";
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { trekService } from '@/app/lib/api/services'
 import type {
   RequestTrekDto,
   AdminUpdateTrekDto,
   UpdateTrekStatusDto,
-} from "@/app/lib/api/types";
+} from '@/app/lib/api/types'
 
 // Query keys
 export const trekKeys = {
-  all: ["treks"] as const,
-  lists: () => [...trekKeys.all, "list"] as const,
+  all: ['treks'] as const,
+  lists: () => [...trekKeys.all, 'list'] as const,
   list: (filters?: Record<string, unknown>) =>
     [...trekKeys.lists(), filters] as const,
-  details: () => [...trekKeys.all, "detail"] as const,
+  details: () => [...trekKeys.all, 'detail'] as const,
   detail: (id: string) => [...trekKeys.details(), id] as const,
-};
+}
 
 /**
  * Hook to fetch all treks
@@ -23,7 +23,7 @@ export function useTreks() {
   return useQuery({
     queryKey: trekKeys.lists(),
     queryFn: trekService.getAllTreks,
-  });
+  })
 }
 
 /**
@@ -34,52 +34,52 @@ export function useTrek(id: string) {
     queryKey: trekKeys.detail(id),
     queryFn: () => trekService.getTrekById(id),
     enabled: !!id,
-  });
+  })
 }
 
 /**
  * Hook to request a new trek
  */
 export function useRequestTrek() {
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: (data: RequestTrekDto) => trekService.requestTrek(data),
     onSuccess: () => {
       // Optionally invalidate treks list if needed
-      queryClient.invalidateQueries({ queryKey: trekKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: trekKeys.lists() })
     },
-  });
+  })
 }
 
 /**
  * Hook to update trek information (admin)
  */
 export function useUpdateTrek() {
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: AdminUpdateTrekDto }) =>
       trekService.updateTrek(id, data),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: trekKeys.detail(id) });
-      queryClient.invalidateQueries({ queryKey: trekKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: trekKeys.detail(id) })
+      queryClient.invalidateQueries({ queryKey: trekKeys.lists() })
     },
-  });
+  })
 }
 
 /**
  * Hook to update trek status (operator/public)
  */
 export function useOperatorUpdateTrekStatus() {
-  const queryClient = useQueryClient();
+  const queryClient = useQueryClient()
 
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: UpdateTrekStatusDto }) =>
       trekService.updateTrekStatus(id, data),
     onSuccess: (_, { id }) => {
-      queryClient.invalidateQueries({ queryKey: trekKeys.detail(id) });
-      queryClient.invalidateQueries({ queryKey: trekKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: trekKeys.detail(id) })
+      queryClient.invalidateQueries({ queryKey: trekKeys.lists() })
     },
-  });
+  })
 }

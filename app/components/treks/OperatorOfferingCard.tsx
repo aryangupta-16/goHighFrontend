@@ -1,18 +1,18 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
-import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { Select } from "@/app/components/ui/Select";
-import { useOfferingDates } from "@/app/lib/hooks/offerings/useOfferings";
-import { useOfferingImages } from "@/app/lib/hooks/offering-images";
+import React, { useState } from 'react'
+import Image from 'next/image'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Select } from '@/app/components/ui/Select'
+import { useOfferingDates } from '@/app/lib/hooks/offerings/useOfferings'
+import { useOfferingImages } from '@/app/lib/hooks/offering-images'
 
 interface OperatorOfferingCardProps {
-  offering: any;
-  operator: any;
-  isExpanded: boolean;
-  onToggle: () => void;
-  onBook?: (offering: any, selectedDate: string) => void;
+  offering: any
+  operator: any
+  isExpanded: boolean
+  onToggle: () => void
+  onBook?: (offering: any, selectedDate: string) => void
 }
 
 export default function OperatorOfferingCard({
@@ -22,63 +22,63 @@ export default function OperatorOfferingCard({
   onToggle,
   onBook,
 }: OperatorOfferingCardProps) {
-  const [selectedDate, setSelectedDate] = useState("");
-  const [imageError, setImageError] = useState(false);
+  const [selectedDate, setSelectedDate] = useState('')
+  const [imageError, setImageError] = useState(false)
 
   // Fetch offering dates separately
   const { data: offeringDates, isLoading: datesLoading } = useOfferingDates(
     offering.id,
-  );
+  )
 
   // Fetch images for this offering
   const { data: offeringImagesData, isLoading: imagesLoading } =
     useOfferingImages(offering.id, {
       limit: 50,
-    });
+    })
 
-  const availableDates = offeringDates || [];
-  const offeringImages = offeringImagesData?.images || [];
-  const inclusions = offering.inclusions || [];
-  const exclusions = offering.exclusions || [];
-  const groupSizeMin = offering.groupSize?.min || offering.groupSizeMin || 0;
-  const groupSizeMax = offering.groupSize?.max || offering.groupSizeMax || 0;
-  const stayType = offering.stayType || "Not specified";
-  const rating = offering.rating || operator.averageRating || 0;
+  const availableDates = offeringDates || []
+  const offeringImages = offeringImagesData?.images || []
+  const inclusions = offering.inclusions || []
+  const exclusions = offering.exclusions || []
+  const groupSizeMin = offering.groupSize?.min || offering.groupSizeMin || 0
+  const groupSizeMax = offering.groupSize?.max || offering.groupSizeMax || 0
+  const stayType = offering.stayType || 'Not specified'
+  const rating = offering.rating || operator.averageRating || 0
   const cancellationPolicy =
-    offering.cancellationPolicy || "Contact operator for cancellation policy";
+    offering.cancellationPolicy || 'Contact operator for cancellation policy'
 
   const getNextAvailableDate = () => {
     if (datesLoading) {
-      return "Loading dates...";
+      return 'Loading dates...'
     }
     if (availableDates.length > 0) {
       return new Date(availableDates[0].departureDate).toLocaleDateString(
-        "en-IN",
+        'en-IN',
         {
-          day: "numeric",
-          month: "short",
+          day: 'numeric',
+          month: 'short',
         },
-      );
+      )
     }
-    return "Contact for dates";
-  };
+    return 'Contact for dates'
+  }
 
   const getItinerary = () => {
     if (Array.isArray(offering.itinerary)) {
-      return offering.itinerary;
+      return offering.itinerary
     }
-    if (typeof offering.itinerary === "object" && offering.itinerary !== null) {
+    if (typeof offering.itinerary === 'object' && offering.itinerary !== null) {
       return Object.entries(offering.itinerary).map(([key, value]: any) => ({
         day: parseInt(key) || 0,
         title: value.title || `Day ${key}`,
-        description: value.description || "",
+        description: value.description || '',
         activities: value.activities || [],
-      }));
+      }))
     }
-    return [];
-  };
+    return []
+  }
 
-  const itinerary = getItinerary();
+  const itinerary = getItinerary()
 
   return (
     <motion.div
@@ -91,7 +91,7 @@ export default function OperatorOfferingCard({
             <div className="relative w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
               {!imageError ? (
                 <Image
-                  src={operator.operatorLogo || ""}
+                  src={operator.operatorLogo || ''}
                   alt={operator.operatorName}
                   fill
                   className="object-cover"
@@ -135,7 +135,7 @@ export default function OperatorOfferingCard({
                     <span>•</span>
                   </>
                 )}
-                <span>Est. {operator.established || "N/A"}</span>
+                <span>Est. {operator.established || 'N/A'}</span>
               </div>
             </div>
           </div>
@@ -143,13 +143,13 @@ export default function OperatorOfferingCard({
           <div className="text-right flex-shrink-0">
             <div className="text-sm text-gray-600 mb-1">Starting from</div>
             <div className="text-2xl font-bold text-[#2F6F4E] mb-2">
-              ₹{offering.price.toLocaleString("en-IN")}
+              ₹{offering.price.toLocaleString('en-IN')}
             </div>
             <button
               onClick={onToggle}
               className="px-5 py-2 bg-[#2F6F4E] text-white rounded-xl font-medium hover:bg-[#265940] transition-all text-sm"
             >
-              {isExpanded ? "Hide Details" : "View Details"}
+              {isExpanded ? 'Hide Details' : 'View Details'}
             </button>
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function OperatorOfferingCard({
             <div className="text-sm font-semibold text-[#1C1E1A]">
               {groupSizeMin > 0
                 ? `${groupSizeMin}-${groupSizeMax} people`
-                : "Contact operator"}
+                : 'Contact operator'}
             </div>
           </div>
           <div className="bg-gray-50 rounded-lg p-3">
@@ -182,7 +182,7 @@ export default function OperatorOfferingCard({
         {isExpanded && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
+            animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
             className="border-t border-gray-100 overflow-visible"
@@ -208,7 +208,7 @@ export default function OperatorOfferingCard({
                         >
                           <Image
                             src={image.imageUrl}
-                            alt={image.caption || "Trek image"}
+                            alt={image.caption || 'Trek image'}
                             fill
                             className="object-cover transition-transform group-hover:scale-110"
                             sizes="(max-width: 768px) 50vw, 33vw"
@@ -221,12 +221,12 @@ export default function OperatorOfferingCard({
                                 </p>
                                 {image.month && (
                                   <p className="text-white/80 text-xs mt-1">
-                                    Month:{" "}
+                                    Month:{' '}
                                     {new Date(
                                       2024,
                                       image.month - 1,
-                                    ).toLocaleString("en-IN", {
-                                      month: "long",
+                                    ).toLocaleString('en-IN', {
+                                      month: 'long',
                                     })}
                                   </p>
                                 )}
@@ -338,20 +338,20 @@ export default function OperatorOfferingCard({
                         label="Choose a Date"
                         options={[
                           {
-                            value: "",
+                            value: '',
                             label: datesLoading
-                              ? "Loading dates..."
-                              : "Select a date",
+                              ? 'Loading dates...'
+                              : 'Select a date',
                           },
                           ...availableDates.map((dateInfo: any) => ({
                             value: dateInfo.departureDate,
                             label: `${new Date(
                               dateInfo.departureDate,
-                            ).toLocaleDateString("en-IN", {
-                              day: "numeric",
-                              month: "long",
-                              year: "numeric",
-                            })}${dateInfo.availableSeats ? ` (${dateInfo.availableSeats} seats available)` : ""}`,
+                            ).toLocaleDateString('en-IN', {
+                              day: 'numeric',
+                              month: 'long',
+                              year: 'numeric',
+                            })}${dateInfo.availableSeats ? ` (${dateInfo.availableSeats} seats available)` : ''}`,
                           })),
                         ]}
                         value={selectedDate}
@@ -365,8 +365,8 @@ export default function OperatorOfferingCard({
                       className="w-full py-4 bg-[#2F6F4E] text-white rounded-xl font-bold text-lg hover:bg-[#265940] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {selectedDate
-                        ? `Book Now for ₹${offering.price.toLocaleString("en-IN")}`
-                        : "Select a date to book"}
+                        ? `Book Now for ₹${offering.price.toLocaleString('en-IN')}`
+                        : 'Select a date to book'}
                     </button>
                   </div>
                 </div>
@@ -406,8 +406,8 @@ export default function OperatorOfferingCard({
                                 key={idx}
                                 className={`w-4 h-4 ${
                                   idx < review.rating
-                                    ? "text-yellow-400 fill-current"
-                                    : "text-gray-300"
+                                    ? 'text-yellow-400 fill-current'
+                                    : 'text-gray-300'
                                 }`}
                                 viewBox="0 0 20 20"
                               >
@@ -420,7 +420,7 @@ export default function OperatorOfferingCard({
                           {review.comment}
                         </p>
                         <div className="text-xs text-gray-500 mt-2">
-                          {new Date(review.date).toLocaleDateString("en-IN")}
+                          {new Date(review.date).toLocaleDateString('en-IN')}
                         </div>
                       </div>
                     ))}
@@ -432,5 +432,5 @@ export default function OperatorOfferingCard({
         )}
       </AnimatePresence>
     </motion.div>
-  );
+  )
 }

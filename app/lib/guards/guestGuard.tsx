@@ -1,12 +1,12 @@
-'use client';
+'use client'
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/app/lib/hooks';
+import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { useAuth } from '@/app/lib/hooks'
 
 interface GuestGuardProps {
-  children: React.ReactNode;
-  redirectUrl?: string;
+  children: React.ReactNode
+  redirectUrl?: string
 }
 
 /**
@@ -14,28 +14,28 @@ interface GuestGuardProps {
  * Redirects authenticated users to home or dashboard based on their role
  */
 export function GuestGuard({ children, redirectUrl }: GuestGuardProps) {
-  const router = useRouter();
-  const { user, isAuthenticated } = useAuth();
+  const router = useRouter()
+  const { user, isAuthenticated } = useAuth()
 
   useEffect(() => {
     if (isAuthenticated && user) {
       // Use custom redirect URL or redirect based on role
       if (redirectUrl) {
-        router.push(redirectUrl);
+        router.push(redirectUrl)
       } else if (user.role === 'admin') {
-        router.push('/admin');
+        router.push('/admin')
       } else if (user.role === 'operator') {
-        router.push('/operator/dashboard');
+        router.push('/operator/dashboard')
       } else {
-        router.push('/');
+        router.push('/')
       }
     }
-  }, [isAuthenticated, user, router, redirectUrl]);
+  }, [isAuthenticated, user, router, redirectUrl])
 
   // Don't render children if authenticated
   if (isAuthenticated) {
-    return null;
+    return null
   }
 
-  return <>{children}</>;
+  return <>{children}</>
 }

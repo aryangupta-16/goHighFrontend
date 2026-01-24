@@ -1,8 +1,8 @@
-import Image from "next/image";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import GroupsIcon from "@mui/icons-material/Groups";
-import VerifiedIcon from "@mui/icons-material/Verified";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import Image from 'next/image'
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
+import GroupsIcon from '@mui/icons-material/Groups'
+import VerifiedIcon from '@mui/icons-material/Verified'
+import TrendingUpIcon from '@mui/icons-material/TrendingUp'
 
 export default function AboutPage() {
   return (
@@ -36,9 +36,9 @@ export default function AboutPage() {
               operators across India.
             </p>
             <p className="text-lg text-[#6B7280]">
-              Whether you're a first-time trekker or a seasoned mountaineer,
-              we make it easy to discover, compare, and book your next
-              adventure with confidence.
+              Whether you're a first-time trekker or a seasoned mountaineer, we
+              make it easy to discover, compare, and book your next adventure
+              with confidence.
             </p>
           </div>
           <div className="bg-white rounded-2xl p-8 border border-[#E5E7EB]">
@@ -75,7 +75,10 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="inline-flex items-center justify-center w-16 h-16 bg-[#E6F2EC] rounded-full mb-4">
-                <VerifiedIcon className="text-[#2F6F4E]" sx={{ fontSize: 32 }} />
+                <VerifiedIcon
+                  className="text-[#2F6F4E]"
+                  sx={{ fontSize: 32 }}
+                />
               </div>
               <h3 className="text-xl font-bold text-[#1C1E1A] mb-3">
                 Safety First
@@ -163,5 +166,5 @@ export default function AboutPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

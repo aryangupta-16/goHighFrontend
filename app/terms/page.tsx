@@ -71,9 +71,7 @@ export default function TermsPage() {
                   treks
                 </li>
                 <li>Follow operator guidelines and safety instructions</li>
-                <li>
-                  Respect fellow trekkers, guides, and local communities
-                </li>
+                <li>Respect fellow trekkers, guides, and local communities</li>
               </ul>
             </section>
 
@@ -96,10 +94,10 @@ export default function TermsPage() {
               </h2>
               <p className="text-[#6B7280]">
                 Cancellation and refund policies vary by operator. Please refer
-                to our{" "}
+                to our{' '}
                 <a href="/cancellation" className="text-[#2F6F4E] underline">
                   Cancellation Policy
-                </a>{" "}
+                </a>{' '}
                 page for detailed information. GoHigh will facilitate refunds as
                 per the applicable policy but is not liable for operator-imposed
                 cancellation fees.
@@ -115,9 +113,7 @@ export default function TermsPage() {
               </p>
               <ul className="list-disc list-inside text-[#6B7280] space-y-2">
                 <li>Injuries, accidents, or health issues during treks</li>
-                <li>
-                  Operator's failure to deliver services as described
-                </li>
+                <li>Operator's failure to deliver services as described</li>
                 <li>Weather-related cancellations or changes</li>
                 <li>Loss or damage to personal belongings</li>
                 <li>Acts of God, natural disasters, or force majeure events</li>
@@ -146,7 +142,7 @@ export default function TermsPage() {
                 8. Privacy
               </h2>
               <p className="text-[#6B7280]">
-                Your use of GoHigh is also governed by our{" "}
+                Your use of GoHigh is also governed by our{' '}
                 <a href="/privacy" className="text-[#2F6F4E] underline">
                   Privacy Policy
                 </a>
@@ -184,7 +180,7 @@ export default function TermsPage() {
                 Questions about our Terms?
               </p>
               <p className="text-[#6B7280] text-sm">
-                Contact us at{" "}
+                Contact us at{' '}
                 <a
                   href="mailto:legal@gohigh.com"
                   className="text-[#2F6F4E] underline"
@@ -197,5 +193,5 @@ export default function TermsPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

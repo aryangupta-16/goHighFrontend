@@ -1,22 +1,22 @@
-"use client";
+'use client'
 
 import {
   TrekOperatorForm,
   TrekOperatorFormData,
-} from "@/app/operator/onboarding/TrekOperatorForm";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useOnboardOperator } from "@/app/lib/hooks/operators/useOperators";
-import { useUIStore } from "@/app/lib/store";
+} from '@/app/operator/onboarding/TrekOperatorForm'
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useOnboardOperator } from '@/app/lib/hooks/operators/useOperators'
+import { useUIStore } from '@/app/lib/store'
 
 export default function TrekOperatorOnboardingPage() {
-  const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
-  const onboardOperator = useOnboardOperator();
-  const addToast = useUIStore(state => state.addToast);
+  const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter()
+  const onboardOperator = useOnboardOperator()
+  const addToast = useUIStore(state => state.addToast)
 
   const handleFormSubmit = async (formData: TrekOperatorFormData) => {
-    setIsLoading(true);
+    setIsLoading(true)
     try {
       // Prepare onboarding data matching OnboardOperatorDto
       const onboardingData = {
@@ -28,22 +28,27 @@ export default function TrekOperatorOnboardingPage() {
         bankIfscCode: formData.ifscNumber,
         accountHolder: formData.accountHolder,
         // Note: File uploads will be added in future iteration when backend supports multipart
-      };
+      }
 
-      await onboardOperator.mutateAsync(onboardingData);
-      
-      addToast({ message: 'Onboarding application submitted successfully!', variant: 'success' });
-      router.push("/operator/onboarding/pending");
+      await onboardOperator.mutateAsync(onboardingData)
+
+      addToast({
+        message: 'Onboarding application submitted successfully!',
+        variant: 'success',
+      })
+      router.push('/operator/onboarding/pending')
     } catch (error: any) {
-      console.error("Error submitting form:", error);
-      addToast({ 
-        message: error.response?.data?.message || 'Failed to submit onboarding application', 
-        variant: 'error' 
-      });
+      console.error('Error submitting form:', error)
+      addToast({
+        message:
+          error.response?.data?.message ||
+          'Failed to submit onboarding application',
+        variant: 'error',
+      })
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8F5] py-12 px-4">
@@ -62,5 +67,5 @@ export default function TrekOperatorOnboardingPage() {
         <TrekOperatorForm onSubmit={handleFormSubmit} isLoading={isLoading} />
       </div>
     </div>
-  );
+  )
 }
