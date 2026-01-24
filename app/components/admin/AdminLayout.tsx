@@ -98,8 +98,34 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         <nav className="space-y-1 p-4">
           {navItems.map(item => {
             const Icon = item.icon
-            const isActive =
-              pathname === item.href || pathname.startsWith(item.href + '/')
+            // For exact match: either the path is exactly the href, or starts with href + '/'
+            // but we need to handle special cases:
+            // - Dashboard (/admin) should only match exactly /admin
+            // - /admin/offerings should not match when on /admin/offerings/images
+            let isActive = false
+
+            if (item.href === '/admin') {
+              // Dashboard: only match exactly /admin
+              isActive = pathname === '/admin'
+            } else {
+              // For other routes: match exact path or sub-paths
+              // But check if there's a more specific route that matches better
+              const moreSpecificRoute = navItems.find(
+                nav =>
+                  nav.href !== item.href &&
+                  nav.href.startsWith(item.href) &&
+                  pathname.startsWith(nav.href),
+              )
+
+              if (moreSpecificRoute) {
+                // There's a more specific route that matches, so this isn't active
+                isActive = false
+              } else {
+                // No more specific route, check normal match
+                isActive =
+                  pathname === item.href || pathname.startsWith(item.href + '/')
+              }
+            }
 
             return (
               <Link
