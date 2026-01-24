@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -42,6 +43,7 @@ export function BookingModal({
   operatorName,
   selectedDate,
 }: BookingModalProps) {
+  const router = useRouter();
   const [selectedDateId, setSelectedDateId] = useState<string>("");
   const { data: offeringDates, isLoading: datesLoading } =
     useOfferingDates(offeringId);
@@ -90,9 +92,6 @@ export function BookingModal({
       if (currentUser.email) {
         setValue("travellerEmail", currentUser.email);
       }
-      if (currentUser.phone) {
-        setValue("travellerContact", currentUser.phone);
-      }
     }
   }, [currentUser, userLoading, setValue]);
 
@@ -100,17 +99,26 @@ export function BookingModal({
 
   const onSubmit = async (data: BookingFormData) => {
     try {
-      await createBooking.mutateAsync({
+      const booking = await createBooking.mutateAsync({
         offeringId,
         offeringDateId: selectedDateId || undefined,
         ...data,
       });
+
       addToast({
         message: "Booking created successfully!",
         variant: "success",
       });
+
       reset();
       onClose();
+
+      // Route to the booking details page
+      if (booking?.bookingId) {
+        setTimeout(() => {
+          router.push(`/traveller/bookings/${booking.bookingId}`);
+        }, 100);
+      }
     } catch (error: any) {
       addToast({
         message: error.response?.data?.message || "Failed to create booking",

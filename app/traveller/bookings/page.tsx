@@ -35,7 +35,7 @@ export default function TravellerBookingsPage() {
       e.stopPropagation();
       return;
     }
-    router.push(`/booking/${bookingId}`);
+    router.push(`/traveller/bookings/${bookingId}`);
   };
 
   if (isLoading) {

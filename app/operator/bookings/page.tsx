@@ -82,6 +82,12 @@ export default function BookingsPage() {
               Track and manage all your trek bookings.
             </p>
           </div>
+          <Button
+            onClick={() => router.push("/operator/bookings/manual")}
+            className="whitespace-nowrap"
+          >
+            Create Manual Booking
+          </Button>
         </div>
 
         {/* Bookings Table */}
