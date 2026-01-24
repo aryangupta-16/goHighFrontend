@@ -126,7 +126,7 @@ export const adminService = {
    * Operator Management - 7 endpoints
    */
   operators: {
-    // GET /admin/operators?page=1&limit=10&status=pending&isVerified=false&search=john
+    // GET /admin/operators?page=1&limit=10&status=pending&search=john
     list: async (
       query?: OperatorListQuery,
     ): Promise<OperatorListResponseDto> => {

@@ -11,7 +11,6 @@ export interface GetOperatorsParams {
   search?: string
   status?: 'pending' | 'approved' | 'rejected' | 'suspended'
   region?: string
-  isVerified?: boolean
   page?: number
   limit?: number
 }
