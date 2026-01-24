@@ -1,6 +1,3 @@
-// Booking Types
-export type BookingStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed';
-
 export interface CreateBookingDto {
   offeringId: string;
   offeringDateId?: string;
@@ -10,6 +7,26 @@ export interface CreateBookingDto {
   emergencyContactName?: string;
   emergencyContactNumber?: string;
   headcount: number;
+}
+
+export interface CreateManualBookingDto {
+  offeringId: string;
+  offeringDateId?: string;
+  travellerName: string;
+  travellerEmail: string;
+  travellerContact: string;
+  emergencyContactName?: string;
+  emergencyContactNumber?: string;
+  headcount: number;
+}
+
+export interface CreateBookingResponseDto {
+  message: string;
+  bookingId: string;
+}
+
+export interface CancelBookingResponseDto {
+  message: string;
 }
 
 export interface BookingResponseDto {
@@ -29,7 +46,6 @@ export interface BookingResponseDto {
   emergencyContactName?: string;
   emergencyContactNumber?: string;
   headcount: number;
-  status: BookingStatus;
   createdAt: string;
   updatedAt: string;
 }

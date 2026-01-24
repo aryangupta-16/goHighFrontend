@@ -1,7 +1,7 @@
-import type { UserRole } from './auth';
+import type { UserRole } from "./auth";
 
 // Operator Types
-export type OperatorStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
+export type OperatorStatus = "pending" | "approved" | "rejected" | "suspended";
 
 export interface OperatorListItemDto {
   id: string;
@@ -84,10 +84,6 @@ export interface OperatorProfileResponseDto {
 
 export interface DashboardStatsDto {
   totalBookings: number;
-  pendingBookings: number;
-  confirmedBookings: number;
-  completedBookings: number;
-  cancelledBookings: number;
   totalRevenue: number;
   totalOfferings: number;
   activeOfferings: number;

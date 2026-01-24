@@ -6,7 +6,7 @@ import {
   TrendingUp,
   AttachMoney,
   PeopleAlt,
-  EventAvailable,
+  RateReview,
   ArrowForward,
   AccessTime,
 } from "@mui/icons-material";
@@ -78,8 +78,11 @@ function RevenueBars({ topTreks }: { topTreks: TopTrekRow[] }) {
 
   return (
     <div className="space-y-3">
-      {topTreks.slice(0, 5).map((trek) => {
-        const percentage = totalRevenue > 0 ? ((trek.revenue / totalRevenue) * 100).toFixed(1) : 0;
+      {topTreks.slice(0, 5).map(trek => {
+        const percentage =
+          totalRevenue > 0
+            ? ((trek.revenue / totalRevenue) * 100).toFixed(1)
+            : 0;
         return (
           <div key={trek.trekTitle} className="space-y-1">
             <div className="flex justify-between text-sm text-[#4B5563]">
@@ -128,47 +131,53 @@ export default function OperatorDashboard() {
     );
   }
 
+  const totalBookings = dashboard.totalBookings ?? 0;
+  const totalRevenue = dashboard.totalRevenue ?? 0;
+  const activeOfferings = dashboard.activeOfferings ?? 0;
+  const totalOfferings = dashboard.totalOfferings ?? 0;
+  const totalReviews = dashboard.totalReviews ?? 0;
+  const averageRating = dashboard.averageRating ?? 0;
+  const topTreks = dashboard.topTreks || [];
+  const upcomingDepartures = dashboard.upcomingDepartures || [];
+
   const kpiCards = [
     {
       label: "Total Bookings",
-      value: (dashboard?.totalBookings ?? 0).toString(),
-      trend: `${dashboard?.confirmedBookings ?? 0} confirmed`,
+      value: totalBookings.toString(),
+      trend: `${upcomingDepartures.length} upcoming departures`,
       icon: PeopleAlt,
     },
     {
       label: "Total Revenue",
-      value: `₹${(dashboard?.totalRevenue ?? 0).toLocaleString()}`,
-      trend: `${dashboard?.completedBookings ?? 0} completed`,
+      value: `₹${totalRevenue.toLocaleString()}`,
+      trend: "Lifetime revenue",
       icon: AttachMoney,
     },
     {
       label: "Active Offerings",
-      value: `${dashboard?.activeOfferings ?? 0}/${dashboard?.totalOfferings ?? 0}`,
-      trend: `${dashboard?.totalReviews ?? 0} reviews`,
+      value: `${activeOfferings}/${totalOfferings}`,
+      trend: `${totalOfferings} total offerings`,
       icon: TrendingUp,
     },
     {
-      label: "Pending Bookings",
-      value: (dashboard?.pendingBookings ?? 0).toString(),
-      trend: "Action needed",
-      icon: EventAvailable,
+      label: "Reviews",
+      value: totalReviews.toString(),
+      trend: `Avg rating ${averageRating.toFixed(1)}`,
+      icon: RateReview,
     },
   ];
-
-  const topTreks = dashboard.topTreks || [];
-  const upcomingDepartures = dashboard.upcomingDepartures || [];
 
   const trekColumns: DataTableColumn<TopTrekRow>[] = [
     { id: "trekTitle", label: "Trek" },
     {
       id: "bookingCount",
       label: "Bookings",
-      render: (row) => <span>{row.bookingCount}</span>,
+      render: row => <span>{row.bookingCount}</span>,
     },
     {
       id: "revenue",
       label: "Revenue",
-      render: (row) => (
+      render: row => (
         <span className="font-semibold text-[#2F6F4E]">
           ₹{row.revenue.toLocaleString()}
         </span>
@@ -206,7 +215,7 @@ export default function OperatorDashboard() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {kpiCards.map((card) => (
+          {kpiCards.map(card => (
             <div
               key={card.label}
               className="rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm hover:shadow-md transition-shadow"

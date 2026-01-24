@@ -28,6 +28,7 @@ interface DataTableProps<T> {
   paginated?: boolean;
   rowsPerPageOptions?: number[];
   initialRowsPerPage?: number;
+  onRowClick?: (row: T) => void;
 }
 
 export function DataTable<T>({
@@ -39,6 +40,7 @@ export function DataTable<T>({
   paginated = false,
   rowsPerPageOptions = [5, 10, 25],
   initialRowsPerPage = 10,
+  onRowClick,
 }: DataTableProps<T>) {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage);
@@ -48,7 +50,7 @@ export function DataTable<T>({
   };
 
   const handleChangeRowsPerPage = (
-    event: React.ChangeEvent<HTMLInputElement>
+    event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
@@ -75,7 +77,7 @@ export function DataTable<T>({
         <Table sx={{ minWidth: 650 }} size={dense ? "small" : "medium"}>
           <TableHead>
             <TableRow sx={{ backgroundColor: "#F9FAFB" }}>
-              {columns.map((col) => (
+              {columns.map(col => (
                 <TableCell
                   key={col.id}
                   align={col.align || "left"}
@@ -107,14 +109,18 @@ export function DataTable<T>({
             {displayRows.map((row, index) => {
               const rowId = getRowId
                 ? getRowId(row, index)
-                : (row as any)?.id ?? index.toString();
+                : ((row as any)?.id ?? index.toString());
               return (
                 <TableRow
                   key={rowId}
                   hover
-                  sx={{ "& td": { borderBottom: "1px solid #E5E7EB" } }}
+                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  sx={{
+                    "& td": { borderBottom: "1px solid #E5E7EB" },
+                    cursor: onRowClick ? "pointer" : "default",
+                  }}
                 >
-                  {columns.map((col) => (
+                  {columns.map(col => (
                     <TableCell
                       key={col.id}
                       align={col.align || "left"}
