@@ -10,7 +10,6 @@ export interface OperatorListItemDto {
   operatingRegion: string | null
   email: string
   status: OperatorStatus
-  isVerified: boolean
   totalOfferings: number
   averageRating: number
   totalReviews: number
@@ -35,7 +34,6 @@ export interface OperatorDetailDto {
   primaryPoc: string | null
   email: string
   status: OperatorStatus
-  isVerified: boolean
   verifiedAt: string | null
   established: string | null
   totalOfferings: number
@@ -77,7 +75,6 @@ export interface OperatorProfileResponseDto {
   primaryPoc?: string
   operatorEmail: string
   status: OperatorStatus
-  isVerified: boolean
   verifiedAt?: string
   established?: string
 }

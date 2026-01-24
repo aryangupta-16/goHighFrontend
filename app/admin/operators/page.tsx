@@ -25,9 +25,6 @@ export default function AdminOperatorsPage() {
   const [limit, setLimit] = useState(10)
   const [search, setSearch] = useState(searchParams.get('search') || '')
   const [status, setStatus] = useState<string>(searchParams.get('status') || '')
-  const [isVerified, setIsVerified] = useState<string>(
-    searchParams.get('isVerified') || '',
-  )
   const [approvalModal, setApprovalModal] = useState<{
     isOpen: boolean
     operatorId: string | null
@@ -54,7 +51,6 @@ export default function AdminOperatorsPage() {
     limit,
     search: search || undefined,
     status: (status as any) || undefined,
-    isVerified: isVerified ? isVerified === 'true' : undefined,
   })
 
   const { mutate: updateStatus, isPending: isUpdatingStatus } =
@@ -89,14 +85,12 @@ export default function AdminOperatorsPage() {
 
   const handleVerifyOperator = (
     operatorId: string,
-    isVerified: boolean,
     verificationNotes?: string,
   ) => {
     verifyOperator(
       {
         id: operatorId,
         data: {
-          isVerified,
           verificationNotes,
         },
       },
@@ -138,13 +132,6 @@ export default function AdminOperatorsPage() {
       render: operator => <StatusBadge status={operator.status as any} />,
     },
     {
-      id: 'verified',
-      label: 'Verified',
-      render: operator => (
-        <StatusBadge status={operator.isVerified ? 'approved' : 'pending'} />
-      ),
-    },
-    {
       id: 'stats',
       label: 'Stats',
       render: operator => (
@@ -179,24 +166,6 @@ export default function AdminOperatorsPage() {
             <Visibility className="h-4 w-4" />
             View
           </Button>
-          {!operator.isVerified && (
-            <Button
-              variant="primary"
-              onClick={() =>
-                setApprovalModal({
-                  isOpen: true,
-                  operatorId: operator.id,
-                  operatorName: operator.companyName,
-                  type: 'verify',
-                })
-              }
-              disabled={isVerifying}
-              className="gap-2 text-xs bg-[#2F6F4E] hover:bg-[#1F5139]"
-            >
-              <Check className="h-4 w-4" />
-              Verify
-            </Button>
-          )}
           {operator.status === 'pending' && (
             <>
               <Button
@@ -266,7 +235,7 @@ export default function AdminOperatorsPage() {
 
       {/* Filters */}
       <div className="rounded-lg border border-[#E5E7EB] bg-white p-6">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
           <Input
             label="Search"
             placeholder="Company name or email"
@@ -289,19 +258,6 @@ export default function AdminOperatorsPage() {
               { value: 'approved', label: 'Approved' },
               { value: 'rejected', label: 'Rejected' },
               { value: 'suspended', label: 'Suspended' },
-            ]}
-          />
-          <Select
-            label="Verification"
-            value={isVerified}
-            onChange={value => {
-              setIsVerified(value)
-              setPage(1)
-            }}
-            options={[
-              { value: '', label: 'All' },
-              { value: 'true', label: 'Verified' },
-              { value: 'false', label: 'Not Verified' },
             ]}
           />
           <Select
@@ -346,7 +302,7 @@ export default function AdminOperatorsPage() {
         onApprove={() => {
           if (approvalModal.operatorId) {
             if (approvalModal.type === 'verify') {
-              handleVerifyOperator(approvalModal.operatorId, true)
+              handleVerifyOperator(approvalModal.operatorId)
             } else {
               handleStatusUpdate(approvalModal.operatorId, 'approved')
             }
@@ -355,7 +311,7 @@ export default function AdminOperatorsPage() {
         onReject={reason => {
           if (approvalModal.operatorId) {
             if (approvalModal.type === 'verify') {
-              handleVerifyOperator(approvalModal.operatorId, false, reason)
+              handleVerifyOperator(approvalModal.operatorId, reason)
             } else if (approvalModal.type === 'reject') {
               handleStatusUpdate(approvalModal.operatorId, 'rejected')
             }

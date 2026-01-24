@@ -106,7 +106,6 @@ export interface OperatorListQuery {
   page?: number
   limit?: number
   status?: 'pending' | 'approved' | 'rejected' | 'suspended'
-  isVerified?: boolean
   region?: string
   search?: string
 }
@@ -118,7 +117,6 @@ export interface OperatorItem {
   email: string
   phoneNumber: string
   status: 'pending' | 'approved' | 'rejected' | 'suspended'
-  isVerified: boolean
   region?: string
   totalTreks: number
   totalBookings: number
@@ -146,7 +144,6 @@ export interface AdminOperatorDetailDto {
   country: string
   zipCode: string
   status: 'pending' | 'approved' | 'rejected' | 'suspended'
-  isVerified: boolean
   businessLicense: string
   taxId: string
   region?: string
@@ -164,7 +161,6 @@ export interface UpdateOperatorStatusDto {
 }
 
 export interface VerifyOperatorDto {
-  isVerified: boolean
   govtBusinessProof?: string
   guideCertification?: string
   verificationNotes?: string
