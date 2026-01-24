@@ -11,6 +11,10 @@ export default function BookingsPage() {
   const router = useRouter();
   const { data: bookings = [], isLoading, error } = useOperatorBookings();
 
+  const handleBookingClick = (bookingId: string) => {
+    router.push(`/operator/bookings/${bookingId}`);
+  };
+
   const bookingColumns: DataTableColumn<BookingResponseDto>[] = useMemo(
     () => [
       {
@@ -117,7 +121,7 @@ export default function BookingsPage() {
                 rowsPerPageOptions={[5, 10, 25]}
                 initialRowsPerPage={10}
                 emptyMessage="No bookings found"
-                onRowClick={(row: BookingResponseDto) => router.push(`/operator/bookings/${row.id}`)}
+                onRowClick={row => handleBookingClick(row.id)}
               />
             </>
           )}
