@@ -1,44 +1,53 @@
-import Link from "next/link";
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 const FOOTER_LINKS = [
   {
-    title: "Explore",
+    title: 'Explore',
     links: [
-      { label: "All Treks", href: "/treks" },
-      { label: "By Difficulty", href: "/treks?filter=difficulty" },
-      { label: "By Region", href: "/destinations" },
-      { label: "Seasonal Treks", href: "/treks?filter=seasonal" },
+      { label: 'All Treks', href: '/treks' },
+      { label: 'Trek Operators', href: '/operators' },
+      { label: 'How It Works', href: '/about' },
     ],
   },
   {
-    title: "Company",
+    title: 'Company',
     links: [
-      { label: "About Us", href: "/about" },
-      { label: "Safety Standards", href: "/safety" },
-      { label: "Blog", href: "/blog" },
-      { label: "Careers", href: "/careers" },
+      { label: 'About Us', href: '/about' },
+      { label: 'Safety Standards', href: '/safety' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Contact Us', href: '/contact' },
     ],
   },
   {
-    title: "For Organizers",
+    title: 'For Operators',
     links: [
-      { label: "List a Trek", href: "/organizers/onboard" },
-      { label: "Pricing", href: "/organizers/pricing" },
-      { label: "Dashboard", href: "/organizers" },
-      { label: "Help Center", href: "/organizers/help" },
+      { label: 'Become an Operator', href: '/operator' },
+      { label: 'Operator Dashboard', href: '/operator/dashboard' },
+      { label: 'Operator Login', href: '/auth/login?role=operator' },
     ],
   },
   {
-    title: "Support",
+    title: 'Support',
     links: [
-      { label: "FAQs", href: "/faqs" },
-      { label: "Cancellation Policy", href: "/cancellation" },
-      { label: "Contact Us", href: "/contact" },
+      { label: 'FAQs', href: '/faqs' },
+      { label: 'Help Center', href: '/help' },
+      { label: 'Cancellation Policy', href: '/cancellation' },
+      { label: 'Terms & Conditions', href: '/terms' },
     ],
   },
-];
+]
 
 export function Footer() {
+  const pathname = usePathname()
+
+  // Hide footer on admin pages
+  if (pathname?.startsWith('/admin')) {
+    return null
+  }
+
   return (
     <footer className="mt-24 bg-white border-t border-[#E5E7EB]">
       {/* Trust Strip */}
@@ -67,13 +76,13 @@ export function Footer() {
 
       {/* Main Footer Links */}
       <div className="mx-auto max-w-[1200px] px-5 py-12 grid grid-cols-2 sm:grid-cols-4 gap-10">
-        {FOOTER_LINKS.map((section) => (
+        {FOOTER_LINKS.map(section => (
           <div key={section.title}>
             <h4 className="text-sm font-medium text-[#1C1E1A] mb-4">
               {section.title}
             </h4>
             <ul className="space-y-3">
-              {section.links.map((link) => (
+              {section.links.map(link => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -106,5 +115,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-  );
+  )
 }

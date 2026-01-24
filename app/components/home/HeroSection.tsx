@@ -1,9 +1,9 @@
-"use client";
+'use client'
 
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import React from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
 
 export default function HeroSection() {
   return (
@@ -78,7 +78,7 @@ export default function HeroSection() {
               <motion.button
                 whileHover={{
                   scale: 1.05,
-                  boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+                  boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
                 }}
                 whileTap={{ scale: 0.95 }}
                 className="group bg-white text-[#2F6F4E] px-7 py-3.5 rounded-full font-semibold text-base shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-2 min-w-[180px] justify-center"
@@ -151,5 +151,5 @@ export default function HeroSection() {
         </motion.div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,24 +1,24 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { useState } from "react";
-import { Button } from "@/app/components/ui/Button";
-import MailOutlineIcon from "@mui/icons-material/MailOutline";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import Link from 'next/link'
+import { useState } from 'react'
+import { Button } from '@/app/components/ui/Button'
+import MailOutlineIcon from '@mui/icons-material/MailOutline'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 
 export default function VerifyEmailPage() {
-  const [email] = useState("user@example.com"); // This would come from signup flow
-  const [isResending, setIsResending] = useState(false);
-  const [resendSuccess, setResendSuccess] = useState(false);
+  const [email] = useState('user@example.com') // This would come from signup flow
+  const [isResending, setIsResending] = useState(false)
+  const [resendSuccess, setResendSuccess] = useState(false)
 
   const handleResend = async () => {
-    setIsResending(true);
+    setIsResending(true)
     // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsResending(false);
-    setResendSuccess(true);
-    setTimeout(() => setResendSuccess(false), 3000);
-  };
+    await new Promise(resolve => setTimeout(resolve, 1500))
+    setIsResending(false)
+    setResendSuccess(true)
+    setTimeout(() => setResendSuccess(false), 3000)
+  }
 
   return (
     <div className="space-y-6 text-center">
@@ -95,5 +95,5 @@ export default function VerifyEmailPage() {
         </Link>
       </div>
     </div>
-  );
+  )
 }

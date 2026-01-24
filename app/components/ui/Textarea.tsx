@@ -1,12 +1,12 @@
-import { TextareaHTMLAttributes, forwardRef } from "react";
+import { TextareaHTMLAttributes, forwardRef } from 'react'
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
-  label?: string;
-  error?: string;
+  label?: string
+  error?: string
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ label, error, className = "", ...props }, ref) => {
+  ({ label, error, className = '', ...props }, ref) => {
     return (
       <div className="space-y-2">
         {label && (
@@ -29,15 +29,15 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             transition-all duration-200
             resize-vertical
             min-h-24
-            ${error ? "border-red-500 bg-red-50" : ""}
+            ${error ? 'border-red-500 bg-red-50' : ''}
             ${className}
           `}
           {...props}
         />
         {error && <p className="text-sm text-red-600">{error}</p>}
       </div>
-    );
-  }
-);
+    )
+  },
+)
 
-Textarea.displayName = "Textarea";
+Textarea.displayName = 'Textarea'

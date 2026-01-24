@@ -1,28 +1,28 @@
-"use client";
+'use client'
 
-import { ReactNode } from "react";
-import { Button } from "@/app/components/ui/Button";
+import { ReactNode } from 'react'
+import { Button } from '@/app/components/ui/Button'
 
 interface ConfirmModalProps {
-  open: boolean;
-  title: string;
-  description?: ReactNode;
-  confirmLabel?: string;
-  cancelLabel?: string;
-  onConfirm: () => void;
-  onClose: () => void;
+  open: boolean
+  title: string
+  description?: ReactNode
+  confirmLabel?: string
+  cancelLabel?: string
+  onConfirm: () => void
+  onClose: () => void
 }
 
 export function ConfirmModal({
   open,
   title,
   description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel = 'Confirm',
+  cancelLabel = 'Cancel',
   onConfirm,
   onClose,
 }: ConfirmModalProps) {
-  if (!open) return null;
+  if (!open) return null
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
@@ -46,5 +46,5 @@ export function ConfirmModal({
         </div>
       </div>
     </div>
-  );
+  )
 }

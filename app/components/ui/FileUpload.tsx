@@ -1,30 +1,32 @@
-import { InputHTMLAttributes, forwardRef, useRef, useState } from "react";
-import CloudUploadRoundedIcon from "@mui/icons-material/CloudUploadRounded";
-import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import { InputHTMLAttributes, forwardRef, useRef, useState } from 'react'
+import CloudUploadRoundedIcon from '@mui/icons-material/CloudUploadRounded'
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded'
 
-interface FileUploadProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  label?: string;
-  error?: string;
-  hint?: string;
+interface FileUploadProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'type'
+> {
+  label?: string
+  error?: string
+  hint?: string
 }
 
 export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
-  ({ label, error, hint, className = "", onChange, ...props }, ref) => {
-    const [fileName, setFileName] = useState<string | null>(null);
-    const fileInputRef = useRef<HTMLInputElement>(null);
+  ({ label, error, hint, className = '', onChange, ...props }, ref) => {
+    const [fileName, setFileName] = useState<string | null>(null)
+    const fileInputRef = useRef<HTMLInputElement>(null)
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const file = e.target.files?.[0];
+      const file = e.target.files?.[0]
       if (file) {
-        setFileName(file.name);
+        setFileName(file.name)
       }
-      onChange?.(e);
-    };
+      onChange?.(e)
+    }
 
     const handleClick = () => {
-      fileInputRef.current?.click();
-    };
+      fileInputRef.current?.click()
+    }
 
     return (
       <div className="space-y-2">
@@ -47,7 +49,7 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
             hover:bg-white
             flex items-center justify-center
             min-h-32
-            ${error ? "border-red-500 bg-red-50" : ""}
+            ${error ? 'border-red-500 bg-red-50' : ''}
             ${className}
           `}
         >
@@ -89,8 +91,8 @@ export const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(
         {hint && !error && <p className="text-xs text-[#6B7280]">{hint}</p>}
         {error && <p className="text-sm text-red-600">{error}</p>}
       </div>
-    );
-  }
-);
+    )
+  },
+)
 
-FileUpload.displayName = "FileUpload";
+FileUpload.displayName = 'FileUpload'

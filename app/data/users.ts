@@ -1,16 +1,16 @@
-export type UserRole = 'traveller' | 'operator' | 'admin';
+export type UserRole = 'traveller' | 'operator' | 'admin'
 
 export interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole;
-  location: string;
-  avatar: string;
-  joined: string; // ISO date
-  treksCompleted?: number;
-  operatorId?: string; // Link to operators data when role is operator
-  isVerified?: boolean;
+  id: string
+  name: string
+  email: string
+  role: UserRole
+  location: string
+  avatar: string
+  joined: string // ISO date
+  treksCompleted?: number
+  operatorId?: string // Link to operators data when role is operator
+  isVerified?: boolean
 }
 
 export const users: User[] = [
@@ -76,4 +76,4 @@ export const users: User[] = [
     joined: '2021-11-30',
     isVerified: true,
   },
-];
+]

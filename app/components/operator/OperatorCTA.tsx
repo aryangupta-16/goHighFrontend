@@ -1,25 +1,25 @@
-"use client";
+'use client'
 
-import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 import {
   ArrowForward,
   CheckCircle,
   Shield,
   Schedule,
-} from "@mui/icons-material";
+} from '@mui/icons-material'
 
 export default function OperatorCTA() {
-  const [isNavigating, setIsNavigating] = useState(false);
-  const router = useRouter();
+  const [isNavigating, setIsNavigating] = useState(false)
+  const router = useRouter()
 
   const handleNavigate = () => {
-    setIsNavigating(true);
+    setIsNavigating(true)
     setTimeout(() => {
-      router.push("/auth/signup?role=operator");
-    }, 400);
-  };
+      router.push('/auth/signup?role=operator')
+    }, 400)
+  }
 
   return (
     <section className="py-20 bg-gradient-to-br from-[#1C1E1A] via-[#2F6F4E] to-[#1a4029] relative overflow-hidden">
@@ -56,7 +56,7 @@ export default function OperatorCTA() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
           >
-            Ready to Grow Your{" "}
+            Ready to Grow Your{' '}
             <span className="bg-gradient-to-r from-yellow-200 to-yellow-400 bg-clip-text text-transparent">
               Trekking Business?
             </span>
@@ -146,5 +146,5 @@ export default function OperatorCTA() {
         </div>
       </div>
     </section>
-  );
+  )
 }

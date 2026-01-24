@@ -1,10 +1,14 @@
-import { ButtonHTMLAttributes } from 'react';
+import { ButtonHTMLAttributes } from 'react'
 
 interface OAuthButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  provider: 'google';
+  provider: 'google'
 }
 
-export function OAuthButton({ provider, className = '', ...props }: OAuthButtonProps) {
+export function OAuthButton({
+  provider,
+  className = '',
+  ...props
+}: OAuthButtonProps) {
   const providerConfig = {
     google: {
       icon: (
@@ -29,9 +33,9 @@ export function OAuthButton({ provider, className = '', ...props }: OAuthButtonP
       ),
       text: 'Continue with Google',
     },
-  };
+  }
 
-  const config = providerConfig[provider];
+  const config = providerConfig[provider]
 
   return (
     <button
@@ -59,5 +63,5 @@ export function OAuthButton({ provider, className = '', ...props }: OAuthButtonP
       {config.icon}
       {config.text}
     </button>
-  );
+  )
 }

@@ -1,34 +1,34 @@
-"use client";
+'use client'
 
-import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
+import { useState, useEffect } from 'react'
 import {
   ArrowForward,
   CheckCircle,
   KeyboardArrowDown,
-} from "@mui/icons-material";
+} from '@mui/icons-material'
 
 export default function OperatorHeroSection() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isNavigating, setIsNavigating] = useState(false);
-  const router = useRouter();
-  const images = ["/assets/grp-trek1.jpg", "/assets/grp-trek2.jpg"];
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [isNavigating, setIsNavigating] = useState(false)
+  const router = useRouter()
+  const images = ['/assets/grp-trek1.jpg', '/assets/grp-trek2.jpg']
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 5000); // Change image every 5 seconds
+      setCurrentImageIndex(prevIndex => (prevIndex + 1) % images.length)
+    }, 5000) // Change image every 5 seconds
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearInterval(interval)
+  }, [])
 
   const handleNavigate = () => {
-    setIsNavigating(true);
+    setIsNavigating(true)
     setTimeout(() => {
-      router.push("/auth/signup?role=operator");
-    }, 400);
-  };
+      router.push('/auth/signup?role=operator')
+    }, 400)
+  }
 
   return (
     <section className="relative min-h-[90vh] md:min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-28 sm:pt-24 sm:pb-24">
@@ -37,7 +37,7 @@ export default function OperatorHeroSection() {
         <div
           key={image}
           className={`absolute inset-0 transition-opacity duration-1000 ${
-            index === currentImageIndex ? "opacity-100" : "opacity-0"
+            index === currentImageIndex ? 'opacity-100' : 'opacity-0'
           }`}
         >
           <div
@@ -69,7 +69,7 @@ export default function OperatorHeroSection() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 leading-tight"
         >
-          Grow Your Trekking{" "}
+          Grow Your Trekking{' '}
           <span className="bg-gradient-to-r from-yellow-200 to-yellow-400 bg-clip-text text-transparent">
             Business
           </span>
@@ -191,5 +191,5 @@ export default function OperatorHeroSection() {
         </div>
       </motion.div>
     </section>
-  );
+  )
 }

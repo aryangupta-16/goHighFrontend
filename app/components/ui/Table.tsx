@@ -1,6 +1,6 @@
-"use client";
+'use client'
 
-import React, { useState } from "react";
+import React, { useState } from 'react'
 import {
   Paper,
   Table,
@@ -10,56 +10,58 @@ import {
   TableHead,
   TableRow,
   TablePagination,
-} from "@mui/material";
+} from '@mui/material'
 
 export type DataTableColumn<T> = {
-  id: string;
-  label: string;
-  align?: "left" | "center" | "right";
-  render?: (row: T) => React.ReactNode;
-};
+  id: string
+  label: string
+  align?: 'left' | 'center' | 'right'
+  render?: (row: T) => React.ReactNode
+}
 
 interface DataTableProps<T> {
-  columns: DataTableColumn<T>[];
-  rows: T[];
-  emptyMessage?: string;
-  dense?: boolean;
-  getRowId?: (row: T, index: number) => string;
-  paginated?: boolean;
-  rowsPerPageOptions?: number[];
-  initialRowsPerPage?: number;
+  columns: DataTableColumn<T>[]
+  rows: T[]
+  emptyMessage?: string
+  dense?: boolean
+  getRowId?: (row: T, index: number) => string
+  paginated?: boolean
+  rowsPerPageOptions?: number[]
+  initialRowsPerPage?: number
+  onRowClick?: (row: T) => void
 }
 
 export function DataTable<T>({
   columns,
   rows,
-  emptyMessage = "No records yet",
+  emptyMessage = 'No records yet',
   dense = false,
   getRowId,
   paginated = false,
   rowsPerPageOptions = [5, 10, 25],
   initialRowsPerPage = 10,
+  onRowClick,
 }: DataTableProps<T>) {
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage);
+  const [page, setPage] = useState(0)
+  const [rowsPerPage, setRowsPerPage] = useState(initialRowsPerPage)
 
   const handleChangePage = (_: unknown, newPage: number) => {
-    setPage(newPage);
-  };
+    setPage(newPage)
+  }
 
   const handleChangeRowsPerPage = (
-    event: React.ChangeEvent<HTMLInputElement>
+    event: React.ChangeEvent<HTMLInputElement>,
   ) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
-    setPage(0);
-  };
+    setRowsPerPage(parseInt(event.target.value, 10))
+    setPage(0)
+  }
 
-  const cellPaddingY = dense ? 1 : 1.5;
+  const cellPaddingY = dense ? 1 : 1.5
 
   // Compute paginated rows
   const displayRows = paginated
     ? rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-    : rows;
+    : rows
 
   return (
     <>
@@ -67,23 +69,23 @@ export function DataTable<T>({
         component={Paper}
         elevation={0}
         sx={{
-          border: "1px solid #E5E7EB",
-          borderRadius: "12px",
-          overflow: "hidden",
+          border: '1px solid #E5E7EB',
+          borderRadius: '12px',
+          overflow: 'hidden',
         }}
       >
-        <Table sx={{ minWidth: 650 }} size={dense ? "small" : "medium"}>
+        <Table sx={{ minWidth: 650 }} size={dense ? 'small' : 'medium'}>
           <TableHead>
-            <TableRow sx={{ backgroundColor: "#F9FAFB" }}>
-              {columns.map((col) => (
+            <TableRow sx={{ backgroundColor: '#F9FAFB' }}>
+              {columns.map(col => (
                 <TableCell
                   key={col.id}
-                  align={col.align || "left"}
+                  align={col.align || 'left'}
                   sx={{
-                    color: "#6B7280",
+                    color: '#6B7280',
                     fontWeight: 600,
-                    fontSize: "0.9rem",
-                    borderBottom: "1px solid #E5E7EB",
+                    fontSize: '0.9rem',
+                    borderBottom: '1px solid #E5E7EB',
                     py: cellPaddingY,
                   }}
                 >
@@ -107,21 +109,25 @@ export function DataTable<T>({
             {displayRows.map((row, index) => {
               const rowId = getRowId
                 ? getRowId(row, index)
-                : (row as any)?.id ?? index.toString();
+                : ((row as any)?.id ?? index.toString())
               return (
                 <TableRow
                   key={rowId}
                   hover
-                  sx={{ "& td": { borderBottom: "1px solid #E5E7EB" } }}
+                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  sx={{
+                    '& td': { borderBottom: '1px solid #E5E7EB' },
+                    cursor: onRowClick ? 'pointer' : 'default',
+                  }}
                 >
-                  {columns.map((col) => (
+                  {columns.map(col => (
                     <TableCell
                       key={col.id}
-                      align={col.align || "left"}
+                      align={col.align || 'left'}
                       sx={{
-                        color: "#1C1E1A",
-                        fontSize: "0.95rem",
-                        verticalAlign: "middle",
+                        color: '#1C1E1A',
+                        fontSize: '0.95rem',
+                        verticalAlign: 'middle',
                         py: cellPaddingY,
                       }}
                     >
@@ -129,7 +135,7 @@ export function DataTable<T>({
                     </TableCell>
                   ))}
                 </TableRow>
-              );
+              )
             })}
           </TableBody>
         </Table>
@@ -144,23 +150,23 @@ export function DataTable<T>({
           onPageChange={handleChangePage}
           onRowsPerPageChange={handleChangeRowsPerPage}
           sx={{
-            "& .MuiTablePagination-root": {
-              borderTop: "1px solid #E5E7EB",
+            '& .MuiTablePagination-root': {
+              borderTop: '1px solid #E5E7EB',
             },
-            "& .MuiTablePagination-selectLabel, & .MuiTablePagination-displayedRows":
+            '& .MuiTablePagination-selectLabel, & .MuiTablePagination-displayedRows':
               {
-                color: "#6B7280",
-                fontSize: "0.875rem",
+                color: '#6B7280',
+                fontSize: '0.875rem',
               },
-            "& .MuiIconButton-root": {
-              color: "#6B7280",
+            '& .MuiIconButton-root': {
+              color: '#6B7280',
             },
           }}
         />
       )}
     </>
-  );
+  )
 }
 
 // Backward compatibility export
-export { DataTable as AdminTable };
+export { DataTable as AdminTable }

@@ -1,10 +1,10 @@
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import { ButtonHTMLAttributes, ReactNode } from 'react'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline';
-  fullWidth?: boolean;
-  isLoading?: boolean;
+  children: ReactNode
+  variant?: 'primary' | 'secondary' | 'outline'
+  fullWidth?: boolean
+  isLoading?: boolean
 }
 
 export function Button({
@@ -28,7 +28,7 @@ export function Button({
     disabled:opacity-50 
     disabled:cursor-not-allowed
     ${fullWidth ? 'w-full' : ''}
-  `;
+  `
 
   const variants = {
     primary: `
@@ -51,7 +51,7 @@ export function Button({
       hover:border-[#2F6F4E] 
       hover:bg-[#2F6F4E]/5
     `,
-  };
+  }
 
   return (
     <button
@@ -87,5 +87,5 @@ export function Button({
         children
       )}
     </button>
-  );
+  )
 }

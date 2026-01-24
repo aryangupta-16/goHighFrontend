@@ -1,48 +1,48 @@
-"use client";
+'use client'
 
-import { useState, useRef } from "react";
-import { Button } from "@/app/components/ui/Button";
-import { Input } from "@/app/components/ui/Input";
-import { Select } from "@/app/components/ui/Select";
-import { Textarea } from "@/app/components/ui/Textarea";
-import CloudUploadRoundedIcon from "@mui/icons-material/CloudUploadRounded";
-import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import { useState, useRef } from 'react'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { Select } from '@/app/components/ui/Select'
+import { Textarea } from '@/app/components/ui/Textarea'
+import CloudUploadRoundedIcon from '@mui/icons-material/CloudUploadRounded'
+import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded'
 
 const COUNTRIES = [
-  { value: "IN", label: "India" },
-  { value: "NP", label: "Nepal" },
-  { value: "BT", label: "Bhutan" },
-];
+  { value: 'IN', label: 'India' },
+  { value: 'NP', label: 'Nepal' },
+  { value: 'BT', label: 'Bhutan' },
+]
 
 const COUNTRY_CODES = [
-  { value: "+91", label: "+91 (India)" },
-  { value: "+977", label: "+977 (Nepal)" },
-  { value: "+975", label: "+975 (Bhutan)" },
-];
+  { value: '+91', label: '+91 (India)' },
+  { value: '+977', label: '+977 (Nepal)' },
+  { value: '+975', label: '+975 (Bhutan)' },
+]
 
 export interface TrekOperatorFormData {
-  agencyName: string;
-  agencyLogo: File | null;
-  operatingRegion: string;
-  contactEmail: string;
-  countryCode: string;
-  phoneNumber: string;
-  primaryPOC: string;
-  agencyRules: string;
-  govtBusinessProof: File | null;
-  guideCertifications: File[];
-  accountNumber: string;
-  ifscNumber: string;
-  accountHolder: string;
+  agencyName: string
+  agencyLogo: File | null
+  operatingRegion: string
+  contactEmail: string
+  countryCode: string
+  phoneNumber: string
+  primaryPOC: string
+  agencyRules: string
+  govtBusinessProof: File | null
+  guideCertifications: File[]
+  accountNumber: string
+  ifscNumber: string
+  accountHolder: string
 }
 
 interface FormErrors {
-  [key: string]: string;
+  [key: string]: string
 }
 
 interface TrekOperatorFormProps {
-  onSubmit: (data: TrekOperatorFormData) => Promise<void>;
-  isLoading?: boolean;
+  onSubmit: (data: TrekOperatorFormData) => Promise<void>
+  isLoading?: boolean
 }
 
 export function TrekOperatorForm({
@@ -50,210 +50,210 @@ export function TrekOperatorForm({
   isLoading = false,
 }: TrekOperatorFormProps) {
   const [formData, setFormData] = useState<TrekOperatorFormData>({
-    agencyName: "",
+    agencyName: '',
     agencyLogo: null,
-    operatingRegion: "",
-    contactEmail: "",
-    countryCode: "+91",
-    phoneNumber: "",
-    primaryPOC: "",
-    agencyRules: "",
+    operatingRegion: '',
+    contactEmail: '',
+    countryCode: '+91',
+    phoneNumber: '',
+    primaryPOC: '',
+    agencyRules: '',
     govtBusinessProof: null,
     guideCertifications: [],
-    accountNumber: "",
-    ifscNumber: "",
-    accountHolder: "",
-  });
+    accountNumber: '',
+    ifscNumber: '',
+    accountHolder: '',
+  })
 
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const logoInputRef = useRef<HTMLInputElement>(null);
-  const businessProofInputRef = useRef<HTMLInputElement>(null);
-  const certificationsInputRef = useRef<HTMLInputElement>(null);
+  const [errors, setErrors] = useState<FormErrors>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const logoInputRef = useRef<HTMLInputElement>(null)
+  const businessProofInputRef = useRef<HTMLInputElement>(null)
+  const certificationsInputRef = useRef<HTMLInputElement>(null)
 
   const validateForm = (): boolean => {
-    const newErrors: FormErrors = {};
+    const newErrors: FormErrors = {}
 
     if (!formData.agencyName.trim()) {
-      newErrors.agencyName = "Agency name is required";
+      newErrors.agencyName = 'Agency name is required'
     }
     if (!formData.agencyLogo) {
-      newErrors.agencyLogo = "Agency logo is required";
+      newErrors.agencyLogo = 'Agency logo is required'
     }
     if (!formData.operatingRegion) {
-      newErrors.operatingRegion = "Operating region is required";
+      newErrors.operatingRegion = 'Operating region is required'
     }
     if (!formData.contactEmail.trim()) {
-      newErrors.contactEmail = "Contact email is required";
+      newErrors.contactEmail = 'Contact email is required'
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contactEmail)) {
-      newErrors.contactEmail = "Please enter a valid email";
+      newErrors.contactEmail = 'Please enter a valid email'
     }
     if (!formData.countryCode) {
-      newErrors.countryCode = "Country code is required";
+      newErrors.countryCode = 'Country code is required'
     }
     if (!formData.phoneNumber.trim()) {
-      newErrors.phoneNumber = "Phone number is required";
-    } else if (!/^\d{10}$/.test(formData.phoneNumber.replace(/\D/g, ""))) {
-      newErrors.phoneNumber = "Please enter a valid 10-digit phone number";
+      newErrors.phoneNumber = 'Phone number is required'
+    } else if (!/^\d{10}$/.test(formData.phoneNumber.replace(/\D/g, ''))) {
+      newErrors.phoneNumber = 'Please enter a valid 10-digit phone number'
     }
     if (!formData.primaryPOC.trim()) {
-      newErrors.primaryPOC = "Primary POC name is required";
+      newErrors.primaryPOC = 'Primary POC name is required'
     }
     if (!formData.govtBusinessProof) {
-      newErrors.govtBusinessProof = "Government business proof is required";
+      newErrors.govtBusinessProof = 'Government business proof is required'
     }
     if (formData.guideCertifications.length === 0) {
       newErrors.guideCertifications =
-        "At least one guide certification is required";
+        'At least one guide certification is required'
     } else if (formData.guideCertifications.length > 10) {
-      newErrors.guideCertifications = "Maximum 10 certifications allowed";
+      newErrors.guideCertifications = 'Maximum 10 certifications allowed'
     }
     if (!formData.accountNumber.trim()) {
-      newErrors.accountNumber = "Account number is required";
+      newErrors.accountNumber = 'Account number is required'
     }
     if (!formData.ifscNumber.trim()) {
-      newErrors.ifscNumber = "IFSC number is required";
+      newErrors.ifscNumber = 'IFSC number is required'
     } else if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(formData.ifscNumber)) {
       newErrors.ifscNumber =
-        "Please enter valid IFSC code (Format: AAAA0000000)";
+        'Please enter valid IFSC code (Format: AAAA0000000)'
     }
     if (!formData.accountHolder.trim()) {
-      newErrors.accountHolder = "Account holder name is required";
+      newErrors.accountHolder = 'Account holder name is required'
     } else if (!/^[a-zA-Z\s]+$/.test(formData.accountHolder)) {
       newErrors.accountHolder =
-        "Account holder name should contain only alphabets and spaces";
+        'Account holder name should contain only alphabets and spaces'
     }
 
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
 
   const handleInputChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >
+    >,
   ) => {
-    let { name, value } = e.target;
+    let { name, value } = e.target
 
     // Phone number: only numbers
-    if (name === "phoneNumber") {
-      value = value.replace(/\D/g, "");
+    if (name === 'phoneNumber') {
+      value = value.replace(/\D/g, '')
     }
 
     // Account number: only numbers, max 32 chars
-    if (name === "accountNumber") {
-      value = value.replace(/\D/g, "").slice(0, 32);
+    if (name === 'accountNumber') {
+      value = value.replace(/\D/g, '').slice(0, 32)
     }
 
     // Account holder: only alphabets and spaces
-    if (name === "accountHolder") {
-      value = value.replace(/[^a-zA-Z\s]/g, "");
+    if (name === 'accountHolder') {
+      value = value.replace(/[^a-zA-Z\s]/g, '')
     }
 
     // IFSC: uppercase only
-    if (name === "ifscNumber") {
-      value = value.toUpperCase();
+    if (name === 'ifscNumber') {
+      value = value.toUpperCase()
     }
 
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
       [name]: value,
-    }));
+    }))
     if (errors[name]) {
-      setErrors((prev) => ({
+      setErrors(prev => ({
         ...prev,
-        [name]: "",
-      }));
+        [name]: '',
+      }))
     }
-  };
+  }
 
   const handleSelectChange = (fieldName: string, value: string) => {
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
       [fieldName]: value,
-    }));
+    }))
     if (errors[fieldName]) {
-      setErrors((prev) => ({
+      setErrors(prev => ({
         ...prev,
-        [fieldName]: "",
-      }));
+        [fieldName]: '',
+      }))
     }
-  };
+  }
 
   const handleFileChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    fieldName: keyof TrekOperatorFormData
+    fieldName: keyof TrekOperatorFormData,
   ) => {
-    const files = e.target.files;
-    if (!files) return;
+    const files = e.target.files
+    if (!files) return
 
-    if (fieldName === "guideCertifications") {
+    if (fieldName === 'guideCertifications') {
       // Handle multiple file uploads for guide certifications
-      const newFiles = Array.from(files);
-      setFormData((prev) => {
-        const currentFiles = prev.guideCertifications as File[];
-        const totalFiles = [...currentFiles, ...newFiles];
+      const newFiles = Array.from(files)
+      setFormData(prev => {
+        const currentFiles = prev.guideCertifications as File[]
+        const totalFiles = [...currentFiles, ...newFiles]
         // Limit to max 10 files
-        const limitedFiles = totalFiles.slice(0, 10);
+        const limitedFiles = totalFiles.slice(0, 10)
         return {
           ...prev,
           [fieldName]: limitedFiles,
-        };
-      });
+        }
+      })
       if (errors[fieldName]) {
-        setErrors((prev) => ({
+        setErrors(prev => ({
           ...prev,
-          [fieldName]: "",
-        }));
+          [fieldName]: '',
+        }))
       }
     } else {
       // Handle single file upload for other fields
-      const file = files[0];
+      const file = files[0]
       if (file) {
-        setFormData((prev) => ({
+        setFormData(prev => ({
           ...prev,
           [fieldName]: file,
-        }));
+        }))
         if (errors[fieldName]) {
-          setErrors((prev) => ({
+          setErrors(prev => ({
             ...prev,
-            [fieldName]: "",
-          }));
+            [fieldName]: '',
+          }))
         }
       }
     }
-  };
+  }
 
   const handleRemoveCertification = (index: number) => {
-    setFormData((prev) => ({
+    setFormData(prev => ({
       ...prev,
       guideCertifications: (prev.guideCertifications as File[]).filter(
-        (_, i) => i !== index
+        (_, i) => i !== index,
       ),
-    }));
-  };
+    }))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
 
     if (!validateForm()) {
-      console.log("Form validation failed. Errors:", errors);
-      return;
+      console.log('Form validation failed. Errors:', errors)
+      return
     }
 
-    setIsSubmitting(true);
+    setIsSubmitting(true)
     try {
-      await onSubmit(formData);
+      await onSubmit(formData)
     } catch (error) {
-      console.error("Error submitting form:", error);
+      console.error('Error submitting form:', error)
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   const selectedCountry = COUNTRIES.find(
-    (c) => c.value === formData.operatingRegion
-  )?.label;
+    c => c.value === formData.operatingRegion,
+  )?.label
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
@@ -287,7 +287,7 @@ export function TrekOperatorForm({
                 hover:bg-white
                 flex items-center justify-center
                 overflow-hidden
-                ${errors.agencyLogo ? "border-red-500 bg-red-50" : ""}
+                ${errors.agencyLogo ? 'border-red-500 bg-red-50' : ''}
               `}
             >
               <input
@@ -295,7 +295,7 @@ export function TrekOperatorForm({
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={(e) => handleFileChange(e, "agencyLogo")}
+                onChange={e => handleFileChange(e, 'agencyLogo')}
               />
 
               {formData.agencyLogo ? (
@@ -343,7 +343,7 @@ export function TrekOperatorForm({
             label="Operating Region (Primary Country)"
             name="operatingRegion"
             value={formData.operatingRegion}
-            onChange={(value) => handleSelectChange("operatingRegion", value)}
+            onChange={value => handleSelectChange('operatingRegion', value)}
             error={errors.operatingRegion}
             options={COUNTRIES}
           />
@@ -365,7 +365,7 @@ export function TrekOperatorForm({
               label="Country Code"
               name="countryCode"
               value={formData.countryCode}
-              onChange={(value) => handleSelectChange("countryCode", value)}
+              onChange={value => handleSelectChange('countryCode', value)}
               error={errors.countryCode}
               options={COUNTRY_CODES}
             />
@@ -434,7 +434,7 @@ export function TrekOperatorForm({
                 hover:bg-white
                 flex items-center justify-center
                 min-h-32
-                ${errors.govtBusinessProof ? "border-red-500 bg-red-50" : ""}
+                ${errors.govtBusinessProof ? 'border-red-500 bg-red-50' : ''}
               `}
             >
               <input
@@ -442,7 +442,7 @@ export function TrekOperatorForm({
                 type="file"
                 accept=".pdf,.doc,.docx,.jpg,.png"
                 className="hidden"
-                onChange={(e) => handleFileChange(e, "govtBusinessProof")}
+                onChange={e => handleFileChange(e, 'govtBusinessProof')}
               />
 
               <div className="text-center">
@@ -498,7 +498,7 @@ export function TrekOperatorForm({
                 hover:bg-white
                 flex items-center justify-center
                 min-h-32
-                ${errors.guideCertifications ? "border-red-500 bg-red-50" : ""}
+                ${errors.guideCertifications ? 'border-red-500 bg-red-50' : ''}
               `}
             >
               <input
@@ -507,7 +507,7 @@ export function TrekOperatorForm({
                 accept=".pdf,.doc,.docx,.jpg,.png"
                 className="hidden"
                 multiple
-                onChange={(e) => handleFileChange(e, "guideCertifications")}
+                onChange={e => handleFileChange(e, 'guideCertifications')}
               />
 
               <div className="text-center">
@@ -519,11 +519,11 @@ export function TrekOperatorForm({
                     />
                     <p className="text-sm font-semibold text-[#2F6F4E]">
                       {formData.guideCertifications.length} file
-                      {formData.guideCertifications.length > 1 ? "s" : ""}{" "}
+                      {formData.guideCertifications.length > 1 ? 's' : ''}{' '}
                       uploaded
                     </p>
                     <p className="text-xs text-[#6B7280]">
-                      Click to add more (Max{" "}
+                      Click to add more (Max{' '}
                       {10 - formData.guideCertifications.length} remaining)
                     </p>
                   </>
@@ -638,21 +638,21 @@ export function TrekOperatorForm({
         <div className="space-y-3 text-sm opacity-90">
           <div className="flex justify-between">
             <span>Agency Name:</span>
-            <span className="font-semibold">{formData.agencyName || "—"}</span>
+            <span className="font-semibold">{formData.agencyName || '—'}</span>
           </div>
           <div className="flex justify-between">
             <span>Operating Region:</span>
-            <span className="font-semibold">{selectedCountry || "—"}</span>
+            <span className="font-semibold">{selectedCountry || '—'}</span>
           </div>
           <div className="flex justify-between">
             <span>Contact:</span>
             <span className="font-semibold">
-              {formData.contactEmail || "—"}
+              {formData.contactEmail || '—'}
             </span>
           </div>
           <div className="flex justify-between">
             <span>Primary POC:</span>
-            <span className="font-semibold">{formData.primaryPOC || "—"}</span>
+            <span className="font-semibold">{formData.primaryPOC || '—'}</span>
           </div>
         </div>
       </div>
@@ -667,8 +667,8 @@ export function TrekOperatorForm({
           disabled={isSubmitting || isLoading}
         >
           {isSubmitting || isLoading
-            ? "Verifying..."
-            : "Verify & Complete Registration"}
+            ? 'Verifying...'
+            : 'Verify & Complete Registration'}
         </Button>
         <Button
           type="button"
@@ -681,5 +681,5 @@ export function TrekOperatorForm({
         </Button>
       </div>
     </form>
-  );
+  )
 }

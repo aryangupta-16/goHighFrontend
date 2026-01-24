@@ -1,20 +1,34 @@
-'use client';
+'use client'
 
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import TrekHero from '../components/treks/TrekHero';
-import TrekFilterSidebar, { TrekFilterState } from '../components/treks/TrekFilterSidebar';
-import TrekMobileFilterDrawer from '../components/treks/TrekMobileFilterDrawer';
-import TrekListCard from '../components/treks/TrekListCard';
-import { featuredTreks } from '../data/treks';
+import React, { useState, useMemo } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import TrekHero from '../components/treks/TrekHero'
+import TrekFilterSidebar, {
+  TrekFilterState,
+} from '../components/treks/TrekFilterSidebar'
+import TrekMobileFilterDrawer from '../components/treks/TrekMobileFilterDrawer'
+import TrekListCard from '../components/treks/TrekListCard'
+import { featuredTreks } from '../data/treks'
+import { useTreks } from '@/app/lib/hooks/treks/useTreks'
 
-type SortOption = 'recommended' | 'price-low' | 'price-high' | 'duration-short' | 'difficulty' | 'rating' | 'popular';
+type SortOption =
+  | 'recommended'
+  | 'price-low'
+  | 'price-high'
+  | 'duration-short'
+  | 'difficulty'
+  | 'rating'
+  | 'popular'
 
 export default function TreksPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('recommended');
-  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false);
-  
+  const { data: apiTreks, isLoading, isError } = useTreks()
+  // Use only API data
+  const allTreks = apiTreks || []
+  const [searchQuery, setSearchQuery] = useState('')
+  const [sortBy, setSortBy] = useState<SortOption>('recommended')
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
+
+  console.log('Treks fetched:', allTreks)
   const [filters, setFilters] = useState<TrekFilterState>({
     regions: [],
     difficulty: [],
@@ -23,117 +37,124 @@ export default function TreksPage() {
     rating: 'All',
     bestSeasons: [],
     trekType: [],
-    experienceStyle: []
-  });
+    experienceStyle: [],
+  })
 
   // Filter logic
   const filteredAndSortedTreks = useMemo(() => {
-    let result = [...featuredTreks];
+    let result = [...allTreks]
 
     // Search filter
     if (searchQuery) {
-      const query = searchQuery.toLowerCase();
+      const query = searchQuery.toLowerCase()
       result = result.filter(
         trek =>
-          trek.name.toLowerCase().includes(query) ||
+          trek.title.toLowerCase().includes(query) ||
           trek.location.toLowerCase().includes(query) ||
           trek.difficulty.toLowerCase().includes(query) ||
-          trek.tags.some(tag => tag.toLowerCase().includes(query))
-      );
+          ((trek as any).tags &&
+            (trek as any).tags.some((tag: string) =>
+              tag.toLowerCase().includes(query),
+            )),
+      )
     }
 
     // Region filter
     if (filters.regions.length > 0) {
       result = result.filter(trek =>
-        filters.regions.some(region => trek.location.includes(region))
-      );
+        filters.regions.some(region => trek.location.includes(region)),
+      )
     }
 
     // Difficulty filter
     if (filters.difficulty.length > 0) {
-      result = result.filter(trek => filters.difficulty.includes(trek.difficulty));
+      result = result.filter(trek =>
+        filters.difficulty.includes(trek.difficulty),
+      )
     }
 
     // Duration filter
     if (filters.duration.length > 0) {
       result = result.filter(trek => {
-        const days = parseInt(trek.duration);
+        const days = parseInt(trek.duration)
         return filters.duration.some(range => {
-          if (range === 'Weekend (1-3 days)') return days <= 3;
-          if (range === 'Short (4-6 days)') return days >= 4 && days <= 6;
-          if (range === 'Medium (7-10 days)') return days >= 7 && days <= 10;
-          if (range === 'Long (11+ days)') return days >= 11;
-          return false;
-        });
-      });
+          if (range === 'Weekend (1-3 days)') return days <= 3
+          if (range === 'Short (4-6 days)') return days >= 4 && days <= 6
+          if (range === 'Medium (7-10 days)') return days >= 7 && days <= 10
+          if (range === 'Long (11+ days)') return days >= 11
+          return false
+        })
+      })
     }
 
-    // Price range filter
-    if (filters.priceRange.length > 0) {
-      result = result.filter(trek => {
-        return filters.priceRange.some(range => {
-          if (range === 'Under ₹10,000') return trek.price < 10000;
-          if (range === '₹10,000 - ₹15,000') return trek.price >= 10000 && trek.price <= 15000;
-          if (range === '₹15,000 - ₹20,000') return trek.price >= 15000 && trek.price <= 20000;
-          if (range === '₹20,000+') return trek.price > 20000;
-          return false;
-        });
-      });
-    }
-
-    // Rating filter
-    if (filters.rating !== 'All') {
-      const minRating = filters.rating === '4.5+ only' ? 4.5 : 4.0;
-      result = result.filter(trek => trek.rating >= minRating);
-    }
+    // Rating filter removed - rating doesn't exist on TrekResponseDto
 
     // Best Season filter
-    if (filters.bestSeasons.length > 0 && !filters.bestSeasons.includes('All year')) {
-      result = result.filter(trek =>
-        filters.bestSeasons.some(season => trek.bestSeasons.includes(season))
-      );
+    if (
+      filters.bestSeasons.length > 0 &&
+      !filters.bestSeasons.includes('All year')
+    ) {
+      result = result.filter(
+        trek =>
+          (trek as any).bestSeasons &&
+          filters.bestSeasons.some((season: string) =>
+            (trek as any).bestSeasons!.includes(season),
+          ),
+      )
     }
 
-    // Trek Type filter
+    // Trek type filter
     if (filters.trekType.length > 0) {
-      result = result.filter(trek =>
-        filters.trekType.some(type => trek.trekType.includes(type))
-      );
+      result = result.filter(
+        trek =>
+          (trek as any).trekType &&
+          filters.trekType.some((type: string) =>
+            (trek as any).trekType!.includes(type),
+          ),
+      )
     }
 
-    // Experience Style filter
+    // Experience style filter
     if (filters.experienceStyle.length > 0) {
-      result = result.filter(trek => filters.experienceStyle.includes(trek.experienceStyle));
+      result = result.filter(
+        trek =>
+          (trek as any).experienceStyle &&
+          filters.experienceStyle.includes((trek as any).experienceStyle),
+      )
     }
 
     // Sorting
     switch (sortBy) {
       case 'price-low':
-        result.sort((a, b) => a.price - b.price);
-        break;
       case 'price-high':
-        result.sort((a, b) => b.price - a.price);
-        break;
+        // Price sorting removed - price doesn't exist on TrekResponseDto
+        break
       case 'duration-short':
-        result.sort((a, b) => parseInt(a.duration) - parseInt(b.duration));
-        break;
+        result.sort((a, b) => parseInt(a.duration) - parseInt(b.duration))
+        break
       case 'difficulty':
-        const difficultyOrder = { Easy: 1, Moderate: 2, Hard: 3, Expert: 4 };
-        result.sort((a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]);
-        break;
+        const difficultyOrder = { easy: 1, moderate: 2, hard: 3, expert: 4 }
+        result.sort(
+          (a, b) =>
+            difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty],
+        )
+        break
       case 'rating':
-        result.sort((a, b) => b.rating - a.rating);
-        break;
+        // Rating sorting removed - rating doesn't exist on TrekResponseDto
+        break
       case 'popular':
-        result.sort((a, b) => (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0));
-        break;
+        result.sort(
+          (a, b) =>
+            ((b as any).isPopular ? 1 : 0) - ((a as any).isPopular ? 1 : 0),
+        )
+        break
       default: // recommended
         // Keep default order (manually curated)
-        break;
+        break
     }
 
-    return result;
-  }, [searchQuery, filters, sortBy]);
+    return result
+  }, [searchQuery, filters, sortBy])
 
   const handleResetFilters = () => {
     setFilters({
@@ -144,34 +165,35 @@ export default function TreksPage() {
       rating: 'All',
       bestSeasons: [],
       trekType: [],
-      experienceStyle: []
-    });
-  };
+      experienceStyle: [],
+    })
+  }
 
   const activeFilterCount = useMemo(() => {
-    let count = 0;
-    if (filters.regions.length > 0) count += filters.regions.length;
-    if (filters.difficulty.length > 0) count += filters.difficulty.length;
-    if (filters.duration.length > 0) count += filters.duration.length;
-    if (filters.priceRange.length > 0) count += filters.priceRange.length;
-    if (filters.rating !== 'All') count += 1;
-    if (filters.bestSeasons.length > 0) count += filters.bestSeasons.length;
-    if (filters.trekType.length > 0) count += filters.trekType.length;
-    if (filters.experienceStyle.length > 0) count += filters.experienceStyle.length;
-    return count;
-  }, [filters]);
+    let count = 0
+    if (filters.regions.length > 0) count += filters.regions.length
+    if (filters.difficulty.length > 0) count += filters.difficulty.length
+    if (filters.duration.length > 0) count += filters.duration.length
+    if (filters.priceRange.length > 0) count += filters.priceRange.length
+    if (filters.rating !== 'All') count += 1
+    if (filters.bestSeasons.length > 0) count += filters.bestSeasons.length
+    if (filters.trekType.length > 0) count += filters.trekType.length
+    if (filters.experienceStyle.length > 0)
+      count += filters.experienceStyle.length
+    return count
+  }, [filters])
 
   const removeFilter = (category: keyof TrekFilterState, value: string) => {
     if (category === 'rating') {
-      setFilters({ ...filters, rating: 'All' });
+      setFilters({ ...filters, rating: 'All' })
     } else {
-      const currentValues = filters[category] as string[];
+      const currentValues = filters[category] as string[]
       setFilters({
         ...filters,
-        [category]: currentValues.filter(v => v !== value)
-      });
+        [category]: currentValues.filter(v => v !== value),
+      })
     }
-  };
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -200,8 +222,18 @@ export default function TreksPage() {
                   onClick={() => setIsFilterDrawerOpen(true)}
                   className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors shadow-sm"
                 >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                    />
                   </svg>
                   <span className="font-medium">Filters</span>
                   {activeFilterCount > 0 && (
@@ -211,23 +243,28 @@ export default function TreksPage() {
                   )}
                 </button>
                 <h2 className="text-2xl font-bold text-[#1C1E1A]">
-                  {filteredAndSortedTreks.length} Trek{filteredAndSortedTreks.length !== 1 ? 's' : ''} Found
+                  {filteredAndSortedTreks.length} Trek
+                  {filteredAndSortedTreks.length !== 1 ? 's' : ''} Found
                 </h2>
               </div>
 
               {/* Sort Dropdown */}
               <div className="flex items-center gap-3">
-                <label className="text-sm text-gray-600 font-medium hidden sm:block">Sort by:</label>
+                <label className="text-sm text-gray-600 font-medium hidden sm:block">
+                  Sort by:
+                </label>
                 <select
                   value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  onChange={e => setSortBy(e.target.value as SortOption)}
                   className="px-4 py-2 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#2F6F4E] transition-colors shadow-sm cursor-pointer"
                 >
                   <option value="recommended">Recommended</option>
                   <option value="popular">Most Popular</option>
                   <option value="price-low">Price: Low to High</option>
                   <option value="price-high">Price: High to Low</option>
-                  <option value="duration-short">Duration: Shortest First</option>
+                  <option value="duration-short">
+                    Duration: Shortest First
+                  </option>
                   <option value="difficulty">Difficulty: Easy to Hard</option>
                   <option value="rating">Highest Rated</option>
                 </select>
@@ -247,8 +284,18 @@ export default function TreksPage() {
                     className="flex items-center gap-2 px-3 py-1.5 bg-[#2F6F4E] text-white rounded-full text-sm hover:bg-[#265940] transition-colors"
                   >
                     {region}
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
                     </svg>
                   </motion.button>
                 ))}
@@ -262,8 +309,18 @@ export default function TreksPage() {
                     className="flex items-center gap-2 px-3 py-1.5 bg-[#2F6F4E] text-white rounded-full text-sm hover:bg-[#265940] transition-colors"
                   >
                     {diff}
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <svg
+                      className="w-4 h-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
                     </svg>
                   </motion.button>
                 ))}
@@ -280,7 +337,16 @@ export default function TreksPage() {
             )}
 
             {/* Trek Grid */}
-            {filteredAndSortedTreks.length > 0 ? (
+            {isLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-96 bg-white rounded-2xl animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : filteredAndSortedTreks.length > 0 ? (
               <motion.div
                 layout
                 className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
@@ -310,7 +376,9 @@ export default function TreksPage() {
                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                   />
                 </svg>
-                <h3 className="text-2xl font-bold text-gray-700 mb-2">No treks found</h3>
+                <h3 className="text-2xl font-bold text-gray-700 mb-2">
+                  No treks found
+                </h3>
                 <p className="text-gray-500 mb-6">
                   Try adjusting your filters or search terms
                 </p>
@@ -336,5 +404,5 @@ export default function TreksPage() {
         onApply={() => setIsFilterDrawerOpen(false)}
       />
     </div>
-  );
+  )
 }

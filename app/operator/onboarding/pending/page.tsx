@@ -1,10 +1,10 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { Button } from "@/app/components/ui/Button";
-import HourglassEmptyRoundedIcon from "@mui/icons-material/HourglassEmptyRounded";
-import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
-import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
+import Link from 'next/link'
+import { Button } from '@/app/components/ui/Button'
+import HourglassEmptyRoundedIcon from '@mui/icons-material/HourglassEmptyRounded'
+import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded'
+import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded'
 
 export default function VerificationPendingPage() {
   return (
@@ -146,7 +146,7 @@ export default function VerificationPendingPage() {
           {/* Support Note */}
           <div className="border-t border-[#E5E7EB] pt-6">
             <p className="text-sm text-[#6B7280]">
-              Have any questions?{" "}
+              Have any questions?{' '}
               <a
                 href="mailto:support@gohigh.com"
                 className="text-[#2F6F4E] font-semibold hover:underline"
@@ -158,5 +158,5 @@ export default function VerificationPendingPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

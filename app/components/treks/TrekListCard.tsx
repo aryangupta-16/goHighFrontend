@@ -1,65 +1,59 @@
-'use client';
+'use client'
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-
-interface Trek {
-  id: string;
-  name: string;
-  location: string;
-  duration: string;
-  difficulty: 'Easy' | 'Moderate' | 'Hard' | 'Expert';
-  price: number;
-  rating: number;
-  reviews: number;
-  image: string;
-  images: string[];
-  altitude: number;
-  tags: string[];
-  isPopular?: boolean;
-}
+import React, { useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { motion } from 'framer-motion'
+import { Trek } from '@/app/data/treks'
+import { TrekDifficulty } from '@/app/lib/api/types'
 
 interface TrekListCardProps {
-  trek: Trek;
-  index: number;
+  trek: Trek
+  index: number
 }
 
-const difficultyColors = {
-  Easy: 'bg-green-100 text-green-700 border-green-300',
-  Moderate: 'bg-yellow-100 text-yellow-700 border-yellow-300',
-  Hard: 'bg-orange-100 text-orange-700 border-orange-300',
-  Expert: 'bg-red-100 text-red-700 border-red-300'
-};
+const difficultyColors: Record<TrekDifficulty, string> = {
+  easy: 'bg-green-100 text-green-700 border-green-300',
+  moderate: 'bg-yellow-100 text-yellow-700 border-yellow-300',
+  hard: 'bg-orange-100 text-orange-700 border-orange-300',
+  expert: 'bg-red-100 text-red-700 border-red-300',
+}
+
+const difficultyLabels: Record<TrekDifficulty, string> = {
+  easy: 'Easy',
+  moderate: 'Moderate',
+  hard: 'Hard',
+  expert: 'Expert',
+}
 
 export default function TrekListCard({ trek, index }: TrekListCardProps) {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [imageError, setImageError] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [imageError, setImageError] = useState(false)
 
-  const images = trek.images.length > 0 ? trek.images : [trek.image];
+  const images =
+    trek.images && trek.images.length > 0 ? trek.images : [trek.mainImage]
 
   const nextImage = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setCurrentImageIndex((prev) => (prev + 1) % images.length);
-  };
+    e.preventDefault()
+    e.stopPropagation()
+    setCurrentImageIndex(prev => (prev + 1) % images.length)
+  }
 
   const prevImage = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
+    e.preventDefault()
+    e.stopPropagation()
+    setCurrentImageIndex(prev => (prev - 1 + images.length) % images.length)
+  }
 
   const goToImage = (index: number, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setCurrentImageIndex(index);
-  };
+    e.preventDefault()
+    e.stopPropagation()
+    setCurrentImageIndex(index)
+  }
 
   const formatAltitude = (altitude: number) => {
-    return altitude.toLocaleString('en-IN') + ' ft';
-  };
+    return altitude.toLocaleString('en-IN') + ' ft'
+  }
 
   return (
     <motion.div
@@ -79,7 +73,7 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
             {!imageError ? (
               <Image
                 src={images[currentImageIndex]}
-                alt={trek.name}
+                alt={trek.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -101,7 +95,7 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
                       d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
-                  <p className="text-sm opacity-75">{trek.name}</p>
+                  <p className="text-sm opacity-75">{trek.title}</p>
                 </div>
               </div>
             )}
@@ -109,7 +103,11 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
             {/* Popular Badge */}
             {trek.isPopular && (
               <div className="absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1">
-                <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <svg
+                  className="w-3.5 h-3.5"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
                 Popular
@@ -124,8 +122,18 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
                   onClick={prevImage}
                   className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
                 >
-                  <svg className="w-5 h-5 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  <svg
+                    className="w-5 h-5 text-gray-800"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 19l-7-7 7-7"
+                    />
                   </svg>
                 </button>
 
@@ -134,8 +142,18 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
                   onClick={nextImage}
                   className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10"
                 >
-                  <svg className="w-5 h-5 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  <svg
+                    className="w-5 h-5 text-gray-800"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </button>
 
@@ -144,7 +162,7 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
                   {images.map((_, idx) => (
                     <button
                       key={idx}
-                      onClick={(e) => goToImage(idx, e)}
+                      onClick={e => goToImage(idx, e)}
                       className={`w-1.5 h-1.5 rounded-full transition-all ${
                         idx === currentImageIndex
                           ? 'bg-white w-4'
@@ -162,12 +180,27 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
             {/* Name & Location */}
             <div className="mb-3">
               <h3 className="text-lg font-bold text-[#1C1E1A] mb-1 group-hover:text-[#2F6F4E] transition-colors line-clamp-1">
-                {trek.name}
+                {trek.title}
               </h3>
               <div className="flex items-center text-sm text-gray-600">
-                <svg className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                <svg
+                  className="w-4 h-4 mr-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
                 </svg>
                 <span className="line-clamp-1">{trek.location}</span>
               </div>
@@ -178,57 +211,53 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
               {/* Duration */}
               <div className="bg-gray-50 rounded-lg p-2.5">
                 <div className="text-xs text-gray-600 mb-0.5">Duration</div>
-                <div className="text-sm font-semibold text-[#1C1E1A]">{trek.duration}</div>
+                <div className="text-sm font-semibold text-[#1C1E1A]">
+                  {trek.duration}
+                </div>
               </div>
 
               {/* Altitude */}
               <div className="bg-gray-50 rounded-lg p-2.5">
                 <div className="text-xs text-gray-600 mb-0.5">Max Altitude</div>
-                <div className="text-sm font-semibold text-[#1C1E1A]">{formatAltitude(trek.altitude)}</div>
+                <div className="text-sm font-semibold text-[#1C1E1A]">
+                  {formatAltitude(trek.altitude)}
+                </div>
               </div>
             </div>
 
             {/* Difficulty & Rating */}
             <div className="flex items-center justify-between mb-4">
               {/* Difficulty Badge */}
-              <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${difficultyColors[trek.difficulty]}`}>
-                {trek.difficulty}
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-semibold border ${difficultyColors[trek.difficulty]}`}
+              >
+                {difficultyLabels[trek.difficulty]}
               </span>
-
-              {/* Rating */}
-              <div className="flex items-center gap-1">
-                <svg className="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-                <span className="text-sm font-semibold text-gray-900">{trek.rating}</span>
-                <span className="text-xs text-gray-500">({trek.reviews})</span>
-              </div>
             </div>
 
             {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-4">
-              {trek.tags.slice(0, 2).map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="px-2.5 py-1 bg-[#F7F8F5] text-[#2F6F4E] rounded-lg text-xs font-medium"
-                >
-                  {tag}
-                </span>
-              ))}
-              {trek.tags.length > 2 && (
-                <span className="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-xs font-medium">
-                  +{trek.tags.length - 2}
-                </span>
-              )}
-            </div>
+            {trek.tags && trek.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-4">
+                {trek.tags.slice(0, 2).map((tag, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 bg-[#F7F8F5] text-[#2F6F4E] rounded-lg text-xs font-medium"
+                  >
+                    {tag}
+                  </span>
+                ))}
+                {trek.tags.length > 2 && (
+                  <span className="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-lg text-xs font-medium">
+                    +{trek.tags.length - 2}
+                  </span>
+                )}
+              </div>
+            )}
 
-            {/* Price & CTA */}
+            {/* CTA */}
             <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
-              <div>
-                <div className="text-xs text-gray-600">Starting from</div>
-                <div className="text-xl font-bold text-[#2F6F4E]">
-                  ₹{trek.price.toLocaleString('en-IN')}
-                </div>
+              <div className="text-sm text-gray-600">
+                See operator offerings
               </div>
               <button className="px-5 py-2.5 bg-[#2F6F4E] text-white rounded-xl font-medium hover:bg-[#265940] transition-all hover:shadow-lg">
                 View Details
@@ -238,5 +267,5 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
         </motion.div>
       </Link>
     </motion.div>
-  );
+  )
 }
