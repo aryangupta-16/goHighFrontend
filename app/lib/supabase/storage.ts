@@ -1,11 +1,17 @@
 import { supabase } from './client'
 
-const BUCKET_NAME = process.env.NEXT_PUBLIC_SUPABASE_BUCKET || 'offering-images'
+const OFFERING_BUCKET_NAME =
+  process.env.NEXT_PUBLIC_OFFERING_BUCKET_NAME || 'offering-images'
+const TREK_BUCKET_NAME =
+  process.env.NEXT_PUBLIC_TREK_BUCKET_NAME || 'trek-images'
+
+export type UploadType = 'offering' | 'trek'
 
 export interface UploadImageOptions {
   file: File
   trekId: string
   offeringId: string
+  uploadType?: UploadType
 }
 
 export interface UploadImageResult {
@@ -25,6 +31,13 @@ function sanitizeFilename(filename: string): string {
 }
 
 /**
+ * Get bucket name based on upload type
+ */
+function getBucketName(uploadType: UploadType = 'offering'): string {
+  return uploadType === 'trek' ? TREK_BUCKET_NAME : OFFERING_BUCKET_NAME
+}
+
+/**
  * Upload an image to Supabase Storage
  * Path structure: {trekId}/{offeringId}/{timestamp}-{filename}
  */
@@ -32,8 +45,11 @@ export async function uploadImageToSupabase({
   file,
   trekId,
   offeringId,
+  uploadType = 'offering',
 }: UploadImageOptions): Promise<UploadImageResult> {
   try {
+    const bucketName = getBucketName(uploadType)
+
     // Create a unique filename with timestamp
     const timestamp = Date.now()
     const sanitizedName = sanitizeFilename(file.name)
@@ -42,7 +58,7 @@ export async function uploadImageToSupabase({
 
     // Upload the file
     const { data, error } = await supabase.storage
-      .from(BUCKET_NAME)
+      .from(bucketName)
       .upload(filePath, file, {
         cacheControl: '3600',
         upsert: false,
@@ -60,7 +76,7 @@ export async function uploadImageToSupabase({
     // Get public URL
     const {
       data: { publicUrl },
-    } = supabase.storage.from(BUCKET_NAME).getPublicUrl(data.path)
+    } = supabase.storage.from(bucketName).getPublicUrl(data.path)
 
     return {
       url: publicUrl,
@@ -99,9 +115,11 @@ export async function uploadMultipleImages(
  */
 export async function deleteImageFromSupabase(
   path: string,
+  uploadType: UploadType = 'offering',
 ): Promise<{ success: boolean; error?: string }> {
   try {
-    const { error } = await supabase.storage.from(BUCKET_NAME).remove([path])
+    const bucketName = getBucketName(uploadType)
+    const { error } = await supabase.storage.from(bucketName).remove([path])
 
     if (error) {
       console.error('Supabase delete error:', error)

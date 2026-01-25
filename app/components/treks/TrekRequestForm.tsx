@@ -2,12 +2,12 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { CloudUploadRounded } from '@mui/icons-material'
 import { Button } from '@/app/components/ui/Button'
 import { Input } from '@/app/components/ui/Input'
 import { Textarea } from '@/app/components/ui/Textarea'
 import { Select } from '@/app/components/ui/Select'
 import { Toast } from '@/app/components/ui/Toast'
+import { SingleImageUpload } from '@/app/components/ui/SingleImageUpload'
 import { useRequestTrek } from '@/app/lib/hooks/treks/useTreks'
 import type { RequestTrekDto } from '@/app/lib/api/types'
 
@@ -39,7 +39,6 @@ export function TrekRequestForm() {
   })
 
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [imagePreview, setImagePreview] = useState<string>('')
 
   const validateForm = (): boolean => {
     const newErrors: Record<string, string> = {}
@@ -104,20 +103,13 @@ export function TrekRequestForm() {
     }))
   }
 
-  const handleImageInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const url = e.target.value
+  const handleImageUpload = (url: string) => {
     setFormData(prev => ({
       ...prev,
       mainImage: url,
     }))
 
-    if (url) {
-      setImagePreview(url)
-    } else {
-      setImagePreview('')
-    }
-
-    // Clear error when user enters image
+    // Clear error when image is uploaded
     if (errors.mainImage) {
       setErrors(prev => {
         const newErrors = { ...prev }
@@ -339,46 +331,17 @@ export function TrekRequestForm() {
                 Trek Image
               </h2>
 
-              <div>
-                <label className="block text-sm font-semibold text-[#1C1E1A] mb-2">
-                  Main Image URL *
-                </label>
-                <div className="relative">
-                  <CloudUploadRounded className="absolute left-3 top-3 text-[#6B7280]" />
-                  <Input
-                    type="text"
-                    name="mainImage"
-                    value={formData.mainImage}
-                    onChange={handleImageInputChange}
-                    placeholder="Enter image URL (e.g., https://...)"
-                    className={`w-full pl-10 ${
-                      errors.mainImage ? 'border-[#DC2626]' : ''
-                    }`}
-                  />
-                </div>
-                {errors.mainImage && (
-                  <p className="text-xs text-[#DC2626] mt-1">
-                    {errors.mainImage}
-                  </p>
-                )}
-
-                {/* Image Preview */}
-                {imagePreview && (
-                  <div className="mt-4 rounded-lg overflow-hidden border border-[#E5E7EB]">
-                    <img
-                      src={imagePreview}
-                      alt="Trek preview"
-                      className="w-full h-48 object-cover"
-                      onError={() => setImagePreview('')}
-                    />
-                  </div>
-                )}
-
-                <p className="text-xs text-[#6B7280] mt-2">
-                  Use high-quality images (JPEG or PNG). Recommended size: 1200
-                  x 600 pixels.
-                </p>
-              </div>
+              <SingleImageUpload
+                trekId="new"
+                offeringId="main"
+                uploadType="trek"
+                onUploadComplete={handleImageUpload}
+                currentImageUrl={formData.mainImage}
+                label="Main Image *"
+                helperText="Use high-quality images (JPEG or PNG). Recommended size: 1200 x 600 pixels."
+                error={errors.mainImage}
+                disabled={requestTrek.isPending}
+              />
             </div>
 
             {/* Form Actions */}

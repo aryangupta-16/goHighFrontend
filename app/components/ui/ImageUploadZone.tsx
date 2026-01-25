@@ -10,7 +10,7 @@ import {
 import { Button } from './Button'
 import { Input } from './Input'
 import { MonthSelector } from './MonthSelector'
-import { uploadImageToSupabase } from '@/app/lib/supabase'
+import { uploadImageToSupabase, type UploadType } from '@/app/lib/supabase'
 import type { CreateOfferingImageDto } from '@/app/lib/api/types'
 
 interface ImageUploadZoneProps {
@@ -19,6 +19,7 @@ interface ImageUploadZoneProps {
   onUpload: (data: CreateOfferingImageDto) => Promise<void | any>
   isUploading?: boolean
   className?: string
+  uploadType?: UploadType
 }
 
 interface ImagePreview {
@@ -37,6 +38,7 @@ export function ImageUploadZone({
   onUpload,
   isUploading = false,
   className = '',
+  uploadType = 'offering',
 }: ImageUploadZoneProps) {
   const [isDragging, setIsDragging] = useState(false)
   const [previews, setPreviews] = useState<ImagePreview[]>([])
@@ -142,6 +144,7 @@ export function ImageUploadZone({
             file: preview.file,
             trekId,
             offeringId,
+            uploadType,
           })
 
           if (uploadResult.error || !uploadResult.url) {

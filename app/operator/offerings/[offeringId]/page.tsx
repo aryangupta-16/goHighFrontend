@@ -697,6 +697,7 @@ export default function ViewOfferingPage() {
                   uploadImage.mutateAsync(data)
                 }
                 isUploading={uploadImage.isPending}
+                uploadType="offering"
               />
             </div>
           ) : (
