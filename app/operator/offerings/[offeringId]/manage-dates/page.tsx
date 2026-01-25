@@ -115,9 +115,11 @@ export default function ManageDatesPage() {
     const month = currentMonth.getMonth()
     const targetDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 
-    return groupsWithStatus.find(
-      g => g.departureDate.split('T')[0] === targetDate,
-    ) || null
+    return (
+      groupsWithStatus.find(
+        g => g.departureDate.split('T')[0] === targetDate,
+      ) || null
+    )
   }
 
   const handleAddDate = async (e: React.FormEvent) => {
