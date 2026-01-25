@@ -92,22 +92,32 @@ export default function ManageDatesPage() {
   const isDateMarked = (day: number) => {
     const year = currentMonth.getFullYear()
     const month = currentMonth.getMonth()
-    const dateStr = new Date(year, month, day).toISOString().split('T')[0]
+    const targetDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 
     return groupsWithStatus.some(
-      group => group.departureDate.split('T')[0] === dateStr,
+      group => group.departureDate.split('T')[0] === targetDate,
     )
   }
 
   const getDateStatus = (day: number): GroupStatus | null => {
     const year = currentMonth.getFullYear()
     const month = currentMonth.getMonth()
-    const dateStr = new Date(year, month, day).toISOString().split('T')[0]
+    const targetDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 
     const group = groupsWithStatus.find(
-      g => g.departureDate.split('T')[0] === dateStr,
+      g => g.departureDate.split('T')[0] === targetDate,
     )
     return group?.status || null
+  }
+
+  const getDateGroup = (day: number): GroupWithStatus | null => {
+    const year = currentMonth.getFullYear()
+    const month = currentMonth.getMonth()
+    const targetDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+
+    return groupsWithStatus.find(
+      g => g.departureDate.split('T')[0] === targetDate,
+    ) || null
   }
 
   const handleAddDate = async (e: React.FormEvent) => {
@@ -278,27 +288,25 @@ export default function ManageDatesPage() {
         ),
       },
       {
-        id: 'status',
-        label: 'Status',
-        render: row => {
-          const statusConfig = {
-            pending: { bg: 'bg-[#FEF3C7]', text: 'text-[#92400E]' },
-            confirmed: { bg: 'bg-[#E6F2EC]', text: 'text-[#2F6F4E]' },
-            cancelled: { bg: 'bg-[#FEE2E2]', text: 'text-[#DC2626]' },
-            completed: { bg: 'bg-[#E0E7FF]', text: 'text-[#4338CA]' },
-          }
-          const config =
-            statusConfig[row.status as keyof typeof statusConfig] ||
-            statusConfig.pending
-
-          return (
-            <span
-              className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${config.bg} ${config.text}`}
-            >
-              {row.status}
-            </span>
-          )
-        },
+        id: 'createdAt',
+        label: 'Booked On',
+        render: row => (
+          <div>
+            <p className="text-sm text-[#1C1E1A]">
+              {new Date(row.createdAt).toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              })}
+            </p>
+            <p className="text-xs text-[#6B7280]">
+              {new Date(row.createdAt).toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </p>
+          </div>
+        ),
       },
     ],
     [],
@@ -431,15 +439,21 @@ export default function ManageDatesPage() {
               const day = index + 1
               const isMarked = isDateMarked(day)
               const status = getDateStatus(day)
+              const dateGroup = getDateGroup(day)
 
               return (
                 <div
                   key={day}
                   className={`
                     relative p-2 text-center rounded-lg border transition-all
-                    ${isMarked ? 'border-[#2F6F4E] bg-[#E6F2EC]' : 'border-[#E5E7EB] hover:border-[#2F6F4E]'}
+                    ${isMarked ? 'border-[#2F6F4E] bg-[#E6F2EC] cursor-pointer hover:bg-[#D1E7DD]' : 'border-[#E5E7EB] hover:border-[#2F6F4E]'}
                     ${status === 'full' ? 'bg-[#FEF3C7]' : ''}
                   `}
+                  onClick={() => {
+                    if (dateGroup) {
+                      handleViewDate(dateGroup)
+                    }
+                  }}
                 >
                   <span className="text-sm font-medium text-[#1C1E1A]">
                     {day}
