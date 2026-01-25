@@ -11,7 +11,6 @@ export default function FeaturedOperators() {
   const queryParams = useMemo(
     () => ({
       status: 'approved' as const,
-      isVerified: true,
       limit: 6,
     }),
     [],
