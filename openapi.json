@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/": {
+    "/health": {
       "get": {
-        "operationId": "AppController_getHello",
+        "operationId": "AppController_healthCheck",
         "parameters": [],
         "responses": {
           "200": {
@@ -46,16 +46,6 @@
             "schema": {
               "example": "Himalayas",
               "type": "string"
-            }
-          },
-          {
-            "name": "isVerified",
-            "required": false,
-            "in": "query",
-            "description": "Filter by verified status",
-            "schema": {
-              "example": true,
-              "type": "boolean"
             }
           },
           {
@@ -1081,6 +1071,588 @@
         "tags": ["offering-date"]
       }
     },
+    "/offering-image": {
+      "post": {
+        "operationId": "OfferingImageController_createOfferingImage",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferingImageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Offering image added successfully"
+          },
+          "400": {
+            "description": "Validation error or invalid month"
+          },
+          "403": {
+            "description": "You are not authorized to manage this image"
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload image for operator offering",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/my-images": {
+      "get": {
+        "operationId": "OfferingImageController_getMyOfferingImages",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Trek ID",
+            "schema": {
+              "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145",
+              "type": "string"
+            }
+          },
+          {
+            "name": "offeringId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Offering ID",
+            "schema": {
+              "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all images uploaded by operator",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/{id}": {
+      "delete": {
+        "operationId": "OfferingImageController_deleteOfferingImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Image ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offering image deleted successfully"
+          },
+          "403": {
+            "description": "You are not authorized to manage this image"
+          },
+          "404": {
+            "description": "Offering image not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete operator offering image",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/admin": {
+      "post": {
+        "operationId": "OfferingImageController_adminCreateImage",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferingImageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Trek image added successfully"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "404": {
+            "description": "Trek not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Admin upload image for trek",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/admin/all": {
+      "get": {
+        "operationId": "OfferingImageController_adminGetAllImages",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Trek ID",
+            "schema": {
+              "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145",
+              "type": "string"
+            }
+          },
+          {
+            "name": "offeringId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Offering ID",
+            "schema": {
+              "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all images in system with filters",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/admin/{id}": {
+      "delete": {
+        "operationId": "OfferingImageController_adminDeleteImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Image ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Image deleted successfully"
+          },
+          "404": {
+            "description": "Offering image not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Admin delete any image",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/trek/{trekId}": {
+      "get": {
+        "operationId": "OfferingImageController_getTrekImages",
+        "parameters": [
+          {
+            "name": "trekId",
+            "required": true,
+            "in": "path",
+            "description": "Trek ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offeringId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Offering ID",
+            "schema": {
+              "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trek images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Trek not found"
+          }
+        },
+        "summary": "Get all images for a trek",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/offering/{offeringId}": {
+      "get": {
+        "operationId": "OfferingImageController_getOfferingImages",
+        "parameters": [
+          {
+            "name": "offeringId",
+            "required": true,
+            "in": "path",
+            "description": "Offering ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Trek ID",
+            "schema": {
+              "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offering images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "summary": "Get all images for an offering",
+        "tags": ["offering-image"]
+      }
+    },
     "/review": {
       "post": {
         "operationId": "ReviewController_createReview",
@@ -1517,15 +2089,6 @@
             "schema": {
               "type": "string",
               "enum": ["pending", "approved", "rejected", "suspended"]
-            }
-          },
-          {
-            "name": "isVerified",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "example": true,
-              "type": "boolean"
             }
           },
           {
@@ -3095,10 +3658,6 @@
             "example": "approved",
             "enum": ["pending", "approved", "rejected", "suspended"]
           },
-          "isVerified": {
-            "type": "boolean",
-            "example": true
-          },
           "totalOfferings": {
             "type": "number",
             "example": 15
@@ -3129,7 +3688,6 @@
           "operatingRegion",
           "email",
           "status",
-          "isVerified",
           "totalOfferings",
           "averageRating",
           "totalReviews",
@@ -3292,10 +3850,6 @@
             "enum": ["pending", "approved", "rejected", "suspended"],
             "example": "approved"
           },
-          "isVerified": {
-            "type": "boolean",
-            "example": true
-          },
           "verifiedAt": {
             "type": "object",
             "example": "2025-01-10T10:30:00Z"
@@ -3313,8 +3867,7 @@
           "operatorId",
           "operatorName",
           "operatorEmail",
-          "status",
-          "isVerified"
+          "status"
         ]
       },
       "DashboardStatsDto": {
@@ -3475,10 +4028,6 @@
             "example": "approved",
             "enum": ["pending", "approved", "rejected", "suspended"]
           },
-          "isVerified": {
-            "type": "boolean",
-            "example": true
-          },
           "verifiedAt": {
             "type": "object",
             "example": "2024-01-15T10:30:00Z",
@@ -3526,7 +4075,6 @@
           "primaryPoc",
           "email",
           "status",
-          "isVerified",
           "verifiedAt",
           "established",
           "totalOfferings",
@@ -4165,6 +4713,112 @@
           "updatedAt"
         ]
       },
+      "CreateOfferingImageDto": {
+        "type": "object",
+        "properties": {
+          "trekId": {
+            "type": "string",
+            "description": "Trek ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "offeringId": {
+            "type": "string",
+            "description": "Offering ID (required for operators, optional for admins)",
+            "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Image URL",
+            "example": "https://example.com/images/trek-image.jpg"
+          },
+          "month": {
+            "type": "number",
+            "description": "Month (1-12) for seasonal images",
+            "example": 3,
+            "minimum": 1,
+            "maximum": 12
+          },
+          "caption": {
+            "type": "string",
+            "description": "Image caption or description",
+            "example": "Beautiful sunrise view from the summit",
+            "maxLength": 200
+          }
+        },
+        "required": ["trekId", "imageUrl"]
+      },
+      "OfferingImageResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Image ID"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Image URL"
+          },
+          "month": {
+            "type": "object",
+            "description": "Month (1-12)",
+            "nullable": true
+          },
+          "caption": {
+            "type": "object",
+            "description": "Image caption",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Created at timestamp"
+          },
+          "trek": {
+            "type": "object",
+            "description": "Trek information",
+            "nullable": true
+          },
+          "offering": {
+            "type": "object",
+            "description": "Offering information",
+            "nullable": true
+          },
+          "uploadedBy": {
+            "type": "object",
+            "description": "Uploaded by user information",
+            "nullable": true
+          }
+        },
+        "required": ["id", "imageUrl", "month", "caption", "createdAt"]
+      },
+      "OfferingImagesListResponseDto": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferingImageResponseDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Total count of images"
+          },
+          "page": {
+            "type": "number",
+            "description": "Current page number"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Items per page"
+          },
+          "totalPages": {
+            "type": "number",
+            "description": "Total number of pages"
+          }
+        },
+        "required": ["images", "total", "page", "limit", "totalPages"]
+      },
       "CreateReviewDto": {
         "type": "object",
         "properties": {
@@ -4308,10 +4962,11 @@
       "VerifyOperatorDto": {
         "type": "object",
         "properties": {
-          "isVerified": {
-            "type": "boolean",
-            "example": true,
-            "description": "Verification status"
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "suspended"],
+            "example": "approved",
+            "description": "Operator verification status"
           },
           "govtBusinessProof": {
             "type": "string",
@@ -4326,7 +4981,7 @@
             "example": "Verification notes"
           }
         },
-        "required": ["isVerified"]
+        "required": ["status"]
       },
       "UpdateOfferingStatusDto": {
         "type": "object",
