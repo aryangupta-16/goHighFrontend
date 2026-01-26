@@ -1,0 +1,133 @@
+export type InventoryItem = {
+  id: string
+  name: string
+  category: 'tent' | 'backpack' | 'sleeping-bag' | 'rope' | 'stove' | 'other'
+  total: number
+  booked: number
+  available: number
+  condition: 'new' | 'good' | 'fair' | 'needs-repair'
+  lastUpdated: string
+}
+
+export const inventoryData: InventoryItem[] = [
+  {
+    id: 'INV-001',
+    name: '2-Person Tent',
+    category: 'tent',
+    total: 25,
+    booked: 8,
+    available: 17,
+    condition: 'good',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-002',
+    name: '3-Person Tent',
+    category: 'tent',
+    total: 30,
+    booked: 12,
+    available: 18,
+    condition: 'good',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-003',
+    name: '4-Person Tent',
+    category: 'tent',
+    total: 20,
+    booked: 10,
+    available: 10,
+    condition: 'good',
+    lastUpdated: 'Jan 09, 2026',
+  },
+  {
+    id: 'INV-004',
+    name: '60L Hiking Backpack',
+    category: 'backpack',
+    total: 40,
+    booked: 15,
+    available: 25,
+    condition: 'good',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-005',
+    name: '40L Day Backpack',
+    category: 'backpack',
+    total: 35,
+    booked: 20,
+    available: 15,
+    condition: 'good',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-006',
+    name: 'Sleeping Bag -10°C',
+    category: 'sleeping-bag',
+    total: 50,
+    booked: 18,
+    available: 32,
+    condition: 'good',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-007',
+    name: 'Sleeping Bag 0°C',
+    category: 'sleeping-bag',
+    total: 45,
+    booked: 22,
+    available: 23,
+    condition: 'good',
+    lastUpdated: 'Jan 09, 2026',
+  },
+  {
+    id: 'INV-008',
+    name: 'Climbing Rope (50m)',
+    category: 'rope',
+    total: 15,
+    booked: 4,
+    available: 11,
+    condition: 'good',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-009',
+    name: 'Gas Stove',
+    category: 'stove',
+    total: 20,
+    booked: 8,
+    available: 12,
+    condition: 'good',
+    lastUpdated: 'Jan 08, 2026',
+  },
+  {
+    id: 'INV-010',
+    name: 'Cooking Pot Set',
+    category: 'other',
+    total: 30,
+    booked: 12,
+    available: 18,
+    condition: 'fair',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-011',
+    name: 'Headlamp',
+    category: 'other',
+    total: 60,
+    booked: 35,
+    available: 25,
+    condition: 'good',
+    lastUpdated: 'Jan 10, 2026',
+  },
+  {
+    id: 'INV-012',
+    name: 'First Aid Kit',
+    category: 'other',
+    total: 25,
+    booked: 15,
+    available: 10,
+    condition: 'good',
+    lastUpdated: 'Jan 09, 2026',
+  },
+]

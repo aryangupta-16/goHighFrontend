@@ -1,0 +1,5180 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "AppController_healthCheck",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": ["App"]
+      }
+    },
+    "/operator": {
+      "get": {
+        "operationId": "OperatorController_getAllOperators",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search operators by name",
+            "schema": {
+              "example": "Mountain Explorers",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by operator status",
+            "schema": {
+              "example": "approved",
+              "type": "string",
+              "enum": ["pending", "approved", "rejected", "suspended"]
+            }
+          },
+          {
+            "name": "region",
+            "required": false,
+            "in": "query",
+            "description": "Filter by operating region",
+            "schema": {
+              "example": "Himalayas",
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number for pagination",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operators list retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorsListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all operators with filters and search",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/onboard": {
+      "post": {
+        "operationId": "OperatorController_onboard",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardOperatorDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Operator onboarded successfully"
+          },
+          "400": {
+            "description": "Already onboarded or validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Onboard as an operator with business details",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/profile": {
+      "get": {
+        "operationId": "OperatorController_getProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Operator profile retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorProfileResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator profile not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get operator profile with user details",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/dashboard": {
+      "get": {
+        "operationId": "OperatorController_getDashboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Dashboard statistics retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardStatsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get operator dashboard statistics",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/bookings/manual": {
+      "post": {
+        "operationId": "OperatorController_createManualBooking",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateManualBookingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Manual booking created successfully"
+          },
+          "400": {
+            "description": "Offering not found or validation error"
+          },
+          "404": {
+            "description": "Offering not found or validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create manual booking for external bookings",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/{id}": {
+      "get": {
+        "operationId": "OperatorController_getOperatorById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Operator ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operator details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator not found"
+          }
+        },
+        "summary": "Get detailed information about an operator",
+        "tags": ["operator"]
+      }
+    },
+    "/trek": {
+      "get": {
+        "operationId": "TrekController_getAllTreks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Treks retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TrekResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all approved treks",
+        "tags": ["trek"]
+      }
+    },
+    "/trek/{id}": {
+      "get": {
+        "operationId": "TrekController_getTrekById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Trek ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trek details retrieved successfully"
+          },
+          "404": {
+            "description": "Trek not found"
+          }
+        },
+        "summary": "Get trek details by ID",
+        "tags": ["trek"]
+      },
+      "patch": {
+        "operationId": "TrekController_adminUpdateTrek",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Trek ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminUpdateTrekDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Edit trek information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Edit trek information",
+        "tags": ["trek"]
+      }
+    },
+    "/trek/request": {
+      "post": {
+        "operationId": "TrekController_requestTrek",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestTrekDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Trek request submitted for approval"
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Request a new trek to be added to the platform",
+        "tags": ["trek"]
+      }
+    },
+    "/trek/{id}/status": {
+      "patch": {
+        "operationId": "TrekController_adminUpdateTrekStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Trek ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTrekStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Approve, reject, or suspend trek"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Approve, reject, or suspend trek",
+        "tags": ["trek"]
+      }
+    },
+    "/offering": {
+      "post": {
+        "operationId": "OfferingController_createOffering",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Offering created successfully"
+          },
+          "400": {
+            "description": "Trek not approved or offering already exists"
+          },
+          "404": {
+            "description": "Trek is not approved yet"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create an offering for an approved trek",
+        "tags": ["offering"]
+      },
+      "get": {
+        "operationId": "OfferingController_getAllOfferings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Offerings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferingResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all active offerings",
+        "tags": ["offering"]
+      }
+    },
+    "/offering/available-treks": {
+      "get": {
+        "operationId": "OfferingController_getAvailableTreks",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number for pagination",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "difficulty",
+            "required": false,
+            "in": "query",
+            "description": "Filter by difficulty level",
+            "schema": {
+              "enum": ["easy", "moderate", "hard", "expert"],
+              "type": "string"
+            }
+          },
+          {
+            "name": "location",
+            "required": false,
+            "in": "query",
+            "description": "Filter by location",
+            "schema": {
+              "example": "Himalayas",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by trek title or location",
+            "schema": {
+              "example": "Everest",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Available treks retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AvailableTrekDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all treks available for creating offerings",
+        "tags": ["offering"]
+      }
+    },
+    "/offering/operator/my": {
+      "get": {
+        "operationId": "OfferingController_getMyOfferings",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number for pagination",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by offering status",
+            "schema": {
+              "type": "string",
+              "enum": ["active", "draft", "paused"]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by trek title",
+            "schema": {
+              "example": "Everest",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offerings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferingResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all offerings created by operator",
+        "tags": ["offering"]
+      }
+    },
+    "/offering/trek/{trekId}": {
+      "get": {
+        "operationId": "OfferingController_getOfferingsByTrek",
+        "parameters": [
+          {
+            "name": "trekId",
+            "required": true,
+            "in": "path",
+            "description": "Trek ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offerings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferingResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all offerings for a specific trek",
+        "tags": ["offering"]
+      }
+    },
+    "/offering/operator/{operatorId}": {
+      "get": {
+        "operationId": "OfferingController_getOfferingsByOperator",
+        "parameters": [
+          {
+            "name": "operatorId",
+            "required": true,
+            "in": "path",
+            "description": "Operator ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offerings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferingResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator not found"
+          }
+        },
+        "summary": "Get all offerings for a specific operator",
+        "tags": ["offering"]
+      }
+    },
+    "/offering/{id}": {
+      "get": {
+        "operationId": "OfferingController_getOfferingById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Offering ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offerings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "summary": "Get offering by ID",
+        "tags": ["offering"]
+      },
+      "put": {
+        "operationId": "OfferingController_updateOffering",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Offering ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOfferingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Offering updated successfully"
+          },
+          "403": {
+            "description": "Forbidden - not your offering"
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update an existing offering",
+        "tags": ["offering"]
+      },
+      "delete": {
+        "operationId": "OfferingController_deleteOffering",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Offering ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offering deleted successfully"
+          },
+          "400": {
+            "description": "Cannot delete offering with active bookings"
+          },
+          "403": {
+            "description": "Forbidden - not your offering"
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete an offering (operator-owned only)",
+        "tags": ["offering"]
+      }
+    },
+    "/booking": {
+      "post": {
+        "operationId": "BookingController_createBooking",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBookingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Booking confirmed successfully"
+          },
+          "400": {
+            "description": "Bad request"
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new booking (traveller only)",
+        "tags": ["booking"]
+      }
+    },
+    "/booking/my": {
+      "get": {
+        "operationId": "BookingController_getMyBookings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Bookings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookingResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all my bookings (traveller only)",
+        "tags": ["booking"]
+      }
+    },
+    "/booking/operator": {
+      "get": {
+        "operationId": "BookingController_getOperatorBookings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Bookings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookingResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all bookings for operator",
+        "tags": ["booking"]
+      }
+    },
+    "/booking/{id}": {
+      "get": {
+        "operationId": "BookingController_getBookingById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Booking ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "You are not authorized to access this booking"
+          },
+          "404": {
+            "description": "Booking not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get booking details",
+        "tags": ["booking"]
+      }
+    },
+    "/booking/{id}/cancel": {
+      "put": {
+        "operationId": "BookingController_cancelBooking",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Booking ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking cancelled successfully"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Booking not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel a booking",
+        "tags": ["booking"]
+      }
+    },
+    "/offering-date": {
+      "post": {
+        "operationId": "OfferingDateController_createOfferingDate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferingDateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Offering date added successfully"
+          },
+          "403": {
+            "description": "Forbidden - not your offering"
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add departure dates/slots for an offering",
+        "tags": ["offering-date"]
+      }
+    },
+    "/offering-date/offering/{offeringId}": {
+      "get": {
+        "operationId": "OfferingDateController_getOfferingDates",
+        "parameters": [
+          {
+            "name": "offeringId",
+            "required": true,
+            "in": "path",
+            "description": "Offering ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offering date updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferingDateResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all dates for an offering",
+        "tags": ["offering-date"]
+      }
+    },
+    "/offering-date/{id}": {
+      "delete": {
+        "operationId": "OfferingDateController_deleteOfferingDate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Offering Date ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offering date removed successfully"
+          },
+          "400": {
+            "description": "Cannot delete date with bookings"
+          },
+          "403": {
+            "description": "Forbidden - not your offering"
+          },
+          "404": {
+            "description": "Offering date not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove/block a departure date",
+        "tags": ["offering-date"]
+      }
+    },
+    "/offering-image": {
+      "post": {
+        "operationId": "OfferingImageController_createOfferingImage",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferingImageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Offering image added successfully"
+          },
+          "400": {
+            "description": "Validation error or invalid month"
+          },
+          "403": {
+            "description": "You are not authorized to manage this image"
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upload image for operator offering",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/my-images": {
+      "get": {
+        "operationId": "OfferingImageController_getMyOfferingImages",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Trek ID",
+            "schema": {
+              "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145",
+              "type": "string"
+            }
+          },
+          {
+            "name": "offeringId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Offering ID",
+            "schema": {
+              "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all images uploaded by operator",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/{id}": {
+      "delete": {
+        "operationId": "OfferingImageController_deleteOfferingImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Image ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offering image deleted successfully"
+          },
+          "403": {
+            "description": "You are not authorized to manage this image"
+          },
+          "404": {
+            "description": "Offering image not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete operator offering image",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/admin": {
+      "post": {
+        "operationId": "OfferingImageController_adminCreateImage",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOfferingImageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Trek image added successfully"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "404": {
+            "description": "Trek not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Admin upload image for trek",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/admin/all": {
+      "get": {
+        "operationId": "OfferingImageController_adminGetAllImages",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Trek ID",
+            "schema": {
+              "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145",
+              "type": "string"
+            }
+          },
+          {
+            "name": "offeringId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Offering ID",
+            "schema": {
+              "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all images in system with filters",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/admin/{id}": {
+      "delete": {
+        "operationId": "OfferingImageController_adminDeleteImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Image ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Image deleted successfully"
+          },
+          "404": {
+            "description": "Offering image not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Admin delete any image",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/trek/{trekId}": {
+      "get": {
+        "operationId": "OfferingImageController_getTrekImages",
+        "parameters": [
+          {
+            "name": "trekId",
+            "required": true,
+            "in": "path",
+            "description": "Trek ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "offeringId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Offering ID",
+            "schema": {
+              "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trek images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Trek not found"
+          }
+        },
+        "summary": "Get all images for a trek",
+        "tags": ["offering-image"]
+      }
+    },
+    "/offering-image/offering/{offeringId}": {
+      "get": {
+        "operationId": "OfferingImageController_getOfferingImages",
+        "parameters": [
+          {
+            "name": "offeringId",
+            "required": true,
+            "in": "path",
+            "description": "Offering ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Trek ID",
+            "schema": {
+              "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Operator ID",
+            "schema": {
+              "example": "a3b0c442-98fc-1c14-9afb-2a12dfae2147",
+              "type": "string"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "description": "Filter by month (1-12)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 12,
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "description": "Sort by field",
+            "schema": {
+              "example": "createdAt",
+              "type": "string",
+              "enum": ["createdAt", "month"]
+            }
+          },
+          {
+            "name": "order",
+            "required": false,
+            "in": "query",
+            "description": "Sort order",
+            "schema": {
+              "example": "desc",
+              "type": "string",
+              "enum": ["asc", "desc"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Offering images retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OfferingImagesListResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Offering not found"
+          }
+        },
+        "summary": "Get all images for an offering",
+        "tags": ["offering-image"]
+      }
+    },
+    "/review": {
+      "post": {
+        "operationId": "ReviewController_createReview",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reviews retrieved successfully"
+          },
+          "400": {
+            "description": "Booking not completed or review already exists"
+          },
+          "403": {
+            "description": "Forbidden - not your booking"
+          },
+          "404": {
+            "description": "Booking not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a review (traveller-own completed booking only)",
+        "tags": ["review"]
+      }
+    },
+    "/review/trek/{trekId}": {
+      "get": {
+        "operationId": "ReviewController_getReviewsByTrek",
+        "parameters": [
+          {
+            "name": "trekId",
+            "required": true,
+            "in": "path",
+            "description": "Trek ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reviews retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all reviews for a trek",
+        "tags": ["review"]
+      }
+    },
+    "/review/operator/{operatorId}": {
+      "get": {
+        "operationId": "ReviewController_getReviewsByOperator",
+        "parameters": [
+          {
+            "name": "operatorId",
+            "required": true,
+            "in": "path",
+            "description": "Operator ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Reviews retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all reviews for operator",
+        "tags": ["review"]
+      }
+    },
+    "/review/my": {
+      "get": {
+        "operationId": "ReviewController_getMyReviews",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Reviews retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all reviews for my offerings (operator only)",
+        "tags": ["review"]
+      }
+    },
+    "/review/{id}/respond": {
+      "put": {
+        "operationId": "ReviewController_respondToReview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Review ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RespondToReviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Review response added successfully"
+          },
+          "403": {
+            "description": "You are not authorized to respond to this review"
+          },
+          "404": {
+            "description": "Review not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Respond to a customer review",
+        "tags": ["review"]
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "operationId": "AdminController_listUsers",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search query",
+            "schema": {
+              "example": "search term",
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["traveller", "operator", "admin"]
+            }
+          },
+          {
+            "name": "isActive",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "createdAfter",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-01-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdBefore",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-12-31",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all users with pagination and filters"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all users with pagination and filters",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/users/{id}": {
+      "get": {
+        "operationId": "AdminController_getUserDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get detailed user information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get detailed user information",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/users/{id}/status": {
+      "put": {
+        "operationId": "AdminController_updateUserStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Activate or deactivate user account"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Activate or deactivate user account",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/users/{id}/password": {
+      "put": {
+        "operationId": "AdminController_resetUserPassword",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetUserPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reset user password"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reset user password",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/users/{id}/activity": {
+      "get": {
+        "operationId": "AdminController_getUserActivity",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get user activity log"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get user activity log",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/operators": {
+      "get": {
+        "operationId": "AdminController_listOperators",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search query",
+            "schema": {
+              "example": "search term",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["pending", "approved", "rejected", "suspended"]
+            }
+          },
+          {
+            "name": "region",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "Himachal Pradesh",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all operators with filters"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all operators with filters",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/operators/{id}": {
+      "get": {
+        "operationId": "AdminController_getOperatorDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get detailed operator information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get detailed operator information",
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminController_deleteOperator",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete operator profile"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete operator profile",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/operators/{id}/status": {
+      "put": {
+        "operationId": "AdminController_updateOperatorStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOperatorStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Approve, reject, or suspend operator"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Approve, reject, or suspend operator",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/operators/{id}/verify": {
+      "put": {
+        "operationId": "AdminController_verifyOperator",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOperatorDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verify operator credentials"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verify operator credentials",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/operators/{id}/documents": {
+      "get": {
+        "operationId": "AdminController_getOperatorDocuments",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get operator verification documents"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get operator verification documents",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/operators/{id}/revenue": {
+      "get": {
+        "operationId": "AdminController_getOperatorRevenue",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get operator revenue statistics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get operator revenue statistics",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/treks": {
+      "get": {
+        "operationId": "AdminController_listTreks",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search query",
+            "schema": {
+              "example": "search term",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["pending", "approved", "rejected", "suspended"]
+            }
+          },
+          {
+            "name": "difficulty",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["easy", "moderate", "hard", "expert"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all treks with filters"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all treks with filters",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/treks/{id}": {
+      "get": {
+        "operationId": "AdminController_getTrekDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get detailed trek information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get detailed trek information",
+        "tags": ["admin"]
+      },
+      "put": {
+        "operationId": "AdminController_updateTrek",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminUpdateTrekDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Edit trek information"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Edit trek information",
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminController_deleteTrek",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete trek"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete trek",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/treks/{id}/status": {
+      "put": {
+        "operationId": "AdminController_updateTrekStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTrekStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Approve, reject, or suspend trek"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Approve, reject, or suspend trek",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/treks/{id}/offerings": {
+      "get": {
+        "operationId": "AdminController_getTrekOfferings",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all offerings for a trek"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all offerings for a trek",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/treks/{id}/statistics": {
+      "get": {
+        "operationId": "AdminController_getTrekStatistics",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get trek performance statistics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get trek performance statistics",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/offerings": {
+      "get": {
+        "operationId": "AdminController_listOfferings",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search query",
+            "schema": {
+              "example": "search term",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["active", "draft", "paused"]
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all offerings with filters"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all offerings with filters",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/offerings/{id}": {
+      "get": {
+        "operationId": "AdminController_getOfferingDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get detailed offering information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get detailed offering information",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/offerings/{id}/status": {
+      "put": {
+        "operationId": "AdminController_updateOfferingStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOfferingStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update offering status"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update offering status",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/offerings/{id}/dates": {
+      "get": {
+        "operationId": "AdminController_getOfferingDates",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all offering dates"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all offering dates",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/offerings/{id}/statistics": {
+      "get": {
+        "operationId": "AdminController_getOfferingStatistics",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get offering performance metrics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get offering performance metrics",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/bookings": {
+      "get": {
+        "operationId": "AdminController_listBookings",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search query",
+            "schema": {
+              "example": "search term",
+              "type": "string"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdAfter",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-01-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdBefore",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-12-31",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all bookings with filters"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all bookings with filters",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/bookings/{id}": {
+      "get": {
+        "operationId": "AdminController_getBookingDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get detailed booking information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get detailed booking information",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/bookings/statistics": {
+      "get": {
+        "operationId": "AdminController_getBookingStatistics",
+        "parameters": [
+          {
+            "name": "startDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get booking analytics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get booking analytics",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/reviews": {
+      "get": {
+        "operationId": "AdminController_listReviews",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search query",
+            "schema": {
+              "example": "search term",
+              "type": "string"
+            }
+          },
+          {
+            "name": "isVerified",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "isVisible",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": true,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "rating",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 5,
+              "example": 5,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all reviews with filters"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all reviews with filters",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/reviews/{id}": {
+      "get": {
+        "operationId": "AdminController_getReviewDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get detailed review information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get detailed review information",
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminController_deleteReview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Delete review"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete review",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/reviews/{id}/verify": {
+      "put": {
+        "operationId": "AdminController_verifyReview",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyReviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verify or unverify review"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verify or unverify review",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/reviews/{id}/visibility": {
+      "put": {
+        "operationId": "AdminController_updateReviewVisibility",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReviewVisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Hide or show review"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Hide or show review",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/payouts": {
+      "get": {
+        "operationId": "AdminController_listPayouts",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "default": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search query",
+            "schema": {
+              "example": "search term",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["pending", "processing", "completed", "failed"]
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "periodStart",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-01-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "periodEnd",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-12-31",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get all payouts with filters"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all payouts with filters",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/payouts/{id}": {
+      "get": {
+        "operationId": "AdminController_getPayoutDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get detailed payout information"
+          },
+          "404": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get detailed payout information",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/payouts/{id}/status": {
+      "put": {
+        "operationId": "AdminController_updatePayoutStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePayoutStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Update payout status"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update payout status",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/payouts/{id}/process": {
+      "post": {
+        "operationId": "AdminController_processPayout",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessPayoutDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Process payout"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Process payout",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/payouts/statistics": {
+      "get": {
+        "operationId": "AdminController_getPayoutStatistics",
+        "parameters": [
+          {
+            "name": "startDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get payout analytics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get payout analytics",
+        "tags": ["admin"]
+      }
+    },
+    "/admin/dashboard": {
+      "get": {
+        "operationId": "AdminController_getDashboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Get admin dashboard with key metrics"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get admin dashboard with key metrics",
+        "tags": ["admin"]
+      }
+    },
+    "/auth/signup-traveller": {
+      "post": {
+        "description": "Register a new user as a traveller with email, password, and name",
+        "operationId": "AuthController_signupTraveller",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User successfully created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Email already registered or validation error"
+          }
+        },
+        "summary": "Create a new traveller account",
+        "tags": ["auth"]
+      }
+    },
+    "/auth/signup-operator": {
+      "post": {
+        "description": "Register a new user as an operator with email, password, and name",
+        "operationId": "AuthController_signupOperator",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignupDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User successfully created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Email already registered or validation error"
+          }
+        },
+        "summary": "Create a new operator account",
+        "tags": ["auth"]
+      }
+    },
+    "/auth/signin": {
+      "post": {
+        "description": "Authenticate user with email and password, returns JWT token",
+        "operationId": "AuthController_signin",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SigninDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User successfully signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        },
+        "summary": "Sign in with email and password",
+        "tags": ["auth"]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "description": "Retrieve current authenticated user profile information",
+        "operationId": "AuthController_getMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "User profile retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserProfileDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - Invalid or missing token"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get current user profile",
+        "tags": ["auth"]
+      }
+    },
+    "/auth/change-password": {
+      "post": {
+        "description": "Change password for authenticated user",
+        "operationId": "AuthController_changePassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password changed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "message": "Password changed successfully"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized or incorrect password"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change user password",
+        "tags": ["auth"]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "description": "Logout authenticated user",
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "User successfully logged out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogoutResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Logout user",
+        "tags": ["auth"]
+      }
+    }
+  },
+  "info": {
+    "title": "GoHigh Backend API",
+    "description": "The GoHigh Backend API description",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "gohigh",
+      "description": ""
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "OperatorListItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "uuid-value"
+          },
+          "operatorName": {
+            "type": "string",
+            "example": "Mountain Explorers Pvt Ltd"
+          },
+          "operatorLogo": {
+            "type": "object",
+            "example": "https://example.com/logo.png",
+            "nullable": true
+          },
+          "operatingRegion": {
+            "type": "object",
+            "example": "Himalayas, Uttarakhand",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "example": "contact@mountainexplorers.com"
+          },
+          "status": {
+            "type": "string",
+            "example": "approved",
+            "enum": ["pending", "approved", "rejected", "suspended"]
+          },
+          "totalOfferings": {
+            "type": "number",
+            "example": 15
+          },
+          "averageRating": {
+            "type": "number",
+            "example": 4.5
+          },
+          "totalReviews": {
+            "type": "number",
+            "example": 120
+          },
+          "established": {
+            "type": "object",
+            "example": "2020",
+            "nullable": true
+          },
+          "verifiedAt": {
+            "type": "object",
+            "example": "2024-01-15T10:30:00Z",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "operatorName",
+          "operatorLogo",
+          "operatingRegion",
+          "email",
+          "status",
+          "totalOfferings",
+          "averageRating",
+          "totalReviews",
+          "established",
+          "verifiedAt"
+        ]
+      },
+      "OperatorsListResponseDto": {
+        "type": "object",
+        "properties": {
+          "operators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OperatorListItemDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "example": 45
+          },
+          "page": {
+            "type": "number",
+            "example": 1
+          },
+          "limit": {
+            "type": "number",
+            "example": 10
+          },
+          "totalPages": {
+            "type": "number",
+            "example": 5
+          }
+        },
+        "required": ["operators", "total", "page", "limit", "totalPages"]
+      },
+      "OnboardOperatorDto": {
+        "type": "object",
+        "properties": {
+          "operatorName": {
+            "type": "string",
+            "example": "Mountain Adventures Pvt Ltd",
+            "description": "Operator company name"
+          },
+          "address": {
+            "type": "string",
+            "example": "123 Mountain Road, Manali, HP 175131",
+            "description": "Business address"
+          },
+          "operatorLogo": {
+            "type": "string",
+            "example": "https://example.com/logo.png",
+            "description": "Operator logo URL"
+          },
+          "operatingRegion": {
+            "type": "string",
+            "example": "Himachal Pradesh, Uttarakhand",
+            "description": "Operating regions"
+          },
+          "primaryPoc": {
+            "type": "string",
+            "example": "John Doe",
+            "description": "Primary point of contact name"
+          },
+          "email": {
+            "type": "string",
+            "example": "contact@mountainadventures.com",
+            "description": "Business email address"
+          },
+          "govtBusinessProof": {
+            "type": "string",
+            "example": "https://example.com/documents/gst-certificate.pdf",
+            "description": "Government business proof document URL"
+          },
+          "guideCertification": {
+            "type": "string",
+            "example": "https://example.com/documents/guide-cert.pdf",
+            "description": "Guide certification document URL"
+          },
+          "bankAccountNumber": {
+            "type": "string",
+            "example": "1234567890123456",
+            "description": "Bank account number"
+          },
+          "bankIfscCode": {
+            "type": "string",
+            "example": "HDFC0001234",
+            "description": "Bank IFSC code"
+          },
+          "accountHolder": {
+            "type": "string",
+            "example": "Mountain Adventures Pvt Ltd",
+            "description": "Bank account holder name"
+          },
+          "established": {
+            "type": "string",
+            "example": "2015",
+            "description": "Year established"
+          }
+        },
+        "required": ["operatorName", "email"]
+      },
+      "OperatorProfileResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "email": {
+            "type": "string",
+            "example": "operator@example.com"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["traveller", "operator", "admin"],
+            "example": "operator"
+          },
+          "phoneNumber": {
+            "type": "object",
+            "example": "+919876543210"
+          },
+          "avatar": {
+            "type": "object",
+            "example": "https://example.com/avatar.jpg"
+          },
+          "operatorId": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440001"
+          },
+          "operatorName": {
+            "type": "string",
+            "example": "Mountain Adventures Pvt Ltd"
+          },
+          "address": {
+            "type": "object",
+            "example": "123 Mountain Road, Manali, HP"
+          },
+          "operatorLogo": {
+            "type": "object",
+            "example": "https://example.com/logo.png"
+          },
+          "operatingRegion": {
+            "type": "object",
+            "example": "Himachal Pradesh, Uttarakhand"
+          },
+          "primaryPoc": {
+            "type": "object",
+            "example": "John Doe"
+          },
+          "operatorEmail": {
+            "type": "string",
+            "example": "contact@mountainadventures.com"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "suspended"],
+            "example": "approved"
+          },
+          "verifiedAt": {
+            "type": "object",
+            "example": "2025-01-10T10:30:00Z"
+          },
+          "established": {
+            "type": "object",
+            "example": "2015"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "operatorId",
+          "operatorName",
+          "operatorEmail",
+          "status"
+        ]
+      },
+      "DashboardStatsDto": {
+        "type": "object",
+        "properties": {
+          "totalBookings": {
+            "type": "number",
+            "example": 150
+          },
+          "totalRevenue": {
+            "type": "number",
+            "example": 1500000
+          },
+          "totalOfferings": {
+            "type": "number",
+            "example": 5
+          },
+          "activeOfferings": {
+            "type": "number",
+            "example": 3
+          },
+          "totalReviews": {
+            "type": "number",
+            "example": 45
+          },
+          "averageRating": {
+            "type": "number",
+            "example": 4.5
+          },
+          "topTreks": {
+            "example": [
+              {
+                "trekTitle": "Kedarkantha Trek",
+                "bookingCount": 50,
+                "revenue": 750000
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "upcomingDepartures": {
+            "example": [
+              {
+                "date": "2026-05-15",
+                "trekTitle": "Kedarkantha Trek",
+                "bookedSeats": 10,
+                "totalSeats": 15
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "totalBookings",
+          "totalRevenue",
+          "totalOfferings",
+          "activeOfferings",
+          "totalReviews",
+          "averageRating",
+          "topTreks",
+          "upcomingDepartures"
+        ]
+      },
+      "CreateManualBookingDto": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "description": "Offering ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "offeringDateId": {
+            "type": "string",
+            "description": "Offering Date ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "travellerName": {
+            "type": "string",
+            "description": "Traveller name",
+            "example": "John Doe"
+          },
+          "travellerEmail": {
+            "type": "string",
+            "description": "Traveller email",
+            "example": "john@example.com"
+          },
+          "travellerContact": {
+            "type": "string",
+            "description": "Traveller contact number",
+            "example": "+919876543210"
+          },
+          "emergencyContactName": {
+            "type": "string",
+            "description": "Emergency contact name",
+            "example": "Jane Doe"
+          },
+          "emergencyContactNumber": {
+            "type": "string",
+            "description": "Emergency contact number",
+            "example": "+919876543211"
+          },
+          "headcount": {
+            "type": "number",
+            "description": "Number of people",
+            "example": 2
+          }
+        },
+        "required": [
+          "offeringId",
+          "travellerName",
+          "travellerEmail",
+          "travellerContact",
+          "headcount"
+        ]
+      },
+      "OperatorDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "uuid-value"
+          },
+          "operatorName": {
+            "type": "string",
+            "example": "Mountain Explorers Pvt Ltd"
+          },
+          "address": {
+            "type": "object",
+            "example": "123 Trek Street, Dehradun",
+            "nullable": true
+          },
+          "operatorLogo": {
+            "type": "object",
+            "example": "https://example.com/logo.png",
+            "nullable": true
+          },
+          "operatingRegion": {
+            "type": "object",
+            "example": "Himalayas, Uttarakhand",
+            "nullable": true
+          },
+          "primaryPoc": {
+            "type": "object",
+            "example": "+919876543210",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "example": "contact@mountainexplorers.com"
+          },
+          "status": {
+            "type": "string",
+            "example": "approved",
+            "enum": ["pending", "approved", "rejected", "suspended"]
+          },
+          "verifiedAt": {
+            "type": "object",
+            "example": "2024-01-15T10:30:00Z",
+            "nullable": true
+          },
+          "established": {
+            "type": "object",
+            "example": "2020",
+            "nullable": true
+          },
+          "totalOfferings": {
+            "type": "number",
+            "example": 15
+          },
+          "activeOfferings": {
+            "type": "number",
+            "example": 8
+          },
+          "averageRating": {
+            "type": "number",
+            "example": 4.5
+          },
+          "totalReviews": {
+            "type": "number",
+            "example": 120
+          },
+          "totalBookings": {
+            "type": "number",
+            "example": 450
+          },
+          "popularTreks": {
+            "example": ["Kedarkantha Trek", "Valley of Flowers"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "operatorName",
+          "address",
+          "operatorLogo",
+          "operatingRegion",
+          "primaryPoc",
+          "email",
+          "status",
+          "verifiedAt",
+          "established",
+          "totalOfferings",
+          "activeOfferings",
+          "averageRating",
+          "totalReviews",
+          "totalBookings",
+          "popularTreks"
+        ]
+      },
+      "TrekResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "title": {
+            "type": "string",
+            "example": "Kedarkantha Trek"
+          },
+          "location": {
+            "type": "string",
+            "example": "Uttarakhand"
+          },
+          "duration": {
+            "type": "string",
+            "example": "6 days / 5 nights"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": ["easy", "moderate", "hard", "expert"],
+            "example": "moderate"
+          },
+          "description": {
+            "type": "string",
+            "example": "Kedarkantha is a popular winter trek in the Himalayas with stunning views."
+          },
+          "altitude": {
+            "type": "number",
+            "example": 3800
+          },
+          "mainImage": {
+            "type": "string",
+            "example": "https://example.com/images/kedarkantha.jpg"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "suspended"],
+            "example": "approved"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-01-10T10:30:00Z"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-01-10T10:30:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "location",
+          "duration",
+          "difficulty",
+          "description",
+          "altitude",
+          "mainImage",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "RequestTrekDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Kedarkantha Trek",
+            "description": "Trek title"
+          },
+          "location": {
+            "type": "string",
+            "example": "Uttarakhand",
+            "description": "Trek location"
+          },
+          "duration": {
+            "type": "string",
+            "example": "6 days / 5 nights",
+            "description": "Trek duration"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": ["easy", "moderate", "hard", "expert"],
+            "example": "moderate",
+            "description": "Trek difficulty level"
+          },
+          "description": {
+            "type": "string",
+            "example": "Kedarkantha is a popular winter trek in the Himalayas, offering stunning snow-covered landscapes and panoramic mountain views.",
+            "description": "Detailed trek description"
+          },
+          "altitude": {
+            "type": "number",
+            "example": 3800,
+            "description": "Maximum altitude in meters"
+          },
+          "mainImage": {
+            "type": "string",
+            "example": "https://example.com/images/kedarkantha.jpg",
+            "description": "Main trek image URL"
+          }
+        },
+        "required": [
+          "title",
+          "location",
+          "duration",
+          "difficulty",
+          "description",
+          "altitude",
+          "mainImage"
+        ]
+      },
+      "AdminUpdateTrekDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "Updated Trek Title"
+          },
+          "location": {
+            "type": "string",
+            "example": "Updated Location"
+          },
+          "description": {
+            "type": "string",
+            "example": "Updated trek description"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": ["easy", "moderate", "hard", "expert"]
+          },
+          "altitude": {
+            "type": "number",
+            "example": 4500
+          },
+          "mainImage": {
+            "type": "string",
+            "example": "https://example.com/image.jpg"
+          },
+          "duration": {
+            "type": "string",
+            "example": "5 days"
+          }
+        }
+      },
+      "UpdateTrekStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "suspended"],
+            "example": "approved"
+          },
+          "rejectionReason": {
+            "type": "string",
+            "example": "Reason for rejection"
+          }
+        },
+        "required": ["status"]
+      },
+      "CreateOfferingDto": {
+        "type": "object",
+        "properties": {
+          "trekId": {
+            "type": "string",
+            "description": "Trek ID for the offering",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "price": {
+            "type": "number",
+            "description": "Price per person in INR",
+            "example": 12000
+          },
+          "groupSizeMin": {
+            "type": "number",
+            "description": "Minimum group size",
+            "example": 5
+          },
+          "groupSizeMax": {
+            "type": "number",
+            "description": "Maximum group size",
+            "example": 15
+          },
+          "stayType": {
+            "type": "string",
+            "description": "Stay type (e.g., Hotel, Camp, Homestay)",
+            "example": "Camp"
+          },
+          "itinerary": {
+            "description": "Trek itinerary (array of day-wise details)",
+            "example": [
+              {
+                "day": 1,
+                "title": "Base camp arrival",
+                "description": "Arrive at base camp and acclimatization"
+              },
+              {
+                "day": 2,
+                "title": "Trek to camp 1",
+                "description": "6km trek to first camp"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inclusions": {
+            "description": "What is included in the package",
+            "example": ["Meals", "Accommodation", "Guide", "Permits"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclusions": {
+            "description": "What is excluded from the package",
+            "example": ["Personal expenses", "Travel insurance", "Tips"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "trekId",
+          "price",
+          "groupSizeMin",
+          "groupSizeMax",
+          "itinerary",
+          "inclusions",
+          "exclusions"
+        ]
+      },
+      "OfferingResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "operatorId": {
+            "type": "string"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "operatorLogo": {
+            "type": "string"
+          },
+          "trekId": {
+            "type": "string"
+          },
+          "trekTitle": {
+            "type": "string"
+          },
+          "trekMainImage": {
+            "type": "string"
+          },
+          "trekLocation": {
+            "type": "string"
+          },
+          "trekDifficulty": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "groupSizeMin": {
+            "type": "number"
+          },
+          "groupSizeMax": {
+            "type": "number"
+          },
+          "stayType": {
+            "type": "string"
+          },
+          "itinerary": {
+            "type": "object"
+          },
+          "inclusions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclusions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "draft", "paused"]
+          },
+          "reviewCount": {
+            "type": "number"
+          },
+          "bookingCount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "operatorId",
+          "operatorName",
+          "operatorLogo",
+          "trekId",
+          "trekTitle",
+          "trekMainImage",
+          "trekLocation",
+          "trekDifficulty",
+          "price",
+          "groupSizeMin",
+          "groupSizeMax",
+          "itinerary",
+          "inclusions",
+          "exclusions",
+          "status",
+          "reviewCount",
+          "bookingCount",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "AvailableTrekDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": ["easy", "moderate", "hard", "expert"]
+          },
+          "duration": {
+            "type": "string"
+          },
+          "altitude": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "mainImage": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "location",
+          "difficulty",
+          "duration",
+          "altitude",
+          "description",
+          "mainImage"
+        ]
+      },
+      "UpdateOfferingDto": {
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": "number",
+            "description": "Price per person in INR",
+            "example": 12000
+          },
+          "groupSizeMin": {
+            "type": "number",
+            "description": "Minimum group size",
+            "example": 5
+          },
+          "groupSizeMax": {
+            "type": "number",
+            "description": "Maximum group size",
+            "example": 15
+          },
+          "stayType": {
+            "type": "string",
+            "description": "Stay type",
+            "example": "Camp"
+          },
+          "itinerary": {
+            "description": "Trek itinerary (array of day-wise details)",
+            "example": [
+              {
+                "day": 1,
+                "title": "Base camp arrival",
+                "description": "Arrive at base camp"
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inclusions": {
+            "description": "What is included in the package",
+            "example": ["Meals", "Accommodation", "Guide"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclusions": {
+            "description": "What is excluded from the package",
+            "example": ["Personal expenses", "Travel insurance"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CreateBookingDto": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "description": "Offering ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "offeringDateId": {
+            "type": "string",
+            "description": "Offering Date ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "travellerName": {
+            "type": "string",
+            "description": "Traveller name",
+            "example": "John Doe"
+          },
+          "travellerEmail": {
+            "type": "string",
+            "description": "Traveller email",
+            "example": "john@example.com"
+          },
+          "travellerContact": {
+            "type": "string",
+            "description": "Traveller contact number",
+            "example": "+919876543210"
+          },
+          "emergencyContactName": {
+            "type": "string",
+            "description": "Emergency contact name",
+            "example": "Jane Doe"
+          },
+          "emergencyContactNumber": {
+            "type": "string",
+            "description": "Emergency contact number",
+            "example": "+919876543211"
+          },
+          "headcount": {
+            "type": "number",
+            "description": "Number of people",
+            "example": 2
+          }
+        },
+        "required": [
+          "offeringId",
+          "travellerName",
+          "travellerEmail",
+          "travellerContact",
+          "headcount"
+        ]
+      },
+      "BookingResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "bookingNumber": {
+            "type": "string"
+          },
+          "trekId": {
+            "type": "string"
+          },
+          "trekTitle": {
+            "type": "string"
+          },
+          "operatorId": {
+            "type": "string"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "offeringId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "offeringDateId": {
+            "type": "string"
+          },
+          "departureDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "travellerName": {
+            "type": "string"
+          },
+          "travellerEmail": {
+            "type": "string"
+          },
+          "travellerContact": {
+            "type": "string"
+          },
+          "emergencyContactName": {
+            "type": "string"
+          },
+          "emergencyContactNumber": {
+            "type": "string"
+          },
+          "headcount": {
+            "type": "number"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "bookingNumber",
+          "trekId",
+          "trekTitle",
+          "operatorId",
+          "operatorName",
+          "offeringId",
+          "travellerName",
+          "travellerEmail",
+          "travellerContact",
+          "headcount",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "CreateOfferingDateDto": {
+        "type": "object",
+        "properties": {
+          "offeringId": {
+            "type": "string",
+            "description": "Offering ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "departureDate": {
+            "type": "string",
+            "description": "Departure date",
+            "example": "2026-03-15"
+          },
+          "totalSeats": {
+            "type": "number",
+            "description": "Total seats available",
+            "example": 15
+          }
+        },
+        "required": ["offeringId", "departureDate", "totalSeats"]
+      },
+      "OfferingDateResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "offeringId": {
+            "type": "string"
+          },
+          "departureDate": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "totalSeats": {
+            "type": "number"
+          },
+          "availableSeats": {
+            "type": "number"
+          },
+          "bookedSeats": {
+            "type": "number"
+          },
+          "isAvailable": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "offeringId",
+          "departureDate",
+          "totalSeats",
+          "availableSeats",
+          "bookedSeats",
+          "isAvailable",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "CreateOfferingImageDto": {
+        "type": "object",
+        "properties": {
+          "trekId": {
+            "type": "string",
+            "description": "Trek ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "offeringId": {
+            "type": "string",
+            "description": "Offering ID (required for operators, optional for admins)",
+            "example": "f3b0c442-98fc-1c14-9afb-2a12dfae2146"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Image URL",
+            "example": "https://example.com/images/trek-image.jpg"
+          },
+          "month": {
+            "type": "number",
+            "description": "Month (1-12) for seasonal images",
+            "example": 3,
+            "minimum": 1,
+            "maximum": 12
+          },
+          "caption": {
+            "type": "string",
+            "description": "Image caption or description",
+            "example": "Beautiful sunrise view from the summit",
+            "maxLength": 200
+          }
+        },
+        "required": ["trekId", "imageUrl"]
+      },
+      "OfferingImageResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Image ID"
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Image URL"
+          },
+          "month": {
+            "type": "object",
+            "description": "Month (1-12)",
+            "nullable": true
+          },
+          "caption": {
+            "type": "object",
+            "description": "Image caption",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Created at timestamp"
+          },
+          "trek": {
+            "type": "object",
+            "description": "Trek information",
+            "nullable": true
+          },
+          "offering": {
+            "type": "object",
+            "description": "Offering information",
+            "nullable": true
+          },
+          "uploadedBy": {
+            "type": "object",
+            "description": "Uploaded by user information",
+            "nullable": true
+          }
+        },
+        "required": ["id", "imageUrl", "month", "caption", "createdAt"]
+      },
+      "OfferingImagesListResponseDto": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OfferingImageResponseDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Total count of images"
+          },
+          "page": {
+            "type": "number",
+            "description": "Current page number"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Items per page"
+          },
+          "totalPages": {
+            "type": "number",
+            "description": "Total number of pages"
+          }
+        },
+        "required": ["images", "total", "page", "limit", "totalPages"]
+      },
+      "CreateReviewDto": {
+        "type": "object",
+        "properties": {
+          "bookingId": {
+            "type": "string",
+            "description": "Booking ID",
+            "example": "e3b0c442-98fc-1c14-9afb-2a12dfae2145"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Rating (1-5)",
+            "example": 5
+          },
+          "comment": {
+            "type": "string",
+            "description": "Review comment",
+            "example": "Amazing trek experience!"
+          }
+        },
+        "required": ["bookingId", "rating"]
+      },
+      "ReviewResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "bookingId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          },
+          "trekId": {
+            "type": "string"
+          },
+          "trekTitle": {
+            "type": "string"
+          },
+          "operatorId": {
+            "type": "string"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "offeringId": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "operatorResponse": {
+            "type": "string"
+          },
+          "isVerified": {
+            "type": "boolean"
+          },
+          "isVisible": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "bookingId",
+          "userId",
+          "userName",
+          "trekId",
+          "trekTitle",
+          "operatorId",
+          "operatorName",
+          "offeringId",
+          "rating",
+          "isVerified",
+          "isVisible",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "RespondToReviewDto": {
+        "type": "object",
+        "properties": {
+          "operatorResponse": {
+            "type": "string",
+            "description": "Operator response to the review",
+            "example": "Thank you for your feedback!"
+          }
+        },
+        "required": ["operatorResponse"]
+      },
+      "UpdateUserStatusDto": {
+        "type": "object",
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether user should be active"
+          }
+        },
+        "required": ["isActive"]
+      },
+      "ResetUserPasswordDto": {
+        "type": "object",
+        "properties": {
+          "newPassword": {
+            "type": "string",
+            "example": "NewPassword123!",
+            "description": "New password for the user"
+          }
+        },
+        "required": ["newPassword"]
+      },
+      "UpdateOperatorStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "suspended"],
+            "example": "approved"
+          },
+          "reason": {
+            "type": "string",
+            "example": "Reason for status change"
+          }
+        },
+        "required": ["status"]
+      },
+      "VerifyOperatorDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["pending", "approved", "rejected", "suspended"],
+            "example": "approved",
+            "description": "Operator verification status"
+          },
+          "govtBusinessProof": {
+            "type": "string",
+            "example": "Updated government document URL"
+          },
+          "guideCertification": {
+            "type": "string",
+            "example": "Updated certification URL"
+          },
+          "verificationNotes": {
+            "type": "string",
+            "example": "Verification notes"
+          }
+        },
+        "required": ["status"]
+      },
+      "UpdateOfferingStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["active", "draft", "paused"],
+            "example": "active"
+          }
+        },
+        "required": ["status"]
+      },
+      "VerifyReviewDto": {
+        "type": "object",
+        "properties": {
+          "isVerified": {
+            "type": "boolean",
+            "example": true,
+            "description": "Verification status"
+          },
+          "verificationNotes": {
+            "type": "string",
+            "example": "Verification notes"
+          }
+        },
+        "required": ["isVerified"]
+      },
+      "UpdateReviewVisibilityDto": {
+        "type": "object",
+        "properties": {
+          "isVisible": {
+            "type": "boolean",
+            "example": true,
+            "description": "Visibility status"
+          },
+          "moderationReason": {
+            "type": "string",
+            "example": "Moderation reason"
+          }
+        },
+        "required": ["isVisible"]
+      },
+      "UpdatePayoutStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["pending", "processing", "completed", "failed"],
+            "example": "processing"
+          },
+          "transactionId": {
+            "type": "string",
+            "example": "TXN123456789"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Status update notes"
+          }
+        },
+        "required": ["status"]
+      },
+      "ProcessPayoutDto": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "string",
+            "example": "TXN123456789"
+          }
+        }
+      },
+      "SignupDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "User email address"
+          },
+          "password": {
+            "type": "string",
+            "example": "SecurePass123",
+            "description": "User password (minimum 8 characters)",
+            "minLength": 8
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe",
+            "description": "User full name"
+          }
+        },
+        "required": ["email", "password", "name"]
+      },
+      "AuthResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["traveller", "operator", "admin"],
+            "example": "traveller"
+          },
+          "access_token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        },
+        "required": ["id", "email", "name", "role", "access_token"]
+      },
+      "SigninDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com",
+            "description": "User email address"
+          },
+          "password": {
+            "type": "string",
+            "example": "SecurePass123",
+            "description": "User password"
+          }
+        },
+        "required": ["email", "password"]
+      },
+      "UserProfileDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "role": {
+            "type": "string",
+            "enum": ["traveller", "operator", "admin"],
+            "example": "traveller"
+          },
+          "phoneNumber": {
+            "type": "object",
+            "example": "+1234567890"
+          },
+          "avatar": {
+            "type": "object",
+            "example": "https://example.com/avatar.jpg"
+          }
+        },
+        "required": ["id", "email", "name", "role"]
+      },
+      "ChangePasswordDto": {
+        "type": "object",
+        "properties": {
+          "oldPassword": {
+            "type": "string",
+            "example": "OldPassword123",
+            "description": "Current password"
+          },
+          "newPassword": {
+            "type": "string",
+            "example": "NewPassword123",
+            "description": "New password (minimum 8 characters)",
+            "minLength": 8
+          }
+        },
+        "required": ["oldPassword", "newPassword"]
+      },
+      "LogoutResponseDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Successfully logged out"
+          }
+        },
+        "required": ["message"]
+      }
+    }
+  }
+}
