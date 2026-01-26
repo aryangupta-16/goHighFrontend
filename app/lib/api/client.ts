@@ -1,8 +1,9 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
 
 // API Base URL - can be environment specific
+// Note: Backend does NOT use /api prefix, routes are directly at root
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api'
+  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
 
 // Create axios instance
 export const apiClient = axios.create({
@@ -37,6 +38,15 @@ apiClient.interceptors.response.use(
     return response
   },
   (error: AxiosError) => {
+    // Log API errors for debugging
+    if (error.config) {
+      console.error(`API Error: ${error.config.method?.toUpperCase()} ${error.config.url}`, {
+        status: error.response?.status,
+        statusText: error.response?.statusText,
+        data: error.response?.data,
+      })
+    }
+
     // Handle different error cases
     if (error.response) {
       const status = error.response.status

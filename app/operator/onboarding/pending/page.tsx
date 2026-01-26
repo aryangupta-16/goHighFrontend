@@ -1,12 +1,44 @@
 'use client'
 
+import { useEffect } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/app/components/ui/Button'
+import { useOperatorProfile } from '@/app/lib/hooks/operators/useOperators'
 import HourglassEmptyRoundedIcon from '@mui/icons-material/HourglassEmptyRounded'
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded'
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded'
 
 export default function VerificationPendingPage() {
+  const router = useRouter()
+  const { data: profile, isLoading } = useOperatorProfile()
+
+  // Redirect if not onboarded or if approved
+  useEffect(() => {
+    if (!isLoading && profile) {
+      if (!profile.operatorId) {
+        router.push('/operator/onboarding')
+      } else if (profile.status === 'approved') {
+        router.push('/operator/dashboard')
+      }
+    }
+  }, [profile, isLoading, router])
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E] mx-auto"></div>
+          <p className="text-[#6B7280]">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  // Don't render if redirecting
+  if (profile && (!profile.operatorId || profile.status === 'approved')) {
+    return null
+  }
   return (
     <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center p-4">
       <div className="w-full max-w-2xl">
@@ -136,11 +168,13 @@ export default function VerificationPendingPage() {
                 Go to Home
               </Button>
             </Link>
-            <Link href="/auth/login" className="flex-1">
-              <Button variant="outline" fullWidth>
-                Sign In
-              </Button>
-            </Link>
+            <Button 
+              variant="outline" 
+              fullWidth
+              onClick={() => router.push('/operator/dashboard')}
+            >
+              View Dashboard
+            </Button>
           </div>
 
           {/* Support Note */}

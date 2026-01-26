@@ -61,6 +61,12 @@ export function useOperatorProfile() {
   return useQuery({
     queryKey: operatorKeys.profile(),
     queryFn: operatorService.getProfile,
+    retry: (failureCount, error: any) => {
+      // Don't retry on 404 - operator profile doesn't exist yet
+      if (error?.response?.status === 404) return false
+      return failureCount < 2
+    },
+    staleTime: 1000 * 60 * 5, // 5 minutes
   })
 }
 
@@ -68,8 +74,17 @@ export function useOperatorProfile() {
  * Hook to fetch operator dashboard stats
  */
 export function useOperatorDashboard() {
+  const { data: profile } = useOperatorProfile()
+
   return useQuery({
     queryKey: operatorKeys.dashboard(),
     queryFn: operatorService.getDashboard,
+    enabled: !!profile?.operatorId, // Only fetch dashboard if profile exists
+    retry: (failureCount, error: any) => {
+      // Don't retry on 404
+      if (error?.response?.status === 404) return false
+      return failureCount < 2
+    },
+    staleTime: 1000 * 60 * 2, // 2 minutes
   })
 }
