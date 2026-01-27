@@ -25,7 +25,22 @@ export function GuestGuard({ children, redirectUrl }: GuestGuardProps) {
       } else if (user.role === 'admin') {
         router.push('/admin')
       } else if (user.role === 'operator') {
-        router.push('/operator/dashboard')
+        // Check if operator has completed onboarding
+        const checkOperatorStatus = async () => {
+          try {
+            const { operatorService } = await import('@/app/lib/api/services')
+            const profile = await operatorService.getProfile()
+            
+            if (!profile.operatorId) {
+              router.push('/operator/onboarding')
+            } else {
+              router.push('/operator/dashboard')
+            }
+          } catch (error) {
+            router.push('/operator/onboarding')
+          }
+        }
+        checkOperatorStatus()
       } else {
         router.push('/')
       }

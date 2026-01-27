@@ -2,8 +2,10 @@
 
 import { useMemo } from 'react'
 import { useRouter } from 'next/navigation'
+import { motion } from 'framer-motion'
 import { Button } from '@/app/components/ui/Button'
 import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { SkeletonTable } from '@/app/components/ui/SkeletonCard'
 import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
 import type { BookingResponseDto } from '@/app/lib/api/types'
 
@@ -20,7 +22,7 @@ export default function BookingsPage() {
       {
         id: 'bookingNumber',
         label: 'Booking ID',
-        render: row => <span className="text-sm">#{row.bookingNumber}</span>,
+        render: row => <span className="text-sm font-semibold text-[#2F6F4E]">#{row.bookingNumber}</span>,
       },
       {
         id: 'trekTitle',
@@ -69,34 +71,49 @@ export default function BookingsPage() {
     <div className="min-h-screen bg-[#F7F8F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+        >
           <div>
-            <p className="text-sm font-semibold text-[#2F6F4E] flex items-center gap-2">
-              <span className="inline-flex h-2 w-2 rounded-full bg-[#2F6F4E]" />
-              Bookings Management
-            </p>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#1C1E1A] mt-1">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="inline-flex h-2 w-2 rounded-full bg-[#2F6F4E] animate-pulse" />
+              <p className="text-sm font-semibold text-[#2F6F4E]">
+                Bookings Management
+              </p>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-bold text-[#1C1E1A]">
               Your Bookings
             </h1>
-            <p className="text-[#6B7280] mt-1">
+            <p className="text-[#6B7280] mt-2 text-lg">
               Track and manage all your trek bookings.
             </p>
           </div>
-          <Button
-            onClick={() => router.push('/operator/bookings/manual')}
-            className="whitespace-nowrap"
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
           >
-            Create Manual Booking
-          </Button>
-        </div>
+            <Button
+              onClick={() => router.push('/operator/bookings/manual')}
+              variant="gradient"
+              className="whitespace-nowrap"
+            >
+              Create Manual Booking
+            </Button>
+          </motion.div>
+        </motion.div>
 
         {/* Bookings Table */}
-        <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm space-y-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="rounded-3xl border border-[#E5E7EB] bg-white p-6 shadow-lg hover:shadow-xl transition-shadow"
+        >
           {isLoading ? (
-            <div className="text-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E] mx-auto"></div>
-              <p className="text-[#6B7280] mt-4">Loading bookings...</p>
-            </div>
+            <SkeletonTable rows={5} />
           ) : error ? (
             <div className="text-center py-12">
               <p className="text-lg text-[#DC2626]">Failed to load bookings</p>
@@ -131,7 +148,7 @@ export default function BookingsPage() {
               />
             </>
           )}
-        </div>
+        </motion.div>
       </div>
     </div>
   )

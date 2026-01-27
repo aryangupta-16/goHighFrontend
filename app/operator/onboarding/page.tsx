@@ -4,9 +4,9 @@ import {
   TrekOperatorForm,
   TrekOperatorFormData,
 } from '@/app/operator/onboarding/TrekOperatorForm'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { useOnboardOperator } from '@/app/lib/hooks/operators/useOperators'
+import { useOnboardOperator, useOperatorProfile } from '@/app/lib/hooks/operators/useOperators'
 import { useUIStore } from '@/app/lib/store'
 
 export default function TrekOperatorOnboardingPage() {
@@ -14,6 +14,19 @@ export default function TrekOperatorOnboardingPage() {
   const router = useRouter()
   const onboardOperator = useOnboardOperator()
   const addToast = useUIStore(state => state.addToast)
+  const { data: profile, isLoading: isLoadingProfile } = useOperatorProfile()
+
+  // Redirect if already onboarded
+  useEffect(() => {
+    if (!isLoadingProfile && profile?.operatorId) {
+      // If already onboarded, redirect based on status
+      if (profile.status === 'pending') {
+        router.push('/operator/onboarding/pending')
+      } else if (profile.status === 'approved') {
+        router.push('/operator/dashboard')
+      }
+    }
+  }, [profile, isLoadingProfile, router])
 
   const handleFormSubmit = async (formData: TrekOperatorFormData) => {
     setIsLoading(true)
@@ -48,6 +61,23 @@ export default function TrekOperatorOnboardingPage() {
     } finally {
       setIsLoading(false)
     }
+  }
+
+  // Show loading while checking profile
+  if (isLoadingProfile) {
+    return (
+      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E] mx-auto"></div>
+          <p className="text-[#6B7280]">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  // Don't render form if already onboarded (will redirect)
+  if (profile?.operatorId) {
+    return null
   }
 
   return (

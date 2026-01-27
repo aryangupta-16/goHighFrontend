@@ -2,7 +2,7 @@ import { ButtonHTMLAttributes, ReactNode } from 'react'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
-  variant?: 'primary' | 'secondary' | 'outline'
+  variant?: 'primary' | 'secondary' | 'outline' | 'gradient' | 'glass'
   fullWidth?: boolean
   isLoading?: boolean
 }
@@ -27,6 +27,8 @@ export function Button({
     focus:ring-[#2F6F4E]/20
     disabled:opacity-50 
     disabled:cursor-not-allowed
+    active:scale-95
+    hover:scale-105
     ${fullWidth ? 'w-full' : ''}
   `
 
@@ -37,12 +39,15 @@ export function Button({
       hover:bg-[#265940] 
       active:bg-[#1e4630]
       shadow-lg shadow-[#2F6F4E]/20
+      hover:shadow-xl hover:shadow-[#2F6F4E]/30
     `,
     secondary: `
       bg-[#F7F8F5] 
       text-[#1C1E1A] 
       hover:bg-gray-200 
       active:bg-gray-300
+      shadow-md
+      hover:shadow-lg
     `,
     outline: `
       bg-transparent 
@@ -50,6 +55,19 @@ export function Button({
       text-[#1C1E1A] 
       hover:border-[#2F6F4E] 
       hover:bg-[#2F6F4E]/5
+      hover:shadow-md
+    `,
+    gradient: `
+      bg-gradient-to-r from-[#2F6F4E] to-[#265940]
+      text-white 
+      shadow-lg shadow-[#2F6F4E]/30
+      hover:shadow-xl hover:shadow-[#2F6F4E]/40
+      hover:from-[#265940] hover:to-[#1e4630]
+    `,
+    glass: `
+      bg-white/10 backdrop-blur-md border border-white/20
+      text-[#1C1E1A] hover:bg-white/20
+      shadow-lg
     `,
   }
 

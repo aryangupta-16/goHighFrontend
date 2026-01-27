@@ -79,8 +79,12 @@ function ProfilePageContent() {
     return (
       <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#2F6F4E] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-600">Loading profile...</p>
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+            className="w-16 h-16 border-4 border-[#2F6F4E] border-t-transparent rounded-full mx-auto mb-4"
+          />
+          <p className="text-gray-600 font-medium">Loading profile...</p>
         </div>
       </div>
     )
@@ -116,22 +120,40 @@ function ProfilePageContent() {
     <div className="min-h-screen bg-[#F7F8F5] py-12">
       <div className="max-w-4xl mx-auto px-4">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-[#1C1E1A] mb-2">My Profile</h1>
-          <p className="text-gray-600">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8"
+        >
+          <div className="flex items-center gap-2 mb-2">
+            <span className="inline-flex h-2 w-2 rounded-full bg-[#2F6F4E] animate-pulse" />
+            <span className="text-sm font-semibold text-[#2F6F4E]">
+              Account Settings
+            </span>
+          </div>
+          <h1 className="text-5xl font-bold text-[#1C1E1A] mb-3">My Profile</h1>
+          <p className="text-lg text-gray-600">
             Manage your account settings and preferences
           </p>
-        </div>
+        </motion.div>
 
         {/* Profile Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-2xl shadow-lg p-8 mb-6"
+          transition={{ delay: 0.1 }}
+          className="relative overflow-hidden bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-xl border border-white/20 rounded-3xl shadow-[0_8px_32px_0_rgba(47,111,78,0.12)] p-8 mb-6 hover:shadow-[0_8px_48px_0_rgba(47,111,78,0.18)] transition-all duration-300"
         >
+          {/* Decorative gradient */}
+          <div className="absolute -right-20 -top-20 w-64 h-64 bg-gradient-to-br from-[#2F6F4E]/10 to-transparent rounded-full blur-3xl" />
+
           {/* Avatar & Name */}
-          <div className="flex items-start gap-6 mb-8 pb-8 border-b border-gray-200">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#2F6F4E] to-[#1C4532] flex items-center justify-center flex-shrink-0">
+          <div className="relative z-10 flex items-start gap-6 mb-8 pb-8 border-b border-gray-200">
+            <motion.div
+              whileHover={{ scale: 1.05, rotate: 5 }}
+              transition={{ type: 'spring', stiffness: 300 }}
+              className="w-24 h-24 rounded-full bg-gradient-to-br from-[#2F6F4E] to-[#1C4532] flex items-center justify-center flex-shrink-0 shadow-lg shadow-[#2F6F4E]/30"
+            >
               {user.avatar ? (
                 <img
                   src={user.avatar}
@@ -143,9 +165,9 @@ function ProfilePageContent() {
                   {user.name.charAt(0).toUpperCase()}
                 </span>
               )}
-            </div>
+            </motion.div>
             <div className="flex-1">
-              <h2 className="text-2xl font-bold text-[#1C1E1A] mb-2">
+              <h2 className="text-3xl font-bold text-[#1C1E1A] mb-2">
                 {user.name}
               </h2>
               <span

@@ -57,6 +57,7 @@ export function useSignupOperator() {
     onSuccess: response => {
       const { access_token, ...user } = response
       setAuth(user, access_token)
+      // Always redirect new operators to onboarding
       router.push('/operator/onboarding')
     },
   })
@@ -71,7 +72,7 @@ export function useSignin() {
 
   return useMutation({
     mutationFn: (data: SigninDto) => authService.signin(data),
-    onSuccess: response => {
+    onSuccess: async response => {
       const { access_token, ...user } = response
       setAuth(user, access_token)
 
@@ -79,7 +80,21 @@ export function useSignin() {
       if (user.role === 'admin') {
         router.push('/admin')
       } else if (user.role === 'operator') {
-        router.push('/operator/dashboard')
+        // Check if operator has completed onboarding
+        try {
+          const { operatorService } = await import('@/app/lib/api/services')
+          const profile = await operatorService.getProfile()
+          
+          // If no operatorId, they haven't completed onboarding
+          if (!profile.operatorId) {
+            router.push('/operator/onboarding')
+          } else {
+            router.push('/operator/dashboard')
+          }
+        } catch (error) {
+          // If profile fetch fails, redirect to onboarding to be safe
+          router.push('/operator/onboarding')
+        }
       } else {
         router.push('/')
       }
