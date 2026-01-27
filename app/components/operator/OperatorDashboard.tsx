@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   TrendingUp,
@@ -10,6 +10,7 @@ import {
   ArrowForward,
   AccessTime,
 } from '@mui/icons-material'
+import { motion } from 'framer-motion'
 import { Button } from '@/app/components/ui/Button'
 import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
 import { useOperatorDashboard } from '@/app/lib/hooks/operators/useOperators'
@@ -25,6 +26,39 @@ type UpcomingDeparture = {
   trekTitle: string
   bookedSeats: number
   totalSeats: number
+}
+
+function AnimatedCounter({ value }: { value: string }) {
+  const [displayValue, setDisplayValue] = useState('0')
+
+  useEffect(() => {
+    const numericValue = parseFloat(value.replace(/[^0-9.]/g, ''))
+    if (isNaN(numericValue)) {
+      setDisplayValue(value)
+      return
+    }
+
+    let start = 0
+    const duration = 1500
+    const increment = numericValue / (duration / 16)
+
+    const timer = setInterval(() => {
+      start += increment
+      if (start >= numericValue) {
+        setDisplayValue(value)
+        clearInterval(timer)
+      } else {
+        const formatted = value.includes('₹')
+          ? `₹${Math.floor(start).toLocaleString()}`
+          : Math.floor(start).toString()
+        setDisplayValue(formatted)
+      }
+    }, 16)
+
+    return () => clearInterval(timer)
+  }, [value])
+
+  return <span>{displayValue}</span>
 }
 
 function Sparkline() {
@@ -110,8 +144,12 @@ export default function OperatorDashboard() {
     return (
       <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E] mx-auto"></div>
-          <p className="text-[#6B7280]">Loading dashboard...</p>
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+            className="w-16 h-16 border-4 border-[#2F6F4E] border-t-transparent rounded-full mx-auto"
+          />
+          <p className="text-[#6B7280] font-medium">Loading dashboard...</p>
         </div>
       </div>
     )
@@ -215,51 +253,92 @@ export default function OperatorDashboard() {
 
         {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {kpiCards.map(card => (
-            <div
+          {kpiCards.map((card, index) => (
+            <motion.div
               key={card.label}
-              className="rounded-2xl border border-[#E5E7EB] bg-white p-4 shadow-sm hover:shadow-md transition-shadow"
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(47,111,78,0.12)] p-6 hover:shadow-[0_8px_48px_0_rgba(47,111,78,0.18)] transition-all duration-300"
             >
-              <div className="flex items-center justify-between mb-3">
-                <p className="text-sm text-[#6B7280]">{card.label}</p>
-                <card.icon className="text-[#2F6F4E]" />
+              {/* Animated gradient background */}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#2F6F4E]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+              {/* Content */}
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-4">
+                  <p className="text-sm font-medium text-[#6B7280]">
+                    {card.label}
+                  </p>
+                  <div className="p-2 rounded-xl bg-gradient-to-br from-[#2F6F4E]/10 to-[#2F6F4E]/5 group-hover:scale-110 transition-transform duration-300">
+                    <card.icon className="text-[#2F6F4E] w-5 h-5" />
+                  </div>
+                </div>
+                <div className="text-3xl font-bold text-[#1C1E1A] mb-2">
+                  <AnimatedCounter value={card.value} />
+                </div>
+                <p className="text-sm text-[#2F6F4E] font-medium flex items-center gap-1">
+                  <TrendingUp className="w-4 h-4" />
+                  {card.trend}
+                </p>
               </div>
-              <div className="text-2xl font-bold text-[#1C1E1A]">
-                {card.value}
-              </div>
-              <p className="text-sm text-[#2F6F4E] mt-1">{card.trend}</p>
-            </div>
+
+              {/* Decorative corner */}
+              <div className="absolute -right-8 -bottom-8 w-24 h-24 bg-gradient-to-br from-[#2F6F4E]/10 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
+            </motion.div>
           ))}
         </div>
 
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-2">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="lg:col-span-2 rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
+          >
+            <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-sm text-[#6B7280]">Bookings trend</p>
+                <p className="text-sm text-[#6B7280] font-medium">
+                  Bookings trend
+                </p>
                 <h3 className="text-xl font-bold text-[#1C1E1A]">
                   Last 9 weeks
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-2 text-sm text-[#2F6F4E] bg-[#E6F2EC] px-3 py-1 rounded-full">
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.6, type: 'spring', stiffness: 200 }}
+                className="inline-flex items-center gap-2 text-sm text-[#2F6F4E] bg-gradient-to-r from-[#E6F2EC] to-[#d4e8dd] px-4 py-2 rounded-full font-semibold shadow-sm"
+              >
                 <TrendingUp className="w-4 h-4" />
                 +18%
-              </span>
+              </motion.span>
             </div>
             <Sparkline />
-          </div>
+          </motion.div>
 
-          <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-2">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="rounded-2xl border border-[#E5E7EB] bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
+          >
+            <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-sm text-[#6B7280]">Revenue split</p>
+                <p className="text-sm text-[#6B7280] font-medium">
+                  Revenue split
+                </p>
                 <h3 className="text-xl font-bold text-[#1C1E1A]">Top treks</h3>
               </div>
-              <AttachMoney className="text-[#2F6F4E]" />
+              <div className="p-2 rounded-xl bg-gradient-to-br from-[#2F6F4E]/10 to-[#2F6F4E]/5">
+                <AttachMoney className="text-[#2F6F4E]" />
+              </div>
             </div>
             <RevenueBars topTreks={topTreks} />
-          </div>
+          </motion.div>
         </div>
 
         {/* Tables */}

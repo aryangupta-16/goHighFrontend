@@ -38,7 +38,7 @@ export default function OperatorCard({ operator, index }: OperatorCardProps) {
           {/* Header with Logo */}
           <div className="relative h-32 bg-gradient-to-br from-[#2F6F4E] to-[#1a4029]">
             {/* Verified Badge */}
-            {operator.isVerified && (
+            {operator.verifiedAt && (
               <div className="absolute top-4 right-4 bg-white rounded-full p-1.5 shadow-lg">
                 <svg
                   className="w-4 h-4 text-[#2F6F4E]"

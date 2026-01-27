@@ -29,6 +29,7 @@ const difficultyLabels: Record<TrekDifficulty, string> = {
 export default function TrekListCard({ trek, index }: TrekListCardProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [imageError, setImageError] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
 
   const images =
     trek.images && trek.images.length > 0 ? trek.images : [trek.mainImage]
@@ -60,25 +61,33 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
     >
       <Link href={`/treks/${trek.id}`}>
         <motion.div
-          whileHover={{ y: -8, scale: 1.02 }}
-          transition={{ duration: 0.3 }}
-          className="bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer group h-full flex flex-col"
+          whileHover={{ y: -8 }}
+          transition={{ duration: 0.3, type: 'spring', stiffness: 300 }}
+          className="bg-white rounded-3xl shadow-lg overflow-hidden cursor-pointer group h-full flex flex-col hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#2F6F4E]/20"
         >
           {/* Image Carousel */}
           <div className="relative w-full h-64 overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
             {/* Main Image */}
             {!imageError ? (
-              <Image
-                src={images[currentImageIndex]}
-                alt={trek.title}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                onError={() => setImageError(true)}
-              />
+              <motion.div
+                animate={{ scale: isHovered ? 1.1 : 1 }}
+                transition={{ duration: 0.6 }}
+                className="w-full h-full"
+              >
+                <Image
+                  src={images[currentImageIndex]}
+                  alt={trek.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                  onError={() => setImageError(true)}
+                />
+              </motion.div>
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-white text-center">

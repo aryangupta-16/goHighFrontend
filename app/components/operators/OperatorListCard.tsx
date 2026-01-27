@@ -67,7 +67,7 @@ export default function OperatorListCard({
                   <h3 className="text-lg font-bold text-[#1C1E1A] group-hover:text-[#2F6F4E] transition-colors line-clamp-2">
                     {operator.operatorName}
                   </h3>
-                  {operator.isVerified && (
+                  {operator.verifiedAt && (
                     <div className="flex-shrink-0 bg-[#2F6F4E]/10 rounded-full p-1">
                       <svg
                         className="w-4 h-4 text-[#2F6F4E]"

@@ -25,7 +25,7 @@ export default function TrekImageGallery({
       url: img.imageUrl,
       type: 'operator' as const,
       caption: img.caption,
-      operatorName: img.offering?.operator?.name,
+      operatorName: img.uploadedBy?.name,
     }))
     return [...trekImages, ...opImages]
   }, [images, operatorImages])
