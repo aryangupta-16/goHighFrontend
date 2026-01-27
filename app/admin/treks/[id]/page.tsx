@@ -9,6 +9,7 @@ import { Select } from '@/app/components/ui/Select'
 import { StatusBadge } from '@/app/components/admin/StatusBadge'
 import { Divider } from '@/app/components/ui/Divider'
 import { Toast } from '@/app/components/ui/Toast'
+import { SingleImageUpload } from '@/app/components/ui/SingleImageUpload'
 import { ArrowBack, Save } from '@mui/icons-material'
 import { useAdminTrek, useUpdateTrek } from '@/app/lib/hooks'
 import type { TrekDetailDto, AdminUpdateTrekDto } from '@/app/lib/api/types'
@@ -264,12 +265,15 @@ export default function TrekViewPage() {
                 disabled={!isEditing}
               />
 
-              {/* Main Image URL */}
-              <Input
-                label="Main Image URL"
-                value={formData.mainImage || ''}
-                onChange={e => handleInputChange('mainImage', e.target.value)}
-                placeholder="https://example.com/image.jpg"
+              {/* Main Image */}
+              <SingleImageUpload
+                trekId={trekId}
+                offeringId="main"
+                uploadType="trek"
+                onUploadComplete={url => handleInputChange('mainImage', url)}
+                currentImageUrl={formData.mainImage}
+                label="Main Image"
+                helperText="Upload high-quality trek image (JPEG or PNG, max 5MB)"
                 disabled={!isEditing}
               />
 

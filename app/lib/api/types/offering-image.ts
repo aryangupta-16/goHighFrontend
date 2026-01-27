@@ -14,6 +14,10 @@ export interface OfferingImageResponseDto {
   offering?: {
     id: string
     price: number
+    operator?: {
+      id: string
+      name: string
+    }
   }
   uploadedBy?: {
     id: string
@@ -24,7 +28,7 @@ export interface OfferingImageResponseDto {
 
 export interface CreateOfferingImageDto {
   trekId: string
-  offeringId: string
+  offeringId?: string // Optional - required for operators, optional for admins
   imageUrl: string
   month?: number // 1-12
   caption?: string
@@ -41,10 +45,14 @@ export interface OfferingImageFilters {
   order?: 'asc' | 'desc'
 }
 
-export interface OfferingImagesPaginatedResponse {
+// API response uses this name according to OpenAPI spec
+export interface OfferingImagesListResponseDto {
   images: OfferingImageResponseDto[]
   total: number
   page: number
   limit: number
   totalPages: number
 }
+
+// Alias for backward compatibility
+export type OfferingImagesPaginatedResponse = OfferingImagesListResponseDto
