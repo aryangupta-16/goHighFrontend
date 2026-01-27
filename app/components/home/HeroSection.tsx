@@ -7,11 +7,15 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 
 export default function HeroSection() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [windowSize, setWindowSize] = useState({ width: 1, height: 1 })
   const { scrollY } = useScroll()
   const y = useTransform(scrollY, [0, 500], [0, 150])
   const opacity = useTransform(scrollY, [0, 300], [1, 0])
 
   useEffect(() => {
+    // Set initial window size
+    setWindowSize({ width: window.innerWidth, height: window.innerHeight })
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY })
     }
@@ -19,8 +23,8 @@ export default function HeroSection() {
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
 
-  const gradientX = (mousePosition.x / window.innerWidth) * 100
-  const gradientY = (mousePosition.y / window.innerHeight) * 100
+  const gradientX = (mousePosition.x / windowSize.width) * 100
+  const gradientY = (mousePosition.y / windowSize.height) * 100
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20">
