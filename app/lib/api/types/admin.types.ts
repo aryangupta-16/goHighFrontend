@@ -261,6 +261,12 @@ export interface TrekDetailDto {
   }>
   inclusions: string[]
   exclusions: string[]
+  // New optional fields
+  bestSeasons?: string[]
+  isPopular?: boolean
+  highlights?: string[]
+  fitnessLevel?: any
+  faqs?: any[]
   createdAt: string
   updatedAt: string
 }
@@ -278,6 +284,11 @@ export interface AdminUpdateTrekDto {
   altitude?: number
   mainImage?: string
   duration?: string
+  bestSeasons?: string[]
+  isPopular?: boolean
+  highlights?: string[]
+  fitnessLevel?: any
+  faqs?: any[]
 }
 
 export interface TrekOfferingDto {

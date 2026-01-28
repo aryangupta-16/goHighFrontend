@@ -3,6 +3,8 @@ import type {
   CreateReviewDto,
   ReviewResponseDto,
   RespondToReviewDto,
+  OfferingReviewResponse,
+  GetOfferingReviewsParams,
 } from '@/app/lib/api/types'
 
 export const reviewService = {
@@ -16,6 +18,23 @@ export const reviewService = {
   getReviewsByTrek: async (trekId: string): Promise<ReviewResponseDto[]> => {
     const response = await apiClient.get<ReviewResponseDto[]>(
       `/review/trek/${trekId}`,
+    )
+    return response.data
+  },
+
+  // Get reviews by offering ID (public)
+  getReviewsByOffering: async (
+    offeringId: string,
+    params?: GetOfferingReviewsParams,
+  ): Promise<OfferingReviewResponse> => {
+    // Filter out undefined values from params
+    const cleanParams = params
+      ? Object.fromEntries(Object.entries(params).filter(([_, v]) => v !== undefined))
+      : {}
+
+    const response = await apiClient.get<OfferingReviewResponse>(
+      `/review/offering/${offeringId}`,
+      { params: cleanParams },
     )
     return response.data
   },

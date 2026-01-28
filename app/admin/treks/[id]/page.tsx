@@ -41,6 +41,11 @@ export default function TrekViewPage() {
         description: trek.description || '',
         altitude: trek.altitude || 0,
         mainImage: trek.mainImage || '',
+        bestSeasons: trek.bestSeasons || [],
+        isPopular: trek.isPopular || false,
+        highlights: trek.highlights || [],
+        fitnessLevel: trek.fitnessLevel || {},
+        faqs: trek.faqs || [],
       })
     }
   }, [trek])
@@ -83,6 +88,11 @@ export default function TrekViewPage() {
         description: trek.description,
         altitude: trek.altitude,
         mainImage: trek.mainImage,
+        bestSeasons: trek.bestSeasons || [],
+        isPopular: trek.isPopular || false,
+        highlights: trek.highlights || [],
+        fitnessLevel: trek.fitnessLevel || {},
+        faqs: trek.faqs || [],
       })
 
   if (isLoading) {
@@ -174,6 +184,11 @@ export default function TrekViewPage() {
                       description: trek.description || '',
                       altitude: trek.altitude || 0,
                       mainImage: trek.mainImage || '',
+                      bestSeasons: trek.bestSeasons || [],
+                      isPopular: trek.isPopular || false,
+                      highlights: trek.highlights || [],
+                      fitnessLevel: trek.fitnessLevel || {},
+                      faqs: trek.faqs || [],
                     })
                   }
                 }}
@@ -332,6 +347,99 @@ export default function TrekViewPage() {
                     {formData.difficulty || 'easy'}
                   </span>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Enhanced Trek Properties */}
+          <div className="rounded-lg border border-[#E5E7EB] bg-white p-6">
+            <h2 className="text-lg font-bold text-[#1C1E1A] mb-6">
+              Enhanced Properties
+            </h2>
+
+            <div className="space-y-6">
+              {/* Is Popular Toggle */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-medium text-[#1C1E1A]">
+                    Mark as Popular Trek
+                  </label>
+                  <button
+                    onClick={() =>
+                      handleInputChange(
+                        'isPopular',
+                        !(formData.isPopular as boolean),
+                      )
+                    }
+                    disabled={!isEditing}
+                    className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
+                      formData.isPopular
+                        ? 'bg-[#2F6F4E]'
+                        : 'bg-[#E5E7EB]'
+                    } ${!isEditing ? 'opacity-50 cursor-not-allowed' : ''}`}
+                  >
+                    <span
+                      className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
+                        formData.isPopular ? 'translate-x-7' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </div>
+                <p className="text-xs text-[#6B7280]">
+                  Featured treks are highlighted across the platform
+                </p>
+              </div>
+
+              {/* Best Seasons */}
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-[#1C1E1A]">
+                  Best Seasons (comma-separated)
+                </label>
+                <textarea
+                  value={(formData.bestSeasons as string[])?.join(', ') || ''}
+                  onChange={e =>
+                    handleInputChange(
+                      'bestSeasons',
+                      e.target.value
+                        .split(',')
+                        .map(s => s.trim())
+                        .filter(s => s),
+                    )
+                  }
+                  placeholder="e.g., April, May, September, October"
+                  disabled={!isEditing}
+                  className={`w-full px-4 py-3 bg-white border-2 border-[#E5E7EB] rounded-xl text-[#1C1E1A] placeholder:text-[#6B7280] focus:outline-none focus:border-[#2F6F4E] focus:bg-white transition-all duration-200 resize-none ${!isEditing ? 'disabled:opacity-75 disabled:cursor-not-allowed' : ''}`}
+                  rows={2}
+                />
+                <p className="text-xs text-[#6B7280]">
+                  Separate months with commas
+                </p>
+              </div>
+
+              {/* Highlights */}
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-[#1C1E1A]">
+                  Highlights (one per line)
+                </label>
+                <textarea
+                  value={(formData.highlights as string[])?.join('\n') || ''}
+                  onChange={e =>
+                    handleInputChange(
+                      'highlights',
+                      e.target.value
+                        .split('\n')
+                        .map(s => s.trim())
+                        .filter(s => s),
+                    )
+                  }
+                  placeholder="e.g., Stunning mountain views&#10;Wildlife spotting opportunities&#10;Ancient temples"
+                  disabled={!isEditing}
+                  className={`w-full px-4 py-3 bg-white border-2 border-[#E5E7EB] rounded-xl text-[#1C1E1A] placeholder:text-[#6B7280] focus:outline-none focus:border-[#2F6F4E] focus:bg-white transition-all duration-200 resize-none ${!isEditing ? 'disabled:opacity-75 disabled:cursor-not-allowed' : ''}`}
+                  rows={4}
+                />
+                <p className="text-xs text-[#6B7280]">
+                  Enter each highlight on a new line
+                </p>
               </div>
             </div>
           </div>

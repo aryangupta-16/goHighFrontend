@@ -1,11 +1,14 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { reviewService } from '@/app/lib/api/services'
-import type { CreateReviewDto, RespondToReviewDto } from '@/app/lib/api/types'
+import type { CreateReviewDto, RespondToReviewDto, GetOfferingReviewsParams } from '@/app/lib/api/types'
 
 // Query keys
 export const reviewKeys = {
   all: ['reviews'] as const,
   byTrek: (trekId: string) => [...reviewKeys.all, 'trek', trekId] as const,
+  byOffering: (offeringId: string) => [...reviewKeys.all, 'offering', offeringId] as const,
+  byOfferingFiltered: (offeringId: string, params?: GetOfferingReviewsParams) =>
+    [...reviewKeys.byOffering(offeringId), params] as const,
   byOperator: (operatorId: string) =>
     [...reviewKeys.all, 'operator', operatorId] as const,
   myReviews: () => [...reviewKeys.all, 'my'] as const,
@@ -19,6 +22,20 @@ export function useReviewsByTrek(trekId: string) {
     queryKey: reviewKeys.byTrek(trekId),
     queryFn: () => reviewService.getReviewsByTrek(trekId),
     enabled: !!trekId,
+  })
+}
+
+/**
+ * Hook to fetch reviews for an offering with pagination and filtering
+ */
+export function useOfferingReviews(
+  offeringId: string,
+  params?: GetOfferingReviewsParams,
+) {
+  return useQuery({
+    queryKey: reviewKeys.byOfferingFiltered(offeringId, params),
+    queryFn: () => reviewService.getReviewsByOffering(offeringId, params),
+    enabled: !!offeringId,
   })
 }
 
@@ -56,6 +73,11 @@ export function useCreateReview() {
       if (result.trekId) {
         queryClient.invalidateQueries({
           queryKey: reviewKeys.byTrek(result.trekId),
+        })
+      }
+      if (result.offeringId) {
+        queryClient.invalidateQueries({
+          queryKey: reviewKeys.byOffering(result.offeringId),
         })
       }
       if (result.operatorId) {
