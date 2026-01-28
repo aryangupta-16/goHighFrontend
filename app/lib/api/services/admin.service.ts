@@ -25,6 +25,8 @@ import type {
   AdminUpdateTrekDto,
   TrekOfferingDto,
   TrekStatisticsDto,
+  AdminCreateTrekDto,
+  CreateTrekResponse,
   // Offerings
   OfferingListQuery,
   OfferingListResponseDto,
@@ -234,6 +236,15 @@ export const adminService = {
     ): Promise<TrekDetailDto> => {
       const response = await apiClient.put<TrekDetailDto>(
         `/admin/treks/${id}`,
+        data,
+      )
+      return response.data
+    },
+
+    // POST /admin/treks - Create new trek (Admin only)
+    create: async (data: AdminCreateTrekDto): Promise<CreateTrekResponse> => {
+      const response = await apiClient.post<CreateTrekResponse>(
+        '/admin/treks',
         data,
       )
       return response.data

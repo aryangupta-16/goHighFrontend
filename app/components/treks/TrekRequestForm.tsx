@@ -36,6 +36,8 @@ export function TrekRequestForm() {
     description: '',
     altitude: 0,
     mainImage: '',
+    highlights: [],
+    bestSeasons: [],
   })
 
   const [errors, setErrors] = useState<Record<string, string>>({})
@@ -100,6 +102,18 @@ export function TrekRequestForm() {
     setFormData(prev => ({
       ...prev,
       [field]: value,
+    }))
+  }
+
+  const handleArrayChange = (value: string, field: 'highlights' | 'bestSeasons') => {
+    const delimiter = field === 'highlights' ? '\n' : ','
+    const arrayValue = value
+      .split(delimiter)
+      .map(s => s.trim())
+      .filter(s => s)
+    setFormData(prev => ({
+      ...prev,
+      [field]: arrayValue,
     }))
   }
 
@@ -321,6 +335,51 @@ export function TrekRequestForm() {
                     {errors.description}
                   </p>
                 )}
+              </div>
+            </div>
+
+            {/* Enhanced Trek Properties (Optional) */}
+            <div className="space-y-4 p-6 bg-[#F7F8F5] rounded-xl border border-[#D1E7DC]">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-bold text-[#1C1E1A] flex items-center gap-2">
+                  <span className="inline-flex h-1 w-1 rounded-full bg-[#2F6F4E]" />
+                  Enhanced Properties (Optional)
+                </h2>
+                <span className="text-xs bg-[#2F6F4E] text-white px-2 py-1 rounded-full">
+                  Helps with discoverability
+                </span>
+              </div>
+
+              {/* Highlights */}
+              <div>
+                <label className="block text-sm font-semibold text-[#1C1E1A] mb-2">
+                  Trek Highlights (one per line)
+                </label>
+                <Textarea
+                  placeholder="e.g., Stunning mountain views&#10;Wildlife spotting opportunities&#10;Ancient temples"
+                  rows={3}
+                  value={(formData.highlights as string[])?.join('\n') || ''}
+                  onChange={e => handleArrayChange(e.target.value, 'highlights')}
+                  className="w-full"
+                />
+                <p className="text-xs text-[#6B7280] mt-1">
+                  Enter key features/highlights of the trek
+                </p>
+              </div>
+
+              {/* Best Seasons */}
+              <div>
+                <label className="block text-sm font-semibold text-[#1C1E1A] mb-2">
+                  Best Seasons (comma-separated months)
+                </label>
+                <Input
+                  placeholder="e.g., April, May, September, October"
+                  value={(formData.bestSeasons as string[])?.join(', ') || ''}
+                  onChange={e => handleArrayChange(e.target.value, 'bestSeasons')}
+                />
+                <p className="text-xs text-[#6B7280] mt-1">
+                  Specify ideal trekking months
+                </p>
               </div>
             </div>
 

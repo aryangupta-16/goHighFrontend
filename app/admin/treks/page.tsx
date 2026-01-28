@@ -8,9 +8,10 @@ import { Select } from '@/app/components/ui/Select'
 import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
 import { StatusBadge } from '@/app/components/admin/StatusBadge'
 import { ApprovalModal } from '@/app/components/admin/ApprovalModal'
-import { useAdminTreks, useUpdateTrekStatus } from '@/app/lib/hooks'
-import type { TrekItem } from '@/app/lib/api/types'
-import { Visibility, TrendingUp, Check, Close } from '@mui/icons-material'
+import { CreateTrekModal } from '@/app/components/admin/CreateTrekModal'
+import { useAdminTreks, useUpdateTrekStatus, useCreateTrek } from '@/app/lib/hooks'
+import type { TrekItem, AdminCreateTrekDto } from '@/app/lib/api/types'
+import { Visibility, TrendingUp, Check, Close, Add } from '@mui/icons-material'
 import { Button } from '@/app/components/ui/Button'
 import { Toast } from '@/app/components/ui/Toast'
 
@@ -24,6 +25,7 @@ export default function AdminTreksPage() {
   const [difficulty, setDifficulty] = useState<string>(
     searchParams.get('difficulty') || '',
   )
+  const [createModalOpen, setCreateModalOpen] = useState(false)
   const [approvalModal, setApprovalModal] = useState<{
     isOpen: boolean
     trekId: string | null
@@ -55,6 +57,8 @@ export default function AdminTreksPage() {
 
   const { mutate: updateStatus, isPending: isUpdatingStatus } =
     useUpdateTrekStatus()
+
+  const { mutate: createTrek, isPending: isCreating } = useCreateTrek()
 
   const columns: DataTableColumn<TrekItem>[] = [
     {
@@ -154,6 +158,25 @@ export default function AdminTreksPage() {
     },
   ]
 
+  const handleCreateTrek = (data: AdminCreateTrekDto) => {
+    createTrek(data, {
+      onSuccess: result => {
+        setToast({
+          message: `Trek created successfully! ID: ${result.trekId}`,
+          type: 'success',
+        })
+        setCreateModalOpen(false)
+        refetch()
+      },
+      onError: (error: any) => {
+        setToast({
+          message: error.response?.data?.message || 'Failed to create trek',
+          type: 'error',
+        })
+      },
+    })
+  }
+
   if (error) {
     return (
       <div className="space-y-6">
@@ -170,7 +193,16 @@ export default function AdminTreksPage() {
       <AdminHeader
         title="Treks"
         subtitle="Manage and approve all trek listings"
-      />
+      >
+        <Button
+          variant="primary"
+          onClick={() => setCreateModalOpen(true)}
+          className="gap-2"
+        >
+          <Add />
+          Create Trek
+        </Button>
+      </AdminHeader>
 
       {toast && (
         <Toast
@@ -322,6 +354,14 @@ export default function AdminTreksPage() {
             type: 'reject',
           })
         }
+      />
+
+      {/* Create Trek Modal */}
+      <CreateTrekModal
+        isOpen={createModalOpen}
+        onClose={() => setCreateModalOpen(false)}
+        onSubmit={handleCreateTrek}
+        isSubmitting={isCreating}
       />
     </div>
   )

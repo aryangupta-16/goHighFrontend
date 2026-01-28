@@ -276,6 +276,18 @@ export function useUpdateTrekStatus() {
   })
 }
 
+export function useCreateTrek() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: adminService.treks.create,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: adminKeys.treks() })
+      queryClient.invalidateQueries({ queryKey: adminKeys.dashboard() })
+    },
+  })
+}
+
 export function useDeleteTrek() {
   const queryClient = useQueryClient()
 
