@@ -13,7 +13,11 @@ import {
 import { motion } from 'framer-motion'
 import { Button } from '@/app/components/ui/Button'
 import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
-import { useOperatorDashboard } from '@/app/lib/hooks/operators/useOperators'
+import {
+  useOperatorDashboard,
+  useOperatorDashboardMetrics,
+  useOperatorUpcomingTreks,
+} from '@/app/lib/hooks/operators/useOperators'
 
 type TopTrekRow = {
   trekTitle: string
@@ -22,10 +26,13 @@ type TopTrekRow = {
 }
 
 type UpcomingDeparture = {
-  date: string
-  trekTitle: string
-  bookedSeats: number
-  totalSeats: number
+  offeringDateId: string
+  trekName: string
+  location: string
+  departureDate: string
+  duration: string
+  seatsFilled: number
+  maxCapacity: number
 }
 
 function AnimatedCounter({ value }: { value: string }) {
@@ -139,6 +146,10 @@ function RevenueBars({ topTreks }: { topTreks: TopTrekRow[] }) {
 export default function OperatorDashboard() {
   const router = useRouter()
   const { data: dashboard, isLoading, error } = useOperatorDashboard()
+  const { data: metrics, isLoading: metricsLoading } =
+    useOperatorDashboardMetrics()
+  const { data: upcomingTreksData, isLoading: treksLoading } =
+    useOperatorUpcomingTreks()
 
   if (isLoading) {
     return (
@@ -169,26 +180,36 @@ export default function OperatorDashboard() {
     )
   }
 
-  const totalBookings = dashboard.totalBookings ?? 0
-  const totalRevenue = dashboard.totalRevenue ?? 0
+  const totalBookings = metrics?.totalBookings ?? 0
+  const totalTrekkers = metrics?.totalTrekkers ?? 0
+  const revenueThisMonth = metrics?.revenueThisMonth ?? 0
+  const upcomingTreksCount = metrics?.upcomingTreksCount ?? 0
   const activeOfferings = dashboard.activeOfferings ?? 0
   const totalOfferings = dashboard.totalOfferings ?? 0
   const totalReviews = dashboard.totalReviews ?? 0
   const averageRating = dashboard.averageRating ?? 0
   const topTreks = dashboard.topTreks || []
-  const upcomingDepartures = dashboard.upcomingDepartures || []
+  const upcomingDepartures = upcomingTreksData?.upcomingTreks || []
 
   const kpiCards = [
     {
       label: 'Total Bookings',
-      value: totalBookings.toString(),
-      trend: `${upcomingDepartures.length} upcoming departures`,
+      value: metricsLoading ? '...' : totalBookings.toString(),
+      trend: metricsLoading
+        ? 'Loading...'
+        : `${upcomingTreksCount} upcoming treks`,
       icon: PeopleAlt,
     },
     {
-      label: 'Total Revenue',
-      value: `₹${totalRevenue.toLocaleString()}`,
-      trend: 'Lifetime revenue',
+      label: 'Total Trekkers',
+      value: metricsLoading ? '...' : totalTrekkers.toString(),
+      trend: 'All-time trekkers',
+      icon: PeopleAlt,
+    },
+    {
+      label: 'Revenue This Month',
+      value: metricsLoading ? '...' : `₹${revenueThisMonth.toLocaleString()}`,
+      trend: 'Current month',
       icon: AttachMoney,
     },
     {
@@ -196,12 +217,6 @@ export default function OperatorDashboard() {
       value: `${activeOfferings}/${totalOfferings}`,
       trend: `${totalOfferings} total offerings`,
       icon: TrendingUp,
-    },
-    {
-      label: 'Reviews',
-      value: totalReviews.toString(),
-      trend: `Avg rating ${averageRating.toFixed(1)}`,
-      icon: RateReview,
     },
   ]
 
@@ -372,29 +387,43 @@ export default function OperatorDashboard() {
               </h3>
               <ArrowForward className="text-[#6B7280]" />
             </div>
-            {upcomingDepartures.length > 0 ? (
+            {treksLoading ? (
+              <div className="text-center py-8">
+                <div className="w-8 h-8 border-4 border-[#2F6F4E] border-t-transparent rounded-full mx-auto animate-spin" />
+                <p className="text-sm text-[#6B7280] mt-2">Loading treks...</p>
+              </div>
+            ) : upcomingDepartures.length > 0 ? (
               <div className="space-y-3">
-                {upcomingDepartures.map((dep, index) => (
+                {upcomingDepartures.map(dep => (
                   <div
-                    key={index}
-                    className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 flex items-center justify-between"
+                    key={dep.offeringDateId}
+                    className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 space-y-2"
                   >
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[#1C1E1A] font-semibold truncate">
-                        {dep.trekTitle}
-                      </p>
-                      <p className="text-sm text-[#6B7280] flex items-center gap-1">
-                        <AccessTime fontSize="small" />
-                        {new Date(dep.date).toLocaleDateString('en-US', {
-                          month: 'short',
-                          day: 'numeric',
-                          year: 'numeric',
-                        })}
-                      </p>
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1 min-w-0">
+                        <p className="text-[#1C1E1A] font-semibold truncate">
+                          {dep.trekName}
+                        </p>
+                        <p className="text-xs text-[#6B7280]">{dep.location}</p>
+                      </div>
+                      <span className="text-sm font-semibold text-[#2F6F4E] whitespace-nowrap ml-2">
+                        {dep.seatsFilled}/{dep.maxCapacity}
+                      </span>
                     </div>
-                    <span className="text-sm font-semibold text-[#2F6F4E] whitespace-nowrap ml-2">
-                      {dep.bookedSeats}/{dep.totalSeats} booked
-                    </span>
+                    <div className="flex items-center justify-between text-xs text-[#6B7280]">
+                      <p className="flex items-center gap-1">
+                        <AccessTime fontSize="small" />
+                        {new Date(dep.departureDate).toLocaleDateString(
+                          'en-US',
+                          {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                          },
+                        )}
+                      </p>
+                      <p>{dep.duration}</p>
+                    </div>
                   </div>
                 ))}
               </div>

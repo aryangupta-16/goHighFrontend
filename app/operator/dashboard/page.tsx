@@ -2,15 +2,15 @@
 
 import dynamic from 'next/dynamic'
 
-const OperatorDashboard = dynamic(
-  () => import('@/app/components/operator/OperatorDashboard'),
+const OperatorDashboardV2 = dynamic(
+  () => import('@/app/components/operator/OperatorDashboardV2'),
   { ssr: false },
 )
 
 export default function OperatorDashboardPage() {
   return (
     <main className="min-h-screen">
-      <OperatorDashboard />
+      <OperatorDashboardV2 />
     </main>
   )
 }
