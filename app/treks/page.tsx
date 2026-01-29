@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import TrekHero from '../components/treks/TrekHero'
 import TrekFilterSidebar, {
@@ -21,28 +21,27 @@ type SortOption =
   | 'popular'
 
 export default function TreksPage() {
-  const { data: apiTreks, isLoading, isError } = useTreks()
+  const { data: apiTreks, isLoading, isError, isFetching } = useTreks()
   // Use only API data
   const allTreks = apiTreks || []
   const [searchQuery, setSearchQuery] = useState('')
   const [sortBy, setSortBy] = useState<SortOption>('recommended')
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
 
-  console.log('Treks fetched:', allTreks)
   const [filters, setFilters] = useState<TrekFilterState>({
     regions: [],
     difficulty: [],
     duration: [],
-    priceRange: [],
-    rating: 'All',
     bestSeasons: [],
-    trekType: [],
-    experienceStyle: [],
   })
 
   // Filter logic
   const filteredAndSortedTreks = useMemo(() => {
     let result = [...allTreks]
+
+    if (allTreks.length > 0 && (filters.regions.length > 0 || filters.difficulty.length > 0 || filters.duration.length > 0 || filters.bestSeasons.length > 0) === false) {
+      console.log('[TREK] No filters applied, showing all treks:', result.length)
+    }
 
     // Search filter
     if (searchQuery) {
@@ -68,15 +67,23 @@ export default function TreksPage() {
 
     // Difficulty filter
     if (filters.difficulty.length > 0) {
-      result = result.filter(trek =>
-        filters.difficulty.includes(trek.difficulty),
-      )
+      result = result.filter(trek => {
+        // Convert both to lowercase for case-insensitive comparison
+        const trekDifficulty = trek.difficulty.toLowerCase()
+        const matches = filters.difficulty.some(
+          d => d.toLowerCase() === trekDifficulty
+        )
+        return matches
+      })
     }
 
     // Duration filter
     if (filters.duration.length > 0) {
       result = result.filter(trek => {
-        const days = parseInt(trek.duration)
+        // Parse duration string format: "8 days / 7 nights" → extract 8
+        const match = trek.duration.match(/^(\d+)\s+days?/)
+        const days = match ? parseInt(match[1]) : 0
+
         return filters.duration.some(range => {
           if (range === 'Weekend (1-3 days)') return days <= 3
           if (range === 'Short (4-6 days)') return days >= 4 && days <= 6
@@ -103,26 +110,6 @@ export default function TreksPage() {
       )
     }
 
-    // Trek type filter
-    if (filters.trekType.length > 0) {
-      result = result.filter(
-        trek =>
-          (trek as any).trekType &&
-          filters.trekType.some((type: string) =>
-            (trek as any).trekType!.includes(type),
-          ),
-      )
-    }
-
-    // Experience style filter
-    if (filters.experienceStyle.length > 0) {
-      result = result.filter(
-        trek =>
-          (trek as any).experienceStyle &&
-          filters.experienceStyle.includes((trek as any).experienceStyle),
-      )
-    }
-
     // Sorting
     switch (sortBy) {
       case 'price-low':
@@ -130,13 +117,20 @@ export default function TreksPage() {
         // Price sorting removed - price doesn't exist on TrekResponseDto
         break
       case 'duration-short':
-        result.sort((a, b) => parseInt(a.duration) - parseInt(b.duration))
+        result.sort((a, b) => {
+          const aMatch = a.duration.match(/^(\d+)\s+days?/)
+          const bMatch = b.duration.match(/^(\d+)\s+days?/)
+          const aDays = aMatch ? parseInt(aMatch[1]) : 0
+          const bDays = bMatch ? parseInt(bMatch[1]) : 0
+          return aDays - bDays
+        })
         break
       case 'difficulty':
         const difficultyOrder = { easy: 1, moderate: 2, hard: 3, expert: 4 }
         result.sort(
           (a, b) =>
-            difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty],
+            (difficultyOrder[a.difficulty as keyof typeof difficultyOrder] || 0) -
+            (difficultyOrder[b.difficulty as keyof typeof difficultyOrder] || 0),
         )
         break
       case 'rating':
@@ -154,18 +148,25 @@ export default function TreksPage() {
     }
 
     return result
-  }, [searchQuery, filters, sortBy])
+  }, [allTreks, searchQuery, filters, sortBy])
+
+  // Debug logging - only on important data changes
+  useEffect(() => {
+    console.log('[TREK DEBUG] Data state:', {
+      isLoading,
+      isFetching,
+      allTreksCount: allTreks.length,
+      filteredCount: filteredAndSortedTreks.length,
+      activeFilters: filters,
+    })
+  }, [allTreks, isLoading, isFetching, filteredAndSortedTreks, filters])
 
   const handleResetFilters = () => {
     setFilters({
       regions: [],
       difficulty: [],
       duration: [],
-      priceRange: [],
-      rating: 'All',
       bestSeasons: [],
-      trekType: [],
-      experienceStyle: [],
     })
   }
 
@@ -174,25 +175,16 @@ export default function TreksPage() {
     if (filters.regions.length > 0) count += filters.regions.length
     if (filters.difficulty.length > 0) count += filters.difficulty.length
     if (filters.duration.length > 0) count += filters.duration.length
-    if (filters.priceRange.length > 0) count += filters.priceRange.length
-    if (filters.rating !== 'All') count += 1
     if (filters.bestSeasons.length > 0) count += filters.bestSeasons.length
-    if (filters.trekType.length > 0) count += filters.trekType.length
-    if (filters.experienceStyle.length > 0)
-      count += filters.experienceStyle.length
     return count
   }, [filters])
 
   const removeFilter = (category: keyof TrekFilterState, value: string) => {
-    if (category === 'rating') {
-      setFilters({ ...filters, rating: 'All' })
-    } else {
-      const currentValues = filters[category] as string[]
-      setFilters({
-        ...filters,
-        [category]: currentValues.filter(v => v !== value),
-      })
-    }
+    const currentValues = filters[category] as string[]
+    setFilters({
+      ...filters,
+      [category]: currentValues.filter(v => v !== value),
+    })
   }
 
   return (
@@ -243,8 +235,14 @@ export default function TreksPage() {
                   )}
                 </button>
                 <h2 className="text-2xl font-bold text-[#1C1E1A]">
-                  {filteredAndSortedTreks.length} Trek
-                  {filteredAndSortedTreks.length !== 1 ? 's' : ''} Found
+                  {isLoading ? (
+                    <span className="text-gray-400">Loading treks...</span>
+                  ) : (
+                    <>
+                      {filteredAndSortedTreks.length} Trek
+                      {filteredAndSortedTreks.length !== 1 ? 's' : ''} Found
+                    </>
+                  )}
                 </h2>
               </div>
 

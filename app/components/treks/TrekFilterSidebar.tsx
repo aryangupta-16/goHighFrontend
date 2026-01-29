@@ -6,11 +6,7 @@ export interface TrekFilterState {
   regions: string[]
   difficulty: string[]
   duration: string[]
-  priceRange: string[]
-  rating: string
   bestSeasons: string[]
-  trekType: string[]
-  experienceStyle: string[]
 }
 
 interface TrekFilterSidebarProps {
@@ -36,25 +32,7 @@ const durations = [
   'Medium (7-10 days)',
   'Long (11+ days)',
 ]
-const priceRanges = [
-  'Under ₹10,000',
-  '₹10,000 - ₹15,000',
-  '₹15,000 - ₹20,000',
-  '₹20,000+',
-]
-const ratingOptions = ['4.5+ only', '4.0+ only', 'All']
 const seasons = ['Spring', 'Summer', 'Monsoon', 'Autumn', 'Winter', 'All year']
-const trekTypes = [
-  'High altitude',
-  'Valley trek',
-  'Lake trek',
-  'Pass crossing',
-  'Glacier trek',
-  'Summit trek',
-  'Cultural',
-  'Scenic',
-]
-const experienceStyles = ['Camping', 'Homestay', 'Mix']
 
 export default function TrekFilterSidebar({
   filters,
@@ -85,11 +63,7 @@ export default function TrekFilterSidebar({
       filters.regions.length > 0 ||
       filters.difficulty.length > 0 ||
       filters.duration.length > 0 ||
-      filters.priceRange.length > 0 ||
-      filters.rating !== 'All' ||
-      filters.bestSeasons.length > 0 ||
-      filters.trekType.length > 0 ||
-      filters.experienceStyle.length > 0
+      filters.bestSeasons.length > 0
     )
   }
 
@@ -179,57 +153,6 @@ export default function TrekFilterSidebar({
         </div>
       </div>
 
-      {/* Price Range Filter */}
-      <div className="mb-6 pb-6 border-b border-gray-100">
-        <h3 className="font-semibold text-[#1C1E1A] mb-3 text-sm">
-          Price Range
-        </h3>
-        <div className="space-y-2">
-          {priceRanges.map(range => (
-            <label
-              key={range}
-              className="flex items-center cursor-pointer group"
-            >
-              <input
-                type="checkbox"
-                checked={filters.priceRange.includes(range)}
-                onChange={() => handleCheckboxChange('priceRange', range)}
-                className="w-4 h-4 text-[#2F6F4E] border-gray-300 rounded focus:ring-[#2F6F4E]"
-              />
-              <span className="ml-2 text-sm text-gray-700 group-hover:text-[#2F6F4E] transition-colors">
-                {range}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      {/* Rating Filter */}
-      <div className="mb-6 pb-6 border-b border-gray-100">
-        <h3 className="font-semibold text-[#1C1E1A] mb-3 text-sm">
-          Minimum Rating
-        </h3>
-        <div className="space-y-2">
-          {ratingOptions.map(option => (
-            <label
-              key={option}
-              className="flex items-center cursor-pointer group"
-            >
-              <input
-                type="radio"
-                name="rating"
-                checked={filters.rating === option}
-                onChange={() => handleRadioChange('rating', option)}
-                className="w-4 h-4 text-[#2F6F4E] border-gray-300 focus:ring-[#2F6F4E]"
-              />
-              <span className="ml-2 text-sm text-gray-700 group-hover:text-[#2F6F4E] transition-colors">
-                {option}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-
       {/* Best Season Filter */}
       <div className="mb-6 pb-6 border-b border-gray-100">
         <h3 className="font-semibold text-[#1C1E1A] mb-3 text-sm">
@@ -249,54 +172,6 @@ export default function TrekFilterSidebar({
               />
               <span className="ml-2 text-sm text-gray-700 group-hover:text-[#2F6F4E] transition-colors">
                 {season}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      {/* Trek Type Filter */}
-      <div className="mb-6 pb-6 border-b border-gray-100">
-        <h3 className="font-semibold text-[#1C1E1A] mb-3 text-sm">Trek Type</h3>
-        <div className="space-y-2 max-h-48 overflow-y-auto custom-scrollbar pr-2">
-          {trekTypes.map(type => (
-            <label
-              key={type}
-              className="flex items-center cursor-pointer group"
-            >
-              <input
-                type="checkbox"
-                checked={filters.trekType.includes(type)}
-                onChange={() => handleCheckboxChange('trekType', type)}
-                className="w-4 h-4 text-[#2F6F4E] border-gray-300 rounded focus:ring-[#2F6F4E]"
-              />
-              <span className="ml-2 text-sm text-gray-700 group-hover:text-[#2F6F4E] transition-colors">
-                {type}
-              </span>
-            </label>
-          ))}
-        </div>
-      </div>
-
-      {/* Experience Style */}
-      <div className="mb-6">
-        <h3 className="font-semibold text-[#1C1E1A] mb-3 text-sm">
-          Experience Style
-        </h3>
-        <div className="space-y-2">
-          {experienceStyles.map(style => (
-            <label
-              key={style}
-              className="flex items-center cursor-pointer group"
-            >
-              <input
-                type="checkbox"
-                checked={filters.experienceStyle.includes(style)}
-                onChange={() => handleCheckboxChange('experienceStyle', style)}
-                className="w-4 h-4 text-[#2F6F4E] border-gray-300 rounded focus:ring-[#2F6F4E]"
-              />
-              <span className="ml-2 text-sm text-gray-700 group-hover:text-[#2F6F4E] transition-colors">
-                {style}
               </span>
             </label>
           ))}

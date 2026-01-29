@@ -28,24 +28,14 @@ export default function OperatorsPage() {
   console.log('Operators fetched:', allOperators, isLoading, isError)
   const [filters, setFilters] = useState<FilterState>({
     regions: [],
-    experienceType: [],
     rating: 'All',
-    difficultyFocus: [],
-    groupSize: [],
-    tripStyle: [],
-    yearsExperience: [],
   })
 
   // Reset filters
   const handleResetFilters = () => {
     setFilters({
       regions: [],
-      experienceType: [],
       rating: 'All',
-      difficultyFocus: [],
-      groupSize: [],
-      tripStyle: [],
-      yearsExperience: [],
     })
   }
 
@@ -62,6 +52,17 @@ export default function OperatorsPage() {
             op.operatingRegion
               .toLowerCase()
               .includes(searchQuery.toLowerCase())),
+      )
+    }
+
+    // Region filter
+    if (filters.regions.length > 0) {
+      result = result.filter(
+        op =>
+          op.operatingRegion != null &&
+          filters.regions.some(region =>
+            op.operatingRegion!.includes(region),
+          ),
       )
     }
 
@@ -99,12 +100,7 @@ export default function OperatorsPage() {
   const activeFilterCount = useMemo(() => {
     return (
       filters.regions.length +
-      filters.experienceType.length +
-      (filters.rating !== 'All' ? 1 : 0) +
-      filters.difficultyFocus.length +
-      filters.groupSize.length +
-      filters.tripStyle.length +
-      filters.yearsExperience.length
+      (filters.rating !== 'All' ? 1 : 0)
     )
   }, [filters])
 
@@ -198,11 +194,17 @@ export default function OperatorsPage() {
 
                 {/* Results Count */}
                 <div className="text-sm text-gray-600">
-                  Showing{' '}
-                  <span className="font-semibold text-[#1C1E1A]">
-                    {filteredAndSortedOperators.length}
-                  </span>{' '}
-                  operators
+                  {isLoading ? (
+                    <span className="text-gray-400">Loading operators...</span>
+                  ) : (
+                    <>
+                      Showing{' '}
+                      <span className="font-semibold text-[#1C1E1A]">
+                        {filteredAndSortedOperators.length}
+                      </span>{' '}
+                      operators
+                    </>
+                  )}
                 </div>
 
                 {/* Sort Dropdown */}
@@ -256,19 +258,17 @@ export default function OperatorsPage() {
                       </button>
                     </span>
                   ))}
-                  {filters.tripStyle.map(style => (
+                  {filters.rating !== 'All' && (
                     <span
-                      key={style}
+                      key="rating"
                       className="inline-flex items-center gap-1 px-3 py-1 bg-white rounded-full text-sm border border-gray-200"
                     >
-                      {style}
+                      {filters.rating}
                       <button
                         onClick={() =>
                           setFilters({
                             ...filters,
-                            tripStyle: filters.tripStyle.filter(
-                              s => s !== style,
-                            ),
+                            rating: 'All',
                           })
                         }
                         className="hover:text-red-500"
@@ -288,7 +288,7 @@ export default function OperatorsPage() {
                         </svg>
                       </button>
                     </span>
-                  ))}
+                  )}
                 </motion.div>
               )}
             </div>
