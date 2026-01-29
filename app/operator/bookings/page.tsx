@@ -22,7 +22,11 @@ export default function BookingsPage() {
       {
         id: 'bookingNumber',
         label: 'Booking ID',
-        render: row => <span className="text-sm font-semibold text-[#2F6F4E]">#{row.bookingNumber}</span>,
+        render: row => (
+          <span className="text-sm font-semibold text-[#2F6F4E]">
+            #{row.bookingNumber}
+          </span>
+        ),
       },
       {
         id: 'trekTitle',
