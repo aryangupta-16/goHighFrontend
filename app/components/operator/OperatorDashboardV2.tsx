@@ -101,19 +101,38 @@ function DepartureCard({ departure }: DepartureCardProps) {
   } = departure
 
   const fillPercentage = (seatsFilled / maxCapacity) * 100
-  const isAlmostFull = fillPercentage >= 80
 
-  const statusConfig = isAlmostFull
-    ? {
-        label: 'Almost Full',
-        color: '#10B981',
-        bg: '#D1FAE5',
-      }
-    : {
-        label: 'Filling Fast',
-        color: '#F59E0B',
-        bg: '#FEF3C7',
-      }
+  // Determine status based on fill percentage
+  const statusConfig =
+    fillPercentage === 100
+      ? {
+          label: 'Full',
+          color: '#DC2626',
+          bg: '#FEE2E2',
+        }
+      : fillPercentage >= 75
+        ? {
+            label: 'Almost Full',
+            color: '#10B981',
+            bg: '#D1FAE5',
+          }
+        : fillPercentage >= 50
+          ? {
+              label: 'Filling Fast',
+              color: '#F59E0B',
+              bg: '#FEF3C7',
+            }
+          : fillPercentage >= 25
+            ? {
+                label: 'Filling',
+                color: '#3B82F6',
+                bg: '#DBEAFE',
+              }
+            : {
+                label: 'Available',
+                color: '#6B7280',
+                bg: '#F3F4F6',
+              }
 
   return (
     <motion.div
@@ -185,11 +204,19 @@ function DepartureCard({ departure }: DepartureCardProps) {
               initial={{ width: 0 }}
               animate={{ width: `${fillPercentage}%` }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className={`absolute top-0 left-0 h-full rounded-full ${
-                isAlmostFull
-                  ? 'bg-linear-to-r from-[#2F6F4E] to-[#1C4532]'
-                  : 'bg-linear-to-r from-[#F59E0B] to-[#D97706]'
-              }`}
+              style={{
+                background:
+                  fillPercentage === 100
+                    ? 'linear-gradient(to right, #DC2626, #B91C1C)'
+                    : fillPercentage >= 75
+                      ? 'linear-gradient(to right, #10B981, #059669)'
+                      : fillPercentage >= 50
+                        ? 'linear-gradient(to right, #F59E0B, #D97706)'
+                        : fillPercentage >= 25
+                          ? 'linear-gradient(to right, #3B82F6, #2563EB)'
+                          : 'linear-gradient(to right, #6B7280, #4B5563)',
+              }}
+              className="absolute top-0 left-0 h-full rounded-full"
             />
           </div>
         </div>
