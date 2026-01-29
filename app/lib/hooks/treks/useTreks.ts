@@ -23,6 +23,8 @@ export function useTreks() {
   return useQuery({
     queryKey: trekKeys.lists(),
     queryFn: trekService.getAllTreks,
+    staleTime: 0, // Always fetch fresh data on mount
+    gcTime: 1000 * 60 * 5, // Cache for 5 minutes (formerly cacheTime)
   })
 }
 
