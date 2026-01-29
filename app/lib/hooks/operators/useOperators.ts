@@ -16,7 +16,8 @@ export const operatorKeys = {
   profile: () => [...operatorKeys.all, 'profile'] as const,
   dashboard: () => [...operatorKeys.all, 'dashboard'] as const,
   dashboardMetrics: () => [...operatorKeys.all, 'dashboard-metrics'] as const,
-  upcomingTreks: () => [...operatorKeys.all, 'upcoming-treks'] as const,
+  upcomingTreks: (limit?: number) =>
+    [...operatorKeys.all, 'upcoming-treks', limit] as const,
 }
 
 /**
@@ -110,10 +111,10 @@ export function useOperatorDashboardMetrics() {
 /**
  * Hook to fetch upcoming treks for operator
  */
-export function useOperatorUpcomingTreks() {
+export function useOperatorUpcomingTreks(limit?: number) {
   return useQuery({
-    queryKey: operatorKeys.upcomingTreks(),
-    queryFn: operatorService.getUpcomingTreks,
+    queryKey: operatorKeys.upcomingTreks(limit),
+    queryFn: () => operatorService.getUpcomingTreks(limit),
     retry: (failureCount, error: any) => {
       // Don't retry on 404
       if (error?.response?.status === 404) return false

@@ -4,7 +4,7 @@
 
 ### 1. New Component Created
 
-**File:** `/app/components/operator/OperatorDashboardV2.tsx`
+**File:** `/app/components/operator/OperatorDashboard.tsx`
 
 #### Features Implemented:
 
@@ -109,7 +109,7 @@ All dummy data follows the proposed API structure for easy integration later.
 
 **File:** `/app/operator/dashboard/page.tsx`
 
-- Now imports and renders OperatorDashboardV2
+- Now imports and renders OperatorDashboard
 - Maintains dynamic import for optimal loading
 
 ---
@@ -212,7 +212,7 @@ app/
 ├── components/
 │   └── operator/
 │       ├── OperatorDashboard.tsx (old - kept for reference)
-│       └── OperatorDashboardV2.tsx (new)
+│       └── OperatorDashboard.tsx (new)
 ├── operator/
 │   └── dashboard/
 │       └── page.tsx (updated to use V2)

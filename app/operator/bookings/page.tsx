@@ -54,6 +54,15 @@ export default function BookingsPage() {
         ),
       },
       {
+        id: 'amount',
+        label: 'Amount',
+        render: row => (
+          <span className="font-semibold text-[#1C1E1A]">
+            ₹{row.amount ? row.amount.toLocaleString('en-IN') : '0'}
+          </span>
+        ),
+      },
+      {
         id: 'createdAt',
         label: 'Booked On',
         render: row =>

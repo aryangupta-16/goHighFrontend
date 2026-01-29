@@ -418,7 +418,7 @@ Please provide test data with:
 
 ## Frontend Integration Notes
 
-The OperatorDashboardV2 component is ready with:
+The OperatorDashboard component is ready with:
 
 - Dummy data matching the required structure
 - Responsive design for all screen sizes

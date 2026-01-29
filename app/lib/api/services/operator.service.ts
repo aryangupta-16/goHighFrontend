@@ -74,9 +74,14 @@ export const operatorService = {
   },
 
   // Get upcoming treks for operator (authenticated operator)
-  getUpcomingTreks: async (): Promise<UpcomingTreksResponseDto> => {
+  getUpcomingTreks: async (
+    limit?: number,
+  ): Promise<UpcomingTreksResponseDto> => {
     const response = await apiClient.get<UpcomingTreksResponseDto>(
       '/operator/treks/upcoming',
+      {
+        params: limit ? { limit } : undefined,
+      },
     )
     return response.data
   },
