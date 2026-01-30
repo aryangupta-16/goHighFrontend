@@ -135,7 +135,7 @@ export function Header() {
                         Dashboard
                       </Link>
                       <Link
-                        href="/profile"
+                        href={user?.role === 'operator' ? '/operator/profile' : '/profile'}
                         className="block px-4 py-2 text-sm text-[#1C1E1A] hover:bg-[#F7F8F5] transition-colors"
                         onClick={() => setShowUserMenu(false)}
                       >
@@ -212,7 +212,7 @@ export function Header() {
                   </span>
                 </div>
                 <Link
-                  href="/profile"
+                  href={user?.role === 'operator' ? '/operator/profile' : '/profile'}
                   className="py-3 text-[#1C1E1A] text-[0.95rem]"
                   onClick={() => setIsMobileOpen(false)}
                 >

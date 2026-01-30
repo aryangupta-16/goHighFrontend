@@ -9,6 +9,9 @@ export interface OperatorListItemDto {
   operatorLogo: string | null
   operatingRegion: string | null
   email: string
+  instagram: string | null
+  website: string | null
+  phoneNumbers: string[]
   status: OperatorStatus
   totalOfferings: number
   averageRating: number
@@ -33,6 +36,9 @@ export interface OperatorDetailDto {
   operatingRegion: string | null
   primaryPoc: string | null
   email: string
+  instagram: string | null
+  website: string | null
+  phoneNumbers: string[]
   status: OperatorStatus
   verifiedAt: string | null
   established: string | null
@@ -52,6 +58,9 @@ export interface OnboardOperatorDto {
   operatingRegion?: string
   primaryPoc?: string
   email: string
+  instagram?: string
+  website?: string
+  phoneNumbers?: string[]
   govtBusinessProof?: string
   guideCertification?: string
   bankAccountNumber?: string
@@ -74,6 +83,9 @@ export interface OperatorProfileResponseDto {
   operatingRegion?: string
   primaryPoc?: string
   operatorEmail: string
+  instagram?: string
+  website?: string
+  phoneNumbers?: string[]
   status: OperatorStatus
   verifiedAt?: string
   established?: string

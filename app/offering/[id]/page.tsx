@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation'
 import { ChevronDown } from 'lucide-react'
 import OfferingHeroCarousel from '@/app/components/offering/OfferingHeroCarousel'
 import OfferingHeaderCard from '@/app/components/offering/OfferingHeaderCard'
-import OfferingBookingSidebar from '@/app/components/offering/OfferingBookingSidebar'
+import OperatorContactInfo from '@/app/components/operator/OperatorContactInfo'
 import OfferingReviews from '@/app/components/offering/OfferingReviews'
 import ExpandableSection from '@/app/components/treks/ExpandableSection'
 import { useOffering } from '@/app/lib/hooks/offerings/useOfferings'
@@ -32,6 +32,7 @@ export default function OfferingPage({ params }: OfferingPageProps) {
   const { data: offeringDates } = useOfferingDates(id)
   const { data: imagesData } = useOfferingImages(id, { limit: 10 })
 
+  console.log(offering);
   const offeringImages = imagesData?.images || []
   const nextDeparture = offeringDates?.[0]?.departureDate
 
@@ -234,15 +235,114 @@ export default function OfferingPage({ params }: OfferingPageProps) {
           <OfferingReviews offeringId={id} />
         </div>
 
-        {/* Right Column - Sticky Booking Sidebar */}
+        {/* Right Column - Operator Contact Sidebar */}
         <div className="lg:col-span-1">
-          <OfferingBookingSidebar
-            price={offering.price}
-            nextDeparture={nextDeparture}
-            duration={`${Math.ceil((itinerary.length || 6))} Days`}
-            groupSizeMin={offering.groupSizeMin}
-            groupSizeMax={offering.groupSizeMax}
-          />
+          <div className="sticky top-24 space-y-6">
+            {/* Operator Quick Info Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-2xl p-6 shadow-md border border-gray-100"
+            >
+              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                <span className="text-2xl">🏢</span> Trek Operator
+              </h3>
+              
+              <div className="flex items-center gap-4 mb-4">
+                {offering.operatorLogo && (
+                  <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532] flex-shrink-0">
+                    <img
+                      src={offering.operatorLogo}
+                      alt={offering.operatorName}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        ;(e.target as HTMLImageElement).src = '/placeholder-logo.png'
+                      }}
+                    />
+                  </div>
+                )}
+                
+                <div className="flex-1">
+                  <h4 className="font-bold text-gray-900 text-lg line-clamp-2">
+                    {offering.operatorName}
+                  </h4>
+                  <a
+                    href={`/operators/${offering.operatorId}`}
+                    className="text-sm text-[#2F6F4E] hover:underline font-medium"
+                  >
+                    View Profile →
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Contact Information */}
+            <OperatorContactInfo
+              email={offering.operatorEmail}
+              phoneNumbers={offering.operatorPhoneNumbers}
+              website={offering.operatorWebsite}
+              instagram={offering.operatorInstagram}
+              showLabel={true}
+            />
+
+            {/* Pricing Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="bg-gradient-to-br from-[#2F6F4E] to-[#1a4029] rounded-2xl p-6 shadow-md text-white"
+            >
+              <p className="text-sm text-green-100 mb-2">Price per person</p>
+              <h3 className="text-4xl font-bold mb-6">₹{offering.price.toLocaleString('en-IN')}</h3>
+              
+              <div className="space-y-3 mb-6 pb-6 border-b border-green-400/30">
+                <div className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-200" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.3A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13H5.5z" />
+                  </svg>
+                  <span className="text-sm">Group: {offering.groupSizeMin}-{offering.groupSizeMax} people</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <svg className="w-5 h-5 text-green-200" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v2a1 1 0 001 1h1v5a2 2 0 002 2h6a2 2 0 002-2v-5h1a1 1 0 001-1V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5v5h8V7H6z" clipRule="evenodd" />
+                  </svg>
+                  <span className="text-sm">Duration: {Math.ceil((itinerary.length || 6))} days</span>
+                </div>
+                {offering.stayType && (
+                  <div className="flex items-center gap-2">
+                    <svg className="w-5 h-5 text-green-200" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                    </svg>
+                    <span className="text-sm">Stay: {offering.stayType}</span>
+                  </div>
+                )}
+              </div>
+
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-full py-3 bg-white text-[#2F6F4E] font-bold rounded-lg hover:shadow-lg transition-all"
+              >
+                Inquire About Booking
+              </motion.button>
+            </motion.div>
+
+            {/* Info Box */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="bg-blue-50 rounded-xl p-4 border border-blue-200"
+            >
+              <p className="text-sm text-blue-900">
+                <span className="font-bold">💡 Tip:</span> Contact the operator directly via phone, email, or social media to ask specific questions about this trek and get personalized itineraries.
+              </p>
+            </motion.div>
+          </div>
         </div>
       </div>
 
