@@ -15,7 +15,7 @@ export const TRAVELLER_NAV_ITEMS: NavItem[] = [
 export const OPERATOR_NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', href: '/operator/dashboard' },
   { label: 'Bookings', href: '/operator/bookings' },
-  { label: 'Leads', href: '#' },
+  { label: 'Leads', href: '/operator/leads' },
   { label: 'Upcoming Departures', href: '/operator/upcoming-departures' },
   { label: 'Treks', href: '/operator/treks' },
 ]
