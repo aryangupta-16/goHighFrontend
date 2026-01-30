@@ -13,6 +13,371 @@
         "tags": ["App"]
       }
     },
+    "/operator/leads": {
+      "post": {
+        "operationId": "LeadsController_createLead",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Lead created successfully"
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new lead for the operator",
+        "tags": ["leads"]
+      },
+      "get": {
+        "operationId": "LeadsController_getAllLeads",
+        "parameters": [
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "Search leads by name (case-insensitive partial match)",
+            "schema": {
+              "example": "Rahul",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by lead status",
+            "schema": {
+              "example": "NEW",
+              "type": "string",
+              "enum": ["NEW", "CONTACTED", "INTERESTED", "NOT_INTERESTED"]
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by trek ID",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "type": "string"
+            }
+          },
+          {
+            "name": "source",
+            "required": false,
+            "in": "query",
+            "description": "Filter by lead source",
+            "schema": {
+              "example": "WHATSAPP",
+              "type": "string",
+              "enum": [
+                "CALL",
+                "WHATSAPP",
+                "WEBSITE",
+                "INSTAGRAM",
+                "WALK_IN",
+                "OTHER"
+              ]
+            }
+          },
+          {
+            "name": "followUpDate",
+            "required": false,
+            "in": "query",
+            "description": "Filter by follow-up date in YYYY-MM-DD format",
+            "schema": {
+              "example": "2026-02-15",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Leads retrieved successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all leads for the operator with filters",
+        "tags": ["leads"]
+      }
+    },
+    "/operator/leads/follow-ups/today": {
+      "get": {
+        "operationId": "LeadsController_getTodayFollowUps",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Today's follow-ups retrieved successfully"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get today's follow-ups with count",
+        "tags": ["leads"]
+      }
+    },
+    "/operator/leads/{id}": {
+      "get": {
+        "operationId": "LeadsController_getLeadById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Lead ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lead details retrieved successfully"
+          },
+          "403": {
+            "description": "Lead not found or unauthorized"
+          },
+          "404": {
+            "description": "Lead not found or unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get lead details by ID",
+        "tags": ["leads"]
+      },
+      "patch": {
+        "operationId": "LeadsController_updateLead",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Lead ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lead details updated successfully"
+          },
+          "403": {
+            "description": "Lead not found or unauthorized"
+          },
+          "404": {
+            "description": "Lead not found or unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update lead details (name, phone, email, trek, source)",
+        "tags": ["leads"]
+      },
+      "delete": {
+        "operationId": "LeadsController_deleteLead",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Lead ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lead deleted successfully"
+          },
+          "403": {
+            "description": "Lead not found or unauthorized"
+          },
+          "404": {
+            "description": "Lead not found or unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete a lead permanently",
+        "tags": ["leads"]
+      }
+    },
+    "/operator/leads/{id}/status": {
+      "patch": {
+        "operationId": "LeadsController_updateLeadStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Lead ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLeadStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lead status updated successfully"
+          },
+          "403": {
+            "description": "Lead not found or unauthorized"
+          },
+          "404": {
+            "description": "Lead not found or unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update lead status",
+        "tags": ["leads"]
+      }
+    },
+    "/operator/leads/{id}/remarks": {
+      "patch": {
+        "operationId": "LeadsController_updateLeadRemarks",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Lead ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLeadRemarksDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lead remarks updated successfully"
+          },
+          "403": {
+            "description": "Lead not found or unauthorized"
+          },
+          "404": {
+            "description": "Lead not found or unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update lead remarks",
+        "tags": ["leads"]
+      }
+    },
+    "/operator/leads/{id}/follow-up": {
+      "patch": {
+        "operationId": "LeadsController_updateLeadFollowUp",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Lead ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLeadFollowUpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lead follow-up date updated successfully"
+          },
+          "403": {
+            "description": "Lead not found or unauthorized"
+          },
+          "404": {
+            "description": "Lead not found or unauthorized"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update lead follow-up date",
+        "tags": ["leads"]
+      }
+    },
     "/operator": {
       "get": {
         "operationId": "OperatorController_getAllOperators",
@@ -4071,371 +4436,6 @@
         "summary": "Logout user",
         "tags": ["auth"]
       }
-    },
-    "/operator/leads": {
-      "post": {
-        "operationId": "LeadsController_createLead",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateLeadDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Lead created successfully"
-          },
-          "400": {
-            "description": "Validation error"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Create a new lead for the operator",
-        "tags": ["operator/leads"]
-      },
-      "get": {
-        "operationId": "LeadsController_getAllLeads",
-        "parameters": [
-          {
-            "name": "name",
-            "required": false,
-            "in": "query",
-            "description": "Search leads by name (case-insensitive partial match)",
-            "schema": {
-              "example": "Rahul",
-              "type": "string"
-            }
-          },
-          {
-            "name": "status",
-            "required": false,
-            "in": "query",
-            "description": "Filter by lead status",
-            "schema": {
-              "example": "NEW",
-              "type": "string",
-              "enum": ["NEW", "CONTACTED", "INTERESTED", "NOT_INTERESTED"]
-            }
-          },
-          {
-            "name": "trekId",
-            "required": false,
-            "in": "query",
-            "description": "Filter by trek ID",
-            "schema": {
-              "example": "123e4567-e89b-12d3-a456-426614174000",
-              "type": "string"
-            }
-          },
-          {
-            "name": "source",
-            "required": false,
-            "in": "query",
-            "description": "Filter by lead source",
-            "schema": {
-              "example": "WHATSAPP",
-              "type": "string",
-              "enum": [
-                "CALL",
-                "WHATSAPP",
-                "WEBSITE",
-                "INSTAGRAM",
-                "WALK_IN",
-                "OTHER"
-              ]
-            }
-          },
-          {
-            "name": "followUpDate",
-            "required": false,
-            "in": "query",
-            "description": "Filter by follow-up date in YYYY-MM-DD format",
-            "schema": {
-              "example": "2026-02-15",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Leads retrieved successfully"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get all leads for the operator with filters",
-        "tags": ["operator/leads"]
-      }
-    },
-    "/operator/leads/follow-ups/today": {
-      "get": {
-        "operationId": "LeadsController_getTodayFollowUps",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Today's follow-ups retrieved successfully"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get today's follow-ups with count",
-        "tags": ["operator/leads"]
-      }
-    },
-    "/operator/leads/{id}": {
-      "get": {
-        "operationId": "LeadsController_getLeadById",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Lead ID",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Lead details retrieved successfully"
-          },
-          "403": {
-            "description": "Lead not found or unauthorized"
-          },
-          "404": {
-            "description": "Lead not found or unauthorized"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get lead details by ID",
-        "tags": ["operator/leads"]
-      },
-      "patch": {
-        "operationId": "LeadsController_updateLead",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Lead ID",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateLeadDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Lead details updated successfully"
-          },
-          "403": {
-            "description": "Lead not found or unauthorized"
-          },
-          "404": {
-            "description": "Lead not found or unauthorized"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update lead details (name, phone, email, trek, source)",
-        "tags": ["operator/leads"]
-      },
-      "delete": {
-        "operationId": "LeadsController_deleteLead",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Lead ID",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Lead deleted successfully"
-          },
-          "403": {
-            "description": "Lead not found or unauthorized"
-          },
-          "404": {
-            "description": "Lead not found or unauthorized"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Delete a lead permanently",
-        "tags": ["operator/leads"]
-      }
-    },
-    "/operator/leads/{id}/status": {
-      "patch": {
-        "operationId": "LeadsController_updateLeadStatus",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Lead ID",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateLeadStatusDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Lead status updated successfully"
-          },
-          "403": {
-            "description": "Lead not found or unauthorized"
-          },
-          "404": {
-            "description": "Lead not found or unauthorized"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update lead status",
-        "tags": ["operator/leads"]
-      }
-    },
-    "/operator/leads/{id}/remarks": {
-      "patch": {
-        "operationId": "LeadsController_updateLeadRemarks",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Lead ID",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateLeadRemarksDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Lead remarks updated successfully"
-          },
-          "403": {
-            "description": "Lead not found or unauthorized"
-          },
-          "404": {
-            "description": "Lead not found or unauthorized"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update lead remarks",
-        "tags": ["operator/leads"]
-      }
-    },
-    "/operator/leads/{id}/follow-up": {
-      "patch": {
-        "operationId": "LeadsController_updateLeadFollowUp",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Lead ID",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateLeadFollowUpDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Lead follow-up date updated successfully"
-          },
-          "403": {
-            "description": "Lead not found or unauthorized"
-          },
-          "404": {
-            "description": "Lead not found or unauthorized"
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Update lead follow-up date",
-        "tags": ["operator/leads"]
-      }
     }
   },
   "info": {
@@ -4460,6 +4460,129 @@
       }
     },
     "schemas": {
+      "CreateLeadDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Rahul Sharma",
+            "description": "Lead name"
+          },
+          "phone": {
+            "type": "string",
+            "example": "9876543210",
+            "description": "Lead phone number"
+          },
+          "email": {
+            "type": "string",
+            "example": "rahul.sharma@example.com",
+            "description": "Lead email address"
+          },
+          "trekId": {
+            "type": "string",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "description": "Trek ID (optional)"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "CALL",
+              "WHATSAPP",
+              "WEBSITE",
+              "INSTAGRAM",
+              "WALK_IN",
+              "OTHER"
+            ],
+            "example": "WHATSAPP",
+            "description": "Source of the lead"
+          },
+          "remarks": {
+            "type": "string",
+            "example": "Interested in May batch, needs vegetarian food",
+            "description": "Remarks or notes about the lead"
+          },
+          "followUpDate": {
+            "type": "string",
+            "example": "2026-02-15",
+            "description": "Follow-up date in YYYY-MM-DD format"
+          }
+        },
+        "required": ["name", "phone", "source"]
+      },
+      "UpdateLeadDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Rahul Sharma",
+            "description": "Lead name"
+          },
+          "phone": {
+            "type": "string",
+            "example": "9876543210",
+            "description": "Lead phone number"
+          },
+          "email": {
+            "type": "object",
+            "example": "rahul.sharma@example.com",
+            "description": "Lead email address",
+            "nullable": true
+          },
+          "trekId": {
+            "type": "object",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "description": "Trek ID",
+            "nullable": true
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "CALL",
+              "WHATSAPP",
+              "WEBSITE",
+              "INSTAGRAM",
+              "WALK_IN",
+              "OTHER"
+            ],
+            "example": "WHATSAPP",
+            "description": "Source of the lead"
+          }
+        }
+      },
+      "UpdateLeadStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["NEW", "CONTACTED", "INTERESTED", "NOT_INTERESTED"],
+            "example": "CONTACTED",
+            "description": "New lead status"
+          }
+        },
+        "required": ["status"]
+      },
+      "UpdateLeadRemarksDto": {
+        "type": "object",
+        "properties": {
+          "remarks": {
+            "type": "string",
+            "example": "Called customer. Interested in Kashmir trek. Will confirm by Friday.",
+            "description": "Updated remarks for the lead"
+          }
+        },
+        "required": ["remarks"]
+      },
+      "UpdateLeadFollowUpDto": {
+        "type": "object",
+        "properties": {
+          "followUpDate": {
+            "type": "object",
+            "example": "2026-02-20",
+            "description": "Follow-up date in YYYY-MM-DD format (null to clear follow-up date)",
+            "nullable": true
+          }
+        }
+      },
       "OperatorListItemDto": {
         "type": "object",
         "properties": {
@@ -7217,129 +7340,6 @@
           }
         },
         "required": ["message"]
-      },
-      "CreateLeadDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Rahul Sharma",
-            "description": "Lead name"
-          },
-          "phone": {
-            "type": "string",
-            "example": "9876543210",
-            "description": "Lead phone number"
-          },
-          "email": {
-            "type": "string",
-            "example": "rahul.sharma@example.com",
-            "description": "Lead email address"
-          },
-          "trekId": {
-            "type": "string",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "description": "Trek ID (optional)"
-          },
-          "source": {
-            "type": "string",
-            "enum": [
-              "CALL",
-              "WHATSAPP",
-              "WEBSITE",
-              "INSTAGRAM",
-              "WALK_IN",
-              "OTHER"
-            ],
-            "example": "WHATSAPP",
-            "description": "Source of the lead"
-          },
-          "remarks": {
-            "type": "string",
-            "example": "Interested in May batch, needs vegetarian food",
-            "description": "Remarks or notes about the lead"
-          },
-          "followUpDate": {
-            "type": "string",
-            "example": "2026-02-15",
-            "description": "Follow-up date in YYYY-MM-DD format"
-          }
-        },
-        "required": ["name", "phone", "source"]
-      },
-      "UpdateLeadDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Rahul Sharma",
-            "description": "Lead name"
-          },
-          "phone": {
-            "type": "string",
-            "example": "9876543210",
-            "description": "Lead phone number"
-          },
-          "email": {
-            "type": "object",
-            "example": "rahul.sharma@example.com",
-            "description": "Lead email address",
-            "nullable": true
-          },
-          "trekId": {
-            "type": "object",
-            "example": "123e4567-e89b-12d3-a456-426614174000",
-            "description": "Trek ID",
-            "nullable": true
-          },
-          "source": {
-            "type": "string",
-            "enum": [
-              "CALL",
-              "WHATSAPP",
-              "WEBSITE",
-              "INSTAGRAM",
-              "WALK_IN",
-              "OTHER"
-            ],
-            "example": "WHATSAPP",
-            "description": "Source of the lead"
-          }
-        }
-      },
-      "UpdateLeadStatusDto": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "enum": ["NEW", "CONTACTED", "INTERESTED", "NOT_INTERESTED"],
-            "example": "CONTACTED",
-            "description": "New lead status"
-          }
-        },
-        "required": ["status"]
-      },
-      "UpdateLeadRemarksDto": {
-        "type": "object",
-        "properties": {
-          "remarks": {
-            "type": "string",
-            "example": "Called customer. Interested in Kashmir trek. Will confirm by Friday.",
-            "description": "Updated remarks for the lead"
-          }
-        },
-        "required": ["remarks"]
-      },
-      "UpdateLeadFollowUpDto": {
-        "type": "object",
-        "properties": {
-          "followUpDate": {
-            "type": "object",
-            "example": "2026-02-20",
-            "description": "Follow-up date in YYYY-MM-DD format (null to clear follow-up date)",
-            "nullable": true
-          }
-        }
       }
     }
   }
