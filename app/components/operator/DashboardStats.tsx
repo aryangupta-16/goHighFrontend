@@ -1,9 +1,9 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
-import { TrendingUp, Hiking, AttachMoney, PeopleAlt } from '@mui/icons-material'
-import { StatCard } from './StatCard'
 import { useOperatorDashboardMetrics } from '@/app/lib/hooks/operators/useOperators'
+import { AttachMoney, Hiking, PeopleAlt, TrendingUp } from '@mui/icons-material'
+import { useRouter } from 'next/navigation'
+import { StatCard } from './StatCard'
 
 interface DashboardStatsProps {
   onUpcomingTreksClick?: () => void
@@ -67,7 +67,7 @@ export function DashboardStats({ onUpcomingTreksClick }: DashboardStatsProps) {
         value={`₹${((metrics?.revenueThisMonth ?? 0) / 1000).toFixed(0)}K`}
         icon={<AttachMoney className="w-6 h-6" />}
         color="#10B981"
-        onClick={() => router.push('/operator/payouts')}
+        onClick={() => {}}
       />
       <StatCard
         title="Total Trekkers"

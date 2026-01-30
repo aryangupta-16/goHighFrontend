@@ -1,9 +1,9 @@
 'use client'
 
+import { Button } from '@/app/components/ui/Button'
+import { CalendarMonth, LocationOn, Schedule } from '@mui/icons-material'
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
-import { LocationOn, CalendarMonth, Schedule } from '@mui/icons-material'
-import { Button } from '@/app/components/ui/Button'
 
 interface DepartureCardProps {
   departure: {
@@ -155,7 +155,7 @@ export function DepartureCard({ departure }: DepartureCardProps) {
           <Button
             className="w-full text-sm"
             onClick={() =>
-              router.push(`/operator/upcoming-treks/${offeringDateId}`)
+              router.push(`/operator/upcoming-departures/${offeringDateId}`)
             }
           >
             View Details

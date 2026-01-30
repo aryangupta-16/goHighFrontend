@@ -206,11 +206,11 @@ export default function DepartureDetailsPage() {
             <div className="flex gap-2 shrink-0">
               <Button onClick={handleDownloadPDF} variant="outline">
                 <Download className="w-4 h-4 mr-2" />
-                Download PDF
+                Download Excel
               </Button>
               <Button onClick={handleDownloadExcel}>
                 <Download className="w-4 h-4 mr-2" />
-                Download Excel
+                Download PDF
               </Button>
             </div>
           </div>

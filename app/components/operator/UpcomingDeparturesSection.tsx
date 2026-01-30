@@ -1,11 +1,11 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { CalendarMonth } from '@mui/icons-material'
-import { useRouter } from 'next/navigation'
 import { Button } from '@/app/components/ui/Button'
-import { DepartureCard } from './DepartureCard'
 import { useOperatorUpcomingTreks } from '@/app/lib/hooks/operators/useOperators'
+import { CalendarMonth } from '@mui/icons-material'
+import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
+import { DepartureCard } from './DepartureCard'
 
 export function UpcomingDeparturesSection() {
   const router = useRouter()
@@ -38,7 +38,7 @@ export function UpcomingDeparturesSection() {
         </div>
         <Button
           variant="outline"
-          onClick={() => router.push('/operator/upcoming-treks')}
+          onClick={() => router.push('/operator/upcoming-departures')}
         >
           View All
         </Button>
