@@ -40,6 +40,9 @@ export default function TrekOperatorOnboardingPage() {
         bankAccountNumber: formData.accountNumber,
         bankIfscCode: formData.ifscNumber,
         accountHolder: formData.accountHolder,
+        website: formData.website || undefined,
+        instagram: formData.instagram || undefined,
+        phoneNumbers: formData.phoneNumbers && formData.phoneNumbers.length > 0 ? formData.phoneNumbers : undefined,
         // Note: File uploads will be added in future iteration when backend supports multipart
       }
 
