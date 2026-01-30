@@ -15,9 +15,9 @@ import type {
 import { useLeads, useTodayFollowUps, useTreks } from '@/app/lib/hooks'
 import { motion } from 'framer-motion'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useMemo, useState } from 'react'
+import { Suspense, useCallback, useMemo, useState } from 'react'
 
-export default function LeadsPage() {
+function LeadsContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
@@ -198,5 +198,19 @@ export default function LeadsPage() {
         />
       )}
     </div>
+  )
+}
+
+export default function LeadsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+          <p className="text-[#6B7280]">Loading leads...</p>
+        </div>
+      }
+    >
+      <LeadsContent />
+    </Suspense>
   )
 }

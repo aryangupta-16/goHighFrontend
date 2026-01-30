@@ -14,10 +14,10 @@ export const TRAVELLER_NAV_ITEMS: NavItem[] = [
 
 export const OPERATOR_NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', href: '/operator/dashboard' },
+  { label: 'Treks', href: '/operator/treks' },
   { label: 'Bookings', href: '/operator/bookings' },
   { label: 'Leads', href: '/operator/leads' },
   { label: 'Upcoming Departures', href: '/operator/upcoming-departures' },
-  { label: 'Treks', href: '/operator/treks' },
 ]
 
 export const ADMIN_NAV_ITEMS: NavItem[] = [
