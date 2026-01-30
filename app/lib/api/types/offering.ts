@@ -70,3 +70,62 @@ export interface OfferingDateResponseDto {
   createdAt: string
   updatedAt: string
 }
+
+// Departure Details Types
+export interface DepartureBookingDto {
+  id: string
+  bookingNumber: string
+  travellerName: string
+  travellerEmail: string
+  travellerContact: string
+  emergencyContactName?: string
+  emergencyContactNumber?: string
+  headcount: number
+  amount: number
+  createdAt: string
+  userId?: string
+}
+
+export interface DepartureDetailsDto {
+  offeringDateId: string
+  departureDate: string
+  totalSeats: number
+  availableSeats: number
+  bookedSeats: number
+  isAvailable: boolean
+  offeringId: string
+  price: number
+  offeringStatus: string
+  groupSizeMin: number
+  groupSizeMax: number
+  stayType?: string
+  inclusions: string[]
+  exclusions: string[]
+  trekId: string
+  trekTitle: string
+  trekLocation: string
+  trekDuration: string
+  trekDifficulty: string
+  trekAltitude: number
+  trekDescription: string
+  trekMainImage: string
+  trekBestSeasons: string[]
+  trekIsPopular: boolean
+  trekHighlights: string[]
+  operatorId: string
+  operatorName: string
+  operatorEmail: string
+  operatorLogo?: string
+  operatingRegion?: string
+  primaryPoc?: string
+  operatorStatus: string
+  operatorEstablished?: string
+  bookings: DepartureBookingDto[]
+  totalRevenue: number
+  totalHeadcount: number
+}
+
+export interface DepartureDetailsResponseDto {
+  success: boolean
+  data: DepartureDetailsDto
+}

@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
 import { LocationOn, CalendarMonth, Schedule } from '@mui/icons-material'
 import { Button } from '@/app/components/ui/Button'
 
@@ -17,7 +18,9 @@ interface DepartureCardProps {
 }
 
 export function DepartureCard({ departure }: DepartureCardProps) {
+  const router = useRouter()
   const {
+    offeringDateId,
     trekName,
     location,
     departureDate,
@@ -148,11 +151,15 @@ export function DepartureCard({ departure }: DepartureCardProps) {
         </div>
 
         {/* Actions */}
-        <div className="flex gap-2 pt-2">
-          <Button variant="outline" className="flex-1 text-sm">
+        <div className="pt-2">
+          <Button
+            className="w-full text-sm"
+            onClick={() =>
+              router.push(`/operator/upcoming-treks/${offeringDateId}`)
+            }
+          >
             View Details
           </Button>
-          <Button className="flex-1 text-sm">Manage Batch</Button>
         </div>
       </div>
     </motion.div>

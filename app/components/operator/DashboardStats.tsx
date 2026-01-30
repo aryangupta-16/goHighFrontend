@@ -74,6 +74,7 @@ export function DashboardStats({ onUpcomingTreksClick }: DashboardStatsProps) {
         value={metrics?.totalTrekkers ?? 0}
         icon={<PeopleAlt className="w-6 h-6" />}
         color="#F59E0B"
+        onClick={() => router.push('/operator/bookings')}
       />
     </div>
   )

@@ -204,7 +204,19 @@
     "/operator/treks/upcoming": {
       "get": {
         "operationId": "OperatorController_getUpcomingTreks",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Maximum number of upcoming treks to return",
+            "schema": {
+              "default": 10,
+              "example": 10,
+              "type": "number"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Upcoming treks retrieved successfully",
@@ -260,6 +272,197 @@
           }
         ],
         "summary": "Create manual booking for external bookings",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/analytics/revenue/weekly": {
+      "get": {
+        "operationId": "OperatorController_getWeeklyRevenue",
+        "parameters": [
+          {
+            "name": "weeks",
+            "required": false,
+            "in": "query",
+            "description": "Number of weeks to retrieve",
+            "schema": {
+              "minimum": 1,
+              "maximum": 52,
+              "default": 12,
+              "example": 12,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Weekly revenue data retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyRevenueResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator profile not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get weekly revenue data for operator",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/analytics/bookings/weekly": {
+      "get": {
+        "operationId": "OperatorController_getWeeklyBookings",
+        "parameters": [
+          {
+            "name": "weeks",
+            "required": false,
+            "in": "query",
+            "description": "Number of weeks to retrieve",
+            "schema": {
+              "minimum": 1,
+              "maximum": 52,
+              "default": 12,
+              "example": 12,
+              "type": "number"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by specific trek ID",
+            "schema": {
+              "example": "trek_123",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Weekly bookings data retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyBookingsResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator profile not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get weekly bookings data, optionally filtered by trek",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/analytics/revenue/by-trek": {
+      "get": {
+        "operationId": "OperatorController_getRevenueByTrek",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of top treks to return",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 5,
+              "example": 5,
+              "type": "number"
+            }
+          },
+          {
+            "name": "period",
+            "required": false,
+            "in": "query",
+            "description": "Time period: all, month, quarter, year",
+            "schema": {
+              "default": "all",
+              "example": "all",
+              "type": "string",
+              "enum": ["all", "month", "quarter", "year"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Revenue by trek data retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevenueByTrekResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator profile not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get revenue breakdown by trek, showing top performers",
+        "tags": ["operator"]
+      }
+    },
+    "/operator/analytics/occupancy": {
+      "get": {
+        "operationId": "OperatorController_getOccupancy",
+        "parameters": [
+          {
+            "name": "month",
+            "required": true,
+            "in": "query",
+            "description": "Month in YYYY-MM format",
+            "schema": {
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+              "example": "2026-01",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Seat occupancy data retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OccupancyResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid month format"
+          },
+          "404": {
+            "description": "Operator profile not found"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get seat occupancy data by trek for a specific month",
         "tags": ["operator"]
       }
     },
@@ -1124,6 +1327,39 @@
           }
         ],
         "summary": "Remove/block a departure date",
+        "tags": ["offering-date"]
+      }
+    },
+    "/offering-date/departure/{offeringDateId}": {
+      "get": {
+        "operationId": "OfferingDateController_getDepartureDetails",
+        "parameters": [
+          {
+            "name": "offeringDateId",
+            "required": true,
+            "in": "path",
+            "description": "Offering Date ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Departure details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartureDetailsResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Departure not found"
+          }
+        },
+        "summary": "Get comprehensive departure information including bookings",
         "tags": ["offering-date"]
       }
     },
@@ -3884,6 +4120,23 @@
             "type": "string",
             "example": "contact@mountainexplorers.com"
           },
+          "instagram": {
+            "type": "object",
+            "example": "https://www.instagram.com/mountainexplorers",
+            "nullable": true
+          },
+          "website": {
+            "type": "object",
+            "example": "https://mountainexplorers.com",
+            "nullable": true
+          },
+          "phoneNumbers": {
+            "example": ["+919876543210", "+911123456789"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "status": {
             "type": "string",
             "example": "approved",
@@ -3918,6 +4171,9 @@
           "operatorLogo",
           "operatingRegion",
           "email",
+          "instagram",
+          "website",
+          "phoneNumbers",
           "status",
           "totalOfferings",
           "averageRating",
@@ -3986,6 +4242,24 @@
             "type": "string",
             "example": "contact@mountainadventures.com",
             "description": "Business email address"
+          },
+          "instagram": {
+            "type": "string",
+            "example": "https://www.instagram.com/mountainadventures",
+            "description": "Instagram profile URL"
+          },
+          "website": {
+            "type": "string",
+            "example": "https://mountainadventures.com",
+            "description": "Official website URL"
+          },
+          "phoneNumbers": {
+            "example": ["+919876543210", "+911123456789"],
+            "description": "List of contact phone numbers",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "govtBusinessProof": {
             "type": "string",
@@ -4075,6 +4349,21 @@
           "operatorEmail": {
             "type": "string",
             "example": "contact@mountainadventures.com"
+          },
+          "instagram": {
+            "type": "object",
+            "example": "https://www.instagram.com/mountainadventures"
+          },
+          "website": {
+            "type": "object",
+            "example": "https://mountainadventures.com"
+          },
+          "phoneNumbers": {
+            "example": ["+919876543210", "+911123456789"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "status": {
             "type": "string",
@@ -4182,7 +4471,7 @@
           },
           "revenueThisMonth": {
             "type": "number",
-            "description": "Revenue for the current month (hardcoded)",
+            "description": "Total revenue from all bookings for the operator",
             "example": 125000
           },
           "upcomingTreksCount": {
@@ -4307,6 +4596,11 @@
             "type": "number",
             "description": "Number of people",
             "example": 2
+          },
+          "amount": {
+            "type": "number",
+            "description": "Total booking amount",
+            "example": 5000
           }
         },
         "required": [
@@ -4314,8 +4608,241 @@
           "travellerName",
           "travellerEmail",
           "travellerContact",
-          "headcount"
+          "headcount",
+          "amount"
         ]
+      },
+      "WeeklyRevenueDataDto": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "string",
+            "description": "Human-readable week range label",
+            "example": "Jan 1-7"
+          },
+          "weekStart": {
+            "type": "string",
+            "description": "ISO date of week start",
+            "example": "2026-01-01"
+          },
+          "weekEnd": {
+            "type": "string",
+            "description": "ISO date of week end",
+            "example": "2026-01-07"
+          },
+          "revenue": {
+            "type": "number",
+            "description": "Total revenue for the week in INR",
+            "example": 45000
+          },
+          "previousWeekRevenue": {
+            "type": "number",
+            "description": "Previous week revenue for % change calculation",
+            "example": 42000
+          }
+        },
+        "required": ["week", "weekStart", "weekEnd", "revenue"]
+      },
+      "WeeklyRevenueResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Success status",
+            "example": true
+          },
+          "data": {
+            "description": "Weekly revenue data",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeeklyRevenueDataDto"
+            }
+          }
+        },
+        "required": ["success", "data"]
+      },
+      "WeeklyBookingsDataDto": {
+        "type": "object",
+        "properties": {
+          "week": {
+            "type": "string",
+            "description": "Human-readable week range label",
+            "example": "Jan 1-7"
+          },
+          "weekStart": {
+            "type": "string",
+            "description": "ISO date of week start",
+            "example": "2026-01-01"
+          },
+          "weekEnd": {
+            "type": "string",
+            "description": "ISO date of week end",
+            "example": "2026-01-07"
+          },
+          "bookings": {
+            "type": "number",
+            "description": "Number of bookings for the week",
+            "example": 12
+          },
+          "trekId": {
+            "type": "string",
+            "description": "Trek ID if filtered by trek",
+            "example": "trek_123"
+          },
+          "trekName": {
+            "type": "string",
+            "description": "Trek name if filtered by trek",
+            "example": "Kedarkantha Peak Trek"
+          }
+        },
+        "required": ["week", "weekStart", "weekEnd", "bookings"]
+      },
+      "WeeklyBookingsResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Success status",
+            "example": true
+          },
+          "data": {
+            "description": "Weekly bookings data",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeeklyBookingsDataDto"
+            }
+          }
+        },
+        "required": ["success", "data"]
+      },
+      "TrekRevenueDataDto": {
+        "type": "object",
+        "properties": {
+          "trekId": {
+            "type": "string",
+            "description": "Unique trek identifier",
+            "example": "trek_123"
+          },
+          "trekName": {
+            "type": "string",
+            "description": "Trek display name",
+            "example": "Kedarkantha Peak"
+          },
+          "revenue": {
+            "type": "number",
+            "description": "Total revenue in INR",
+            "example": 245000
+          },
+          "bookingsCount": {
+            "type": "number",
+            "description": "Number of bookings contributing to revenue",
+            "example": 85
+          }
+        },
+        "required": ["trekId", "trekName", "revenue"]
+      },
+      "RevenueByTrekResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Success status",
+            "example": true
+          },
+          "data": {
+            "description": "Trek revenue data sorted by revenue descending",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrekRevenueDataDto"
+            }
+          }
+        },
+        "required": ["success", "data"]
+      },
+      "TrekOccupancyDto": {
+        "type": "object",
+        "properties": {
+          "trekId": {
+            "type": "string",
+            "description": "Unique trek identifier",
+            "example": "trek_123"
+          },
+          "trekName": {
+            "type": "string",
+            "description": "Trek display name",
+            "example": "Kedarkantha Peak"
+          },
+          "totalSeats": {
+            "type": "number",
+            "description": "Total available seats for the month",
+            "example": 120
+          },
+          "filledSeats": {
+            "type": "number",
+            "description": "Number of booked seats",
+            "example": 108
+          },
+          "occupancy": {
+            "type": "number",
+            "description": "Occupancy percentage (0-100)",
+            "example": 90
+          },
+          "availableSeats": {
+            "type": "number",
+            "description": "Remaining available seats",
+            "example": 12
+          }
+        },
+        "required": [
+          "trekId",
+          "trekName",
+          "totalSeats",
+          "filledSeats",
+          "occupancy",
+          "availableSeats"
+        ]
+      },
+      "OccupancyDataDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "Month in YYYY-MM format",
+            "example": "2026-01"
+          },
+          "monthName": {
+            "type": "string",
+            "description": "Human-readable month name",
+            "example": "January"
+          },
+          "treks": {
+            "description": "List of treks with occupancy data",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrekOccupancyDto"
+            }
+          }
+        },
+        "required": ["month", "monthName", "treks"]
+      },
+      "OccupancyResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Success status",
+            "example": true
+          },
+          "data": {
+            "description": "Seat occupancy data",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OccupancyDataDto"
+              }
+            ]
+          }
+        },
+        "required": ["success", "data"]
       },
       "OperatorDetailDto": {
         "type": "object",
@@ -4351,6 +4878,23 @@
           "email": {
             "type": "string",
             "example": "contact@mountainexplorers.com"
+          },
+          "instagram": {
+            "type": "object",
+            "example": "https://www.instagram.com/mountainexplorers",
+            "nullable": true
+          },
+          "website": {
+            "type": "object",
+            "example": "https://mountainexplorers.com",
+            "nullable": true
+          },
+          "phoneNumbers": {
+            "example": ["+919876543210", "+911123456789"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "status": {
             "type": "string",
@@ -4403,6 +4947,9 @@
           "operatingRegion",
           "primaryPoc",
           "email",
+          "instagram",
+          "website",
+          "phoneNumbers",
           "status",
           "verifiedAt",
           "established",
@@ -4830,6 +5377,21 @@
           "operatorLogo": {
             "type": "string"
           },
+          "operatorEmail": {
+            "type": "string"
+          },
+          "operatorPhoneNumbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "operatorWebsite": {
+            "type": "string"
+          },
+          "operatorInstagram": {
+            "type": "string"
+          },
           "trekId": {
             "type": "string"
           },
@@ -5051,6 +5613,11 @@
             "type": "number",
             "description": "Number of people",
             "example": 2
+          },
+          "amount": {
+            "type": "number",
+            "description": "Total booking amount",
+            "example": 5000
           }
         },
         "required": [
@@ -5058,7 +5625,8 @@
           "travellerName",
           "travellerEmail",
           "travellerContact",
-          "headcount"
+          "headcount",
+          "amount"
         ]
       },
       "BookingResponseDto": {
@@ -5113,6 +5681,9 @@
           "headcount": {
             "type": "number"
           },
+          "amount": {
+            "type": "number"
+          },
           "createdAt": {
             "format": "date-time",
             "type": "string"
@@ -5134,6 +5705,7 @@
           "travellerEmail",
           "travellerContact",
           "headcount",
+          "amount",
           "createdAt",
           "updatedAt"
         ]
@@ -5204,6 +5776,328 @@
           "createdAt",
           "updatedAt"
         ]
+      },
+      "DepartureBookingDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Booking ID",
+            "example": "uuid"
+          },
+          "bookingNumber": {
+            "type": "string",
+            "description": "Booking number",
+            "example": "BK1738245678901"
+          },
+          "travellerName": {
+            "type": "string",
+            "description": "Traveller name",
+            "example": "John Doe"
+          },
+          "travellerEmail": {
+            "type": "string",
+            "description": "Traveller email",
+            "example": "john@example.com"
+          },
+          "travellerContact": {
+            "type": "string",
+            "description": "Traveller contact",
+            "example": "+91 9876543210"
+          },
+          "emergencyContactName": {
+            "type": "string",
+            "description": "Emergency contact name",
+            "example": "Jane Doe"
+          },
+          "emergencyContactNumber": {
+            "type": "string",
+            "description": "Emergency contact number",
+            "example": "+91 9876543211"
+          },
+          "headcount": {
+            "type": "number",
+            "description": "Number of people in this booking",
+            "example": 2
+          },
+          "amount": {
+            "type": "number",
+            "description": "Booking amount in INR",
+            "example": 15000
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Booking created date",
+            "example": "2026-01-15T10:30:00Z"
+          },
+          "userId": {
+            "type": "string",
+            "description": "User ID if booked by registered user",
+            "example": "uuid"
+          }
+        },
+        "required": [
+          "id",
+          "bookingNumber",
+          "travellerName",
+          "travellerEmail",
+          "travellerContact",
+          "headcount",
+          "amount",
+          "createdAt"
+        ]
+      },
+      "DepartureDetailsDto": {
+        "type": "object",
+        "properties": {
+          "offeringDateId": {
+            "type": "string",
+            "description": "Offering date ID",
+            "example": "uuid"
+          },
+          "departureDate": {
+            "type": "string",
+            "description": "Departure date",
+            "example": "2026-02-15"
+          },
+          "totalSeats": {
+            "type": "number",
+            "description": "Total seats available",
+            "example": 20
+          },
+          "availableSeats": {
+            "type": "number",
+            "description": "Available seats remaining",
+            "example": 8
+          },
+          "bookedSeats": {
+            "type": "number",
+            "description": "Booked seats",
+            "example": 12
+          },
+          "isAvailable": {
+            "type": "boolean",
+            "description": "Is departure available for booking",
+            "example": true
+          },
+          "offeringId": {
+            "type": "string",
+            "description": "Offering ID",
+            "example": "uuid"
+          },
+          "price": {
+            "type": "number",
+            "description": "Offering price per person in INR",
+            "example": 7500
+          },
+          "offeringStatus": {
+            "type": "string",
+            "description": "Offering status",
+            "example": "active"
+          },
+          "groupSizeMin": {
+            "type": "number",
+            "description": "Minimum group size",
+            "example": 5
+          },
+          "groupSizeMax": {
+            "type": "number",
+            "description": "Maximum group size",
+            "example": 20
+          },
+          "stayType": {
+            "type": "string",
+            "description": "Stay type",
+            "example": "Camping"
+          },
+          "inclusions": {
+            "description": "Offering inclusions",
+            "example": ["Meals", "Guide", "Camping gear"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "exclusions": {
+            "description": "Offering exclusions",
+            "example": ["Travel to base camp", "Personal expenses"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trekId": {
+            "type": "string",
+            "description": "Trek ID",
+            "example": "uuid"
+          },
+          "trekTitle": {
+            "type": "string",
+            "description": "Trek title",
+            "example": "Kedarkantha Peak Trek"
+          },
+          "trekLocation": {
+            "type": "string",
+            "description": "Trek location",
+            "example": "Uttarakhand"
+          },
+          "trekDuration": {
+            "type": "string",
+            "description": "Trek duration",
+            "example": "6 days, 5 nights"
+          },
+          "trekDifficulty": {
+            "type": "string",
+            "description": "Trek difficulty",
+            "example": "moderate"
+          },
+          "trekAltitude": {
+            "type": "number",
+            "description": "Trek altitude in meters",
+            "example": 3800
+          },
+          "trekDescription": {
+            "type": "string",
+            "description": "Trek description",
+            "example": "A beautiful winter trek..."
+          },
+          "trekMainImage": {
+            "type": "string",
+            "description": "Trek main image URL",
+            "example": "https://example.com/trek.jpg"
+          },
+          "trekBestSeasons": {
+            "description": "Best seasons for trek",
+            "example": ["Winter", "Spring"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trekIsPopular": {
+            "type": "boolean",
+            "description": "Is trek popular",
+            "example": true
+          },
+          "trekHighlights": {
+            "description": "Trek highlights",
+            "example": ["Summit views", "Snow trek"],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "operatorId": {
+            "type": "string",
+            "description": "Operator ID",
+            "example": "uuid"
+          },
+          "operatorName": {
+            "type": "string",
+            "description": "Operator name",
+            "example": "Mountain Explorers"
+          },
+          "operatorEmail": {
+            "type": "string",
+            "description": "Operator email",
+            "example": "info@mountainexplorers.com"
+          },
+          "operatorLogo": {
+            "type": "string",
+            "description": "Operator logo URL",
+            "example": "https://example.com/logo.png"
+          },
+          "operatingRegion": {
+            "type": "string",
+            "description": "Operating region",
+            "example": "Himalayas"
+          },
+          "primaryPoc": {
+            "type": "string",
+            "description": "Primary point of contact",
+            "example": "+91 9876543210"
+          },
+          "operatorStatus": {
+            "type": "string",
+            "description": "Operator status",
+            "example": "approved"
+          },
+          "operatorEstablished": {
+            "type": "string",
+            "description": "Year operator was established",
+            "example": "2015"
+          },
+          "bookings": {
+            "description": "List of bookings for this departure",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DepartureBookingDto"
+            }
+          },
+          "totalRevenue": {
+            "type": "number",
+            "description": "Total revenue from all bookings",
+            "example": 90000
+          },
+          "totalHeadcount": {
+            "type": "number",
+            "description": "Total headcount across all bookings",
+            "example": 12
+          }
+        },
+        "required": [
+          "offeringDateId",
+          "departureDate",
+          "totalSeats",
+          "availableSeats",
+          "bookedSeats",
+          "isAvailable",
+          "offeringId",
+          "price",
+          "offeringStatus",
+          "groupSizeMin",
+          "groupSizeMax",
+          "inclusions",
+          "exclusions",
+          "trekId",
+          "trekTitle",
+          "trekLocation",
+          "trekDuration",
+          "trekDifficulty",
+          "trekAltitude",
+          "trekDescription",
+          "trekMainImage",
+          "trekBestSeasons",
+          "trekIsPopular",
+          "trekHighlights",
+          "operatorId",
+          "operatorName",
+          "operatorEmail",
+          "operatorStatus",
+          "bookings",
+          "totalRevenue",
+          "totalHeadcount"
+        ]
+      },
+      "DepartureDetailsResponseDto": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Success status",
+            "example": true
+          },
+          "data": {
+            "description": "Departure details",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DepartureDetailsDto"
+              }
+            ]
+          }
+        },
+        "required": ["success", "data"]
       },
       "CreateOfferingImageDto": {
         "type": "object",

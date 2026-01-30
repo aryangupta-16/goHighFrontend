@@ -6,6 +6,7 @@ import { Analytics as AnalyticsIcon, CalendarMonth } from '@mui/icons-material'
 import { DashboardHeader } from './DashboardHeader'
 import { DashboardStats } from './DashboardStats'
 import { UpcomingDeparturesSection } from './UpcomingDeparturesSection'
+import { AnalyticsSection } from './analytics/AnalyticsSection'
 import { Button } from '../ui/Button'
 
 export default function OperatorDashboard() {
@@ -59,24 +60,7 @@ export default function OperatorDashboard() {
           {/* Tab Content */}
           <div className="p-6">
             {activeTab === 'analytics' ? (
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3 }}
-                className="text-center py-20"
-              >
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-linear-to-br from-[#2F6F4E]/10 to-[#2F6F4E]/5 mb-4">
-                  <AnalyticsIcon className="w-10 h-10 text-[#2F6F4E]" />
-                </div>
-                <h3 className="text-xl font-bold text-[#1C1E1A] mb-2">
-                  Analytics Coming Soon
-                </h3>
-                <p className="text-[#6B7280] max-w-md mx-auto">
-                  We're working on comprehensive analytics charts and insights
-                  to help you track your trek performance, revenue trends, and
-                  customer engagement metrics.
-                </p>
-              </motion.div>
+              <AnalyticsSection />
             ) : (
               <UpcomingDeparturesSection />
             )}
