@@ -23,6 +23,10 @@ export interface OfferingResponseDto {
   operatorId: string
   operatorName: string
   operatorLogo: string
+  operatorEmail: string
+  operatorInstagram?: string
+  operatorWebsite?: string
+  operatorPhoneNumbers?: string[]
   trekId: string
   trekTitle: string
   trekMainImage: string

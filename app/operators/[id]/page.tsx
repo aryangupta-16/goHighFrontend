@@ -9,6 +9,7 @@ import { useOperator } from '@/app/lib/hooks/operators/useOperators'
 import { useReviewsByOperator } from '@/app/lib/hooks/reviews/useReviews'
 import { useOfferingsByOperator } from '@/app/lib/hooks/offerings/useOfferings'
 import OperatorTrekCard from '@/app/components/operators/OperatorTrekCard'
+import OperatorContactInfo from '@/app/components/operator/OperatorContactInfo'
 
 export default function OperatorDetailPage({
   params,
@@ -23,6 +24,7 @@ export default function OperatorDetailPage({
 
   // Use only API data
   const operator = apiOperator
+  
   const [imageError, setImageError] = useState(false)
 
   const isLoading = operatorLoading || offeringsLoading
@@ -160,6 +162,22 @@ export default function OperatorDetailPage({
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 py-12">
+        {/* Contact Information Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-16"
+        >
+          <OperatorContactInfo
+            email={operator.email}
+            phoneNumbers={operator.phoneNumbers}
+            website={operator.website}
+            instagram={operator.instagram}
+            showLabel={true}
+          />
+        </motion.div>
+
         {/* Trips/Treks Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

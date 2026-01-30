@@ -34,6 +34,9 @@ export interface TrekOperatorFormData {
   accountNumber: string
   ifscNumber: string
   accountHolder: string
+  website?: string
+  instagram?: string
+  phoneNumbers?: string[]
 }
 
 interface FormErrors {
@@ -63,6 +66,9 @@ export function TrekOperatorForm({
     accountNumber: '',
     ifscNumber: '',
     accountHolder: '',
+    website: '',
+    instagram: '',
+    phoneNumbers: [],
   })
 
   const [errors, setErrors] = useState<FormErrors>({})
@@ -122,6 +128,22 @@ export function TrekOperatorForm({
     } else if (!/^[a-zA-Z\s]+$/.test(formData.accountHolder)) {
       newErrors.accountHolder =
         'Account holder name should contain only alphabets and spaces'
+    }
+
+    // Validate optional fields
+    if (formData.website && formData.website.trim()) {
+      try {
+        new URL(formData.website)
+      } catch {
+        newErrors.website = 'Please enter a valid URL (e.g., https://example.com)'
+      }
+    }
+    if (formData.instagram && formData.instagram.trim()) {
+      if (!formData.instagram.startsWith('@')) {
+        newErrors.instagram = 'Instagram handle should start with @'
+      } else if (!/^@[a-zA-Z0-9_.]+$/.test(formData.instagram)) {
+        newErrors.instagram = 'Invalid Instagram handle'
+      }
     }
 
     setErrors(newErrors)
@@ -587,11 +609,49 @@ export function TrekOperatorForm({
         </div>
       </div>
 
-      {/* Section 3: Bank Account Details */}
+      {/* Section 3: Social & Web Presence */}
       <div className="bg-white rounded-2xl p-8 shadow-md">
         <h2 className="text-xl font-bold text-[#1C1E1A] mb-6 flex items-center">
           <span className="w-8 h-8 rounded-full bg-[#2F6F4E] text-white flex items-center justify-center text-sm font-bold mr-3">
             3
+          </span>
+          Social & Web Presence
+        </h2>
+
+        <div className="space-y-6">
+          {/* Website */}
+          <Input
+            label="Website (Optional)"
+            name="website"
+            type="url"
+            placeholder="https://yourwebsite.com"
+            value={formData.website || ''}
+            onChange={handleInputChange}
+            error={errors.website}
+          />
+
+          {/* Instagram */}
+          <Input
+            label="Instagram Handle (Optional)"
+            name="instagram"
+            type="text"
+            placeholder="@yourinstagram"
+            value={formData.instagram || ''}
+            onChange={handleInputChange}
+            error={errors.instagram}
+          />
+
+          <p className="text-sm text-[#6B7280]">
+            These help travelers connect with you on social media and learn more about your agency.
+          </p>
+        </div>
+      </div>
+
+      {/* Section 4: Bank Account Details */}
+      <div className="bg-white rounded-2xl p-8 shadow-md">
+        <h2 className="text-xl font-bold text-[#1C1E1A] mb-6 flex items-center">
+          <span className="w-8 h-8 rounded-full bg-[#2F6F4E] text-white flex items-center justify-center text-sm font-bold mr-3">
+            4
           </span>
           Bank Account Details
         </h2>
