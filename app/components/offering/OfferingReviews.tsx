@@ -8,9 +8,10 @@ import type { GetOfferingReviewsParams } from '@/app/lib/api/types'
 
 interface OfferingReviewsProps {
   offeringId: string
+  onShareExperience?: () => void
 }
 
-export default function OfferingReviews({ offeringId }: OfferingReviewsProps) {
+export default function OfferingReviews({ offeringId, onShareExperience }: OfferingReviewsProps) {
   const [sortBy, setSortBy] = useState<'helpful' | 'recent'>('recent')
   const [selectedRating, setSelectedRating] = useState<number | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
@@ -350,6 +351,7 @@ export default function OfferingReviews({ offeringId }: OfferingReviewsProps) {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          onClick={onShareExperience}
           className="px-8 py-3 bg-gradient-to-r from-[#2F6F4E] to-[#1e4d38] text-white font-bold rounded-lg shadow-lg hover:shadow-xl transition-all"
         >
           Share Your Experience

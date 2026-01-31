@@ -217,6 +217,7 @@ export default function OperatorDetailPage({
                     key={offering.id}
                     trek={trekData as any}
                     operatorPrice={offering.price}
+                    offeringId={offering.id}
                     index={index}
                   />
                 )

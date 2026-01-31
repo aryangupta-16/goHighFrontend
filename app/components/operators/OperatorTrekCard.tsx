@@ -9,15 +9,18 @@ import { Trek } from '@/app/data/treks'
 interface OperatorTrekCardProps {
   trek: Trek
   operatorPrice?: number
+  offeringId?: string
   index: number
 }
 
 export default function OperatorTrekCard({
   trek,
   operatorPrice,
+  offeringId,
   index,
 }: OperatorTrekCardProps) {
   const [imageError, setImageError] = useState(false)
+  const linkHref = offeringId ? `/offering/${offeringId}` : `/treks/${trek.id}`
 
   return (
     <motion.div
@@ -25,7 +28,7 @@ export default function OperatorTrekCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
     >
-      <Link href={`/treks/${trek.id}`}>
+      <Link href={linkHref}>
         <motion.div
           whileHover={{ y: -8, scale: 1.02 }}
           transition={{ duration: 0.3 }}

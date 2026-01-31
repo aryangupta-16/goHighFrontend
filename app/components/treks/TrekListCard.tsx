@@ -4,11 +4,10 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Trek } from '@/app/data/treks'
-import { TrekDifficulty } from '@/app/lib/api/types'
+import { TrekDifficulty, TrekResponseDto } from '@/app/lib/api/types'
 
 interface TrekListCardProps {
-  trek: Trek
+  trek: TrekResponseDto & { tags?: string[] }
   index: number
 }
 
@@ -33,7 +32,7 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
 
   // Build images array with fallback, normalizing to strings and filtering out empty values
   const normalizedImages = (trek.images || [])
-    .map(img => (typeof img === 'string' ? img : img?.imageUrl))
+    .map(img => img?.imageUrl)
     .filter((img): img is string => typeof img === 'string' && img.trim() !== '')
 
   const images = [
