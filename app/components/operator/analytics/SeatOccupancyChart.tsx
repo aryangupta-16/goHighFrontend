@@ -1,19 +1,12 @@
 'use client'
 
-import { useState } from 'react'
-import ReactECharts from 'echarts-for-react'
-import { seatOccupancyData, availableMonths } from '@/app/data/analytics'
 import { useOccupancy } from '@/app/lib/hooks/analytics/useAnalytics'
-import { MenuItem, Select, FormControl } from '@mui/material'
+import { FormControl, MenuItem, Select } from '@mui/material'
+import ReactECharts from 'echarts-for-react'
+import { useState } from 'react'
 import { ChartWrapper } from './ChartWrapper'
 
-interface SeatOccupancyChartProps {
-  useMockData?: boolean
-}
-
-export function SeatOccupancyChart({
-  useMockData = true,
-}: SeatOccupancyChartProps) {
+export function SeatOccupancyChart() {
   const currentDate = new Date()
   const currentYear = currentDate.getFullYear()
   const currentMonthNum = currentDate.getMonth() // 0-11
@@ -24,24 +17,16 @@ export function SeatOccupancyChart({
   // Generate YYYY-MM format for API
   const formattedMonth = `${selectedYear}-${String(selectedMonth).padStart(2, '0')}`
 
-  // For mock data, use month name
-  const mockMonthName = new Date(
-    selectedYear,
-    selectedMonth - 1,
-  ).toLocaleDateString('en-US', { month: 'long' })
-
   const {
     data: apiData,
     isLoading,
     isError,
     refetch,
-  } = useOccupancy(formattedMonth, !useMockData)
+  } = useOccupancy(formattedMonth, true)
 
-  const occupancyData = useMockData
-    ? seatOccupancyData[mockMonthName] || []
-    : apiData?.data?.treks || []
+  const occupancyData = apiData?.data?.treks || []
 
-  const isEmpty = !useMockData && occupancyData.length === 0
+  const isEmpty = occupancyData.length === 0
 
   // Sort by occupancy descending
   const sortedData = [...occupancyData].sort(
@@ -183,8 +168,8 @@ export function SeatOccupancyChart({
     <ChartWrapper
       title="Seat Occupancy by Trek"
       description="Track seat utilization across your treks"
-      isLoading={!useMockData && isLoading}
-      isError={!useMockData && isError}
+      isLoading={isLoading}
+      isError={isError}
       isEmpty={isEmpty}
       onRetry={() => refetch()}
       onRefresh={() => refetch()}
