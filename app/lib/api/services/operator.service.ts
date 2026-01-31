@@ -5,6 +5,8 @@ import type {
   OnboardOperatorDto,
   OperatorProfileResponseDto,
   DashboardStatsDto,
+  DashboardMetricsResponseDto,
+  UpcomingTreksResponseDto,
 } from '@/app/lib/api/types'
 
 export interface GetOperatorsParams {
@@ -59,6 +61,27 @@ export const operatorService = {
   getDashboard: async (): Promise<DashboardStatsDto> => {
     const response = await apiClient.get<DashboardStatsDto>(
       '/operator/dashboard',
+    )
+    return response.data
+  },
+
+  // Get operator dashboard metrics (authenticated operator)
+  getDashboardMetrics: async (): Promise<DashboardMetricsResponseDto> => {
+    const response = await apiClient.get<DashboardMetricsResponseDto>(
+      '/operator/dashboard/metrics',
+    )
+    return response.data
+  },
+
+  // Get upcoming treks for operator (authenticated operator)
+  getUpcomingTreks: async (
+    limit?: number,
+  ): Promise<UpcomingTreksResponseDto> => {
+    const response = await apiClient.get<UpcomingTreksResponseDto>(
+      '/operator/treks/upcoming',
+      {
+        params: limit ? { limit } : undefined,
+      },
     )
     return response.data
   },

@@ -20,6 +20,8 @@ export const offeringKeys = {
     [...offeringKeys.all, 'operator', operatorId] as const,
   dates: (offeringId: string) =>
     [...offeringKeys.all, 'dates', offeringId] as const,
+  departureDetails: (offeringDateId: string) =>
+    [...offeringKeys.all, 'departure', offeringDateId] as const,
   availableTreks: () => [...offeringKeys.all, 'available-treks'] as const,
 }
 
@@ -89,6 +91,17 @@ export function useOfferingDates(offeringId: string) {
     queryKey: offeringKeys.dates(offeringId),
     queryFn: () => offeringService.getOfferingDates(offeringId),
     enabled: !!offeringId,
+  })
+}
+
+/**
+ * Hook to fetch departure details
+ */
+export function useDepartureDetails(offeringDateId: string) {
+  return useQuery({
+    queryKey: offeringKeys.departureDetails(offeringDateId),
+    queryFn: () => offeringService.getDepartureDetails(offeringDateId),
+    enabled: !!offeringDateId,
   })
 }
 

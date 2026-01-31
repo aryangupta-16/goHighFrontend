@@ -14,9 +14,10 @@ export const TRAVELLER_NAV_ITEMS: NavItem[] = [
 
 export const OPERATOR_NAV_ITEMS: NavItem[] = [
   { label: 'Dashboard', href: '/operator/dashboard' },
-  { label: 'Bookings', href: '/operator/bookings' },
   { label: 'Treks', href: '/operator/treks' },
-  { label: 'Payouts', href: '/operator/payouts' },
+  { label: 'Bookings', href: '/operator/bookings' },
+  { label: 'Leads', href: '/operator/leads' },
+  { label: 'Upcoming Departures', href: '/operator/upcoming-departures' },
 ]
 
 export const ADMIN_NAV_ITEMS: NavItem[] = [
@@ -28,7 +29,6 @@ export const ADMIN_NAV_ITEMS: NavItem[] = [
 
 export function Navigation({
   items = TRAVELLER_NAV_ITEMS,
-  activePath,
   className = 'hidden md:flex gap-6',
 }: {
   items?: NavItem[]
@@ -38,7 +38,6 @@ export function Navigation({
   return (
     <nav className={className} aria-label="Primary navigation">
       {items.map(item => {
-        const isActive = activePath?.startsWith(item.href)
         return (
           <Link
             key={item.href}

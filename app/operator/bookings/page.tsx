@@ -22,7 +22,11 @@ export default function BookingsPage() {
       {
         id: 'bookingNumber',
         label: 'Booking ID',
-        render: row => <span className="text-sm font-semibold text-[#2F6F4E]">#{row.bookingNumber}</span>,
+        render: row => (
+          <span className="text-sm font-semibold text-[#2F6F4E]">
+            #{row.bookingNumber}
+          </span>
+        ),
       },
       {
         id: 'trekTitle',
@@ -51,6 +55,15 @@ export default function BookingsPage() {
         label: 'Travelers',
         render: row => (
           <span className="font-semibold text-[#2F6F4E]">{row.headcount}</span>
+        ),
+      },
+      {
+        id: 'amount',
+        label: 'Amount',
+        render: row => (
+          <span className="font-semibold text-[#1C1E1A]">
+            ₹{row.amount ? row.amount.toLocaleString('en-IN') : '0'}
+          </span>
         ),
       },
       {

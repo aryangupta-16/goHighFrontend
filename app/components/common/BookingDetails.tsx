@@ -131,6 +131,18 @@ export function BookingDetails({ booking }: BookingDetailsProps) {
                   </p>
                 </div>
               </div>
+              {booking.amount && (
+                <div className="mt-6 pt-6 border-t border-[#E5E7EB]">
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm text-[#6B7280]">
+                      Total Amount
+                    </label>
+                    <p className="text-3xl font-bold text-[#2F6F4E]">
+                      ₹{booking.amount.toLocaleString('en-IN')}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
