@@ -1,17 +1,67 @@
 'use client'
 
-import { useMemo } from 'react'
-import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
+import {
+  BookingsFilters,
+  type BookingsFilterState,
+} from '@/app/components/operator/bookings/BookingsFilters'
 import { Button } from '@/app/components/ui/Button'
-import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
 import { SkeletonTable } from '@/app/components/ui/SkeletonCard'
-import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
 import type { BookingResponseDto } from '@/app/lib/api/types'
+import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
+import { useMyOfferings } from '@/app/lib/hooks/offerings/useOfferings'
+import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
+import { useCallback, useMemo, useState } from 'react'
 
 export default function BookingsPage() {
   const router = useRouter()
-  const { data: bookings = [], isLoading, error } = useOperatorBookings()
+  const [filters, setFilters] = useState<BookingsFilterState>({
+    search: '',
+    trekId: '',
+    startDate: '',
+    endDate: '',
+  })
+
+  // Stabilize the setFilters callback
+  const handleFiltersChange = useCallback((newFilters: BookingsFilterState) => {
+    setFilters(newFilters)
+  }, [])
+
+  // Fetch bookings with filters
+  const {
+    data: bookings = [],
+    isLoading,
+    error,
+  } = useOperatorBookings({
+    travellerName: filters.search,
+    trekName: filters.search,
+    trekId: filters.trekId || undefined,
+    startDate: filters.startDate || undefined,
+    endDate: filters.endDate || undefined,
+  })
+
+  // Fetch operator's offerings to get trek list for filter
+  const { data: offeringsResponse, isLoading: isLoadingOfferings } =
+    useMyOfferings()
+
+  // Memoize offerings to keep reference stable
+  const offerings = useMemo(() => {
+    // Keep previous value if loading, to prevent filter re-renders
+    return offeringsResponse ? offeringsResponse : []
+  }, [offeringsResponse])
+
+  const memoizedFilters = useMemo(
+    () => (
+      <BookingsFilters
+        filters={filters}
+        onFiltersChange={handleFiltersChange}
+        offerings={offerings}
+        isLoadingOfferings={isLoadingOfferings}
+      />
+    ),
+    [filters, offerings, handleFiltersChange],
+  )
 
   const handleBookingClick = (bookingId: string) => {
     router.push(`/operator/bookings/${bookingId}`)
@@ -118,13 +168,24 @@ export default function BookingsPage() {
           </motion.div>
         </motion.div>
 
-        {/* Bookings Table */}
+        {/* Filters and Table Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.2 }}
           className="rounded-3xl border border-[#E5E7EB] bg-white p-6 shadow-lg hover:shadow-xl transition-shadow"
         >
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-bold text-[#1C1E1A]">All Bookings</h3>
+            <span className="text-sm text-[#6B7280]">
+              {bookings.length} {bookings.length === 1 ? 'booking' : 'bookings'}
+            </span>
+          </div>
+
+          <div className="mb-4 pb-4 border-b border-[#E5E7EB]">
+            {memoizedFilters}
+          </div>
+
           {isLoading ? (
             <SkeletonTable rows={5} />
           ) : error ? (
@@ -140,26 +201,15 @@ export default function BookingsPage() {
               </Button>
             </div>
           ) : (
-            <>
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-[#1C1E1A]">
-                  All Bookings
-                </h3>
-                <span className="text-sm text-[#6B7280]">
-                  {bookings.length}{' '}
-                  {bookings.length === 1 ? 'booking' : 'bookings'}
-                </span>
-              </div>
-              <DataTable
-                columns={bookingColumns}
-                rows={bookings}
-                paginated
-                rowsPerPageOptions={[5, 10, 25]}
-                initialRowsPerPage={10}
-                emptyMessage="No bookings found"
-                onRowClick={row => handleBookingClick(row.id)}
-              />
-            </>
+            <DataTable
+              columns={bookingColumns}
+              rows={bookings}
+              paginated
+              rowsPerPageOptions={[5, 10, 25]}
+              initialRowsPerPage={10}
+              emptyMessage="No bookings found"
+              onRowClick={row => handleBookingClick(row.id)}
+            />
           )}
         </motion.div>
       </div>

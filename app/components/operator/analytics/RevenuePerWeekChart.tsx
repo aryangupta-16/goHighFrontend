@@ -1,26 +1,19 @@
 'use client'
 
-import ReactECharts from 'echarts-for-react'
-import { weeklyRevenueData } from '@/app/data/analytics'
 import { useWeeklyRevenue } from '@/app/lib/hooks/analytics/useAnalytics'
+import ReactECharts from 'echarts-for-react'
 import { ChartWrapper } from './ChartWrapper'
 
-interface RevenuePerWeekChartProps {
-  useMockData?: boolean
-}
-
-export function RevenuePerWeekChart({
-  useMockData = true,
-}: RevenuePerWeekChartProps) {
+export function RevenuePerWeekChart() {
   const {
     data: apiData,
     isLoading,
     isError,
     refetch,
-  } = useWeeklyRevenue(12, !useMockData)
+  } = useWeeklyRevenue(12, true)
 
-  const data = useMockData ? weeklyRevenueData : apiData?.data || []
-  const isEmpty = !useMockData && data.length === 0
+  const data = apiData?.data || []
+  const isEmpty = data.length === 0
 
   const option = {
     backgroundColor: 'transparent',
@@ -156,8 +149,8 @@ export function RevenuePerWeekChart({
     <ChartWrapper
       title="Revenue per Week"
       description="Track your business growth week over week"
-      isLoading={!useMockData && isLoading}
-      isError={!useMockData && isError}
+      isLoading={isLoading}
+      isError={isError}
       isEmpty={isEmpty}
       onRetry={() => refetch()}
       onRefresh={() => refetch()}

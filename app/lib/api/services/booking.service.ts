@@ -1,11 +1,11 @@
-import { apiClient } from '../client'
 import type {
-  CreateBookingDto,
-  CreateManualBookingDto,
-  CreateBookingResponseDto,
-  CancelBookingResponseDto,
   BookingResponseDto,
+  CancelBookingResponseDto,
+  CreateBookingDto,
+  CreateBookingResponseDto,
+  CreateManualBookingDto,
 } from '@/app/lib/api/types'
+import { apiClient } from '../client'
 
 export const bookingService = {
   // Get booking by ID
@@ -32,9 +32,17 @@ export const bookingService = {
   },
 
   // Get operator bookings (authenticated operator)
-  getOperatorBookings: async (): Promise<BookingResponseDto[]> => {
-    const response =
-      await apiClient.get<BookingResponseDto[]>('/booking/operator')
+  getOperatorBookings: async (params?: {
+    travellerName?: string
+    trekName?: string
+    trekId?: string
+    startDate?: string
+    endDate?: string
+  }): Promise<BookingResponseDto[]> => {
+    const response = await apiClient.get<BookingResponseDto[]>(
+      '/booking/operator',
+      { params },
+    )
     return response.data
   },
 

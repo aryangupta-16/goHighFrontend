@@ -1,6 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { bookingService } from '@/app/lib/api/services'
 import type { CreateBookingDto } from '@/app/lib/api/types'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 // Query keys
 export const bookingKeys = {
@@ -31,12 +31,18 @@ export function useMyBookings() {
 }
 
 /**
- * Hook to fetch operator's bookings
+ * Hook to fetch operator's bookings with optional filters
  */
-export function useOperatorBookings() {
+export function useOperatorBookings(params?: {
+  travellerName?: string
+  trekName?: string
+  trekId?: string
+  startDate?: string
+  endDate?: string
+}) {
   return useQuery({
-    queryKey: bookingKeys.operatorBookings(),
-    queryFn: bookingService.getOperatorBookings,
+    queryKey: [...bookingKeys.operatorBookings(), params] as const,
+    queryFn: () => bookingService.getOperatorBookings(params),
   })
 }
 
