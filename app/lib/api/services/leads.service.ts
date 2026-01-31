@@ -2,6 +2,8 @@ import type {
   CreateLeadDto,
   GetLeadsParams,
   LeadResponseDto,
+  SubmitTravellerLeadDto,
+  SubmitTravellerLeadResponseDto,
   TodayFollowUpsResponseDto,
   UpdateLeadDto,
   UpdateLeadFollowUpDto,
@@ -11,6 +13,17 @@ import type {
 import { apiClient } from '../client'
 
 export const leadsService = {
+  // Submit traveller lead (public endpoint - no auth required)
+  submitTravellerLead: async (
+    data: SubmitTravellerLeadDto,
+  ): Promise<SubmitTravellerLeadResponseDto> => {
+    const response = await apiClient.post<SubmitTravellerLeadResponseDto>(
+      '/leads/submit',
+      data,
+    )
+    return response.data
+  },
+
   // Get all leads with optional filters
   getLeads: async (params?: GetLeadsParams): Promise<LeadResponseDto[]> => {
     const response = await apiClient.get<{

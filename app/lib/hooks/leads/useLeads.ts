@@ -2,6 +2,7 @@ import { leadsService } from '@/app/lib/api/services'
 import type {
   CreateLeadDto,
   GetLeadsParams,
+  SubmitTravellerLeadDto,
   UpdateLeadDto,
   UpdateLeadFollowUpDto,
   UpdateLeadRemarksDto,
@@ -15,6 +16,16 @@ export const leadKeys = {
   list: (params?: GetLeadsParams) => [...leadKeys.all, 'list', params] as const,
   detail: (id: string) => [...leadKeys.all, 'detail', id] as const,
   todayFollowUps: () => [...leadKeys.all, 'follow-ups', 'today'] as const,
+}
+
+/**
+ * Hook to submit traveller lead (public - no auth required)
+ */
+export function useSubmitTravellerLead() {
+  return useMutation({
+    mutationFn: (data: SubmitTravellerLeadDto) => 
+      leadsService.submitTravellerLead(data),
+  })
 }
 
 /**

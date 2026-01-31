@@ -5,10 +5,12 @@ import { motion } from 'framer-motion'
 import { notFound } from 'next/navigation'
 import OperatorContactInfo from '@/app/components/operator/OperatorContactInfo'
 import OfferingReviews from '@/app/components/offering/OfferingReviews'
+import { BookingInquiryModal, type BookingInquiryFormData } from '@/app/components/offering/BookingInquiryModal'
 import { Toast } from '@/app/components/ui/Toast'
 import { useOffering, useOfferingDates } from '@/app/lib/hooks/offerings/useOfferings'
 import { useOfferingImages } from '@/app/lib/hooks/offering-images/useOfferingImages'
 import { useAuthStore } from '@/app/lib/store'
+import { useSubmitTravellerLead } from '@/app/lib/hooks/leads/useLeads'
 
 interface Params {
   id: string
@@ -25,15 +27,53 @@ export default function OfferingPage({ params }: OfferingPageProps) {
   const [showStickyBar, setShowStickyBar] = useState(false)
   const [toast, setToast] = useState<{ message: string; variant: 'success' | 'error' | 'info' } | null>(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [selectedMonth, setSelectedMonth] = useState<string>('')
+  const [showBookingModal, setShowBookingModal] = useState(false)
+  const [calendarMonth, setCalendarMonth] = useState(new Date().getMonth())
+  const [calendarYear, setCalendarYear] = useState(new Date().getFullYear())
+  const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null)
 
   // Auth and API Calls
   const { isAuthenticated, user, _hasHydrated } = useAuthStore()
   const { data: offering, isLoading, isError } = useOffering(id)
   const { data: offeringDates } = useOfferingDates(id)
   const { data: imagesData } = useOfferingImages(id, { limit: 10 })
+  const submitLeadMutation = useSubmitTravellerLead()
 
   const offeringImages = imagesData?.images || []
-  const upcomingDates = offeringDates?.filter((d: any) => d.isAvailable && new Date(d.departureDate) > new Date()).sort((a: any, b: any) => new Date(a.departureDate).getTime() - new Date(b.departureDate).getTime()).slice(0, 5) || []
+  
+  // Get all upcoming dates (not limited to 5)
+  const allUpcomingDates = offeringDates
+    ?.filter((d: any) => d.isAvailable && new Date(d.departureDate) > new Date())
+    .sort((a: any, b: any) => new Date(a.departureDate).getTime() - new Date(b.departureDate).getTime()) || []
+
+  // Get unique months from upcoming dates
+  const availableMonths = React.useMemo(() => {
+    const months = new Set<string>()
+    allUpcomingDates.forEach((date: any) => {
+      const d = new Date(date.departureDate)
+      const monthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+      months.add(monthKey)
+    })
+    return Array.from(months).sort()
+  }, [allUpcomingDates])
+
+  // Set initial selected month
+  useEffect(() => {
+    if (availableMonths.length > 0 && !selectedMonth) {
+      setSelectedMonth(availableMonths[0])
+    }
+  }, [availableMonths, selectedMonth])
+
+  // Filter dates by selected month
+  const filteredDates = React.useMemo(() => {
+    if (!selectedMonth) return allUpcomingDates
+    return allUpcomingDates.filter((date: any) => {
+      const d = new Date(date.departureDate)
+      const monthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+      return monthKey === selectedMonth
+    })
+  }, [allUpcomingDates, selectedMonth])
 
   // Scroll listener
   useEffect(() => {
@@ -62,7 +102,7 @@ export default function OfferingPage({ params }: OfferingPageProps) {
 
   if (!offering) return null
 
-  const handleBookingInquiry = async () => {
+  const handleBookingInquiry = () => {
     // Wait for auth store to hydrate before checking authentication
     if (!_hasHydrated) {
       setToast({ message: 'Loading authentication...', variant: 'info' })
@@ -70,16 +110,37 @@ export default function OfferingPage({ params }: OfferingPageProps) {
     }
 
     // Check authentication
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !user) {
       setToast({ message: 'Please login to inquire about booking', variant: 'info' })
       return
     }
 
-    // Temporarily skip API call
-    setToast({
-      message: 'Inquiry sent. We will contact you soon.',
-      variant: 'success',
-    })
+    // Show modal
+    setShowBookingModal(true)
+  }
+
+  const handleModalSubmit = async (formData: BookingInquiryFormData) => {
+    try {
+      await submitLeadMutation.mutateAsync({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        offeringId: id,
+        source: 'WEBSITE',
+        remarks: formData.remarks || `Inquiry from offering page - ${offering.trekTitle}`,
+      })
+
+      setShowBookingModal(false)
+      setToast({
+        message: 'Inquiry sent successfully! We will contact you soon.',
+        variant: 'success',
+      })
+    } catch (error: any) {
+      setToast({
+        message: error.response?.data?.message || 'Failed to submit inquiry. Please try again.',
+        variant: 'error',
+      })
+    }
   }
 
   const handleShareExperience = () => {
@@ -317,8 +378,8 @@ export default function OfferingPage({ params }: OfferingPageProps) {
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left Column - Detailed Content */}
           <div className="lg:col-span-8 space-y-8">
-            {/* Upcoming Dates */}
-            {upcomingDates.length > 0 && (
+            {/* Calendar View for Departure Dates */}
+            {allUpcomingDates.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -326,32 +387,214 @@ export default function OfferingPage({ params }: OfferingPageProps) {
                 viewport={{ once: true }}
                 className="bg-white rounded-2xl p-6 shadow-md border border-gray-100"
               >
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Upcoming Departures</h2>
-                <div className="space-y-3">
-                  {upcomingDates.map((date: any) => {
-                    const departureDate = new Date(date.departureDate)
-                    return (
-                      <div key={date.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
-                        <div className="flex items-center gap-4">
-                          <div className="bg-[#2F6F4E] text-white rounded-xl px-4 py-3 text-center min-w-[70px] shadow-sm">
-                            <p className="text-xs font-semibold uppercase tracking-wide">{departureDate.toLocaleString('en-US', { month: 'short' })}</p>
-                            <p className="text-2xl font-bold">{departureDate.getDate()}</p>
-                          </div>
-                          <div>
-                            <p className="text-base font-semibold text-gray-900">
-                              {departureDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
-                            </p>
-                            <p className="text-sm text-gray-600 mt-1">
-                              {date.availableSeats} / {date.totalSeats} seats available
-                            </p>
-                          </div>
-                        </div>
-                        <span className="text-xs font-semibold text-[#2F6F4E] bg-green-50 px-4 py-2 rounded-full border border-green-200">
-                          Available
-                        </span>
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-2xl font-semibold text-gray-900">Choose Your Departure Date</h2>
+                  <span className="text-sm text-gray-500">{allUpcomingDates.length} dates available</span>
+                </div>
+
+                {/* Calendar Navigation */}
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => {
+                      if (calendarMonth === 0) {
+                        setCalendarMonth(11)
+                        setCalendarYear(calendarYear - 1)
+                      } else {
+                        setCalendarMonth(calendarMonth - 1)
+                      }
+                    }}
+                    className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  >
+                    <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </motion.button>
+                  
+                  <h3 className="text-xl font-semibold text-gray-900">
+                    {new Date(calendarYear, calendarMonth).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                  </h3>
+                  
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => {
+                      if (calendarMonth === 11) {
+                        setCalendarMonth(0)
+                        setCalendarYear(calendarYear + 1)
+                      } else {
+                        setCalendarMonth(calendarMonth + 1)
+                      }
+                    }}
+                    className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  >
+                    <svg className="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </motion.button>
+                </div>
+
+                {/* Calendar Grid */}
+                <div className="relative">
+                  {/* Day Headers */}
+                  <div className="grid grid-cols-7 gap-1.5 mb-2">
+                    {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+                      <div key={day} className="text-center text-xs font-semibold text-gray-600 py-1">
+                        {day}
                       </div>
-                    )
-                  })}
+                    ))}
+                  </div>
+
+                  {/* Calendar Days */}
+                  <div className="grid grid-cols-7 gap-1.5">
+                    {(() => {
+                      const firstDay = new Date(calendarYear, calendarMonth, 1).getDay()
+                      const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate()
+                      const days = []
+
+                      // Empty cells for days before month starts
+                      for (let i = 0; i < firstDay; i++) {
+                        days.push(
+                          <div key={`empty-${i}`} className="h-12" />
+                        )
+                      }
+
+                      // Actual days
+                      for (let day = 1; day <= daysInMonth; day++) {
+                        const currentDate = new Date(calendarYear, calendarMonth, day)
+                        const dateString = currentDate.toISOString().split('T')[0]
+                        
+                        // Find if there's a departure on this date
+                        const departureOnDate = allUpcomingDates.find((d: any) => {
+                          const depDate = new Date(d.departureDate)
+                          return depDate.toISOString().split('T')[0] === dateString
+                        })
+
+                        const isPast = currentDate < new Date(new Date().setHours(0, 0, 0, 0))
+                        const hasAvailability = departureOnDate && departureOnDate.isAvailable
+                        const availabilityPercentage = departureOnDate 
+                          ? (departureOnDate.availableSeats / departureOnDate.totalSeats) * 100 
+                          : 0
+                        const isLowAvailability = availabilityPercentage > 0 && availabilityPercentage < 30
+                        const dateKey = `${calendarYear}-${calendarMonth}-${day}`
+                        const isSelected = selectedDateKey === dateKey
+
+                        days.push(
+                          <div key={day} className="relative group">
+                            <motion.div
+                              whileHover={hasAvailability ? { scale: 1.08 } : {}}
+                              whileTap={hasAvailability ? { scale: 0.95 } : {}}
+                              onClick={() => {
+                                if (hasAvailability) {
+                                  setSelectedDateKey(isSelected ? null : dateKey)
+                                }
+                              }}
+                              className={`h-12 rounded-lg flex items-center justify-center text-sm font-medium transition-all ${
+                                isPast 
+                                  ? 'text-gray-300 cursor-not-allowed' 
+                                  : hasAvailability
+                                  ? 'bg-gradient-to-br from-[#2F6F4E] to-[#1e4d38] text-white cursor-pointer shadow-sm hover:shadow-md'
+                                  : 'text-gray-600 hover:bg-gray-50'
+                              }`}
+                            >
+                              <span>{day}</span>
+                              {isLowAvailability && (
+                                <div className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-orange-500 rounded-full border border-white" />
+                              )}
+                            </motion.div>
+                            
+                            {/* Tooltip on hover (desktop) or click (mobile) */}
+                            {hasAvailability && (
+                              <div className={`${
+                                isSelected ? 'block' : 'hidden md:group-hover:block'
+                              } absolute z-50 bottom-full left-1/2 -translate-x-1/2 mb-2`}>
+                                <div className="bg-white rounded-lg shadow-2xl border border-gray-200 p-3 min-w-[240px]">
+                                  <div className="space-y-2">
+                                    <div className="flex items-center justify-between pb-2 border-b border-gray-100">
+                                      <p className="text-xs font-semibold text-gray-900">
+                                        {currentDate.toLocaleDateString('en-US', { 
+                                          month: 'short', 
+                                          day: 'numeric'
+                                        })}
+                                      </p>
+                                      {(() => {
+                                        const availPct = (departureOnDate.availableSeats / departureOnDate.totalSeats) * 100
+                                        const isLow = availPct < 30
+                                        return (
+                                          <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                                            isLow 
+                                              ? 'bg-orange-50 text-orange-700' 
+                                              : 'bg-green-50 text-[#2F6F4E]'
+                                          }`}>
+                                            {isLow ? 'Filling Fast' : 'Available'}
+                                          </span>
+                                        )
+                                      })()}
+                                    </div>
+                                    
+                                    <div className="space-y-1.5">
+                                      <div className="flex items-center justify-between text-xs">
+                                        <span className="text-gray-600">Total:</span>
+                                        <span className="font-semibold text-gray-900">{departureOnDate.totalSeats}</span>
+                                      </div>
+                                      <div className="flex items-center justify-between text-xs">
+                                        <span className="text-gray-600">Available:</span>
+                                        <span className="font-semibold text-[#2F6F4E]">{departureOnDate.availableSeats}</span>
+                                      </div>
+                                      <div className="flex items-center justify-between text-xs">
+                                        <span className="text-gray-600">Booked:</span>
+                                        <span className="font-semibold text-gray-900">{departureOnDate.bookedSeats}</span>
+                                      </div>
+                                    </div>
+
+                                    <div className="pt-1">
+                                      <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+                                        <div 
+                                          className="bg-gradient-to-r from-[#2F6F4E] to-[#1e4d38] h-full"
+                                          style={{ width: `${(departureOnDate.bookedSeats / departureOnDate.totalSeats) * 100}%` }}
+                                        />
+                                      </div>
+                                      <p className="text-[10px] text-gray-500 mt-1 text-center">
+                                        {Math.round((departureOnDate.availableSeats / departureOnDate.totalSeats) * 100)}% remaining
+                                      </p>
+                                    </div>
+                                  </div>
+                                  
+                                  {/* Arrow pointing down */}
+                                  <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px">
+                                    <div className="border-8 border-transparent border-t-white" style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.1))' }} />
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )
+                      }
+
+                      return days
+                    })()}
+                  </div>
+                </div>
+
+                {/* Legend */}
+                <div className="mt-6 pt-4 border-t border-gray-200">
+                  <div className="flex flex-wrap items-center gap-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#2F6F4E] to-[#1e4d38]" />
+                      <span className="text-gray-600">Available Dates</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-[#2F6F4E] to-[#1e4d38] relative">
+                        <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-orange-500 rounded-full border border-white" />
+                      </div>
+                      <span className="text-gray-600">Limited Seats</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-lg bg-gray-50 border border-gray-200" />
+                      <span className="text-gray-600">No Departure</span>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -580,6 +823,20 @@ export default function OfferingPage({ params }: OfferingPageProps) {
 
       {/* Safe Spacing */}
       <div className="h-12" />
+
+      {/* Booking Inquiry Modal */}
+      <BookingInquiryModal
+        open={showBookingModal}
+        onClose={() => setShowBookingModal(false)}
+        onSubmit={handleModalSubmit}
+        isSubmitting={submitLeadMutation.isPending}
+        prefillData={{
+          name: user?.name || '',
+          email: user?.email || '',
+          phone: user?.phoneNumber || '',
+        }}
+        trekTitle={offering.trekTitle}
+      />
 
       {toast && (
         <Toast
