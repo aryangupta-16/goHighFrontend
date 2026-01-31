@@ -1,50 +1,36 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import ReactECharts from 'echarts-for-react'
-import {
-  trekBookingsData,
-  trekOfferings as mockTrekOfferings,
-} from '@/app/data/analytics'
 import { useWeeklyBookings } from '@/app/lib/hooks/analytics/useAnalytics'
 import { useMyOfferings } from '@/app/lib/hooks/offerings/useOfferings'
-import { MenuItem, Select, FormControl } from '@mui/material'
+import { FormControl, MenuItem, Select } from '@mui/material'
+import ReactECharts from 'echarts-for-react'
+import { useEffect, useState } from 'react'
 import { ChartWrapper } from './ChartWrapper'
 
-interface BookingsOverTimeChartProps {
-  useMockData?: boolean
-}
-
-export function BookingsOverTimeChart({
-  useMockData = true,
-}: BookingsOverTimeChartProps) {
+export function BookingsOverTimeChart() {
   const [selectedTrek, setSelectedTrek] = useState('all')
   const [selectedTrekId, setSelectedTrekId] = useState<string | undefined>(
     undefined,
   )
 
-  const { data: offeringsData } = useMyOfferings(
-    !useMockData ? { limit: 100 } : undefined,
-  )
+  const { data: offeringsData } = useMyOfferings({ limit: 100 })
   const {
     data: apiData,
     isLoading,
     isError,
     refetch,
-  } = useWeeklyBookings(12, selectedTrekId, !useMockData)
+  } = useWeeklyBookings(12, selectedTrekId, true)
 
-  const trekOfferings = useMockData
-    ? mockTrekOfferings
-    : [
-        { id: 'all', name: 'All Treks', trekId: undefined },
-        ...(Array.isArray(offeringsData)
-          ? offeringsData.map((o: any) => ({
-              id: o.id,
-              name: o.trekTitle || 'Unknown Trek',
-              trekId: o.trekId,
-            }))
-          : []),
-      ]
+  const trekOfferings = [
+    { id: 'all', name: 'All Treks', trekId: undefined },
+    ...(Array.isArray(offeringsData)
+      ? offeringsData.map((o: any) => ({
+          id: o.id,
+          name: o.trekTitle || 'Unknown Trek',
+          trekId: o.trekId,
+        }))
+      : []),
+  ]
 
   const handleTrekChange = (offeringId: string) => {
     setSelectedTrek(offeringId)
@@ -56,22 +42,19 @@ export function BookingsOverTimeChart({
     }
   }
 
-  const bookingsData = useMockData
-    ? trekBookingsData[selectedTrek] || trekBookingsData.all
-    : apiData?.data || []
+  const bookingsData = apiData?.data || []
   console.log('apiData', apiData)
   console.log('bookingsData', bookingsData)
-  const isEmpty = !useMockData && bookingsData.length === 0
+  const isEmpty = bookingsData.length === 0
 
   useEffect(() => {
     if (
-      !useMockData &&
       selectedTrek !== 'all' &&
       !trekOfferings.find(t => t.id === selectedTrek)
     ) {
       setSelectedTrek('all')
     }
-  }, [useMockData, selectedTrek, trekOfferings])
+  }, [selectedTrek, trekOfferings])
 
   const option = {
     backgroundColor: 'transparent',
@@ -176,8 +159,8 @@ export function BookingsOverTimeChart({
     <ChartWrapper
       title="Bookings Over Time"
       description="Track demand trends per trek"
-      isLoading={!useMockData && isLoading}
-      isError={!useMockData && isError}
+      isLoading={isLoading}
+      isError={isError}
       isEmpty={isEmpty}
       onRetry={() => refetch()}
       onRefresh={() => refetch()}

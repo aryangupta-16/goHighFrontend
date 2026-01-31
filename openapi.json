@@ -1482,7 +1482,58 @@
     "/booking/operator": {
       "get": {
         "operationId": "BookingController_getOperatorBookings",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "travellerName",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings by traveller name (case-insensitive)",
+            "schema": {
+              "example": "John Doe",
+              "type": "string"
+            }
+          },
+          {
+            "name": "trekName",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings by trek name (case-insensitive)",
+            "schema": {
+              "example": "Mount Everest",
+              "type": "string"
+            }
+          },
+          {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings by trek id",
+            "schema": {
+              "example": "b52a3f96-0d3e-4f6b-92a8-2f2f0b62e2c1",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings by departure date range - start date (YYYY-MM-DD). If only this is provided, show bookings after this date.",
+            "schema": {
+              "example": "2026-02-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings by departure date range - end date (YYYY-MM-DD). If only this is provided, show bookings before this date.",
+            "schema": {
+              "example": "2026-12-31",
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Bookings retrieved successfully",

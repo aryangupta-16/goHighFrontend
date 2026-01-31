@@ -1,26 +1,19 @@
 'use client'
 
-import ReactECharts from 'echarts-for-react'
-import { trekRevenueData } from '@/app/data/analytics'
 import { useRevenueByTrek } from '@/app/lib/hooks/analytics/useAnalytics'
+import ReactECharts from 'echarts-for-react'
 import { ChartWrapper } from './ChartWrapper'
 
-interface RevenuePerTrekChartProps {
-  useMockData?: boolean
-}
-
-export function RevenuePerTrekChart({
-  useMockData = true,
-}: RevenuePerTrekChartProps) {
+export function RevenuePerTrekChart() {
   const {
     data: apiData,
     isLoading,
     isError,
     refetch,
-  } = useRevenueByTrek(5, 'all', !useMockData)
+  } = useRevenueByTrek(5, 'all', true)
 
-  const data = useMockData ? trekRevenueData : apiData?.data || []
-  const isEmpty = !useMockData && data.length === 0
+  const data = apiData?.data || []
+  const isEmpty = data.length === 0
   const option = {
     backgroundColor: 'transparent',
     animation: true,
@@ -146,8 +139,8 @@ export function RevenuePerTrekChart({
     <ChartWrapper
       title="Top 5 Treks by Revenue"
       description="Identify your best-performing treks"
-      isLoading={!useMockData && isLoading}
-      isError={!useMockData && isError}
+      isLoading={isLoading}
+      isError={isError}
       isEmpty={isEmpty}
       onRetry={() => refetch()}
       onRefresh={() => refetch()}
