@@ -10,18 +10,16 @@ import {
   Users,
   MessageCircle,
   AlertCircle,
+  Calendar,
+  Thermometer,
 } from 'lucide-react'
-import TrekHeroCarousel from '@/app/components/treks/TrekHeroCarousel'
+import Image from 'next/image'
 import StickyInfoBar from '@/app/components/treks/StickyInfoBar'
-import TrekHeaderCard from '@/app/components/treks/TrekHeaderCard'
-import ExpandableSection from '@/app/components/treks/ExpandableSection'
 import SimpleOfferingCard from '@/app/components/treks/SimpleOfferingCard'
 import { useTrek } from '@/app/lib/hooks/treks/useTreks'
 import { useOfferingsByTrek } from '@/app/lib/hooks/offerings/useOfferings'
 import { useReviewsByTrek } from '@/app/lib/hooks/reviews/useReviews'
-import { useTrekImages } from '@/app/lib/hooks/offering-images'
-
-// Note: All data now comes from API - sections are hidden if data not available
+import type { TrekResponseDto } from '@/app/lib/api/types'
 
 interface TrekDetailPageProps {
   params: Promise<{
@@ -29,11 +27,14 @@ interface TrekDetailPageProps {
   }>
 }
 
+type TabType = 'overview' | 'story' | 'seasons' | 'fitness' | 'faqs'
+
 export default function TrekDetailPage({ params }: TrekDetailPageProps) {
   const { id } = use(params)
   const [stickyBarVisible, setStickyBarVisible] = useState(false)
+  const [activeTab, setActiveTab] = useState<TabType>('overview')
+  const [imageCarouselIndex, setImageCarouselIndex] = useState(0)
 
-  // Set up scroll listener hook at the top (must be before early returns)
   React.useEffect(() => {
     const handleScroll = () => {
       setStickyBarVisible(window.scrollY > 200)
@@ -42,15 +43,13 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // API Calls
   const { data: apiTrek, isLoading: trekLoading, isError: trekError } = useTrek(id)
   const { data: offerings, isLoading: offeringsLoading } = useOfferingsByTrek(id)
   const { data: reviews } = useReviewsByTrek(id)
-  const { data: trekImagesData } = useTrekImages(id, { limit: 20 })
 
-  const trek = apiTrek
+  const trek = apiTrek as TrekResponseDto | undefined
   const offeringsList = offerings || []
-  const trekImages = trekImagesData?.images || []
+  const trekImages = trek?.images || []
 
   if (trekError && !trekLoading) {
     notFound()
@@ -69,18 +68,13 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
 
   if (!trek) return null
 
-  // Calculate rating and review count from reviews if not provided by API
   const reviewCount = trek.reviewCount ?? reviews?.length ?? 0
-  const rating =
-    trek.rating ??
-    (reviews && reviews.length > 0
-      ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
-      : null) ??
-    0
+  const rating = trek.rating ?? (reviews && reviews.length > 0 ? (reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviews.length).toFixed(1) : null) ?? 0
+
+  const displayImages = trekImages.length > 0 ? trekImages.map(img => img.imageUrl) : [trek.mainImage]
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
-      {/* Sticky Info Bar */}
       <StickyInfoBar
         trekName={trek.title}
         difficulty={trek.difficulty}
@@ -89,168 +83,361 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
         isVisible={stickyBarVisible}
       />
 
-      {/* Hero Carousel Section */}
-      <TrekHeroCarousel
-        images={
-          trekImages && trekImages.length > 0
-            ? trekImages.map((img: any) => img.imageUrl || img)
-            : [(trek as any).mainImage || '/assets/hero_background.jpg']
-        }
-        trekName={trek.title}
-        location={trek.location}
-        rating={Number(rating)}
-        reviewCount={reviewCount}
-      />
+      {/* HERO SECTION - 2 Column Layout */}
+      <div className="bg-white shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* LEFT: Quick Info */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="space-y-6"
+            >
+              {/* Title & Tagline */}
+              <div>
+                <h1 className="text-4xl md:text-5xl font-bold text-[#1C1E1A] mb-2">
+                  {trek.title}
+                </h1>
+                {trek.tagline && (
+                  <p className="text-xl text-[#6B7280]">{trek.tagline}</p>
+                )}
+              </div>
+
+              {/* Location & Rating */}
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-lg font-semibold text-[#2F6F4E]">
+                    📍 {trek.location}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 border-l border-[#E5E7EB] pl-4">
+                  <div className="flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <span
+                        key={i}
+                        className={`text-lg ${
+                          i < Math.floor(Number(rating))
+                            ? 'text-yellow-400'
+                            : 'text-gray-300'
+                        }`}
+                      >
+                        ★
+                      </span>
+                    ))}
+                  </div>
+                  <span className="font-semibold text-[#1C1E1A]">
+                    {Number(rating).toFixed(1)}
+                  </span>
+                  <span className="text-[#6B7280]">({reviewCount} reviews)</span>
+                </div>
+              </div>
+
+              {/* Quick Stats */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="bg-[#F0F9F7] rounded-lg p-4">
+                  <div className="text-sm text-[#6B7280] mb-1">Duration</div>
+                  <div className="text-xl font-bold text-[#2F6F4E]">{trek.duration}</div>
+                </div>
+                <div className="bg-[#F0F9F7] rounded-lg p-4">
+                  <div className="text-sm text-[#6B7280] mb-1">Difficulty</div>
+                  <div className="text-xl font-bold text-[#2F6F4E] capitalize">
+                    {trek.difficulty}
+                  </div>
+                </div>
+                <div className="bg-[#F0F9F7] rounded-lg p-4">
+                  <div className="text-sm text-[#6B7280] mb-1">Altitude</div>
+                  <div className="text-xl font-bold text-[#2F6F4E]">
+                    {trek.altitude}m
+                  </div>
+                </div>
+                <div className="bg-[#F0F9F7] rounded-lg p-4">
+                  <div className="text-sm text-[#6B7280] mb-1">Best Season</div>
+                  <div className="text-sm font-bold text-[#2F6F4E]">
+                    {trek.bestSeasons?.slice(0, 2).join(', ') || 'Mar - May'}
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex gap-3">
+                <button className="flex-1 bg-[#2F6F4E] text-white py-3 rounded-lg font-bold hover:bg-[#265940] transition-colors">
+                  View Operators ↓
+                </button>
+                <button className="flex-1 border-2 border-[#2F6F4E] text-[#2F6F4E] py-3 rounded-lg font-bold hover:bg-[#F0F9F7] transition-colors">
+                  Share Trek
+                </button>
+              </div>
+            </motion.div>
+
+            {/* RIGHT: Image Gallery */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="space-y-4"
+            >
+              {/* Main Image */}
+              <div className="relative w-full h-80 rounded-xl overflow-hidden shadow-lg">
+                <Image
+                  src={displayImages[imageCarouselIndex] || trek.mainImage}
+                  alt={trek.title}
+                  fill
+                  className="object-cover"
+                />
+                <button
+                  onClick={() =>
+                    setImageCarouselIndex(
+                      imageCarouselIndex === 0
+                        ? displayImages.length - 1
+                        : imageCarouselIndex - 1
+                    )
+                  }
+                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+                >
+                  ←
+                </button>
+                <button
+                  onClick={() =>
+                    setImageCarouselIndex(
+                      (imageCarouselIndex + 1) % displayImages.length
+                    )
+                  }
+                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 text-white p-2 rounded-full hover:bg-black/70 transition-colors"
+                >
+                  →
+                </button>
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm bg-black/50 text-white px-3 py-1 rounded-full">
+                  {imageCarouselIndex + 1} / {displayImages.length}
+                </div>
+              </div>
+
+              {/* Thumbnail Gallery */}
+              {displayImages.length > 1 && (
+                <div className="grid grid-cols-4 gap-2">
+                  {displayImages.map((img, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setImageCarouselIndex(idx)}
+                      className={`relative h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                        imageCarouselIndex === idx
+                          ? 'border-[#2F6F4E]'
+                          : 'border-transparent hover:border-[#2F6F4E]'
+                      }`}
+                    >
+                      <Image
+                        src={img}
+                        alt={`${trek.title} - ${idx}`}
+                        fill
+                        className="object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      </div>
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Trek Header Card */}
-        <TrekHeaderCard
-          title={trek.title}
-          location={trek.location}
-          difficulty={trek.difficulty}
-          duration={trek.duration}
-          altitude={(trek as any).altitude || 4000}
-          rating={Number(rating)}
-          reviewCount={reviewCount}
-          isPopular={(trek as any).isPopular || false}
-          bestSeason={(trek as any).bestSeasons?.join(', ') || 'Mar - May'}
-        />
+        {/* TABS SECTION */}
+        <div className="mb-12">
+          {/* Tab Navigation */}
+          <div className="flex gap-2 border-b-2 border-[#E5E7EB] mb-8 overflow-x-auto">
+            {[
+              { id: 'overview', label: 'Overview', icon: Leaf },
+              { id: 'story', label: 'Story', icon: Users },
+              { id: 'seasons', label: 'Best Seasons', icon: Calendar },
+              { id: 'fitness', label: 'Fitness', icon: Users },
+              { id: 'faqs', label: 'FAQs', icon: MessageCircle },
+            ].map(tab => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as TabType)}
+                className={`py-4 px-6 font-semibold transition-all whitespace-nowrap ${
+                  activeTab === tab.id
+                    ? 'text-[#2F6F4E] border-b-4 border-[#2F6F4E]'
+                    : 'text-[#6B7280] hover:text-[#1C1E1A]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
 
-        {/* Expandable Sections Container */}
-        <div className="mb-16">
-          <motion.h2
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-3xl font-bold text-gray-900 mb-8"
+          {/* Tab Content */}
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
           >
-            About This Trek
-          </motion.h2>
-
-          {/* About the Trek Section */}
-          <ExpandableSection
-            title="Trek Overview"
-            icon={
-              <Leaf className="w-6 h-6" />
-            }
-            defaultOpen={true}
-          >
-            <p className="text-base leading-relaxed">{trek.description}</p>
-          </ExpandableSection>
-
-          {/* Highlights Section - Show only if available from API */}
-          {trek.highlights && trek.highlights.length > 0 && (
-            <ExpandableSection
-              title="Highlights & Inclusions"
-              icon={
-                <Heart className="w-6 h-6" />
-              }
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {trek.highlights.map((highlight, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                    className="flex items-start gap-3 p-3 bg-white rounded-lg border border-green-100"
-                  >
-                    <div className="flex-shrink-0 mt-1">
-                      <span className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-600 font-bold">
-                        ✓
-                      </span>
-                    </div>
-                    <p className="text-gray-700">{highlight}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </ExpandableSection>
-          )}
-
-          {/* Fitness Requirements Section - Show only if available from API */}
-          {trek.fitnessLevel && (
-            <ExpandableSection
-              title="Fitness Level & Requirements"
-              icon={
-                <Users className="w-6 h-6" />
-              }
-            >
+            {/* Overview Tab */}
+            {activeTab === 'overview' && (
               <div className="space-y-6">
-                {/* Difficulty Meter */}
                 <div>
-                  <p className="font-bold text-gray-900 mb-3">Difficulty Level</p>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-semibold text-gray-700">Moderate</span>
-                      <span className="text-xs text-gray-500">Grade 3/5</span>
-                    </div>
-                    <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: '60%' }}
-                        transition={{ duration: 1, delay: 0.3 }}
-                        className="h-full bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full"
-                      />
-                    </div>
-                  </div>
+                  <h3 className="text-2xl font-bold text-[#1C1E1A] mb-4">
+                    Trek Overview
+                  </h3>
+                  <p className="text-base leading-relaxed text-[#4B5563]">
+                    {trek.description}
+                  </p>
                 </div>
 
-                {/* Description */}
-                {trek.fitnessLevel?.description && (
-                  <p className="text-gray-700 leading-relaxed">
-                    {trek.fitnessLevel.description}
-                  </p>
-                )}
-
-                {/* Requirements/Checklist */}
-                {trek.fitnessLevel?.requirements && Array.isArray(trek.fitnessLevel.requirements) && (
+                {trek.highlights && trek.highlights.length > 0 && (
                   <div>
-                    <p className="font-bold text-gray-900 mb-3">What You Should Be Able To Do:</p>
-                    <div className="space-y-2">
-                      {trek.fitnessLevel.requirements.map((item: any, idx: number) => (
+                    <h3 className="text-2xl font-bold text-[#1C1E1A] mb-4">
+                      Highlights
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {trek.highlights.map((highlight, idx) => (
                         <motion.div
                           key={idx}
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.05 }}
-                          className="flex items-center gap-3 p-2"
+                          className="flex items-start gap-3 p-4 bg-white rounded-lg border border-green-100"
                         >
-                          <span className="text-green-600 font-bold">✓</span>
-                          <span className="text-gray-700">{item}</span>
+                          <span className="text-green-600 font-bold text-xl">
+                            ✓
+                          </span>
+                          <p className="text-[#4B5563]">{highlight}</p>
                         </motion.div>
                       ))}
                     </div>
                   </div>
                 )}
               </div>
-            </ExpandableSection>
-          )}
+            )}
 
-          {/* FAQs Section - Show only if available from API */}
-          {trek.faqs && Array.isArray(trek.faqs) && trek.faqs.length > 0 && (
-            <ExpandableSection
-              title="Frequently Asked Questions"
-              icon={
-                <MessageCircle className="w-6 h-6" />
-              }
-              badgeText={trek.faqs.length.toString()}
-            >
-              <div className="space-y-4">
-                {trek.faqs.map((faq: any, idx: number) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.1 }}
-                    className="p-4 bg-white rounded-lg border border-gray-200 hover:border-[#2F6F4E] transition-colors"
-                  >
-                    <p className="font-bold text-gray-900 mb-2">{faq.question}</p>
-                    <p className="text-gray-700 text-sm">{faq.answer}</p>
-                  </motion.div>
-                ))}
+            {/* Story Tab */}
+            {activeTab === 'story' && (
+              <div>
+                <h3 className="text-2xl font-bold text-[#1C1E1A] mb-4">
+                  Story & History
+                </h3>
+                <p className="text-base leading-relaxed text-[#4B5563]">
+                  {trek.story || 'No story available for this trek.'}
+                </p>
               </div>
-            </ExpandableSection>
-          )}
+            )}
+
+            {/* Seasons Tab */}
+            {activeTab === 'seasons' && (
+              <div className="space-y-6">
+                {trek.seasonGuide && Object.keys(trek.seasonGuide).length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {Object.entries(trek.seasonGuide).map(([season, guide]: [string, any]) => (
+                      <motion.div
+                        key={season}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="bg-white rounded-lg border border-[#E5E7EB] p-6 hover:shadow-lg transition-shadow"
+                      >
+                        <h4 className="text-xl font-bold text-[#1C1E1A] capitalize mb-4">
+                          {season}
+                        </h4>
+                        <p className="text-[#4B5563] mb-4">{guide.description}</p>
+                        {guide.temperature && (
+                          <div className="flex items-center gap-2 mb-3">
+                            <Thermometer className="w-5 h-5 text-orange-500" />
+                            <span className="text-sm font-semibold text-[#1C1E1A]">
+                              {guide.temperature}
+                            </span>
+                          </div>
+                        )}
+                        {guide.highlights && guide.highlights.length > 0 && (
+                          <div>
+                            <p className="text-sm font-semibold text-[#6B7280] mb-2">
+                              Highlights:
+                            </p>
+                            <ul className="space-y-1">
+                              {guide.highlights.map((highlight: string, idx: number) => (
+                                <li
+                                  key={idx}
+                                  className="text-sm text-[#4B5563] flex items-center gap-2"
+                                >
+                                  <span className="text-[#2F6F4E]">•</span>
+                                  {highlight}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </motion.div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-[#6B7280]">No seasonal guide available.</p>
+                )}
+              </div>
+            )}
+
+            {/* Fitness Tab */}
+            {activeTab === 'fitness' && (
+              <div>
+                {trek.fitnessLevel ? (
+                  <div>
+                    <p className="text-base leading-relaxed text-[#4B5563] mb-6">
+                      {trek.fitnessLevel.description}
+                    </p>
+                    {trek.fitnessLevel.requirements && (
+                      <div>
+                        <h4 className="text-lg font-bold text-[#1C1E1A] mb-4">
+                          Requirements
+                        </h4>
+                        <ul className="space-y-3">
+                          {trek.fitnessLevel.requirements.map(
+                            (req: string, idx: number) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-3 text-[#4B5563]"
+                              >
+                                <span className="text-[#2F6F4E] font-bold text-lg">
+                                  ✓
+                                </span>
+                                {req}
+                              </li>
+                            )
+                          )}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-[#6B7280]">
+                    No fitness requirements specified.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* FAQs Tab */}
+            {activeTab === 'faqs' && (
+              <div className="space-y-4">
+                {trek.faqs && trek.faqs.length > 0 ? (
+                  trek.faqs.map((faq: any, idx: number) => (
+                    <motion.div
+                      key={idx}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: idx * 0.1 }}
+                      className="bg-white rounded-lg border border-[#E5E7EB] p-6 hover:border-[#2F6F4E] transition-colors"
+                    >
+                      <h4 className="font-bold text-[#1C1E1A] mb-2">
+                        {faq.question}
+                      </h4>
+                      <p className="text-[#4B5563] text-sm">{faq.answer}</p>
+                    </motion.div>
+                  ))
+                ) : (
+                  <p className="text-[#6B7280]">No FAQs available.</p>
+                )}
+              </div>
+            )}
+          </motion.div>
         </div>
 
         {/* Offerings Section */}
@@ -297,12 +484,14 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
               <h3 className="text-xl font-bold text-gray-700 mb-2">
                 No operators available yet
               </h3>
-              <p className="text-gray-600">Check back soon for offerings for this trek.</p>
+              <p className="text-gray-600">
+                Check back soon for offerings for this trek.
+              </p>
             </div>
           )}
         </motion.div>
 
-        {/* Reviews Section - if available */}
+        {/* Reviews Section */}
         {reviews && reviews.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
