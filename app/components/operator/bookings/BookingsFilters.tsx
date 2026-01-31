@@ -77,17 +77,16 @@ export function BookingsFilters({
     filters.search || filters.trekId || filters.startDate || filters.endDate
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-6">
       {/* Search Input */}
       <div className="flex-1 min-w-[250px]">
         <Input
           placeholder="Search by traveller or trek name..."
           value={filters.search}
           onChange={e => handleSearchChange(e.target.value)}
-          className="w-full h-10"
+          className="w-full h-13"
         />
       </div>
-
       {/* Trek Filter */}
       <div className="min-w-[180px]">
         <Select
@@ -98,25 +97,25 @@ export function BookingsFilters({
           disabled={trekOptions.length === 0}
         />
       </div>
-
       {/* Start Date Filter */}
-      <input
-        type="date"
-        value={filters.startDate}
-        onChange={e => handleStartDateChange(e.target.value)}
-        className="h-10 px-3 border border-[#E5E7EB] rounded-lg text-sm text-[#1C1E1A] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent transition"
-        title="Start Date"
-      />
-
-      {/* End Date Filter */}
-      <input
-        type="date"
-        value={filters.endDate}
-        onChange={e => handleEndDateChange(e.target.value)}
-        className="h-10 px-3 border border-[#E5E7EB] rounded-lg text-sm text-[#1C1E1A] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent transition"
-        title="End Date"
-      />
-
+      <div className="gap-2 flex items-center">
+        <input
+          type="date"
+          value={filters.startDate}
+          onChange={e => handleStartDateChange(e.target.value)}
+          className="h-13 px-3 border border-[#E5E7EB] rounded-lg text-sm text-[#1C1E1A] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent transition"
+          title="Start Date"
+        />
+        to
+        {/* End Date Filter */}
+        <input
+          type="date"
+          value={filters.endDate}
+          onChange={e => handleEndDateChange(e.target.value)}
+          className="h-13 px-3 border border-[#E5E7EB] rounded-lg text-sm text-[#1C1E1A] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent transition"
+          title="End Date"
+        />
+      </div>
       {/* Reset Button */}
       {hasActiveFilters && (
         <button
