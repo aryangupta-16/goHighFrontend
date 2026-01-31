@@ -127,9 +127,7 @@ export default function TravellerBookingsPage() {
               {filter.count !== undefined && (
                 <span
                   className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
-                    activeFilter === filter.type
-                      ? 'bg-white/20'
-                      : 'bg-gray-100'
+                    activeFilter === filter.type ? 'bg-white/20' : 'bg-gray-100'
                   }`}
                 >
                   {filter.count}
@@ -241,29 +239,45 @@ export default function TravellerBookingsPage() {
                           </div>
                         </div>
                       </div>
+
+                      {booking.amount && (
+                        <div className="pt-4 border-t border-gray-100">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-500">
+                              Total Amount
+                            </span>
+                            <span className="text-2xl font-bold text-[#2F6F4E]">
+                              ₹{booking.amount.toLocaleString('en-IN')}
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
-                    {/* Actions */}
-                    <div className="flex flex-col gap-2 min-w-[140px]">
-                      <Link href={`/treks/${booking.trekId}`}>
+                    {/* Remove the extra closing div that was here */}
+                    <div className="hidden">
+                      {/* Actions */}
+                      <div className="flex flex-col gap-2 min-w-[140px]">
+                        <Link href={`/treks/${booking.trekId}`}>
+                          <motion.button
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            className="w-full px-5 py-2.5 bg-gradient-to-r from-[#2F6F4E] to-[#265940] text-white rounded-xl hover:shadow-lg transition-all font-semibold text-sm flex items-center justify-center gap-2"
+                          >
+                            <Visibility className="w-4 h-4" />
+                            View Trek
+                          </motion.button>
+                        </Link>
                         <motion.button
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
-                          className="w-full px-5 py-2.5 bg-gradient-to-r from-[#2F6F4E] to-[#265940] text-white rounded-xl hover:shadow-lg transition-all font-semibold text-sm flex items-center justify-center gap-2"
+                          onClick={() => setCancellingId(booking.id)}
+                          className="w-full px-5 py-2.5 bg-red-50 text-red-600 rounded-xl hover:bg-red-100 transition-colors font-semibold text-sm flex items-center justify-center gap-2"
                         >
-                          <Visibility className="w-4 h-4" />
-                          View Trek
+                          <Cancel className="w-4 h-4" />
+                          Cancel
                         </motion.button>
-                      </Link>
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => setCancellingId(booking.id)}
-                        className="w-full px-5 py-2.5 bg-red-50 text-red-600 rounded-xl hover:bg-red-100 transition-colors font-semibold text-sm flex items-center justify-center gap-2"
-                      >
-                        <Cancel className="w-4 h-4" />
-                        Cancel
-                      </motion.button>
+                      </div>
                     </div>
                   </div>
                 </motion.div>

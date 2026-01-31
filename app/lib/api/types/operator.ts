@@ -110,3 +110,25 @@ export interface DashboardStatsDto {
     totalSeats: number
   }>
 }
+
+export interface DashboardMetricsResponseDto {
+  totalBookings: number
+  totalTrekkers: number
+  revenueThisMonth: number
+  upcomingTreksCount: number
+}
+
+export interface UpcomingTrekItemDto {
+  offeringDateId: string
+  trekName: string
+  location: string
+  departureDate: string
+  duration: string
+  seatsFilled: number
+  maxCapacity: number
+}
+
+export interface UpcomingTreksResponseDto {
+  upcomingTreks: UpcomingTrekItemDto[]
+  total: number
+}

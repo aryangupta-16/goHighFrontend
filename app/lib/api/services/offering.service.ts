@@ -6,6 +6,7 @@ import type {
   CreateOfferingDateDto,
   OfferingDateResponseDto,
   TrekResponseDto,
+  DepartureDetailsResponseDto,
 } from '@/app/lib/api/types'
 
 export const offeringService = {
@@ -105,6 +106,16 @@ export const offeringService = {
 
   deleteOfferingDate: async (dateId: string): Promise<void> => {
     await apiClient.delete(`/offering-date/${dateId}`)
+  },
+
+  // Get departure details (authenticated operator)
+  getDepartureDetails: async (
+    offeringDateId: string,
+  ): Promise<DepartureDetailsResponseDto> => {
+    const response = await apiClient.get<DepartureDetailsResponseDto>(
+      `/offering-date/departure/${offeringDateId}`,
+    )
+    return response.data
   },
 
   // Get available treks for creating offerings (authenticated operator)

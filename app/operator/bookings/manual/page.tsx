@@ -24,6 +24,7 @@ interface FormErrors {
   emergencyContactName?: string
   emergencyContactNumber?: string
   headcount?: string
+  amount?: string
 }
 
 export default function ManualBookingPage() {
@@ -50,6 +51,7 @@ export default function ManualBookingPage() {
     emergencyContactName: '',
     emergencyContactNumber: '',
     headcount: 1,
+    amount: 0,
   })
   const [errors, setErrors] = useState<FormErrors>({})
 
@@ -137,6 +139,10 @@ export default function ManualBookingPage() {
       newErrors.headcount = 'Headcount must be at least 1'
     }
 
+    if (formData.amount <= 0) {
+      newErrors.amount = 'Amount must be greater than 0'
+    }
+
     if (
       selectedOffering &&
       formData.headcount > selectedOffering.groupSizeMax
@@ -177,6 +183,7 @@ export default function ManualBookingPage() {
         travellerEmail: formData.travellerEmail.trim(),
         travellerContact: formData.travellerContact.trim(),
         headcount: formData.headcount,
+        amount: formData.amount,
       }
 
       if (formData.offeringDateId) {
@@ -429,6 +436,19 @@ export default function ManualBookingPage() {
                     )
                   }
                   error={errors.headcount}
+                  required
+                />
+
+                <Input
+                  label="Total Amount (₹)"
+                  type="text"
+                  value={formData.amount || ''}
+                  onChange={e => {
+                    const value = e.target.value.replace(/[^0-9]/g, '')
+                    handleInputChange('amount', value ? parseInt(value) : 0)
+                  }}
+                  error={errors.amount}
+                  placeholder="Enter booking amount"
                   required
                 />
               </div>

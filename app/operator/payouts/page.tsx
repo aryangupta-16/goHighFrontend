@@ -1,15 +1,15 @@
 'use client'
 
-import { useMemo } from 'react'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { Payout, payoutsData } from '@/app/data/payouts'
 import {
-  TrendingUp,
+  AccessTime,
   AttachMoney,
   CheckCircle,
-  AccessTime,
   ErrorOutline,
+  TrendingUp,
 } from '@mui/icons-material'
-import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
-import { payoutsData, Payout } from '@/app/data/payouts'
+import { useMemo } from 'react'
 
 export default function PayoutsPage() {
   const totalRevenue = payoutsData.reduce((sum, p) => sum + p.amount, 0)

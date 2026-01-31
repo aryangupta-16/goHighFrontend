@@ -18,6 +18,7 @@ export interface CreateManualBookingDto {
   emergencyContactName?: string
   emergencyContactNumber?: string
   headcount: number
+  amount: number
 }
 
 export interface CreateBookingResponseDto {
@@ -46,6 +47,7 @@ export interface BookingResponseDto {
   emergencyContactName?: string
   emergencyContactNumber?: string
   headcount: number
+  amount?: number
   createdAt: string
   updatedAt: string
 }

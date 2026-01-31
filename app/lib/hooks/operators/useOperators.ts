@@ -15,6 +15,9 @@ export const operatorKeys = {
   detail: (id: string) => [...operatorKeys.details(), id] as const,
   profile: () => [...operatorKeys.all, 'profile'] as const,
   dashboard: () => [...operatorKeys.all, 'dashboard'] as const,
+  dashboardMetrics: () => [...operatorKeys.all, 'dashboard-metrics'] as const,
+  upcomingTreks: (limit?: number) =>
+    [...operatorKeys.all, 'upcoming-treks', limit] as const,
 }
 
 /**
@@ -80,6 +83,38 @@ export function useOperatorDashboard() {
     queryKey: operatorKeys.dashboard(),
     queryFn: operatorService.getDashboard,
     enabled: !!profile?.operatorId, // Only fetch dashboard if profile exists
+    retry: (failureCount, error: any) => {
+      // Don't retry on 404
+      if (error?.response?.status === 404) return false
+      return failureCount < 2
+    },
+    staleTime: 1000 * 60 * 2, // 2 minutes
+  })
+}
+
+/**
+ * Hook to fetch operator dashboard metrics
+ */
+export function useOperatorDashboardMetrics() {
+  return useQuery({
+    queryKey: operatorKeys.dashboardMetrics(),
+    queryFn: operatorService.getDashboardMetrics,
+    retry: (failureCount, error: any) => {
+      // Don't retry on 404
+      if (error?.response?.status === 404) return false
+      return failureCount < 2
+    },
+    staleTime: 1000 * 60 * 2, // 2 minutes
+  })
+}
+
+/**
+ * Hook to fetch upcoming treks for operator
+ */
+export function useOperatorUpcomingTreks(limit?: number) {
+  return useQuery({
+    queryKey: operatorKeys.upcomingTreks(limit),
+    queryFn: () => operatorService.getUpcomingTreks(limit),
     retry: (failureCount, error: any) => {
       // Don't retry on 404
       if (error?.response?.status === 404) return false
