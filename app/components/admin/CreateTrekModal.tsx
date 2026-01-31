@@ -45,10 +45,12 @@ export function CreateTrekModal({
 }: CreateTrekModalProps) {
   const [formData, setFormData] = useState<AdminCreateTrekDto>({
     title: '',
+    tagline: '',
     location: '',
     duration: '',
     difficulty: 'moderate' as TrekDifficulty,
     description: '',
+    story: '',
     altitude: 0,
     mainImage: '',
     bestSeasons: [],
@@ -56,6 +58,7 @@ export function CreateTrekModal({
     highlights: [],
     fitnessLevel: undefined,
     faqs: [],
+    seasonGuide: {},
   })
 
   const [newHighlight, setNewHighlight] = useState('')
@@ -178,6 +181,14 @@ export function CreateTrekModal({
                   required
                 />
 
+                <Input
+                  label="Tagline"
+                  value={formData.tagline}
+                  onChange={e => setFormData(prev => ({ ...prev, tagline: e.target.value }))}
+                  placeholder="e.g., Experience the world's highest peak"
+                  required
+                />
+
                 <div className="grid grid-cols-2 gap-4">
                   <Input
                     label="Location"
@@ -227,6 +238,20 @@ export function CreateTrekModal({
                     value={formData.description}
                     onChange={e => setFormData(prev => ({ ...prev, description: e.target.value }))}
                     placeholder="Describe the trek experience, what makes it special..."
+                    rows={4}
+                    className="w-full px-4 py-2 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] resize-none"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-[#1C1E1A] mb-2">
+                    Story / History <span className="text-red-500">*</span>
+                  </label>
+                  <textarea
+                    value={formData.story}
+                    onChange={e => setFormData(prev => ({ ...prev, story: e.target.value }))}
+                    placeholder="Share the historical and cultural story of this trek..."
                     rows={4}
                     className="w-full px-4 py-2 border border-[#E5E7EB] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] resize-none"
                     required

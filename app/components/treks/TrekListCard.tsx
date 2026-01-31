@@ -31,8 +31,18 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
   const [imageError, setImageError] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
 
-  const images =
-    trek.images && trek.images.length > 0 ? trek.images : [trek.mainImage]
+  // Build images array with fallback, normalizing to strings and filtering out empty values
+  const normalizedImages = (trek.images || [])
+    .map(img => (typeof img === 'string' ? img : img?.imageUrl))
+    .filter((img): img is string => typeof img === 'string' && img.trim() !== '')
+
+  const images = [
+    ...normalizedImages,
+    ...(trek.mainImage ? [trek.mainImage] : []),
+  ].filter((img): img is string => typeof img === 'string' && img.trim() !== '')
+
+  const hasValidImage = images.length > 0
+  const currentImage = hasValidImage ? images[currentImageIndex] : null
 
   const nextImage = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -73,14 +83,14 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
           {/* Image Carousel */}
           <div className="relative w-full h-64 overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
             {/* Main Image */}
-            {!imageError ? (
+            {!imageError && hasValidImage && currentImage ? (
               <motion.div
                 animate={{ scale: isHovered ? 1.1 : 1 }}
                 transition={{ duration: 0.6 }}
                 className="w-full h-full"
               >
                 <Image
-                  src={images[currentImageIndex]}
+                  src={currentImage}
                   alt={trek.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

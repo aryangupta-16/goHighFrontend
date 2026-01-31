@@ -5449,6 +5449,45 @@
           "popularTreks"
         ]
       },
+      "TrekImageDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "uuid-value"
+          },
+          "imageUrl": {
+            "type": "string",
+            "example": "https://example.com/image.jpg"
+          },
+          "caption": {
+            "type": "object",
+            "example": "Monsoon view"
+          },
+          "month": {
+            "type": "object",
+            "example": 7
+          },
+          "season": {
+            "type": "object",
+            "example": "monsoon"
+          },
+          "displayOrder": {
+            "type": "object",
+            "example": 0
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2026-01-10T10:30:00Z"
+          }
+        },
+        "required": [
+          "id",
+          "imageUrl",
+          "createdAt"
+        ]
+      },
       "TrekResponseDto": {
         "type": "object",
         "properties": {
@@ -5459,6 +5498,10 @@
           "title": {
             "type": "string",
             "example": "Kedarkantha Trek"
+          },
+          "tagline": {
+            "type": "object",
+            "example": "Winter Trek with Snow-Covered Peaks"
           },
           "location": {
             "type": "string",
@@ -5476,6 +5519,10 @@
           "description": {
             "type": "string",
             "example": "Kedarkantha is a popular winter trek in the Himalayas with stunning views."
+          },
+          "story": {
+            "type": "object",
+            "example": "The trek follows ancient pilgrim routes through Govind Wildlife Sanctuary, passing through quaint villages where locals still follow traditional ways of life."
           },
           "altitude": {
             "type": "number",
@@ -5525,7 +5572,7 @@
                 "Good cardiovascular fitness",
                 "Comfortable walking long distances",
                 "No major joint or heart issues",
-                "Ability to handle altitude up to 4000m"
+                "Ability to handle altitude up to 3800m"
               ]
             },
             "description": "Fitness level requirements for this trek"
@@ -5539,6 +5586,35 @@
               }
             ],
             "description": "Frequently asked questions about this trek"
+          },
+          "seasonGuide": {
+            "type": "object",
+            "example": {
+              "winter": {
+                "description": "Snow-covered trails with pristine white landscapes",
+                "temperature": "-5°C to 5°C",
+                "highlights": [
+                  "Snow trekking",
+                  "Frozen lakes"
+                ]
+              },
+              "summer": {
+                "description": "Green meadows with wildflowers",
+                "temperature": "15°C to 20°C",
+                "highlights": [
+                  "Alpine meadows",
+                  "Mountain streams"
+                ]
+              }
+            },
+            "description": "Season-specific guide and information"
+          },
+          "images": {
+            "description": "Season-wise or month-wise images for the trek",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrekImageDto"
+            }
           },
           "status": {
             "type": "string",
@@ -5578,6 +5654,11 @@
             "example": "Kedarkantha Trek",
             "description": "Trek title"
           },
+          "tagline": {
+            "type": "string",
+            "example": "Winter Trek with Snow-Covered Peaks",
+            "description": "Short tagline for the trek"
+          },
           "location": {
             "type": "string",
             "example": "Uttarakhand",
@@ -5598,6 +5679,11 @@
             "type": "string",
             "example": "Kedarkantha is a popular winter trek in the Himalayas, offering stunning snow-covered landscapes and panoramic mountain views.",
             "description": "Detailed trek description"
+          },
+          "story": {
+            "type": "string",
+            "example": "The trek follows ancient pilgrim routes through Govind Wildlife Sanctuary, passing through quaint villages...",
+            "description": "Trek story or history"
           },
           "altitude": {
             "type": "number",
@@ -5661,7 +5747,29 @@
                 "answer": "The trek is best during March-May (spring) and September-November (autumn)..."
               }
             ],
-            "description": "Frequently asked questions about this trek"
+            "description": "Frequently asked questions about the trek"
+          },
+          "seasonGuide": {
+            "type": "object",
+            "example": {
+              "winter": {
+                "description": "Snow-covered trails with pristine white landscapes",
+                "temperature": "-5°C to 5°C",
+                "highlights": [
+                  "Snow trekking",
+                  "Frozen lakes"
+                ]
+              },
+              "summer": {
+                "description": "Green meadows with wildflowers",
+                "temperature": "15°C to 20°C",
+                "highlights": [
+                  "Alpine meadows",
+                  "Mountain streams"
+                ]
+              }
+            },
+            "description": "Season-specific guide and information"
           }
         },
         "required": [
@@ -5758,6 +5866,38 @@
               }
             ],
             "description": "Frequently asked questions about this trek"
+          },
+          "tagline": {
+            "type": "string",
+            "example": "A pristine winter destination in the Himalayas",
+            "description": "Short tagline describing the trek"
+          },
+          "story": {
+            "type": "string",
+            "example": "Kedarkantha has been a sacred pilgrimage site for centuries. The trek passes through ancient villages...",
+            "description": "Historical and cultural story of the trek"
+          },
+          "seasonGuide": {
+            "type": "object",
+            "example": {
+              "winter": {
+                "description": "Snow-covered trails with pristine white landscapes",
+                "temperature": "-5°C to 5°C",
+                "highlights": [
+                  "Snow trekking",
+                  "Frozen lakes"
+                ]
+              },
+              "summer": {
+                "description": "Green meadows with wildflowers",
+                "temperature": "15°C to 20°C",
+                "highlights": [
+                  "Alpine meadows",
+                  "Mountain streams"
+                ]
+              }
+            },
+            "description": "Season-specific guide and information"
           }
         }
       },
@@ -7132,6 +7272,38 @@
               }
             ],
             "description": "Frequently asked questions about the trek"
+          },
+          "tagline": {
+            "type": "string",
+            "example": "A pristine winter destination in the Himalayas",
+            "description": "Short tagline describing the trek"
+          },
+          "story": {
+            "type": "string",
+            "example": "Kedarkantha has been a sacred pilgrimage site for centuries. The trek passes through ancient villages...",
+            "description": "Historical and cultural story of the trek"
+          },
+          "seasonGuide": {
+            "type": "object",
+            "example": {
+              "winter": {
+                "description": "Snow-covered trails with pristine white landscapes",
+                "temperature": "-5°C to 5°C",
+                "highlights": [
+                  "Snow trekking",
+                  "Frozen lakes"
+                ]
+              },
+              "summer": {
+                "description": "Green meadows with wildflowers",
+                "temperature": "15°C to 20°C",
+                "highlights": [
+                  "Alpine meadows",
+                  "Mountain streams"
+                ]
+              }
+            },
+            "description": "Season-specific guide and information"
           }
         },
         "required": [
