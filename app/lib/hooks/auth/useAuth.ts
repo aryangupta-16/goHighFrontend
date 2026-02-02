@@ -40,7 +40,13 @@ export function useSignupTraveller() {
     onSuccess: response => {
       const { access_token, ...user } = response
       setAuth(user, access_token)
-      router.push('/')
+      
+      // Check if email is verified
+      if (!user.emailVerified) {
+        router.push(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)
+      } else {
+        router.push('/')
+      }
     },
   })
 }
@@ -57,8 +63,14 @@ export function useSignupOperator() {
     onSuccess: response => {
       const { access_token, ...user } = response
       setAuth(user, access_token)
-      // Always redirect new operators to onboarding
-      router.push('/operator/onboarding')
+      
+      // Check if email is verified
+      if (!user.emailVerified) {
+        router.push(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)
+      } else {
+        // Always redirect new operators to onboarding
+        router.push('/operator/onboarding')
+      }
     },
   })
 }
@@ -75,6 +87,12 @@ export function useSignin() {
     onSuccess: async response => {
       const { access_token, ...user } = response
       setAuth(user, access_token)
+
+      // Check if email is verified first
+      if (!user.emailVerified) {
+        router.push(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)
+        return
+      }
 
       // Redirect based on role
       if (user.role === 'admin') {
@@ -141,4 +159,43 @@ export function useAuth() {
     isLoading: !_hasHydrated,
     updateUser,
   }
+}
+
+/**
+ * Hook to verify email with token
+ */
+export function useVerifyEmail() {
+  const router = useRouter()
+
+  return useMutation({
+    mutationFn: (token: string) => authService.verifyEmail({ token }),
+    onSuccess: () => {
+      // Update user's emailVerified status
+      const { user } = useAuthStore.getState()
+      if (user) {
+        useAuthStore.setState(state => ({
+          user: state.user ? { ...state.user, emailVerified: true } : null,
+        }))
+
+        // Redirect after delay based on role (2 seconds to show success state)
+        setTimeout(() => {
+          if (user.role === 'operator') {
+            router.push('/operator/onboarding')
+          } else {
+            router.push('/')
+          }
+        }, 2000)
+      }
+    },
+  })
+}
+
+/**
+ * Hook to resend verification email
+ */
+export function useResendVerificationEmail() {
+  return useMutation({
+    mutationFn: (email: string) =>
+      authService.resendVerificationEmail({ email }),
+  })
 }
