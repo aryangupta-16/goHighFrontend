@@ -13,7 +13,8 @@ import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
 import { useMyOfferings } from '@/app/lib/hooks/offerings/useOfferings'
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState, useEffect } from 'react'
+import { trackBookingsViewed } from '@/app/lib/utils/analytics'
 
 export default function BookingsPage() {
   return (
@@ -31,6 +32,11 @@ function BookingsContent() {
     startDate: '',
     endDate: '',
   })
+
+  // Track bookings viewed
+  useEffect(() => {
+    trackBookingsViewed()
+  }, [])
 
   // Stabilize the setFilters callback
   const handleFiltersChange = useCallback((newFilters: BookingsFilterState) => {

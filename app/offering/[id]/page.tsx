@@ -11,6 +11,7 @@ import { useOffering, useOfferingDates } from '@/app/lib/hooks/offerings/useOffe
 import { useOfferingImages } from '@/app/lib/hooks/offering-images/useOfferingImages'
 import { useAuthStore } from '@/app/lib/store'
 import { useSubmitTravellerLead } from '@/app/lib/hooks/leads/useLeads'
+import { trackOfferingViewed, trackInquiryClicked } from '@/app/lib/utils/analytics'
 
 interface Params {
   id: string
@@ -41,6 +42,13 @@ export default function OfferingPage({ params }: OfferingPageProps) {
   const submitLeadMutation = useSubmitTravellerLead()
 
   const offeringImages = imagesData?.images || []
+  
+  // Track offering viewed
+  useEffect(() => {
+    if (offering) {
+      trackOfferingViewed(offering.id, offering.trekTitle, offering.trekId)
+    }
+  }, [offering?.id])
   
   // Get all upcoming dates (not limited to 5)
   const allUpcomingDates = offeringDates
@@ -114,6 +122,9 @@ export default function OfferingPage({ params }: OfferingPageProps) {
       setToast({ message: 'Please login to inquire about booking', variant: 'info' })
       return
     }
+
+    // Track inquiry clicked
+    trackInquiryClicked(id, offering.trekId, offering.trekTitle)
 
     // Show modal
     setShowBookingModal(true)

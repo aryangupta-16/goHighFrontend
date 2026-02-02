@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, use, useRef } from 'react'
+import React, { useState, use, useRef, useEffect } from 'react'
 import { notFound } from 'next/navigation'
 import { motion } from 'framer-motion'
 import {
@@ -20,6 +20,7 @@ import { useOfferingsByTrek } from '@/app/lib/hooks/offerings/useOfferings'
 import { useReviewsByTrek } from '@/app/lib/hooks/reviews/useReviews'
 import type { TrekResponseDto } from '@/app/lib/api/types'
 import { shareOrCopy } from '@/app/lib/utils/share'
+import { trackTrekViewed } from '@/app/lib/utils/analytics'
 
 interface TrekDetailPageProps {
   params: Promise<{
@@ -66,6 +67,13 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
   const trek = apiTrek as TrekResponseDto | undefined
   const offeringsList = offerings || []
   const trekImages = trek?.images || []
+
+  // Track trek viewed
+  useEffect(() => {
+    if (trek) {
+      trackTrekViewed(trek.id, trek.title)
+    }
+  }, [trek?.id])
 
   if (trekError && !trekLoading) {
     notFound()

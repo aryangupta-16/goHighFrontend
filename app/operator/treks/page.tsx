@@ -20,6 +20,7 @@ import {
   useDeleteOffering,
 } from '@/app/lib/hooks/offerings/useOfferings'
 import type { OfferingResponseDto } from '@/app/lib/api/types'
+import { trackTrekManagementViewed } from '@/app/lib/utils/analytics'
 
 export default function TreksInventoryPage() {
   return (
@@ -33,6 +34,11 @@ function TreksInventoryContent() {
   const router = useRouter()
   const [offeringToDelete, setOfferingToDelete] =
     useState<OfferingResponseDto | null>(null)
+
+  // Track trek management viewed
+  useEffect(() => {
+    trackTrekManagementViewed()
+  }, [])
 
   // Filter and pagination state
   const [page, setPage] = useState(1)

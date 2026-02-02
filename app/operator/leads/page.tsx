@@ -16,7 +16,8 @@ import type {
 import { useLeads, useTodayFollowUps, useTreks } from '@/app/lib/hooks'
 import { motion } from 'framer-motion'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useCallback, useMemo, useState } from 'react'
+import { Suspense, useCallback, useMemo, useState, useEffect } from 'react'
+import { trackLeadsViewed } from '@/app/lib/utils/analytics'
 
 function LeadsContent() {
   const router = useRouter()
@@ -26,6 +27,11 @@ function LeadsContent() {
     message: string
     variant: 'success' | 'error'
   } | null>(null)
+
+  // Track leads viewed
+  useEffect(() => {
+    trackLeadsViewed()
+  }, [])
 
   // Filters from URL
   const status = (searchParams.get('status') as LeadStatus) || undefined

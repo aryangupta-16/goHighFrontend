@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { featuredOperators } from '@/app/data/operators'
 import { useOperators } from '@/app/lib/hooks/operators/useOperators'
@@ -9,6 +9,7 @@ import FilterSidebar, {
 } from '@/app/components/operators/FilterSidebar'
 import MobileFilterDrawer from '@/app/components/operators/MobileFilterDrawer'
 import OperatorListCard from '@/app/components/operators/OperatorListCard'
+import { trackOperatorListingViewed } from '@/app/lib/utils/analytics'
 
 type SortOption = 'recommended' | 'rating' | 'experience' | 'trips'
 
@@ -16,6 +17,11 @@ export default function OperatorsPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [sortBy, setSortBy] = useState<SortOption>('recommended')
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
+
+  // Track operator listing viewed
+  useEffect(() => {
+    trackOperatorListingViewed()
+  }, [])
 
   // Stabilize params to prevent query key changes
   const queryParams = useMemo(() => ({ status: 'approved' as const }), [])

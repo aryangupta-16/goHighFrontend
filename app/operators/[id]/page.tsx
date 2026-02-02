@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, use } from 'react'
+import React, { useState, use, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
@@ -10,6 +10,7 @@ import { useReviewsByOperator } from '@/app/lib/hooks/reviews/useReviews'
 import { useOfferingsByOperator } from '@/app/lib/hooks/offerings/useOfferings'
 import OperatorTrekCard from '@/app/components/operators/OperatorTrekCard'
 import OperatorContactInfo from '@/app/components/operator/OperatorContactInfo'
+import { trackOperatorViewed } from '@/app/lib/utils/analytics'
 
 export default function OperatorDetailPage({
   params,
@@ -21,6 +22,13 @@ export default function OperatorDetailPage({
   const { data: reviews } = useReviewsByOperator(id)
   const { data: offerings, isLoading: offeringsLoading } =
     useOfferingsByOperator(id)
+
+  // Track operator viewed
+  useEffect(() => {
+    if (apiOperator) {
+      trackOperatorViewed(apiOperator.id, apiOperator.operatorName)
+    }
+  }, [apiOperator?.id])
 
   // Use only API data
   const operator = apiOperator

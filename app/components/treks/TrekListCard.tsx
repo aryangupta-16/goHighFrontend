@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { TrekDifficulty, TrekResponseDto } from '@/app/lib/api/types'
+import { trackTrekClicked } from '@/app/lib/utils/analytics'
 
 interface TrekListCardProps {
   trek: TrekResponseDto & { tags?: string[] }
@@ -73,7 +74,10 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
-      <Link href={`/treks/${trek.id}`}>
+      <Link
+        href={`/treks/${trek.id}`}
+        onClick={() => trackTrekClicked(trek.id, trek.title)}
+      >
         <motion.div
           whileHover={{ y: -8 }}
           transition={{ duration: 0.3, type: 'spring', stiffness: 300 }}
