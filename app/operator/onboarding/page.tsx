@@ -6,7 +6,7 @@ import {
 } from '@/app/operator/onboarding/TrekOperatorForm'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { useOnboardOperator, useOperatorProfile } from '@/app/lib/hooks/operators/useOperators'
+import { useOnboardOperator } from '@/app/lib/hooks/operators/useOperators'
 import { useUIStore } from '@/app/lib/store'
 import { useAuthStore } from '@/app/lib/store'
 import { EmailVerificationPrompt } from '@/app/components/ui/EmailVerificationPrompt'
@@ -17,7 +17,6 @@ export default function TrekOperatorOnboardingPage() {
   const { user, _hasHydrated } = useAuthStore()
   const onboardOperator = useOnboardOperator()
   const addToast = useUIStore(state => state.addToast)
-  const { data: profile, isLoading: isLoadingProfile } = useOperatorProfile()
 
   // Check email verification
   useEffect(() => {
@@ -30,20 +29,8 @@ export default function TrekOperatorOnboardingPage() {
     }
   }, [user, _hasHydrated, router, addToast])
 
-  // Redirect if already onboarded
-  useEffect(() => {
-    if (!isLoadingProfile && profile?.operatorId) {
-      // If already onboarded, redirect based on status
-      if (profile.status === 'pending') {
-        router.push('/operator/onboarding/pending')
-      } else if (profile.status === 'approved') {
-        router.push('/operator/dashboard')
-      }
-    }
-  }, [profile, isLoadingProfile, router])
-
-  // Show loading while checking authentication and profile
-  if (!_hasHydrated || isLoadingProfile) {
+  // Show loading while checking authentication
+  if (!_hasHydrated) {
     return (
       <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
         <div className="text-center space-y-4">
@@ -112,23 +99,6 @@ export default function TrekOperatorOnboardingPage() {
     } finally {
       setIsLoading(false)
     }
-  }
-
-  // Show loading while checking profile
-  if (isLoadingProfile) {
-    return (
-      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E] mx-auto"></div>
-          <p className="text-[#6B7280]">Loading...</p>
-        </div>
-      </div>
-    )
-  }
-
-  // Don't render form if already onboarded (will redirect)
-  if (profile?.operatorId) {
-    return null
   }
 
   return (

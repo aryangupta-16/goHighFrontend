@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
 import { Payout, payoutsData } from '@/app/data/payouts'
 import {
@@ -12,6 +13,14 @@ import {
 import { useMemo } from 'react'
 
 export default function PayoutsPage() {
+  return (
+    <OperatorOnboardingGuard>
+      <PayoutsContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function PayoutsContent() {
   const totalRevenue = payoutsData.reduce((sum, p) => sum + p.amount, 0)
   const processedAmount = payoutsData
     .filter(p => p.status === 'processed')

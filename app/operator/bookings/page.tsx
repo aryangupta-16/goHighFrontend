@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import {
   BookingsFilters,
   type BookingsFilterState,
@@ -15,6 +16,14 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useMemo, useState } from 'react'
 
 export default function BookingsPage() {
+  return (
+    <OperatorOnboardingGuard>
+      <BookingsContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function BookingsContent() {
   const router = useRouter()
   const [filters, setFilters] = useState<BookingsFilterState>({
     search: '',

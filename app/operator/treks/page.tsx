@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { useMemo, useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import {
@@ -21,6 +22,14 @@ import {
 import type { OfferingResponseDto } from '@/app/lib/api/types'
 
 export default function TreksInventoryPage() {
+  return (
+    <OperatorOnboardingGuard>
+      <TreksInventoryContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function TreksInventoryContent() {
   const router = useRouter()
   const [offeringToDelete, setOfferingToDelete] =
     useState<OfferingResponseDto | null>(null)

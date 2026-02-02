@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 
 const OperatorDashboard = dynamic(
   () => import('@/app/components/operator/OperatorDashboard'),
@@ -9,8 +10,10 @@ const OperatorDashboard = dynamic(
 
 export default function OperatorDashboardPage() {
   return (
-    <main className="min-h-screen">
-      <OperatorDashboard />
-    </main>
+    <OperatorOnboardingGuard>
+      <main className="min-h-screen">
+        <OperatorDashboard />
+      </main>
+    </OperatorOnboardingGuard>
   )
 }

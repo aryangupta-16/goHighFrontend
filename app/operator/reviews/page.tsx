@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { useState } from 'react'
 import { Star, Reply as ReplyIcon } from '@mui/icons-material'
 import { Button } from '@/app/components/ui/Button'
@@ -12,6 +13,14 @@ import {
 import type { ReviewResponseDto } from '@/app/lib/api/types'
 
 export default function OperatorReviewsPage() {
+  return (
+    <OperatorOnboardingGuard>
+      <OperatorReviewsContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function OperatorReviewsContent() {
   const [respondingTo, setRespondingTo] = useState<string | null>(null)
   const [responseText, setResponseText] = useState('')
 

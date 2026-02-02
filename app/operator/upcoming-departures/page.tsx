@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { motion } from 'framer-motion'
 import { CalendarMonth, ArrowBack } from '@mui/icons-material'
 import { useRouter } from 'next/navigation'
@@ -8,6 +9,14 @@ import { DepartureCard } from '@/app/components/operator/DepartureCard'
 import { useOperatorUpcomingTreks } from '@/app/lib/hooks/operators/useOperators'
 
 export default function UpcomingTreksPage() {
+  return (
+    <OperatorOnboardingGuard>
+      <UpcomingTreksContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function UpcomingTreksContent() {
   const router = useRouter()
   const {
     data: upcomingTreksData,

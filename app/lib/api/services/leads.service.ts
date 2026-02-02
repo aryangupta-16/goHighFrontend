@@ -30,14 +30,14 @@ export const leadsService = {
       message: string
       data: LeadResponseDto[]
       total: number
-    }>('/operator/leads', { params })
+    }>('/leads', { params })
     return response.data.data || []
   },
 
   // Get today's follow-ups
   getTodayFollowUps: async (): Promise<TodayFollowUpsResponseDto> => {
     const response = await apiClient.get<TodayFollowUpsResponseDto>(
-      '/operator/leads/follow-ups/today',
+      '/leads/follow-ups/today',
     )
     return response.data
   },
@@ -47,16 +47,13 @@ export const leadsService = {
     const response = await apiClient.get<{
       message: string
       data: LeadResponseDto
-    }>(`/operator/leads/${id}`)
+    }>(`/leads/${id}`)
     return response.data.data
   },
 
   // Create new lead
   createLead: async (data: CreateLeadDto): Promise<LeadResponseDto> => {
-    const response = await apiClient.post<LeadResponseDto>(
-      '/operator/leads',
-      data,
-    )
+    const response = await apiClient.post<LeadResponseDto>('/leads', data)
     return response.data
   },
 
@@ -65,10 +62,7 @@ export const leadsService = {
     id: string,
     data: UpdateLeadDto,
   ): Promise<LeadResponseDto> => {
-    const response = await apiClient.patch<LeadResponseDto>(
-      `/operator/leads/${id}`,
-      data,
-    )
+    const response = await apiClient.patch<LeadResponseDto>(`/leads/${id}`, data)
     return response.data
   },
 
@@ -78,7 +72,7 @@ export const leadsService = {
     data: UpdateLeadStatusDto,
   ): Promise<LeadResponseDto> => {
     const response = await apiClient.patch<LeadResponseDto>(
-      `/operator/leads/${id}/status`,
+      `/leads/${id}/status`,
       data,
     )
     return response.data
@@ -90,7 +84,7 @@ export const leadsService = {
     data: UpdateLeadRemarksDto,
   ): Promise<LeadResponseDto> => {
     const response = await apiClient.patch<LeadResponseDto>(
-      `/operator/leads/${id}/remarks`,
+      `/leads/${id}/remarks`,
       data,
     )
     return response.data
@@ -102,7 +96,7 @@ export const leadsService = {
     data: UpdateLeadFollowUpDto,
   ): Promise<LeadResponseDto> => {
     const response = await apiClient.patch<LeadResponseDto>(
-      `/operator/leads/${id}/follow-up`,
+      `/leads/${id}/follow-up`,
       data,
     )
     return response.data
@@ -110,6 +104,6 @@ export const leadsService = {
 
   // Delete lead
   deleteLead: async (id: string): Promise<void> => {
-    await apiClient.delete(`/operator/leads/${id}`)
+    await apiClient.delete(`/leads/${id}`)
   },
 }
