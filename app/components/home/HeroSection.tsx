@@ -2,15 +2,22 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 export default function HeroSection() {
+  const router = useRouter()
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [windowSize, setWindowSize] = useState({ width: 1, height: 1 })
+  const [searchQuery, setSearchQuery] = useState('')
+  const [filters, setFilters] = useState({
+    difficulty: 'all',
+    region: 'all',
+    season: 'all',
+  })
   const { scrollY } = useScroll()
   const y = useTransform(scrollY, [0, 500], [0, 150])
-  const opacity = useTransform(scrollY, [0, 300], [1, 0])
 
   useEffect(() => {
     // Set initial window size
@@ -22,6 +29,18 @@ export default function HeroSection() {
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    const params = new URLSearchParams()
+    if (searchQuery) params.append('q', searchQuery)
+    if (filters.difficulty !== 'all') params.append('difficulty', filters.difficulty)
+    if (filters.region !== 'all') params.append('region', filters.region)
+    if (filters.season !== 'all') params.append('season', filters.season)
+    
+    const queryString = params.toString()
+    router.push(`/treks${queryString ? '?' + queryString : ''}`)
+  }
 
   const gradientX = (mousePosition.x / windowSize.width) * 100
   const gradientY = (mousePosition.y / windowSize.height) * 100
@@ -49,10 +68,7 @@ export default function HeroSection() {
       </motion.div>
 
       {/* Content */}
-      <motion.div
-        style={{ opacity }}
-        className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
-      >
+      <motion.div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -106,6 +122,107 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.8 }}
+            className="mb-12"
+          >
+            {/* Search Form - Enhanced */}
+            <motion.form
+              onSubmit={handleSearch}
+              className="bg-white/95 backdrop-blur-xl rounded-2xl p-6 sm:p-7 shadow-xl max-w-3xl mx-auto border border-gray-200/70"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+            >
+              <div className="space-y-4 sm:space-y-0">
+                {/* Header */}
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                    Find your perfect trek
+                  </h3>
+                  <p className="text-sm text-gray-600">Search by destination, difficulty, and season.</p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
+                  {/* Search Input */}
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
+                      Trek or region
+                    </label>
+                    <motion.input
+                      type="text"
+                      placeholder="Himalayan Trek, Rajasthan"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-[#2F6F4E] focus:ring-offset-2 transition-all font-medium placeholder:text-gray-400"
+                    />
+                  </div>
+
+                  {/* Difficulty Filter */}
+                  <motion.div whileHover={{ y: -2 }}>
+                    <label className="block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
+                      Difficulty
+                    </label>
+                    <select
+                      value={filters.difficulty}
+                      onChange={(e) => setFilters({ ...filters, difficulty: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-[#2F6F4E] focus:ring-offset-2 text-sm font-medium transition-all hover:border-[#2F6F4E] cursor-pointer"
+                    >
+                      <option value="all">All Levels</option>
+                      <option value="easy">Easy</option>
+                      <option value="moderate">Moderate</option>
+                      <option value="hard">Hard</option>
+                    </select>
+                  </motion.div>
+
+                  {/* Season Filter */}
+                  <motion.div whileHover={{ y: -2 }}>
+                    <label className="block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
+                      Season
+                    </label>
+                    <select
+                      value={filters.season}
+                      onChange={(e) => setFilters({ ...filters, season: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-[#2F6F4E] focus:ring-offset-2 text-sm font-medium transition-all hover:border-[#2F6F4E] cursor-pointer"
+                    >
+                      <option value="all">All Seasons</option>
+                      <option value="spring">Spring</option>
+                      <option value="summer">Summer</option>
+                      <option value="autumn">Autumn</option>
+                      <option value="winter">Winter</option>
+                    </select>
+                  </motion.div>
+
+                  {/* Search Button */}
+                  <motion.button
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.97 }}
+                    type="submit"
+                    className="w-full h-12 bg-[#2F6F4E] text-white py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+                  >
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2.5}
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
+                    </svg>
+                    <span className="font-semibold">Search</span>
+                  </motion.button>
+                </div>
+              </div>
+            </motion.form>
+          </motion.div>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.8 }}
             className="flex flex-col sm:flex-row gap-5 justify-center items-center mb-16"
           >
             <Link href="/treks">
@@ -163,7 +280,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.8 }}
+            transition={{ delay: 1.2, duration: 0.8 }}
             className="grid grid-cols-3 gap-8 max-w-3xl mx-auto"
           >
             {[
@@ -175,7 +292,7 @@ export default function HeroSection() {
                 key={stat.label}
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.2 + index * 0.1, duration: 0.5 }}
+                transition={{ delay: 1.4 + index * 0.1, duration: 0.5 }}
                 className="text-center relative group"
               >
                 <div className="absolute inset-0 bg-white/5 backdrop-blur-sm rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -197,7 +314,7 @@ export default function HeroSection() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.8 }}
+        transition={{ delay: 2.1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.div

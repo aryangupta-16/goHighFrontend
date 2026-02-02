@@ -10,6 +10,7 @@ import TrekMobileFilterDrawer from '../components/treks/TrekMobileFilterDrawer'
 import TrekListCard from '../components/treks/TrekListCard'
 import { featuredTreks } from '../data/treks'
 import { useTreks } from '@/app/lib/hooks/treks/useTreks'
+import { trackTrekListingViewed } from '@/app/lib/utils/analytics'
 
 type SortOption =
   | 'recommended'
@@ -160,6 +161,11 @@ export default function TreksPage() {
       activeFilters: filters,
     })
   }, [allTreks, isLoading, isFetching, filteredAndSortedTreks, filters])
+
+  // Track trek listing viewed
+  useEffect(() => {
+    trackTrekListingViewed()
+  }, [])
 
   const handleResetFilters = () => {
     setFilters({

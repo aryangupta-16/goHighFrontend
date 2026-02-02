@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { AddLeadModal } from '@/app/components/operator/AddLeadModal'
 import { LeadFilters } from '@/app/components/operator/leads/LeadFilters'
 import { LeadsHeader } from '@/app/components/operator/leads/LeadsHeader'
@@ -15,7 +16,8 @@ import type {
 import { useLeads, useTodayFollowUps, useTreks } from '@/app/lib/hooks'
 import { motion } from 'framer-motion'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useCallback, useMemo, useState } from 'react'
+import { Suspense, useCallback, useMemo, useState, useEffect } from 'react'
+import { trackLeadsViewed } from '@/app/lib/utils/analytics'
 
 function LeadsContent() {
   const router = useRouter()
@@ -25,6 +27,11 @@ function LeadsContent() {
     message: string
     variant: 'success' | 'error'
   } | null>(null)
+
+  // Track leads viewed
+  useEffect(() => {
+    trackLeadsViewed()
+  }, [])
 
   // Filters from URL
   const status = (searchParams.get('status') as LeadStatus) || undefined
@@ -203,14 +210,16 @@ function LeadsContent() {
 
 export default function LeadsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
-          <p className="text-[#6B7280]">Loading leads...</p>
-        </div>
-      }
-    >
-      <LeadsContent />
-    </Suspense>
+    <OperatorOnboardingGuard>
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+            <p className="text-[#6B7280]">Loading leads...</p>
+          </div>
+        }
+      >
+        <LeadsContent />
+      </Suspense>
+    </OperatorOnboardingGuard>
   )
 }

@@ -1,11 +1,9 @@
 'use client'
 
-import React, { useState, use } from 'react'
+import React, { useState, use, useRef, useEffect } from 'react'
 import { notFound } from 'next/navigation'
 import { motion } from 'framer-motion'
 import {
-  Heart,
-  Share2,
   Leaf,
   Users,
   MessageCircle,
@@ -16,10 +14,13 @@ import {
 import Image from 'next/image'
 import StickyInfoBar from '@/app/components/treks/StickyInfoBar'
 import SimpleOfferingCard from '@/app/components/treks/SimpleOfferingCard'
+import { Toast } from '@/app/components/ui/Toast'
 import { useTrek } from '@/app/lib/hooks/treks/useTreks'
 import { useOfferingsByTrek } from '@/app/lib/hooks/offerings/useOfferings'
 import { useReviewsByTrek } from '@/app/lib/hooks/reviews/useReviews'
 import type { TrekResponseDto } from '@/app/lib/api/types'
+import { shareOrCopy } from '@/app/lib/utils/share'
+import { trackTrekViewed } from '@/app/lib/utils/analytics'
 
 interface TrekDetailPageProps {
   params: Promise<{
@@ -34,6 +35,10 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
   const [stickyBarVisible, setStickyBarVisible] = useState(false)
   const [activeTab, setActiveTab] = useState<TabType>('overview')
   const [imageCarouselIndex, setImageCarouselIndex] = useState(0)
+  const [toast, setToast] = useState<{ message: string; variant: 'success' | 'error' | 'info' } | null>(null)
+  const [compareIds, setCompareIds] = useState<string[]>([])
+  const [showCompareModal, setShowCompareModal] = useState(false)
+  const offeringsRef = useRef<HTMLDivElement | null>(null)
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -43,13 +48,32 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const toggleCompare = (offeringId: string) => {
+    setCompareIds(prev => {
+      if (prev.includes(offeringId)) {
+        return prev.filter(id => id !== offeringId)
+      }
+      if (prev.length < 3) {
+        return [...prev, offeringId]
+      }
+      return prev
+    })
+  }
+
   const { data: apiTrek, isLoading: trekLoading, isError: trekError } = useTrek(id)
-  const { data: offerings, isLoading: offeringsLoading } = useOfferingsByTrek(id)
+  const { data: offerings } = useOfferingsByTrek(id)
   const { data: reviews } = useReviewsByTrek(id)
 
   const trek = apiTrek as TrekResponseDto | undefined
   const offeringsList = offerings || []
   const trekImages = trek?.images || []
+
+  // Track trek viewed
+  useEffect(() => {
+    if (trek) {
+      trackTrekViewed(trek.id, trek.title)
+    }
+  }, [trek?.id])
 
   if (trekError && !trekLoading) {
     notFound()
@@ -72,6 +96,29 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
   const rating = trek.rating ?? (reviews && reviews.length > 0 ? (reviews.reduce((sum: number, r: any) => sum + r.rating, 0) / reviews.length).toFixed(1) : null) ?? 0
 
   const displayImages = trekImages.length > 0 ? trekImages.map(img => img.imageUrl) : [trek.mainImage]
+
+  const handleViewOperators = () => {
+    offeringsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const handleShareTrek = async () => {
+    if (typeof window === 'undefined') return
+
+    const url = window.location.href
+    const result = await shareOrCopy({
+      title: `${trek.title} | GoHigh`,
+      text: trek.tagline || `Check out ${trek.title} on GoHigh`,
+      url,
+    })
+
+    if (result === 'shared') {
+      setToast({ message: 'Thanks for sharing!', variant: 'info' })
+    } else if (result === 'copied') {
+      setToast({ message: 'Link copied to clipboard', variant: 'success' })
+    } else {
+      setToast({ message: 'Unable to share link', variant: 'error' })
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
@@ -161,10 +208,16 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
 
               {/* CTA Buttons */}
               <div className="flex gap-3">
-                <button className="flex-1 bg-[#2F6F4E] text-white py-3 rounded-lg font-bold hover:bg-[#265940] transition-colors">
+                <button
+                  onClick={handleViewOperators}
+                  className="flex-1 bg-[#2F6F4E] text-white py-3 rounded-lg font-bold hover:bg-[#265940] transition-colors"
+                >
                   View Operators ↓
                 </button>
-                <button className="flex-1 border-2 border-[#2F6F4E] text-[#2F6F4E] py-3 rounded-lg font-bold hover:bg-[#F0F9F7] transition-colors">
+                <button
+                  onClick={handleShareTrek}
+                  className="flex-1 border-2 border-[#2F6F4E] text-[#2F6F4E] py-3 rounded-lg font-bold hover:bg-[#F0F9F7] transition-colors"
+                >
                   Share Trek
                 </button>
               </div>
@@ -442,18 +495,34 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
 
         {/* Offerings Section */}
         <motion.div
+          ref={offeringsRef}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="mb-16"
         >
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-2">
-              Available Operators
-            </h2>
-            <p className="text-gray-600 text-lg">
-              Choose from {offeringsList.length} verified operators offering this trek
-            </p>
+          <div className="mb-8 flex items-center justify-between">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">
+                Available Operators
+              </h2>
+              <p className="text-gray-600 text-lg">
+                Choose from {offeringsList.length} verified operators offering this trek
+              </p>
+            </div>
+            {compareIds.length > 0 && (
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setShowCompareModal(true)}
+                className="px-6 py-3 bg-[#2F6F4E] text-white rounded-lg font-bold hover:bg-[#265940] transition-colors flex items-center gap-2"
+              >
+                <span>Compare ({compareIds.length}/3)</span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+              </motion.button>
+            )}
           </div>
 
           {offeringsList.length > 0 ? (
@@ -464,7 +533,25 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
+                  className="relative"
                 >
+                  <div className="absolute top-4 right-4 z-10">
+                    <motion.button
+                      whileHover={{ scale: 1.1 }}
+                      whileTap={{ scale: 0.9 }}
+                      onClick={() => toggleCompare(offering.id)}
+                      className={`p-2 rounded-full transition-all ${
+                        compareIds.includes(offering.id)
+                          ? 'bg-[#2F6F4E] text-white shadow-lg'
+                          : 'bg-white/90 text-gray-700 hover:bg-white'
+                      }`}
+                      title={compareIds.includes(offering.id) ? 'Remove from comparison' : 'Add to comparison'}
+                    >
+                      <svg className="w-6 h-6" fill={compareIds.includes(offering.id) ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3" />
+                      </svg>
+                    </motion.button>
+                  </div>
                   <SimpleOfferingCard
                     id={offering.id}
                     operatorName={offering.operatorName}
@@ -490,6 +577,131 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
             </div>
           )}
         </motion.div>
+
+        {/* Compare Modal */}
+        {showCompareModal && compareIds.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+            onClick={() => setShowCompareModal(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={e => e.stopPropagation()}
+              className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            >
+              {/* Header */}
+              <div className="sticky top-0 bg-gradient-to-r from-[#2F6F4E] to-[#1a4029] text-white p-6 flex items-center justify-between border-b">
+                <div>
+                  <h2 className="text-2xl font-bold">Compare Operators</h2>
+                  <p className="text-white/80 text-sm">{compareIds.length} operator(s) selected</p>
+                </div>
+                <button
+                  onClick={() => setShowCompareModal(false)}
+                  className="text-white/70 hover:text-white transition-colors"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Comparison Table */}
+              <div className="p-6 overflow-x-auto">
+                <table className="w-full">
+                  <tbody>
+                    {/* Operator Row */}
+                    <tr className="border-b">
+                      <td className="py-4 px-4 font-semibold text-gray-900 bg-gray-50">Operator</td>
+                      {compareIds.map(offeringId => {
+                        const offering = offeringsList.find((o: any) => o.id === offeringId)
+                        return (
+                          <td key={offeringId} className="py-4 px-4 text-center">
+                            <div className="flex flex-col items-center gap-2">
+                              {offering?.operatorLogo && (
+                                <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center">
+                                  <Image
+                                    src={offering.operatorLogo}
+                                    alt={offering.operatorName}
+                                    width={48}
+                                    height={48}
+                                    className="w-full h-full object-cover"
+                                  />
+                                </div>
+                              )}
+                              <p className="font-semibold text-sm text-gray-900">{offering?.operatorName}</p>
+                            </div>
+                          </td>
+                        )
+                      })}
+                    </tr>
+
+                    {/* Price Row */}
+                    <tr className="border-b">
+                      <td className="py-4 px-4 font-semibold text-gray-900 bg-gray-50">Price per person</td>
+                      {compareIds.map(offeringId => {
+                        const offering = offeringsList.find((o: any) => o.id === offeringId)
+                        return (
+                          <td key={offeringId} className="py-4 px-4 text-center">
+                            <p className="font-bold text-[#2F6F4E] text-lg">₹{offering?.price.toLocaleString()}</p>
+                          </td>
+                        )
+                      })}
+                    </tr>
+
+                    {/* Rating Row */}
+                    <tr className="border-b">
+                      <td className="py-4 px-4 font-semibold text-gray-900 bg-gray-50">Rating</td>
+                      {compareIds.map(offeringId => {
+                        const offering = offeringsList.find((o: any) => o.id === offeringId)
+                        return (
+                          <td key={offeringId} className="py-4 px-4 text-center">
+                            <div className="flex items-center justify-center gap-2">
+                              <span className="text-yellow-400">★</span>
+                              <p className="font-bold text-gray-900">N/A</p>
+                            </div>
+                          </td>
+                        )
+                      })}
+                    </tr>
+
+                    {/* Group Size Row */}
+                    <tr className="border-b">
+                      <td className="py-4 px-4 font-semibold text-gray-900 bg-gray-50">Group Size</td>
+                      {compareIds.map(offeringId => {
+                        const offering = offeringsList.find((o: any) => o.id === offeringId)
+                        return (
+                          <td key={offeringId} className="py-4 px-4 text-center">
+                            <p className="text-gray-700">{offering?.groupSizeMin}-{offering?.groupSizeMax} people</p>
+                          </td>
+                        )
+                      })}
+                    </tr>
+
+                    {/* Next Departure Row */}
+                    <tr>
+                      <td className="py-4 px-4 font-semibold text-gray-900 bg-gray-50">Next Departure</td>
+                      {compareIds.map(offeringId => {
+                        const offering = offeringsList.find((o: any) => o.id === offeringId)
+                        // Get next departure from offering dates (if available from API)
+                        // For now, using static "Contact for dates" since departure dates are fetched separately
+                        return (
+                          <td key={offeringId} className="py-4 px-4 text-center">
+                            <p className="text-gray-700">Contact for dates</p>
+                          </td>
+                        )
+                      })}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
 
         {/* Reviews Section */}
         {reviews && reviews.length > 0 && (
@@ -540,6 +752,14 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
           </motion.div>
         )}
       </div>
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          variant={toast.variant}
+          onClose={() => setToast(null)}
+        />
+      )}
     </div>
   )
 }

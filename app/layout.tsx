@@ -4,7 +4,7 @@ import './globals.css'
 
 import { Header } from '@/app/components/common/header/Header'
 import { Footer } from '@/app/components/common/footer/Footer'
-import { QueryProvider } from '@/app/lib/providers'
+import { QueryProvider, PostHogWrapper } from '@/app/lib/providers'
 import { ToastContainer } from '@/app/components/ui/ToastContainer'
 
 const geistSans = Geist({
@@ -32,19 +32,21 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <QueryProvider>
-          {/* Header - hidden for admin routes (AdminLayout has its own header) */}
-          <Header />
+        <PostHogWrapper>
+          <QueryProvider>
+            {/* Header - hidden for admin routes (AdminLayout has its own header) */}
+            <Header />
 
-          {/* Page Content */}
-          <main>{children}</main>
+            {/* Page Content */}
+            <main>{children}</main>
 
-          {/* Footer - hidden for admin routes */}
-          <Footer />
+            {/* Footer - hidden for admin routes */}
+            <Footer />
 
-          {/* Toast Notifications */}
-          <ToastContainer />
-        </QueryProvider>
+            {/* Toast Notifications */}
+            <ToastContainer />
+          </QueryProvider>
+        </PostHogWrapper>
       </body>
     </html>
   )

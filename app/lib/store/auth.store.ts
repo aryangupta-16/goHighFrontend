@@ -7,6 +7,7 @@ interface User {
   email: string
   name: string
   role: UserRole
+  emailVerified: boolean
   phoneNumber?: string
   avatar?: string
 }

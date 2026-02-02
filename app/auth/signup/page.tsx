@@ -14,6 +14,7 @@ import { useUIStore } from '@/app/lib/store'
 import { signupSchema, type SignupFormData } from '../validation'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
+import { trackSignupAttempted, trackSignupSuccess } from '@/app/lib/utils/analytics'
 
 type UserRole = 'traveller' | 'operator'
 
@@ -56,6 +57,8 @@ function SignupForm() {
       return
     }
 
+    trackSignupAttempted(data.email)
+
     const signupData = {
       name: data.name,
       email: data.email,
@@ -70,10 +73,14 @@ function SignupForm() {
       })
     }
 
+    const onSuccess = (response: any) => {
+      trackSignupSuccess(response?.user?.id || '', data.email)
+    }
+
     if (role === 'operator') {
-      signupOperator(signupData, { onError })
+      signupOperator(signupData, { onError, onSuccess })
     } else {
-      signupTraveller(signupData, { onError })
+      signupTraveller(signupData, { onError, onSuccess })
     }
   }
 

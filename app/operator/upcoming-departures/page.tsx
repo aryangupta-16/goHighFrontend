@@ -1,19 +1,35 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { motion } from 'framer-motion'
 import { CalendarMonth, ArrowBack } from '@mui/icons-material'
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import { Button } from '@/app/components/ui/Button'
 import { DepartureCard } from '@/app/components/operator/DepartureCard'
 import { useOperatorUpcomingTreks } from '@/app/lib/hooks/operators/useOperators'
+import { trackUpcomingDeparturesViewed } from '@/app/lib/utils/analytics'
 
 export default function UpcomingTreksPage() {
+  return (
+    <OperatorOnboardingGuard>
+      <UpcomingTreksContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function UpcomingTreksContent() {
   const router = useRouter()
   const {
     data: upcomingTreksData,
     isLoading: treksLoading,
     error: treksError,
   } = useOperatorUpcomingTreks()
+
+  // Track upcoming departures viewed
+  useEffect(() => {
+    trackUpcomingDeparturesViewed()
+  }, [])
 
   const upcomingDepartures = upcomingTreksData?.upcomingTreks || []
 

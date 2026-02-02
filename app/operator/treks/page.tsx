@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { useMemo, useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import {
@@ -19,11 +20,25 @@ import {
   useDeleteOffering,
 } from '@/app/lib/hooks/offerings/useOfferings'
 import type { OfferingResponseDto } from '@/app/lib/api/types'
+import { trackTrekManagementViewed } from '@/app/lib/utils/analytics'
 
 export default function TreksInventoryPage() {
+  return (
+    <OperatorOnboardingGuard>
+      <TreksInventoryContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function TreksInventoryContent() {
   const router = useRouter()
   const [offeringToDelete, setOfferingToDelete] =
     useState<OfferingResponseDto | null>(null)
+
+  // Track trek management viewed
+  useEffect(() => {
+    trackTrekManagementViewed()
+  }, [])
 
   // Filter and pagination state
   const [page, setPage] = useState(1)
