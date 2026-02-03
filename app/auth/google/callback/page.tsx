@@ -65,6 +65,7 @@ export default function GoogleCallbackPage() {
             email: userEmail,
             name: userName,
             role: userRole,
+            emailVerified: true, // Google OAuth always verifies email
             ...(userAvatar && { avatar: userAvatar }),
           }
 
