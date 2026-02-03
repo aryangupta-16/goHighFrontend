@@ -1,18 +1,18 @@
-import { apiClient } from '../client'
 import type {
-  SignupDto,
-  SigninDto,
   AuthResponseDto,
-  UserProfileDto,
   ChangePasswordDto,
   LogoutResponseDto,
+  SigninDto,
+  SignupDto,
+  UserProfileDto,
 } from '@/app/lib/api/types'
 import type {
-  VerifyEmailDto,
   ResendVerificationDto,
-  VerifyEmailResponseDto,
   ResendVerificationResponseDto,
+  VerifyEmailDto,
+  VerifyEmailResponseDto,
 } from '@/app/lib/api/types/email-verification'
+import { apiClient } from '../client'
 
 export const authService = {
   // Signup as traveller

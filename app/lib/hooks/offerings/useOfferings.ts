@@ -1,10 +1,10 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { offeringService } from '@/app/lib/api/services'
 import type {
+  CreateOfferingDateDto,
   CreateOfferingDto,
   UpdateOfferingDto,
-  CreateOfferingDateDto,
 } from '@/app/lib/api/types'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 // Query keys
 export const offeringKeys = {
@@ -102,6 +102,26 @@ export function useDepartureDetails(offeringDateId: string) {
     queryKey: offeringKeys.departureDetails(offeringDateId),
     queryFn: () => offeringService.getDepartureDetails(offeringDateId),
     enabled: !!offeringDateId,
+  })
+}
+
+/**
+ * Hook to download departure PDF
+ */
+export function useDownloadDeparturePdf() {
+  return useMutation({
+    mutationFn: (offeringDateId: string) =>
+      offeringService.downloadDeparturePdf(offeringDateId),
+  })
+}
+
+/**
+ * Hook to download departure Excel
+ */
+export function useDownloadDepartureExcel() {
+  return useMutation({
+    mutationFn: (offeringDateId: string) =>
+      offeringService.downloadDepartureExcel(offeringDateId),
   })
 }
 
