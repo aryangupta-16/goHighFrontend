@@ -4,11 +4,10 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Trek } from '@/app/data/treks'
-import { TrekDifficulty } from '@/app/lib/api/types'
+import { TrekDifficulty, TrekResponseDto } from '@/app/lib/api/types'
 
 interface TrekCardProps {
-  trek: Trek
+  trek: TrekResponseDto
   index: number
 }
 

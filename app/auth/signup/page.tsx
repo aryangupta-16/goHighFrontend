@@ -6,6 +6,10 @@ import { Input } from '@/app/components/ui/Input'
 import { OAuthButton } from '@/app/components/ui/OAuthButton'
 import { useSignupOperator, useSignupTraveller } from '@/app/lib/hooks'
 import { useUIStore } from '@/app/lib/store'
+import {
+  trackSignupAttempted,
+  trackSignupSuccess,
+} from '@/app/lib/utils/analytics'
 import { zodResolver } from '@hookform/resolvers/zod'
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
@@ -55,6 +59,8 @@ function SignupForm() {
       return
     }
 
+    trackSignupAttempted(data.email)
+
     const signupData = {
       name: data.name,
       email: data.email,
@@ -69,10 +75,14 @@ function SignupForm() {
       })
     }
 
+    const onSuccess = (response: any) => {
+      trackSignupSuccess(response?.user?.id || '', data.email)
+    }
+
     if (role === 'operator') {
-      signupOperator(signupData, { onError })
+      signupOperator(signupData, { onError, onSuccess })
     } else {
-      signupTraveller(signupData, { onError })
+      signupTraveller(signupData, { onError, onSuccess })
     }
   }
 

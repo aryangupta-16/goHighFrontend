@@ -13,6 +13,7 @@ import { useUIStore } from '@/app/lib/store'
 import { signinSchema, type SigninFormData } from '../validation'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
+import { trackLoginAttempted, trackLoginSuccess } from '@/app/lib/utils/analytics'
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
@@ -28,7 +29,12 @@ export default function LoginPage() {
   })
 
   const onSubmit = (data: SigninFormData) => {
+    trackLoginAttempted(data.email)
+    
     signin(data, {
+      onSuccess: (response: any) => {
+        trackLoginSuccess(response?.user?.id || '', data.email)
+      },
       onError: (error: any) => {
         addToast({
           message:

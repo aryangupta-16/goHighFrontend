@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { useAuth } from '@/app/lib/hooks'
 
 interface GuestGuardProps {
@@ -11,14 +11,22 @@ interface GuestGuardProps {
 
 /**
  * GuestGuard - Protects routes that should only be accessible to guests (non-authenticated users)
- * Redirects authenticated users to home or dashboard based on their role
+ * IMPORTANT: Allows access to /auth/verify-email even if authenticated but not verified
+ * Redirects authenticated + verified users to home or dashboard based on their role
  */
 export function GuestGuard({ children, redirectUrl }: GuestGuardProps) {
   const router = useRouter()
+  const pathname = usePathname()
   const { user, isAuthenticated } = useAuth()
 
   useEffect(() => {
-    if (isAuthenticated && user) {
+    // Allow access to verify-email page even if authenticated (but not verified)
+    if (pathname === '/auth/verify-email') {
+      return
+    }
+
+    // If user is authenticated AND email is verified, redirect to appropriate page
+    if (isAuthenticated && user && user.emailVerified) {
       // Use custom redirect URL or redirect based on role
       if (redirectUrl) {
         router.push(redirectUrl)
@@ -45,10 +53,15 @@ export function GuestGuard({ children, redirectUrl }: GuestGuardProps) {
         router.push('/')
       }
     }
-  }, [isAuthenticated, user, router, redirectUrl])
+  }, [isAuthenticated, user, router, redirectUrl, pathname])
 
-  // Don't render children if authenticated
-  if (isAuthenticated) {
+  // Allow rendering if:
+  // 1. Not authenticated at all, OR
+  // 2. Authenticated but not verified (accessing verify-email page), OR
+  // 3. Authenticated but still loading operator profile check
+  
+  // Don't render if authenticated AND verified (they will be redirected)
+  if (isAuthenticated && user && user.emailVerified) {
     return null
   }
 

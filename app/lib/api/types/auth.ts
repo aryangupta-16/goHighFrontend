@@ -6,6 +6,7 @@ export interface AuthResponseDto {
   email: string
   name: string
   role: UserRole
+  emailVerified: boolean
   access_token: string
 }
 

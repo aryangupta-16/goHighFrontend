@@ -8,6 +8,21 @@ export type LeadSource =
   | 'WALK_IN'
   | 'OTHER'
 
+export interface SubmitTravellerLeadDto {
+  name: string
+  email: string
+  phone: string
+  offeringId: string
+  source: LeadSource
+  remarks?: string
+  followUpDate?: string // YYYY-MM-DD format
+}
+
+export interface SubmitTravellerLeadResponseDto {
+  message: string
+  leadId: string
+}
+
 export interface CreateLeadDto {
   name: string
   phone: string

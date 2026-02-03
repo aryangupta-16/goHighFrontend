@@ -1,5 +1,6 @@
 'use client'
 
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useOperatorProfile, useChangePassword, useLogout } from '@/app/lib/hooks'
@@ -26,6 +27,14 @@ const changePasswordSchema = z
 type ChangePasswordFormData = z.infer<typeof changePasswordSchema>
 
 export default function OperatorProfilePage() {
+  return (
+    <OperatorOnboardingGuard>
+      <OperatorProfileContent />
+    </OperatorOnboardingGuard>
+  )
+}
+
+function OperatorProfileContent() {
   const router = useRouter()
   const { data: profile, isLoading, refetch } = useOperatorProfile()
   const changePasswordMutation = useChangePassword()

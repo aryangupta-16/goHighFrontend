@@ -1,7 +1,7 @@
-import { TrekResponseDto } from '@/app/lib/api/types'
+import { TrekResponseDto, TrekImageDto } from '@/app/lib/api/types'
 
 // Compatibility type - maps to TrekResponseDto for list views
-export type Trek = TrekResponseDto & {
+export type Trek = Omit<TrekResponseDto, 'images'> & {
   // Additional UI-specific fields for components (not from backend)
   images?: string[]
   highlights?: string[]

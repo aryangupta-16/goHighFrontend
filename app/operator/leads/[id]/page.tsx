@@ -25,6 +25,10 @@ export default function LeadDetailPage() {
   const router = useRouter()
   const params = useParams()
   const leadId = params?.id as string
+  const isValidLeadId =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      leadId || '',
+    )
 
   const [toast, setToast] = useState<{
     message: string
@@ -39,7 +43,9 @@ export default function LeadDetailPage() {
   const [followUpSaved, setFollowUpSaved] = useState(false)
 
   // Fetch lead details
-  const { data: lead, isLoading, error } = useLeadById(leadId)
+  const { data: lead, isLoading, error } = useLeadById(
+    isValidLeadId ? leadId : '',
+  )
 
   // Mutations
   const { mutate: updateStatus, isPending: isUpdatingStatus } =
@@ -136,6 +142,18 @@ export default function LeadDetailPage() {
         setShowDeleteConfirm(false)
       },
     })
+  }
+
+  if (!isValidLeadId) {
+    return (
+      <div className="min-h-screen bg-[#F7F8F5]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="rounded-lg bg-[#FEE2E2] p-4 text-[#DC2626]">
+            Invalid lead ID. Please check the URL and try again.
+          </div>
+        </div>
+      </div>
+    )
   }
 
   if (isLoading) {

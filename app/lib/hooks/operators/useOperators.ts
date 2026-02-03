@@ -4,6 +4,9 @@ import {
   type GetOperatorsParams,
 } from '@/app/lib/api/services'
 import type { OnboardOperatorDto } from '@/app/lib/api/types'
+import { useRouter } from 'next/navigation'
+import { useAuthStore } from '@/app/lib/store'
+import axios from 'axios'
 
 // Query keys
 export const operatorKeys = {
@@ -46,6 +49,8 @@ export function useOperator(id: string) {
  */
 export function useOnboardOperator() {
   const queryClient = useQueryClient()
+  const router = useRouter()
+  const { user } = useAuthStore()
 
   return useMutation({
     mutationFn: (data: OnboardOperatorDto) => operatorService.onboard(data),
@@ -53,6 +58,21 @@ export function useOnboardOperator() {
       // Invalidate profile and dashboard queries
       queryClient.invalidateQueries({ queryKey: operatorKeys.profile() })
       queryClient.invalidateQueries({ queryKey: operatorKeys.dashboard() })
+    },
+    onError: (error: unknown) => {
+      // Handle email verification errors specifically
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 403) {
+          // Check if it's an email verification error
+          const errorData = error.response?.data as any
+          if (errorData?.message?.includes('email') || errorData?.message?.includes('verified')) {
+            // Redirect to email verification page
+            if (user?.email) {
+              router.push(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)
+            }
+          }
+        }
+      }
     },
   })
 }

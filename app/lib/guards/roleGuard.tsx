@@ -13,6 +13,7 @@ interface RoleGuardProps {
 
 /**
  * RoleGuard - Protects routes based on user role
+ * Also ensures operators have verified their email
  * Redirects to unauthorized page if user doesn't have required role
  */
 export function RoleGuard({
@@ -36,6 +37,12 @@ export function RoleGuard({
     // Then check if user has required role
     if (user && !allowedRoles.includes(user.role)) {
       router.push(fallbackUrl)
+      return
+    }
+
+    // For operators, require email verification
+    if (user && user.role === 'operator' && !user.emailVerified) {
+      router.push(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)
     }
   }, [isAuthenticated, isLoading, user, allowedRoles, router, fallbackUrl])
 
@@ -46,6 +53,11 @@ export function RoleGuard({
 
   // Don't render if not authenticated or wrong role
   if (!isAuthenticated || (user && !allowedRoles.includes(user.role))) {
+    return null
+  }
+
+  // Don't render if operator and not email verified
+  if (user && user.role === 'operator' && !user.emailVerified) {
     return null
   }
 

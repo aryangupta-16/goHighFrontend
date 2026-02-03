@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   useMe,
   useChangePassword,
@@ -20,6 +20,7 @@ import { Input } from '@/app/components/ui/Input'
 import { Button } from '@/app/components/ui/Button'
 import { useUIStore } from '@/app/lib/store'
 import { ConfirmModal } from '@/app/components/common/ConfirmModal'
+import { trackProfileViewed, trackProfileUpdated } from '@/app/lib/utils/analytics'
 
 const changePasswordSchema = z
   .object({
@@ -42,6 +43,11 @@ function ProfilePageContent() {
   const [showPasswordForm, setShowPasswordForm] = useState(false)
   const [showLogoutModal, setShowLogoutModal] = useState(false)
 
+  // Track profile viewed
+  useEffect(() => {
+    trackProfileViewed()
+  }, [])
+
   const {
     register,
     handleSubmit,
@@ -57,6 +63,7 @@ function ProfilePageContent() {
         oldPassword: data.oldPassword,
         newPassword: data.newPassword,
       })
+      trackProfileUpdated()
       addToast({
         message: 'Password changed successfully!',
         variant: 'success',
