@@ -1,12 +1,12 @@
-import { apiClient } from '../client'
 import type {
-  SignupDto,
-  SigninDto,
   AuthResponseDto,
-  UserProfileDto,
   ChangePasswordDto,
   LogoutResponseDto,
+  SigninDto,
+  SignupDto,
+  UserProfileDto,
 } from '@/app/lib/api/types'
+import { apiClient } from '../client'
 
 export const authService = {
   // Signup as traveller
@@ -32,6 +32,13 @@ export const authService = {
     const response = await apiClient.post<AuthResponseDto>('/auth/signin', data)
     return response.data
   },
+
+  // // Google OAuth login - Initiates OAuth flow
+  // googleLogin: async (): Promise<void> => {
+  //   const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
+  //   // Redirect to backend OAuth endpoint
+  //   window.location.href = `${apiUrl}/auth/google`
+  // },
 
   // Get current user profile
   getMe: async (): Promise<UserProfileDto> => {
