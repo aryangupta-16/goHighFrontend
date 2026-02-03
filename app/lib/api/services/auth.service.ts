@@ -39,13 +39,6 @@ export const authService = {
     return response.data
   },
 
-  // // Google OAuth login - Initiates OAuth flow
-  // googleLogin: async (): Promise<void> => {
-  //   const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
-  //   // Redirect to backend OAuth endpoint
-  //   window.location.href = `${apiUrl}/auth/google`
-  // },
-
   // Get current user profile
   getMe: async (): Promise<UserProfileDto> => {
     const response = await apiClient.get<UserProfileDto>('/auth/me')
