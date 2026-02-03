@@ -1,13 +1,13 @@
-import { apiClient } from '../client'
 import type {
-  CreateOfferingDto,
-  OfferingResponseDto,
-  UpdateOfferingDto,
   CreateOfferingDateDto,
-  OfferingDateResponseDto,
-  TrekResponseDto,
+  CreateOfferingDto,
   DepartureDetailsResponseDto,
+  OfferingDateResponseDto,
+  OfferingResponseDto,
+  TrekResponseDto,
+  UpdateOfferingDto,
 } from '@/app/lib/api/types'
+import { apiClient } from '../client'
 
 export const offeringService = {
   // Create offering (authenticated operator)
@@ -116,6 +116,42 @@ export const offeringService = {
       `/offering-date/departure/${offeringDateId}`,
     )
     return response.data
+  },
+
+  // Download departure PDF (authenticated operator)
+  downloadDeparturePdf: async (
+    offeringDateId: string,
+  ): Promise<{ blob: Blob; filename: string }> => {
+    const response = await apiClient.get<Blob>(
+      `/offering-date/departure/${offeringDateId}/download`,
+      {
+        responseType: 'blob',
+      },
+    )
+
+    const contentDisposition = response.headers['content-disposition']
+    const filenameMatch = contentDisposition?.match(/filename="(.+)"/)
+    const filename = filenameMatch?.[1] || `departure-${offeringDateId}.pdf`
+
+    return { blob: response.data, filename }
+  },
+
+  // Download departure Excel (authenticated operator)
+  downloadDepartureExcel: async (
+    offeringDateId: string,
+  ): Promise<{ blob: Blob; filename: string }> => {
+    const response = await apiClient.get<Blob>(
+      `/offering-date/departure/${offeringDateId}/download-excel`,
+      {
+        responseType: 'blob',
+      },
+    )
+
+    const contentDisposition = response.headers['content-disposition']
+    const filenameMatch = contentDisposition?.match(/filename="(.+)"/)
+    const filename = filenameMatch?.[1] || `departure-${offeringDateId}.xlsx`
+
+    return { blob: response.data, filename }
   },
 
   // Get available treks for creating offerings (authenticated operator)

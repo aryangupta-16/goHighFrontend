@@ -1,27 +1,29 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { useParams, useRouter } from 'next/navigation'
+import { Button } from '@/app/components/ui/Button'
+import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { getErrorMessage } from '@/app/lib/api/client'
+import {
+  useDepartureDetails,
+  useDownloadDepartureExcel,
+  useDownloadDeparturePdf,
+} from '@/app/lib/hooks/offerings/useOfferings'
+import { useUIStore } from '@/app/lib/store/ui.store'
 import {
   ArrowBack,
+  AttachMoney,
   CalendarMonth,
+  CheckCircle,
+  Download,
+  EventSeat,
+  Info,
   LocationOn,
   People,
-  Terrain,
   Schedule,
-  Download,
-  Email,
-  Phone,
-  ContactEmergency,
-  PersonOutline,
-  EventSeat,
-  AttachMoney,
-  CheckCircle,
-  Info,
+  Terrain,
 } from '@mui/icons-material'
-import { Button } from '@/app/components/ui/Button'
-import { useDepartureDetails } from '@/app/lib/hooks/offerings/useOfferings'
-import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import { motion } from 'framer-motion'
+import { useParams, useRouter } from 'next/navigation'
 
 export default function DepartureDetailsPage() {
   const params = useParams()
@@ -34,16 +36,50 @@ export default function DepartureDetailsPage() {
     error,
   } = useDepartureDetails(offeringDateId)
 
+  const { mutateAsync: downloadDeparturePdf, isPending: isDownloadingPdf } =
+    useDownloadDeparturePdf()
+  const { mutateAsync: downloadDepartureExcel, isPending: isDownloadingExcel } =
+    useDownloadDepartureExcel()
+  const addToast = useUIStore(state => state.addToast)
+
   const departure = response?.data
 
-  const handleDownloadPDF = () => {
-    // Placeholder for PDF download functionality
-    alert('PDF download functionality will be integrated soon')
+  const handleDownloadPDF = async () => {
+    try {
+      const { blob, filename } = await downloadDeparturePdf(offeringDateId)
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = filename
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.URL.revokeObjectURL(url)
+    } catch (downloadError) {
+      addToast({
+        message: getErrorMessage(downloadError),
+        variant: 'error',
+      })
+    }
   }
 
-  const handleDownloadExcel = () => {
-    // Placeholder for Excel download functionality
-    alert('Excel download functionality will be integrated soon')
+  const handleDownloadExcel = async () => {
+    try {
+      const { blob, filename } = await downloadDepartureExcel(offeringDateId)
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = filename
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.URL.revokeObjectURL(url)
+    } catch (downloadError) {
+      addToast({
+        message: getErrorMessage(downloadError),
+        variant: 'error',
+      })
+    }
   }
 
   if (isLoading) {
@@ -204,13 +240,17 @@ export default function DepartureDetailsPage() {
             </div>
 
             <div className="flex gap-2 shrink-0">
-              <Button onClick={handleDownloadPDF} variant="outline">
+              <Button
+                onClick={handleDownloadExcel}
+                variant="outline"
+                disabled={isDownloadingExcel}
+              >
                 <Download className="w-4 h-4 mr-2" />
-                Download Excel
+                {isDownloadingExcel ? 'Downloading...' : 'Download Excel'}
               </Button>
-              <Button onClick={handleDownloadExcel}>
+              <Button onClick={handleDownloadPDF} disabled={isDownloadingPdf}>
                 <Download className="w-4 h-4 mr-2" />
-                Download PDF
+                {isDownloadingPdf ? 'Downloading...' : 'Download PDF'}
               </Button>
             </div>
           </div>
