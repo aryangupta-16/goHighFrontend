@@ -1808,6 +1808,74 @@
         "tags": ["offering-date"]
       }
     },
+    "/offering-date/departure/{offeringDateId}/download": {
+      "get": {
+        "operationId": "OfferingDateController_downloadDeparturePdf",
+        "parameters": [
+          {
+            "name": "offeringDateId",
+            "required": true,
+            "in": "path",
+            "description": "Offering Date ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PDF file downloaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Departure not found or PDF generation failed"
+          }
+        },
+        "summary": "Download departure details as PDF",
+        "tags": ["offering-date"]
+      }
+    },
+    "/offering-date/departure/{offeringDateId}/download-excel": {
+      "get": {
+        "operationId": "OfferingDateController_downloadDepartureExcel",
+        "parameters": [
+          {
+            "name": "offeringDateId",
+            "required": true,
+            "in": "path",
+            "description": "Offering Date ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Excel file downloaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Departure not found or Excel generation failed"
+          }
+        },
+        "summary": "Download departure details as Excel with comprehensive booking data",
+        "tags": ["offering-date"]
+      }
+    },
     "/offering-image": {
       "post": {
         "operationId": "OfferingImageController_createOfferingImage",
