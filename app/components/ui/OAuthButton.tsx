@@ -1,14 +1,21 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
 import { ButtonHTMLAttributes } from 'react'
 
 interface OAuthButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   provider: 'google'
+  isLoading?: boolean
 }
 
 export function OAuthButton({
   provider,
   className = '',
+  isLoading = false,
   ...props
 }: OAuthButtonProps) {
+  const router = useRouter()
+
   const providerConfig = {
     google: {
       icon: (
@@ -37,9 +44,18 @@ export function OAuthButton({
 
   const config = providerConfig[provider]
 
+  const handleGoogleLogin = () => {
+    // Redirect to backend OAuth endpoint
+    // Backend will redirect to Google consent screen
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
+    window.location.href = `${apiUrl}/auth/google`
+  }
+
   return (
     <button
       type="button"
+      onClick={handleGoogleLogin}
+      disabled={isLoading}
       className={`
         w-full 
         flex items-center justify-center gap-3 
@@ -56,12 +72,14 @@ export function OAuthButton({
         focus:ring-4 
         focus:ring-[#2F6F4E]/20
         shadow-sm
+        disabled:opacity-50
+        disabled:cursor-not-allowed
         ${className}
       `}
       {...props}
     >
       {config.icon}
-      {config.text}
+      {isLoading ? 'Redirecting...' : config.text}
     </button>
   )
 }

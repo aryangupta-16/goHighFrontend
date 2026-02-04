@@ -1,25 +1,27 @@
 'use client'
 
-import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useState, Suspense } from 'react'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Input } from '@/app/components/ui/Input'
 import { Button } from '@/app/components/ui/Button'
-import { OAuthButton } from '@/app/components/ui/OAuthButton'
 import { Divider } from '@/app/components/ui/Divider'
-import { useSignupTraveller, useSignupOperator } from '@/app/lib/hooks'
+import { Input } from '@/app/components/ui/Input'
+import { OAuthButton } from '@/app/components/ui/OAuthButton'
+import { useSignupOperator, useSignupTraveller } from '@/app/lib/hooks'
 import { useUIStore } from '@/app/lib/store'
-import { signupSchema, type SignupFormData } from '../validation'
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
+import {
+  trackSignupAttempted,
+  trackSignupSuccess,
+} from '@/app/lib/utils/analytics'
+import { zodResolver } from '@hookform/resolvers/zod'
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
-import { trackSignupAttempted, trackSignupSuccess } from '@/app/lib/utils/analytics'
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { Suspense, useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { signupSchema, type SignupFormData } from '../validation'
 
 type UserRole = 'traveller' | 'operator'
 
 function SignupForm() {
-  const router = useRouter()
   const searchParams = useSearchParams()
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
@@ -138,10 +140,13 @@ function SignupForm() {
             </button>
           </div>
 
-          {/* Google OAuth */}
-          <OAuthButton provider="google" />
-
-          <Divider text="OR" />
+          {/* Google OAuth - Only for travellers */}
+          {role === 'traveller' && (
+            <>
+              <OAuthButton provider="google" />
+              <Divider text="OR" />
+            </>
+          )}
 
           {/* Signup Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
