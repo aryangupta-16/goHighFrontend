@@ -11,9 +11,9 @@ export function PostHogWrapper({ children }: { children: ReactNode }) {
       try {
         posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY, {
           api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-          // autocapture: false,
+          autocapture: false,
           // Opt out by default, user can enable in preferences
-          opt_out_capturing_by_default: true,
+          // opt_out_capturing_by_default: true,
           // Session recording
           session_recording: {
             recordCrossOriginIframes: false,
@@ -27,9 +27,5 @@ export function PostHogWrapper({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  return (
-    <PostHogProvider client={posthog}>
-      {children}
-    </PostHogProvider>
-  )
+  return <PostHogProvider client={posthog}>{children}</PostHogProvider>
 }
