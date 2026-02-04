@@ -38,3 +38,7 @@ export interface ChangePasswordDto {
 export interface LogoutResponseDto {
   message: string
 }
+
+export interface RefreshTokenResponseDto {
+  access_token: string
+}
