@@ -75,6 +75,12 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-4">
+          <Link
+            href="/contact"
+            className="hidden sm:inline-flex px-3.5 py-2 rounded-md border border-[#E5E7EB] text-[#1C1E1A] text-[0.9rem] hover:border-[#2F6F4E] hover:text-[#2F6F4E] transition-colors"
+          >
+            Contact Us
+          </Link>
           {isAuthenticated ? (
             <>
               {/* Profile - Desktop (Direct Link) */}
@@ -135,6 +141,14 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+
+            <Link
+              href="/contact"
+              className="py-3 text-[#1C1E1A] text-[0.95rem]"
+              onClick={() => setIsMobileOpen(false)}
+            >
+              Contact Us
+            </Link>
 
             <div className="border-t border-[#E5E7EB] my-2"></div>
 
