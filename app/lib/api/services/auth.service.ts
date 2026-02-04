@@ -2,6 +2,7 @@ import type {
   AuthResponseDto,
   ChangePasswordDto,
   LogoutResponseDto,
+  RefreshTokenResponseDto,
   SigninDto,
   SignupDto,
   UserProfileDto,
@@ -15,27 +16,39 @@ import type {
 import { apiClient } from '../client'
 
 export const authService = {
-  // Signup as traveller
+  // Signup as traveller - withCredentials to receive refresh token cookie
   signupTraveller: async (data: SignupDto): Promise<AuthResponseDto> => {
     const response = await apiClient.post<AuthResponseDto>(
       '/auth/signup-traveller',
       data,
+      {
+        withCredentials: true, // Required to receive refresh token cookie
+      },
     )
     return response.data
   },
 
-  // Signup as operator
+  // Signup as operator - withCredentials to receive refresh token cookie
   signupOperator: async (data: SignupDto): Promise<AuthResponseDto> => {
     const response = await apiClient.post<AuthResponseDto>(
       '/auth/signup-operator',
       data,
+      {
+        withCredentials: true, // Required to receive refresh token cookie
+      },
     )
     return response.data
   },
 
-  // Signin
+  // Signin - withCredentials to receive refresh token cookie
   signin: async (data: SigninDto): Promise<AuthResponseDto> => {
-    const response = await apiClient.post<AuthResponseDto>('/auth/signin', data)
+    const response = await apiClient.post<AuthResponseDto>(
+      '/auth/signin',
+      data,
+      {
+        withCredentials: true, // Required to receive refresh token cookie
+      },
+    )
     return response.data
   },
 
@@ -50,9 +63,27 @@ export const authService = {
     await apiClient.post('/auth/change-password', data)
   },
 
-  // Logout
+  // Logout - also clears refresh token cookie
   logout: async (): Promise<LogoutResponseDto> => {
-    const response = await apiClient.post<LogoutResponseDto>('/auth/logout')
+    const response = await apiClient.post<LogoutResponseDto>(
+      '/auth/logout',
+      {},
+      {
+        withCredentials: true, // Required to clear refresh token cookie
+      },
+    )
+    return response.data
+  },
+
+  // Refresh access token using refresh token cookie
+  refreshToken: async (): Promise<RefreshTokenResponseDto> => {
+    const response = await apiClient.post<RefreshTokenResponseDto>(
+      '/auth/refresh',
+      {},
+      {
+        withCredentials: true, // Required to send refresh token cookie
+      },
+    )
     return response.data
   },
 

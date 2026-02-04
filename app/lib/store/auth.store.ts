@@ -1,6 +1,6 @@
+import type { UserRole } from '@/app/lib/api/types'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { UserRole } from '@/app/lib/api/types'
 
 interface User {
   id: string
@@ -20,6 +20,7 @@ interface AuthState {
 
   // Actions
   setAuth: (user: User, token: string) => void
+  setToken: (token: string) => void
   clearAuth: () => void
   updateUser: (user: Partial<User>) => void
   setHasHydrated: (state: boolean) => void
@@ -39,6 +40,14 @@ export const useAuthStore = create<AuthState>()(
           localStorage.setItem('auth_token', token)
         }
         set({ user, token, isAuthenticated: true })
+      },
+
+      setToken: token => {
+        // Update token in localStorage and store (used for refresh)
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('auth_token', token)
+        }
+        set({ token })
       },
 
       clearAuth: () => {
