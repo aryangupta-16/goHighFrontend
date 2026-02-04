@@ -35,9 +35,12 @@ export function Navigation({
   activePath?: string
   className?: string
 }) {
+  // Filter out hidden items (e.g., "My Bookings")
+  const visibleItems = items.filter(item => item.label !== 'My Bookings')
+
   return (
     <nav className={className} aria-label="Primary navigation">
-      {items.map(item => {
+      {visibleItems.map(item => {
         return (
           <Link
             key={item.href}

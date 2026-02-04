@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
+import { usePathname, useRouter } from 'next/navigation'
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded'
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline'
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded'
@@ -17,9 +16,9 @@ import { useAuth, useLogout } from '@/app/lib/hooks'
 
 export function Header() {
   const pathname = usePathname()
+  const router = useRouter()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  const [showUserMenu, setShowUserMenu] = useState(false)
 
   const { user, isAuthenticated } = useAuth()
   const { mutate: logout, isPending: isLoggingOut } = useLogout()
@@ -41,18 +40,8 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Close user menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = () => setShowUserMenu(false)
-    if (showUserMenu) {
-      document.addEventListener('click', handleClickOutside)
-      return () => document.removeEventListener('click', handleClickOutside)
-    }
-  }, [showUserMenu])
-
   const handleLogout = () => {
     logout()
-    setShowUserMenu(false)
   }
 
   // Return null after all hooks have been called
@@ -86,74 +75,26 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-4">
-          <button
-            aria-label="Search treks"
-            className="text-[#374151] hover:text-[#2F6F4E] transition-colors"
+          <Link
+            href="/contact"
+            className="hidden sm:inline-flex px-3.5 py-2 rounded-md border border-[#E5E7EB] text-[#1C1E1A] text-[0.9rem] hover:border-[#2F6F4E] hover:text-[#2F6F4E] transition-colors"
           >
-            <SearchRoundedIcon />
-          </button>
-
+            Contact Us
+          </Link>
           {isAuthenticated ? (
             <>
-              {/* User Menu - Desktop */}
-              <div className="hidden sm:flex items-center gap-3">
-                <span className="text-sm text-[#6B7280]">
-                  Hi, {user?.name?.split(' ')[0] || 'User'}
-                </span>
-                <div className="relative">
-                  <button
-                    onClick={e => {
-                      e.stopPropagation()
-                      setShowUserMenu(!showUserMenu)
-                    }}
-                    className="flex items-center gap-2 px-3 py-2 rounded-md border border-[#E5E7EB] hover:border-[#2F6F4E] transition-colors"
-                    aria-label="User menu"
-                    aria-expanded={showUserMenu}
-                  >
-                    <PersonOutlineIcon sx={{ fontSize: 20 }} />
-                    <span className="text-sm">
-                      {user?.role === 'admin'
-                        ? 'Admin'
-                        : user?.role === 'operator'
-                          ? 'Operator'
-                          : 'Traveller'}
-                    </span>
-                  </button>
-
-                  {/* Dropdown Menu */}
-                  {showUserMenu && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-[#E5E7EB] py-2 z-50">
-                      <Link
-                        href={
-                          user?.role === 'operator'
-                            ? '/operator/dashboard'
-                            : '/'
-                        }
-                        className="block px-4 py-2 text-sm text-[#1C1E1A] hover:bg-[#F7F8F5] transition-colors"
-                        onClick={() => setShowUserMenu(false)}
-                      >
-                        Dashboard
-                      </Link>
-                      <Link
-                        href={user?.role === 'operator' ? '/operator/profile' : '/profile'}
-                        className="block px-4 py-2 text-sm text-[#1C1E1A] hover:bg-[#F7F8F5] transition-colors"
-                        onClick={() => setShowUserMenu(false)}
-                      >
-                        Profile
-                      </Link>
-                      <div className="border-t border-[#E5E7EB] my-2"></div>
-                      <button
-                        onClick={handleLogout}
-                        disabled={isLoggingOut}
-                        className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors flex items-center gap-2"
-                      >
-                        <LogoutRoundedIcon sx={{ fontSize: 18 }} />
-                        {isLoggingOut ? 'Logging out...' : 'Logout'}
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </div>
+              {/* Profile - Desktop (Direct Link) */}
+              <button
+                onClick={() => {
+                  const profileUrl = user?.role === 'operator' ? '/operator/profile' : '/profile'
+                  router.push(profileUrl)
+                }}
+                className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-md border border-[#E5E7EB] hover:border-[#2F6F4E] transition-colors"
+                aria-label="Go to profile"
+              >
+                <PersonOutlineIcon sx={{ fontSize: 20 }} />
+                <span className="text-sm">Profile</span>
+              </button>
             </>
           ) : (
             <>
@@ -200,6 +141,14 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
+
+            <Link
+              href="/contact"
+              className="py-3 text-[#1C1E1A] text-[0.95rem]"
+              onClick={() => setIsMobileOpen(false)}
+            >
+              Contact Us
+            </Link>
 
             <div className="border-t border-[#E5E7EB] my-2"></div>
 
