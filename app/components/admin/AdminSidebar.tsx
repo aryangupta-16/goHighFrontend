@@ -21,7 +21,7 @@ export function AdminSidebar({ active, onSelect }: AdminSidebarProps) {
     <aside className="w-full sm:w-64 border-r border-[#E5E7EB] bg-white">
       <div className="px-4 py-4">
         <h2 className="text-lg font-bold text-[#1C1E1A]">Admin</h2>
-        <p className="text-sm text-[#6B7280]">Manage GoHigh platform</p>
+        <p className="text-sm text-[#6B7280]">Manage gokredo platform</p>
       </div>
       <nav className="space-y-1 px-2 py-2">
         {tabs.map(t => {

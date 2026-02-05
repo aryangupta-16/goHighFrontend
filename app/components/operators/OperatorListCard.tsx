@@ -42,10 +42,10 @@ export default function OperatorListCard({
       >
         <div className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 h-full border border-gray-100">
           {/* Logo Section */}
-          <div className="p-6 pb-4">
-            <div className="flex items-start gap-4">
+          <div className="p-4 sm:p-6 pb-3 sm:pb-4">
+            <div className="flex items-start gap-3 sm:gap-4">
               {/* Logo */}
-              <div className="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-white border border-gray-100 shadow-sm">
+              <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-lg sm:rounded-xl overflow-hidden flex-shrink-0 bg-white border border-gray-100 shadow-sm">
                 {imageError ? (
                   <div
                     className={`w-full h-full bg-gradient-to-br ${gradient} flex items-center justify-center`}
@@ -68,7 +68,7 @@ export default function OperatorListCard({
               {/* Name & Verification */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-lg font-bold text-[#1C1E1A] group-hover:text-[#2F6F4E] transition-colors line-clamp-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#1C1E1A] group-hover:text-[#2F6F4E] transition-colors line-clamp-2">
                     {operator.operatorName}
                   </h3>
                   {operator.verifiedAt && (
@@ -108,9 +108,9 @@ export default function OperatorListCard({
           </div>
 
           {/* Info Section */}
-          <div className="px-6 pb-4">
+          <div className="px-4 sm:px-6 pb-3 sm:pb-4">
             {operator.operatingRegion && (
-              <div className="flex items-center gap-2 text-sm text-gray-600 mb-3">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">
                 <svg
                   className="w-4 h-4"
                   fill="none"
@@ -135,17 +135,17 @@ export default function OperatorListCard({
             )}
 
             {/* Stats */}
-            <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="bg-gray-50 rounded-lg p-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-3 sm:mb-4">
+              <div className="bg-gray-50 rounded-lg p-2 sm:p-3">
                 <div className="text-xs text-gray-600 mb-1">Experiences</div>
-                <div className="text-lg font-bold text-[#2F6F4E]">
+                <div className="text-base sm:text-lg font-bold text-[#2F6F4E]">
                   {operator.totalOfferings}
                 </div>
               </div>
               {operator.established && (
-                <div className="bg-gray-50 rounded-lg p-3">
+                <div className="bg-gray-50 rounded-lg p-2 sm:p-3">
                   <div className="text-xs text-gray-600 mb-1">Established</div>
-                  <div className="text-lg font-bold text-[#2F6F4E]">
+                  <div className="text-base sm:text-lg font-bold text-[#2F6F4E]">
                     {operator.established}
                   </div>
                 </div>
@@ -156,7 +156,7 @@ export default function OperatorListCard({
             <motion.div
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="w-full bg-gradient-to-r from-[#2F6F4E] to-[#1a4029] text-white py-2.5 rounded-lg font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-sm"
+              className="w-full bg-gradient-to-r from-[#2F6F4E] to-[#1a4029] text-white py-2 sm:py-2.5 rounded-lg font-medium hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-xs sm:text-sm"
             >
               <span>View Operator</span>
               <svg

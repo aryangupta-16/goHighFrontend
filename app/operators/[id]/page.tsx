@@ -58,7 +58,7 @@ export default function OperatorDetailPage({
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-[#2F6F4E] to-[#1a4029] text-white py-16">
+      <div className="bg-gradient-to-r from-[#2F6F4E] to-[#1a4029] text-white py-10 sm:py-16">
         <div className="max-w-7xl mx-auto px-4">
           {/* Breadcrumb */}
           <Link
@@ -82,9 +82,9 @@ export default function OperatorDetailPage({
           </Link>
 
           {/* Operator Summary */}
-          <div className="flex items-start gap-6 flex-wrap">
+          <div className="flex items-start gap-4 sm:gap-6 flex-wrap">
             {/* Logo */}
-            <div className="relative w-32 h-32 flex-shrink-0 rounded-2xl overflow-hidden bg-white shadow-xl">
+            <div className="relative w-24 h-24 sm:w-32 sm:h-32 flex-shrink-0 rounded-xl sm:rounded-2xl overflow-hidden bg-white shadow-xl">
               {!imageError ? (
                 <Image
                   src={operator.operatorLogo || '/placeholder-logo.png'}
@@ -104,8 +104,8 @@ export default function OperatorDetailPage({
 
             {/* Info */}
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-3 mb-3">
-                <h1 className="text-4xl font-bold">{operator.operatorName}</h1>
+              <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">{operator.operatorName}</h1>
                 {operator.verifiedAt && (
                   <span className="bg-white text-[#2F6F4E] px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
@@ -169,13 +169,13 @@ export default function OperatorDetailPage({
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
         {/* Contact Information Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-16"
+          className="mb-10 sm:mb-16"
         >
           <OperatorContactInfo
             email={operator.email}

@@ -82,14 +82,14 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         <div className="border-b border-[#E5E7EB] p-6">
           <Link href="/admin" className="flex items-center gap-2">
             <Image
-              src="/assets/logos/gohigh_black.png"
-              alt="GoHigh Logo"
+              src="/assets/logos/gokredo_black.png"
+              alt="gokredo Logo"
               width={512}
               height={512}
               className="h-16 w-auto"
             />
             <span className="text-xl font-bold text-[#1C1E1A]">
-              GoHigh Admin
+              gokredo Admin
             </span>
           </Link>
         </div>

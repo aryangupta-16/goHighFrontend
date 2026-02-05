@@ -157,7 +157,7 @@ export default function OfferingPage({ params }: OfferingPageProps) {
   const handleShareExperience = () => {
     const subject = `Review submission: ${offering.trekTitle}`
     const body = encodeURIComponent([
-      'Hi GoHigh team,',
+      'Hi gokredo team,',
       '',
       `I'd like to share my experience for ${offering.trekTitle}.`,
       `Offering ID: ${offering.id}`,
@@ -168,7 +168,7 @@ export default function OfferingPage({ params }: OfferingPageProps) {
       'Comments:',
     ].join('\n'))
 
-    window.location.href = `mailto:support@gohigh.com?subject=${encodeURIComponent(subject)}&body=${body}`
+    window.location.href = `mailto:support@gokredo.com?subject=${encodeURIComponent(subject)}&body=${body}`
     setToast({ message: 'Opening review email...', variant: 'info' })
   }
 

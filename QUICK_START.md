@@ -15,7 +15,7 @@ All API integration components have been successfully implemented:
 ### 1. Start Backend API
 Make sure your NestJS backend is running on `http://localhost:3001`:
 ```bash
-cd ../gohigh-backend  # or wherever your backend is
+cd ../gokredo-backend  # or wherever your backend is
 npm run start:dev
 ```
 

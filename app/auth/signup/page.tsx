@@ -96,7 +96,7 @@ function SignupForm() {
         <p className="text-[#6B7280]">
           {role
             ? `Sign up as ${role.charAt(0).toUpperCase() + role.slice(1)}`
-            : 'Start your journey with GoHigh today'}
+            : 'Start your journey with gokredo today'}
         </p>
       </div>
 

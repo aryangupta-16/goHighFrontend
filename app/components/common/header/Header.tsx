@@ -60,10 +60,10 @@ export function Header() {
         <div className="flex flex-row gap-24 items-center">
           <Link href="/" className="flex items-center">
             <Image
-              src="/logo.png"
-              alt="GoHigh"
+              src="/gokredo-logo1.png"
+              alt="gokredo"
               width={400}
-              height={40}
+              height={100}
               priority
               className="h-10 w-auto"
             />

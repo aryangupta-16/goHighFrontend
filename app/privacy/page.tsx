@@ -122,7 +122,7 @@ export default function PrivacyPage() {
               </ul>
               <p className="text-[#6B7280] mt-3">
                 You can control cookies through your browser settings, but
-                disabling them may affect your experience on GoHigh.
+                disabling them may affect your experience on gokredo.
               </p>
             </section>
 
@@ -142,10 +142,10 @@ export default function PrivacyPage() {
               <p className="text-[#6B7280] mt-3">
                 To exercise these rights, contact us at{' '}
                 <a
-                  href="mailto:privacy@gohigh.com"
+                  href="mailto:privacy@gokredo.com"
                   className="text-[#2F6F4E] underline"
                 >
-                  privacy@gohigh.com
+                  privacy@gokredo.com
                 </a>
               </p>
             </section>
@@ -167,7 +167,7 @@ export default function PrivacyPage() {
                 8. Children's Privacy
               </h2>
               <p className="text-[#6B7280]">
-                GoHigh is not intended for users under 18 years of age. We do
+                gokredo is not intended for users under 18 years of age. We do
                 not knowingly collect information from children. If you believe
                 we have collected information from a child, please contact us
                 immediately.
@@ -204,10 +204,10 @@ export default function PrivacyPage() {
               <p className="text-[#6B7280] text-sm">
                 Contact our Data Protection Officer at{' '}
                 <a
-                  href="mailto:privacy@gohigh.com"
+                  href="mailto:privacy@gokredo.com"
                   className="text-[#2F6F4E] underline"
                 >
-                  privacy@gohigh.com
+                  privacy@gokredo.com
                 </a>
               </p>
             </div>

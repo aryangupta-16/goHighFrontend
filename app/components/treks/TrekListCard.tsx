@@ -84,7 +84,7 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
           className="bg-white rounded-3xl shadow-lg overflow-hidden cursor-pointer group h-full flex flex-col hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#2F6F4E]/20"
         >
           {/* Image Carousel */}
-          <div className="relative w-full h-64 overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
+          <div className="relative w-full h-48 sm:h-64 overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
             {/* Main Image */}
             {!imageError && hasValidImage && currentImage ? (
               <motion.div
@@ -124,9 +124,9 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
 
             {/* Popular Badge */}
             {trek.isPopular && (
-              <div className="absolute top-4 left-4 bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1">
+              <div className="absolute top-3 sm:top-4 left-3 sm:left-4 bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-1">
                 <svg
-                  className="w-3.5 h-3.5"
+                  className="w-3 h-3 sm:w-3.5 sm:h-3.5"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >
@@ -198,13 +198,13 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
           </div>
 
           {/* Content */}
-          <div className="p-5 flex-1 flex flex-col">
+          <div className="p-4 sm:p-5 flex-1 flex flex-col">
             {/* Name & Location */}
-            <div className="mb-3">
-              <h3 className="text-lg font-bold text-[#1C1E1A] mb-1 group-hover:text-[#2F6F4E] transition-colors line-clamp-1">
+            <div className="mb-2 sm:mb-3">
+              <h3 className="text-base sm:text-lg font-bold text-[#1C1E1A] mb-1 group-hover:text-[#2F6F4E] transition-colors line-clamp-1">
                 {trek.title}
               </h3>
-              <div className="flex items-center text-sm text-gray-600">
+              <div className="flex items-center text-xs sm:text-sm text-gray-600">
                 <svg
                   className="w-4 h-4 mr-1"
                   fill="none"
@@ -229,19 +229,19 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
             </div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-2 gap-3 mb-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-3 sm:mb-4">
               {/* Duration */}
-              <div className="bg-gray-50 rounded-lg p-2.5">
+              <div className="bg-gray-50 rounded-lg p-2 sm:p-2.5">
                 <div className="text-xs text-gray-600 mb-0.5">Duration</div>
-                <div className="text-sm font-semibold text-[#1C1E1A]">
+                <div className="text-xs sm:text-sm font-semibold text-[#1C1E1A]">
                   {trek.duration}
                 </div>
               </div>
 
               {/* Altitude */}
-              <div className="bg-gray-50 rounded-lg p-2.5">
+              <div className="bg-gray-50 rounded-lg p-2 sm:p-2.5">
                 <div className="text-xs text-gray-600 mb-0.5">Max Altitude</div>
-                <div className="text-sm font-semibold text-[#1C1E1A]">
+                <div className="text-xs sm:text-sm font-semibold text-[#1C1E1A]">
                   {formatAltitude(trek.altitude)}
                 </div>
               </div>

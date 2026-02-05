@@ -69,7 +69,7 @@ export const users: User[] = [
   {
     id: 'u-900',
     name: 'Priya Sharma',
-    email: 'priya.sharma@gohigh.com',
+    email: 'priya.sharma@gokredo.com',
     role: 'admin',
     location: 'Remote',
     avatar: '/assets/avatars/admin-priya.png',

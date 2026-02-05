@@ -2,7 +2,7 @@
 
 ## 🎯 Project Overview
 
-Successfully redesigned and implemented TWO modern, professional detail pages for the goHigh platform:
+Successfully redesigned and implemented TWO modern, professional detail pages for the gokredo platform:
 1. **Trek Details Page** - Single trek information showcase
 2. **Offering Details Page** - Single offering (trek operator + details) information
 
