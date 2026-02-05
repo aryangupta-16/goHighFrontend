@@ -1,8 +1,6 @@
-import Image from 'next/image'
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
 import GroupsIcon from '@mui/icons-material/Groups'
 import VerifiedIcon from '@mui/icons-material/Verified'
-import TrendingUpIcon from '@mui/icons-material/TrendingUp'
 
 export default function AboutPage() {
   return (
@@ -30,7 +28,7 @@ export default function AboutPage() {
               Our Mission
             </h2>
             <p className="text-lg text-[#6B7280] mb-6">
-              At GoHigh, we believe that everyone deserves access to safe,
+              At Gokredo, we believe that everyone deserves access to safe,
               memorable, and authentic trekking experiences. We're building a
               platform that connects adventure enthusiasts with trusted trek
               operators across India.
