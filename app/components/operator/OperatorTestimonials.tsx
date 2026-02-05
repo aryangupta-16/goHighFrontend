@@ -11,7 +11,7 @@ const testimonials = [
     rating: 4.9,
     yearsExperience: 12,
     testimonial:
-      'GoHigh has transformed how we reach adventure enthusiasts. The platform is intuitive, and the support team genuinely cares about our success. Our bookings increased by 40% in just 3 months!',
+      'gokredo has transformed how we reach adventure enthusiasts. The platform is intuitive, and the support team genuinely cares about our success. Our bookings increased by 40% in just 3 months!',
     founder: 'Arjun Majumdar',
     role: 'Founder',
     gradient: 'from-blue-500 to-cyan-500',
@@ -35,7 +35,7 @@ const testimonials = [
     rating: 4.9,
     yearsExperience: 8,
     testimonial:
-      'As a smaller operator, getting visibility was always a challenge. GoHigh leveled the playing field for us. We now compete with larger companies and our bookings have tripled!',
+      'As a smaller operator, getting visibility was always a challenge. gokredo leveled the playing field for us. We now compete with larger companies and our bookings have tripled!',
     founder: 'Tashi Sherpa',
     role: 'Director',
     gradient: 'from-green-500 to-emerald-500',
@@ -76,7 +76,7 @@ export default function OperatorTestimonials() {
             className="text-xl text-gray-600 max-w-2xl mx-auto"
           >
             See how trek operators across India are growing their businesses
-            with GoHigh
+            with gokredo
           </motion.p>
         </div>
 

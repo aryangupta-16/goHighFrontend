@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'GoHigh - Adventure Treks Made Easy',
+  title: 'gokredo - Adventure Treks Made Easy',
   description: 'Discover and book curated treks',
 }
 

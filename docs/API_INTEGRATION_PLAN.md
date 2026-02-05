@@ -1,4 +1,4 @@
-# GoHigh Frontend - API Integration & Architecture Plan
+# gokredo Frontend - API Integration & Architecture Plan
 
 ## Executive Summary
 
@@ -970,15 +970,15 @@ NODE_ENV=development
 
 ### Staging
 ```env
-NEXT_PUBLIC_API_BASE_URL=https://api-staging.gohigh.com
-NEXT_PUBLIC_APP_URL=https://staging.gohigh.com
+NEXT_PUBLIC_API_BASE_URL=https://api-staging.gokredo.com
+NEXT_PUBLIC_APP_URL=https://staging.gokredo.com
 NODE_ENV=production
 ```
 
 ### Production
 ```env
-NEXT_PUBLIC_API_BASE_URL=https://api.gohigh.com
-NEXT_PUBLIC_APP_URL=https://gohigh.com
+NEXT_PUBLIC_API_BASE_URL=https://api.gokredo.com
+NEXT_PUBLIC_APP_URL=https://gokredo.com
 NODE_ENV=production
 ```
 
@@ -1037,7 +1037,7 @@ NODE_ENV=production
 
 ## Summary
 
-This plan provides a **modular, scalable, and maintainable** architecture for your GoHigh frontend. The tech stack (Zustand + React Query + Axios) is battle-tested, performant, and developer-friendly.
+This plan provides a **modular, scalable, and maintainable** architecture for your gokredo frontend. The tech stack (Zustand + React Query + Axios) is battle-tested, performant, and developer-friendly.
 
 **Key Benefits**:
 - ✅ Clear separation of concerns

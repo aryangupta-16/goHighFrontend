@@ -199,8 +199,8 @@ export default function TreksPage() {
       <TrekHero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="flex gap-8">
+      <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8">
+        <div className="flex gap-6 sm:gap-8">
           {/* Desktop Sidebar Filters */}
           <div className="hidden lg:block w-80 flex-shrink-0">
             <TrekFilterSidebar
@@ -213,15 +213,15 @@ export default function TreksPage() {
           {/* Main Content Area */}
           <div className="flex-1 min-w-0">
             {/* Header Bar */}
-            <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
+            <div className="flex items-center justify-between mb-4 sm:mb-6 flex-wrap gap-3 sm:gap-4">
               {/* Results Count & Mobile Filter Button */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <button
                   onClick={() => setIsFilterDrawerOpen(true)}
-                  className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors shadow-sm"
+                  className="lg:hidden flex items-center gap-2 px-3 sm:px-4 py-2 bg-white border border-gray-200 rounded-lg sm:rounded-xl hover:bg-gray-50 transition-colors shadow-sm"
                 >
                   <svg
-                    className="w-5 h-5"
+                    className="w-4 h-4 sm:w-5 sm:h-5"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -233,14 +233,14 @@ export default function TreksPage() {
                       d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
                     />
                   </svg>
-                  <span className="font-medium">Filters</span>
+                  <span className="text-sm sm:text-base font-medium">Filters</span>
                   {activeFilterCount > 0 && (
                     <span className="bg-[#2F6F4E] text-white text-xs px-2 py-0.5 rounded-full">
                       {activeFilterCount}
                     </span>
                   )}
                 </button>
-                <h2 className="text-2xl font-bold text-[#1C1E1A]">
+                <h2 className="text-lg sm:text-2xl font-bold text-[#1C1E1A]">
                   {isLoading ? (
                     <span className="text-gray-400">Loading treks...</span>
                   ) : (
@@ -253,14 +253,14 @@ export default function TreksPage() {
               </div>
 
               {/* Sort Dropdown */}
-              <div className="flex items-center gap-3">
-                <label className="text-sm text-gray-600 font-medium hidden sm:block">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <label className="text-xs sm:text-sm text-gray-600 font-medium hidden sm:block">
                   Sort by:
                 </label>
                 <select
                   value={sortBy}
                   onChange={e => setSortBy(e.target.value as SortOption)}
-                  className="px-4 py-2 bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-[#2F6F4E] transition-colors shadow-sm cursor-pointer"
+                  className="px-3 sm:px-4 py-2 text-sm sm:text-base bg-white border border-gray-200 rounded-lg sm:rounded-xl focus:outline-none focus:border-[#2F6F4E] transition-colors shadow-sm cursor-pointer"
                 >
                   <option value="recommended">Recommended</option>
                   <option value="popular">Most Popular</option>
@@ -342,18 +342,18 @@ export default function TreksPage() {
 
             {/* Trek Grid */}
             {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
                 {[...Array(6)].map((_, i) => (
                   <div
                     key={i}
-                    className="h-96 bg-white rounded-2xl animate-pulse"
+                    className="h-80 sm:h-96 bg-white rounded-2xl animate-pulse"
                   />
                 ))}
               </div>
             ) : filteredAndSortedTreks.length > 0 ? (
               <motion.div
                 layout
-                className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6"
               >
                 <AnimatePresence mode="popLayout">
                   {filteredAndSortedTreks.map((trek, index) => (

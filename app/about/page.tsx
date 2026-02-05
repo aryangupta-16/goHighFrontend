@@ -12,7 +12,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1200px] px-5 py-16 md:py-24">
           <div className="text-center max-w-3xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              About GoHigh
+              About gokredo
             </h1>
             <p className="text-lg md:text-xl text-white/90">
               Connecting adventure seekers with verified trek operators for
@@ -30,7 +30,7 @@ export default function AboutPage() {
               Our Mission
             </h2>
             <p className="text-lg text-[#6B7280] mb-6">
-              At GoHigh, we believe that everyone deserves access to safe,
+              At gokredo, we believe that everyone deserves access to safe,
               memorable, and authentic trekking experiences. We're building a
               platform that connects adventure enthusiasts with trusted trek
               operators across India.
@@ -122,7 +122,7 @@ export default function AboutPage() {
       {/* How It Works */}
       <div className="mx-auto max-w-[1200px] px-5 py-16">
         <h2 className="text-3xl font-bold text-[#1C1E1A] text-center mb-12">
-          How GoHigh Works
+          How gokredo Works
         </h2>
         <div className="grid md:grid-cols-4 gap-8">
           <div className="text-center">

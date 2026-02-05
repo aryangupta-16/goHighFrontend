@@ -68,10 +68,10 @@ export default function CancellationPage() {
 
             <div className="mb-8">
               <h3 className="text-xl font-bold text-[#1C1E1A] mb-3">
-                By Operator or GoHigh
+                By Operator or gokredo
               </h3>
               <p className="text-[#6B7280] mb-3">
-                If a trek is cancelled by the operator or GoHigh due to:
+                If a trek is cancelled by the operator or gokredo due to:
               </p>
               <ul className="list-disc list-inside text-[#6B7280] space-y-2 mb-3">
                 <li>Extreme weather conditions</li>
@@ -153,10 +153,10 @@ export default function CancellationPage() {
               <p className="text-[#6B7280] text-sm">
                 Contact our support team at{' '}
                 <a
-                  href="mailto:support@gohigh.com"
+                  href="mailto:support@gokredo.com"
                   className="text-[#2F6F4E] underline"
                 >
-                  support@gohigh.com
+                  support@gokredo.com
                 </a>{' '}
                 or call us at{' '}
                 <a

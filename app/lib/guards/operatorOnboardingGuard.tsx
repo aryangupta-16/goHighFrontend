@@ -101,7 +101,7 @@ export function OperatorOnboardingGuard({
           <Button 
             variant="outline" 
             fullWidth
-            onClick={() => window.location.href = 'mailto:support@gohigh.com'}
+            onClick={() => window.location.href = 'mailto:support@gokredo.com'}
           >
             Contact Support
           </Button>
@@ -127,7 +127,7 @@ export function OperatorOnboardingGuard({
           <Button 
             variant="outline" 
             fullWidth
-            onClick={() => window.location.href = 'mailto:support@gohigh.com'}
+            onClick={() => window.location.href = 'mailto:support@gokredo.com'}
           >
             Contact Support
           </Button>

@@ -182,7 +182,7 @@ export default function VerificationPendingPage() {
             <p className="text-sm text-[#6B7280]">
               Have any questions?{' '}
               <a
-                href="mailto:support@gohigh.com"
+                href="mailto:support@gokredo.com"
                 className="text-[#2F6F4E] font-semibold hover:underline"
               >
                 Contact our support team
