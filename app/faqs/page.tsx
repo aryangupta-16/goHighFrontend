@@ -43,7 +43,7 @@ const FAQ_DATA = [
     questions: [
       {
         q: 'Are all operators verified?',
-        a: 'Yes, all operators on GoHigh undergo strict verification including valid permits, insurance, and safety protocol reviews.',
+        a: 'Yes, all operators on gokredo undergo strict verification including valid permits, insurance, and safety protocol reviews.',
       },
       {
         q: 'What fitness level do I need?',
@@ -76,12 +76,12 @@ const FAQ_DATA = [
     category: 'For Trek Operators',
     questions: [
       {
-        q: 'How do I list my treks on GoHigh?',
+        q: 'How do I list my treks on gokredo?',
         a: "Click 'Become an Operator' to start the registration process. You'll need valid permits, insurance documents, and business verification.",
       },
       {
         q: 'What are the fees?',
-        a: 'GoHigh charges a small commission per booking. No listing fees or hidden costs. Contact us for detailed pricing information.',
+        a: 'gokredo charges a small commission per booking. No listing fees or hidden costs. Contact us for detailed pricing information.',
       },
       {
         q: 'How do I receive payments?',

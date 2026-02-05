@@ -100,7 +100,7 @@ export function Footer() {
       {/* Legal Bar */}
       <div className="border-t border-[#E5E7EB]">
         <div className="mx-auto max-w-[1200px] px-5 py-6 flex flex-col sm:flex-row gap-4 sm:gap-0 justify-between text-sm text-[#6B7280]">
-          <p>© {new Date().getFullYear()} GoHigh. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} gokredo. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-[#2F6F4E]">
               Privacy Policy

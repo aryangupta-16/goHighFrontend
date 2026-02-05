@@ -91,7 +91,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1200px] px-5 py-16 md:py-24">
           <div className="text-center max-w-2xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              GoHigh is in MVP
+              gokredo is in MVP
             </h1>
             <p className="text-lg text-white/90">
               This is our early MVP and more features are coming soon. If
@@ -119,7 +119,7 @@ export default function ContactPage() {
                   <div>
                     <p className="text-sm font-medium text-[#6B7280]">Email</p>
                     <a
-                      href="mailto:support@gohigh.com"
+                      href="mailto:support@gokredo.com"
                       className="text-[#1C1E1A] font-medium hover:text-[#2F6F4E] transition-colors"
                     >
                       aryaangupta.1604@gmail.com

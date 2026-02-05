@@ -4707,14 +4707,14 @@
     }
   },
   "info": {
-    "title": "GoHigh Backend API",
-    "description": "The GoHigh Backend API description",
+    "title": "gokredo Backend API",
+    "description": "The gokredo Backend API description",
     "version": "1.0",
     "contact": {}
   },
   "tags": [
     {
-      "name": "gohigh",
+      "name": "gokredo",
       "description": ""
     }
   ],

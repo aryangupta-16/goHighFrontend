@@ -1,8 +1,8 @@
-# GoHigh Frontend - Codebase Context
+# gokredo Frontend - Codebase Context
 
 ## Project Overview
 
-**GoHigh** is a Next.js 14+ (App Router) trek booking platform that connects travelers with trek operators. The application supports three user roles: **Traveler**, **Operator**, and **Admin**.
+**gokredo** is a Next.js 14+ (App Router) trek booking platform that connects travelers with trek operators. The application supports three user roles: **Traveler**, **Operator**, and **Admin**.
 
 ### Tech Stack
 - **Framework**: Next.js 16.1.1 (App Router)

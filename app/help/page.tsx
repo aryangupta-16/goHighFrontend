@@ -239,7 +239,7 @@ export default function HelpPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="mailto:support@gohigh.com"
+              href="mailto:support@gokredo.com"
               className="inline-block bg-white text-[#2F6F4E] px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors"
             >
               Email Support

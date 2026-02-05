@@ -106,8 +106,8 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
 
     const url = window.location.href
     const result = await shareOrCopy({
-      title: `${trek.title} | GoHigh`,
-      text: trek.tagline || `Check out ${trek.title} on GoHigh`,
+      title: `${trek.title} | gokredo`,
+      text: trek.tagline || `Check out ${trek.title} on gokredo`,
       url,
     })
 

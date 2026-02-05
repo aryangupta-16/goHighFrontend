@@ -51,7 +51,7 @@ export default function TrekOperatorOnboardingPage() {
               Trek Operator Onboarding
             </h1>
             <p className="text-lg text-[#6B7280]">
-              Complete your registration to start managing treks on GoHigh
+              Complete your registration to start managing treks on gokredo
             </p>
           </div>
 
@@ -110,7 +110,7 @@ export default function TrekOperatorOnboardingPage() {
             Trek Operator Onboarding
           </h1>
           <p className="text-lg text-[#6B7280]">
-            Complete your registration to start managing treks on GoHigh
+            Complete your registration to start managing treks on gokredo
           </p>
         </div>
 

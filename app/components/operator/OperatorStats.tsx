@@ -78,7 +78,7 @@ export default function OperatorStats() {
             className="text-xl text-gray-200 max-w-2xl mx-auto"
           >
             Join a thriving ecosystem of trek operators who are scaling their
-            businesses with GoHigh
+            businesses with gokredo
           </motion.p>
         </div>
 
