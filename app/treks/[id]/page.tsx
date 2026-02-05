@@ -132,33 +132,33 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
 
       {/* HERO SECTION - 2 Column Layout */}
       <div className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {/* LEFT: Quick Info */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="space-y-6"
+              className="space-y-4 sm:space-y-6"
             >
               {/* Title & Tagline */}
               <div>
-                <h1 className="text-4xl md:text-5xl font-bold text-[#1C1E1A] mb-2">
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-[#1C1E1A] mb-2">
                   {trek.title}
                 </h1>
                 {trek.tagline && (
-                  <p className="text-xl text-[#6B7280]">{trek.tagline}</p>
+                  <p className="text-base sm:text-xl text-[#6B7280]">{trek.tagline}</p>
                 )}
               </div>
 
               {/* Location & Rating */}
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-lg font-semibold text-[#2F6F4E]">
+                  <span className="text-sm sm:text-lg font-semibold text-[#2F6F4E]">
                     📍 {trek.location}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 border-l border-[#E5E7EB] pl-4">
+                <div className="flex items-center gap-2 sm:border-l sm:border-[#E5E7EB] sm:pl-4">
                   <div className="flex items-center gap-1">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <span
@@ -181,20 +181,20 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
               </div>
 
               {/* Quick Stats */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#F0F9F7] rounded-lg p-4">
-                  <div className="text-sm text-[#6B7280] mb-1">Duration</div>
-                  <div className="text-xl font-bold text-[#2F6F4E]">{trek.duration}</div>
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="bg-[#F0F9F7] rounded-lg p-3 sm:p-4">
+                  <div className="text-xs sm:text-sm text-[#6B7280] mb-1">Duration</div>
+                  <div className="text-base sm:text-xl font-bold text-[#2F6F4E]">{trek.duration}</div>
                 </div>
-                <div className="bg-[#F0F9F7] rounded-lg p-4">
-                  <div className="text-sm text-[#6B7280] mb-1">Difficulty</div>
-                  <div className="text-xl font-bold text-[#2F6F4E] capitalize">
+                <div className="bg-[#F0F9F7] rounded-lg p-3 sm:p-4">
+                  <div className="text-xs sm:text-sm text-[#6B7280] mb-1">Difficulty</div>
+                  <div className="text-base sm:text-xl font-bold text-[#2F6F4E] capitalize">
                     {trek.difficulty}
                   </div>
                 </div>
-                <div className="bg-[#F0F9F7] rounded-lg p-4">
-                  <div className="text-sm text-[#6B7280] mb-1">Altitude</div>
-                  <div className="text-xl font-bold text-[#2F6F4E]">
+                <div className="bg-[#F0F9F7] rounded-lg p-3 sm:p-4">
+                  <div className="text-xs sm:text-sm text-[#6B7280] mb-1">Altitude</div>
+                  <div className="text-base sm:text-xl font-bold text-[#2F6F4E]">
                     {trek.altitude}m
                   </div>
                 </div>
@@ -207,16 +207,16 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex gap-3">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={handleViewOperators}
-                  className="flex-1 bg-[#2F6F4E] text-white py-3 rounded-lg font-bold hover:bg-[#265940] transition-colors"
+                  className="flex-1 bg-[#2F6F4E] text-white py-2.5 sm:py-3 rounded-lg font-bold hover:bg-[#265940] transition-colors text-sm sm:text-base"
                 >
                   View Operators ↓
                 </button>
                 <button
                   onClick={handleShareTrek}
-                  className="flex-1 border-2 border-[#2F6F4E] text-[#2F6F4E] py-3 rounded-lg font-bold hover:bg-[#F0F9F7] transition-colors"
+                  className="flex-1 border-2 border-[#2F6F4E] text-[#2F6F4E] py-2.5 sm:py-3 rounded-lg font-bold hover:bg-[#F0F9F7] transition-colors text-sm sm:text-base"
                 >
                   Share Trek
                 </button>
@@ -228,10 +228,10 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="space-y-4"
+              className="space-y-3 sm:space-y-4"
             >
               {/* Main Image */}
-              <div className="relative w-full h-80 rounded-xl overflow-hidden shadow-lg">
+              <div className="relative w-full h-56 sm:h-80 rounded-lg sm:rounded-xl overflow-hidden shadow-lg">
                 <Image
                   src={displayImages[imageCarouselIndex] || trek.mainImage}
                   alt={trek.title}
@@ -294,7 +294,7 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
         {/* TABS SECTION */}
         <div className="mb-12">
           {/* Tab Navigation */}

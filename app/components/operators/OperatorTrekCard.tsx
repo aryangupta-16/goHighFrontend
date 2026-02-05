@@ -32,10 +32,10 @@ export default function OperatorTrekCard({
         <motion.div
           whileHover={{ y: -8, scale: 1.02 }}
           transition={{ duration: 0.3 }}
-          className="bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer group h-full flex flex-col"
+          className="bg-white rounded-xl sm:rounded-2xl shadow-lg overflow-hidden cursor-pointer group h-full flex flex-col"
         >
           {/* Image */}
-          <div className="relative w-full h-56 overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
+          <div className="relative w-full h-48 sm:h-56 overflow-hidden bg-gradient-to-br from-[#2F6F4E] to-[#1C4532]">
             {!imageError ? (
               <Image
                 src={trek.mainImage}
@@ -87,13 +87,13 @@ export default function OperatorTrekCard({
           </div>
 
           {/* Content */}
-          <div className="p-5 flex-1 flex flex-col">
+          <div className="p-4 sm:p-5 flex-1 flex flex-col">
             {/* Name & Location */}
-            <div className="mb-3">
-              <h3 className="text-lg font-bold text-[#1C1E1A] mb-1 group-hover:text-[#2F6F4E] transition-colors line-clamp-1">
+            <div className="mb-2 sm:mb-3">
+              <h3 className="text-base sm:text-lg font-bold text-[#1C1E1A] mb-1 group-hover:text-[#2F6F4E] transition-colors line-clamp-1">
                 {trek.title}
               </h3>
-              <div className="flex items-center text-sm text-gray-600">
+              <div className="flex items-center text-xs sm:text-sm text-gray-600">
                 <svg
                   className="w-4 h-4 mr-1"
                   fill="none"

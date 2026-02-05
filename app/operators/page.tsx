@@ -113,17 +113,17 @@ export default function OperatorsPage() {
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
       {/* Header Section */}
-      <div className="bg-gradient-to-r from-[#2F6F4E] to-[#1a4029] text-white py-12">
+      <div className="bg-gradient-to-r from-[#2F6F4E] to-[#1a4029] text-white py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-3xl sm:text-4xl font-bold mb-3">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3">
               Verified Operators
             </h1>
-            <p className="text-lg text-white/90">
+            <p className="text-sm sm:text-lg text-white/90">
               Discover trusted trek operators across India
             </p>
           </motion.div>
@@ -131,7 +131,7 @@ export default function OperatorsPage() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <div className="lg:grid lg:grid-cols-4 lg:gap-8">
           {/* Desktop Filters */}
           <aside className="hidden lg:block">
@@ -145,18 +145,18 @@ export default function OperatorsPage() {
           {/* Main Content Area */}
           <div className="lg:col-span-3">
             {/* Search and Controls */}
-            <div className="mb-6">
+            <div className="mb-4 sm:mb-6">
               {/* Search Bar */}
-              <div className="relative mb-4">
+              <div className="relative mb-3 sm:mb-4">
                 <input
                   type="text"
                   placeholder="Search operators..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent transition-all"
+                  className="w-full pl-10 sm:pl-12 pr-4 py-2.5 sm:py-3 rounded-lg sm:rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent transition-all text-sm sm:text-base"
                 />
                 <svg
-                  className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"
+                  className="absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 text-gray-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -171,14 +171,14 @@ export default function OperatorsPage() {
               </div>
 
               {/* Controls Bar */}
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center justify-between gap-3 sm:gap-4">
                 {/* Mobile Filter Button */}
                 <button
                   onClick={() => setIsFilterDrawerOpen(true)}
-                  className="lg:hidden flex items-center gap-2 px-4 py-2 bg-white rounded-lg border border-gray-200 shadow-sm"
+                  className="lg:hidden flex items-center gap-2 px-3 sm:px-4 py-2 bg-white rounded-lg border border-gray-200 shadow-sm text-sm sm:text-base"
                 >
                   <svg
-                    className="w-5 h-5"
+                    className="w-4 h-4 sm:w-5 sm:h-5"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -301,11 +301,11 @@ export default function OperatorsPage() {
 
             {/* Operators Grid */}
             {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {[...Array(6)].map((_, i) => (
                   <div
                     key={i}
-                    className="h-96 bg-white rounded-2xl animate-pulse"
+                    className="h-80 sm:h-96 bg-white rounded-2xl animate-pulse"
                   />
                 ))}
               </div>
@@ -317,7 +317,7 @@ export default function OperatorsPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
                   >
                     {filteredAndSortedOperators.map((operator, index) => (
                       <OperatorListCard
