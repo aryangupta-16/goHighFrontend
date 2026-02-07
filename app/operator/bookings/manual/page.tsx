@@ -10,9 +10,10 @@ import type {
   OfferingDateResponseDto,
   OfferingResponseDto,
 } from '@/app/lib/api/types'
+import { useUpdateLeadStatus } from '@/app/lib/hooks'
 import { ArrowBack, CheckCircle } from '@mui/icons-material'
 import { motion } from 'framer-motion'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 
 interface FormErrors {
@@ -29,9 +30,19 @@ interface FormErrors {
 
 export default function ManualBookingPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [showSuccess, setShowSuccess] = useState(false)
   const [submitError, setSubmitError] = useState<string>('')
+
+  // Get lead data from URL params if converting from lead
+  const leadId = searchParams.get('leadId') || undefined
+  const leadName = searchParams.get('name') || ''
+  const leadEmail = searchParams.get('email') || ''
+  const leadPhone = searchParams.get('phone') || ''
+
+  // Mutation for updating lead status
+  const { mutate: updateLeadStatus } = useUpdateLeadStatus()
 
   // Data states
   const [offerings, setOfferings] = useState<OfferingResponseDto[]>([])
@@ -41,13 +52,13 @@ export default function ManualBookingPage() {
   const [loadingOfferings, setLoadingOfferings] = useState(true)
   const [loadingDates, setLoadingDates] = useState(false)
 
-  // Form states
+  // Form states - prefill with lead data if available
   const [formData, setFormData] = useState<CreateManualBookingDto>({
     offeringId: '',
     offeringDateId: '',
-    travellerName: '',
-    travellerEmail: '',
-    travellerContact: '',
+    travellerName: leadName,
+    travellerEmail: leadEmail,
+    travellerContact: leadPhone,
     emergencyContactName: '',
     emergencyContactNumber: '',
     headcount: 1,
@@ -200,6 +211,19 @@ export default function ManualBookingPage() {
       }
 
       await bookingService.createManualBooking(bookingData)
+
+      // Update lead status to 'booked' if this booking was created from a lead
+      if (leadId) {
+        updateLeadStatus(
+          { id: leadId, data: { status: 'BOOKED' } },
+          {
+            onError: error => {
+              console.error('Failed to update lead status:', error)
+              // Don't fail the whole operation if lead status update fails
+            },
+          },
+        )
+      }
 
       // Show success state
       setShowSuccess(true)

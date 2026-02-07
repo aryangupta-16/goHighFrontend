@@ -1,4 +1,9 @@
-export type LeadStatus = 'NEW' | 'CONTACTED' | 'INTERESTED' | 'NOT_INTERESTED'
+export type LeadStatus =
+  | 'NEW'
+  | 'CONTACTED'
+  | 'INTERESTED'
+  | 'NOT_INTERESTED'
+  | 'BOOKED'
 
 export type LeadSource =
   | 'CALL'
