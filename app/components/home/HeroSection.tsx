@@ -131,7 +131,7 @@ export default function HeroSection() {
                 <h3 className="text-lg font-semibold text-gray-900 mb-1">
                   Find your perfect trek
                 </h3>
-                <p className="text-sm text-gray-600">Search by destination, difficulty, and season.</p>
+                {/* <p className="text-sm text-gray-600">Search for Treks</p> */}
               </div>
 
               {/* Mobile: Single line search + filters stacked */}
@@ -140,11 +140,11 @@ export default function HeroSection() {
                 {/* Search Input - Full width on mobile */}
                 <div className="sm:col-span-2">
                   <label className="hidden sm:block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
-                    Trek or region
+                    Search for Treks
                   </label>
                   <motion.input
                     type="text"
-                    placeholder="Trek, region..."
+                    placeholder="Trek..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-[#2F6F4E] text-sm sm:text-base transition-all font-medium placeholder:text-gray-400"

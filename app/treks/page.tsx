@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useMemo, useEffect, Suspense } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import TrekHero from '../components/treks/TrekHero'
 import TrekFilterSidebar, {
@@ -11,6 +12,7 @@ import TrekListCard from '../components/treks/TrekListCard'
 import { featuredTreks } from '../data/treks'
 import { useTreks } from '@/app/lib/hooks/treks/useTreks'
 import { trackTrekListingViewed } from '@/app/lib/utils/analytics'
+import { matchesSeasonFilter } from '@/app/lib/utils/seasonMapping'
 
 type SortOption =
   | 'recommended'
@@ -21,7 +23,8 @@ type SortOption =
   | 'rating'
   | 'popular'
 
-export default function TreksPage() {
+function TreksPageContent() {
+  const searchParams = useSearchParams()
   const { data: apiTreks, isLoading, isError, isFetching } = useTreks()
   // Use only API data
   const allTreks = apiTreks || []
@@ -35,6 +38,29 @@ export default function TreksPage() {
     duration: [],
     bestSeasons: [],
   })
+
+  // Handle URL parameters on initial load
+  useEffect(() => {
+    const query = searchParams.get('q')
+    const difficulty = searchParams.get('difficulty')
+    const region = searchParams.get('region')
+    const season = searchParams.get('season')
+
+    if (query) {
+      setSearchQuery(query)
+    }
+
+    const newFilters: TrekFilterState = {
+      regions: region && region !== 'all' ? [region] : [],
+      difficulty: difficulty && difficulty !== 'all' ? [difficulty.charAt(0).toUpperCase() + difficulty.slice(1)] : [],
+      duration: [],
+      bestSeasons: season && season !== 'all' ? [season.charAt(0).toUpperCase() + season.slice(1)] : [],
+    }
+
+    if (newFilters.regions.length > 0 || newFilters.difficulty.length > 0 || newFilters.bestSeasons.length > 0) {
+      setFilters(newFilters)
+    }
+  }, [searchParams])
 
   // Filter logic
   const filteredAndSortedTreks = useMemo(() => {
@@ -97,17 +123,10 @@ export default function TreksPage() {
 
     // Rating filter removed - rating doesn't exist on TrekResponseDto
 
-    // Best Season filter
-    if (
-      filters.bestSeasons.length > 0 &&
-      !filters.bestSeasons.includes('All year')
-    ) {
-      result = result.filter(
-        trek =>
-          (trek as any).bestSeasons &&
-          filters.bestSeasons.some((season: string) =>
-            (trek as any).bestSeasons!.includes(season),
-          ),
+    // Best Season filter - supports both months and seasons
+    if (filters.bestSeasons.length > 0) {
+      result = result.filter(trek =>
+        matchesSeasonFilter((trek as any).bestSeasons, filters.bestSeasons)
       )
     }
 
@@ -193,10 +212,46 @@ export default function TreksPage() {
     })
   }
 
+  // Handle quick filter buttons from TrekHero
+  const handleQuickFilter = (filterType: string, value: string) => {
+    switch (filterType) {
+      case 'altitude':
+        // Filter by high altitude (> 15000 ft)
+        setSearchQuery('high altitude')
+        break
+      case 'season':
+        // Add season to bestSeasons filter
+        setFilters(prev => ({
+          ...prev,
+          bestSeasons: prev.bestSeasons.includes(value)
+            ? prev.bestSeasons
+            : [...prev.bestSeasons, value]
+        }))
+        break
+      case 'popular':
+        // Sort by popular
+        setSortBy('popular')
+        break
+      case 'difficulty':
+        // Add difficulty filter
+        setFilters(prev => ({
+          ...prev,
+          difficulty: prev.difficulty.includes(value)
+            ? prev.difficulty
+            : [...prev.difficulty, value]
+        }))
+        break
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#F7F8F5]">
       {/* Hero Section with Search */}
-      <TrekHero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      <TrekHero
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onQuickFilter={handleQuickFilter}
+      />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8">
@@ -408,5 +463,21 @@ export default function TreksPage() {
         onApply={() => setIsFilterDrawerOpen(false)}
       />
     </div>
+  )
+}
+
+// Wrap with Suspense to handle useSearchParams
+export default function TreksPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E]"></div>
+          <p className="mt-4 text-gray-600">Loading treks...</p>
+        </div>
+      </div>
+    }>
+      <TreksPageContent />
+    </Suspense>
   )
 }

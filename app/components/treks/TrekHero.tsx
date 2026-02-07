@@ -7,11 +7,13 @@ import { motion } from 'framer-motion'
 interface TrekHeroProps {
   searchQuery: string
   onSearchChange: (query: string) => void
+  onQuickFilter?: (filterType: string, value: string) => void
 }
 
 export default function TrekHero({
   searchQuery,
   onSearchChange,
+  onQuickFilter,
 }: TrekHeroProps) {
   return (
     <div className="relative w-full overflow-hidden">
@@ -100,26 +102,38 @@ export default function TrekHero({
               )}
             </div>
 
-            {/* Quick Filters (Optional) */}
-            <motion.div
+            {/* Quick Filters */}
+            {/* <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-wrap gap-2 md:gap-3 mt-3 justify-center"
             >
-              <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
+              <button
+                onClick={() => onQuickFilter?.('altitude', 'high')}
+                className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg hover:shadow-xl hover:scale-105"
+              >
                 🏔️ High Altitude
               </button>
-              <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
+              <button
+                onClick={() => onQuickFilter?.('season', 'Spring')}
+                className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg hover:shadow-xl hover:scale-105"
+              >
                 🌸 Spring Treks
               </button>
-              <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
+              <button
+                onClick={() => onQuickFilter?.('popular', 'true')}
+                className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg hover:shadow-xl hover:scale-105"
+              >
                 ⭐ Popular
               </button>
-              <button className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg">
+              <button
+                onClick={() => onQuickFilter?.('difficulty', 'Easy')}
+                className="px-3 md:px-4 py-1.5 md:py-2 bg-white/90 hover:bg-white text-gray-700 rounded-full text-xs md:text-sm font-medium transition-all shadow-lg hover:shadow-xl hover:scale-105"
+              >
                 👥 Beginner Friendly
               </button>
-            </motion.div>
+            </motion.div> */}
           </motion.div>
         </div>
       </div>
