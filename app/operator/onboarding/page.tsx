@@ -69,12 +69,12 @@ export default function TrekOperatorOnboardingPage() {
       // Prepare onboarding data matching OnboardOperatorDto
       const onboardingData = {
         operatorName: formData.agencyName,
-        operatingRegion: formData.operatingRegion,
-        primaryPoc: formData.primaryPOC,
+        operatingRegion: formData.operatingRegion || undefined,
+        primaryPoc: formData.primaryPOC || undefined,
         email: formData.contactEmail,
-        bankAccountNumber: formData.accountNumber,
-        bankIfscCode: formData.ifscNumber,
-        accountHolder: formData.accountHolder,
+        bankAccountNumber: formData.accountNumber || undefined,
+        bankIfscCode: formData.ifscNumber || undefined,
+        accountHolder: formData.accountHolder || undefined,
         website: formData.website || undefined,
         instagram: formData.instagram || undefined,
         phoneNumbers: formData.phoneNumbers && formData.phoneNumbers.length > 0 ? formData.phoneNumbers : undefined,

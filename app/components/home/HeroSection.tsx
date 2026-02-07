@@ -134,32 +134,32 @@ export default function HeroSection() {
                 {/* <p className="text-sm text-gray-600">Search for Treks</p> */}
               </div>
 
-              {/* Mobile: Single line search + filters stacked */}
-              {/* Desktop: 5-column grid */}
+              {/* Mobile: Search only */}
+              {/* Desktop: Search + filters */}
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-3 items-end">
-                {/* Search Input - Full width on mobile */}
+                {/* Search Input - Full width on mobile, 2 cols on desktop */}
                 <div className="sm:col-span-2">
                   <label className="hidden sm:block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
                     Search for Treks
                   </label>
                   <motion.input
                     type="text"
-                    placeholder="Trek..."
+                    placeholder="Search treks..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] focus:border-[#2F6F4E] text-sm sm:text-base transition-all font-medium placeholder:text-gray-400"
                   />
                 </div>
 
-                {/* Difficulty Filter - Small on mobile */}
-                <motion.div>
-                  <label className="hidden sm:block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
+                {/* Difficulty Filter - Hidden on mobile */}
+                <motion.div className="hidden sm:block">
+                  <label className="text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide block">
                     Difficulty
                   </label>
                   <select
                     value={filters.difficulty}
                     onChange={(e) => setFilters({ ...filters, difficulty: e.target.value })}
-                    className="w-full px-2 py-2 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] text-xs sm:text-sm font-medium transition-all cursor-pointer"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] text-sm font-medium transition-all cursor-pointer"
                   >
                     <option value="all">All</option>
                     <option value="easy">Easy</option>
@@ -168,15 +168,15 @@ export default function HeroSection() {
                   </select>
                 </motion.div>
 
-                {/* Season Filter - Small on mobile */}
-                <motion.div>
-                  <label className="hidden sm:block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
+                {/* Season Filter - Hidden on mobile */}
+                <motion.div className="hidden sm:block">
+                  <label className="text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide block">
                     Season
                   </label>
                   <select
                     value={filters.season}
                     onChange={(e) => setFilters({ ...filters, season: e.target.value })}
-                    className="w-full px-2 py-2 sm:px-4 sm:py-3 rounded-lg sm:rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] text-xs sm:text-sm font-medium transition-all cursor-pointer"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] text-sm font-medium transition-all cursor-pointer"
                   >
                     <option value="all">All</option>
                     <option value="spring">Spring</option>
@@ -186,7 +186,7 @@ export default function HeroSection() {
                   </select>
                 </motion.div>
 
-                {/* Search Button - Compact on mobile */}
+                {/* Search Button */}
                 <motion.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
