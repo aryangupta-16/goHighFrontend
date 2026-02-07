@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState } from 'react'
-import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
 import { Select } from '@/app/components/ui/Select'
-import { useOfferingDates } from '@/app/lib/hooks/offerings/useOfferings'
 import { useOfferingImages } from '@/app/lib/hooks/offering-images'
+import { useOfferingDates } from '@/app/lib/hooks/offerings/useOfferings'
+import { AnimatePresence, motion } from 'framer-motion'
+import Image from 'next/image'
+import { useState } from 'react'
 
 interface OperatorOfferingCardProps {
   offering: any

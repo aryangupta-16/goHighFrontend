@@ -1,17 +1,16 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import { Button } from '@/app/components/ui/Button'
+import { Input } from '@/app/components/ui/Input'
+import { useMe } from '@/app/lib/hooks/auth/useAuth'
 import { useCreateBooking } from '@/app/lib/hooks/bookings/useBookings'
 import { useOfferingDates } from '@/app/lib/hooks/offerings/useOfferings'
-import { useMe } from '@/app/lib/hooks/auth/useAuth'
 import { useUIStore } from '@/app/lib/store'
-import { Input } from '@/app/components/ui/Input'
-import { Button } from '@/app/components/ui/Button'
-import type { OfferingDateResponseDto } from '@/app/lib/api/types'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { z } from 'zod'
 
 const bookingSchema = z.object({
   travellerName: z.string().min(1, 'Name is required'),
