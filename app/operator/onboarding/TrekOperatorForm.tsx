@@ -31,9 +31,9 @@ export interface TrekOperatorFormData {
   agencyRules: string
   govtBusinessProof: File | null
   guideCertifications: File[]
-  accountNumber: string
-  ifscNumber: string
-  accountHolder: string
+  accountNumber?: string // Optional - Bank details
+  ifscNumber?: string // Optional - Bank details
+  accountHolder?: string // Optional - Bank details
   website?: string
   instagram?: string
   phoneNumbers?: string[]
@@ -80,71 +80,39 @@ export function TrekOperatorForm({
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {}
 
+    // Required fields: Agency Name, Email, Phone Number
     if (!formData.agencyName.trim()) {
       newErrors.agencyName = 'Agency name is required'
-    }
-    if (!formData.agencyLogo) {
-      newErrors.agencyLogo = 'Agency logo is required'
-    }
-    if (!formData.operatingRegion) {
-      newErrors.operatingRegion = 'Operating region is required'
     }
     if (!formData.contactEmail.trim()) {
       newErrors.contactEmail = 'Contact email is required'
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.contactEmail)) {
       newErrors.contactEmail = 'Please enter a valid email'
     }
-    if (!formData.countryCode) {
-      newErrors.countryCode = 'Country code is required'
-    }
     if (!formData.phoneNumber.trim()) {
       newErrors.phoneNumber = 'Phone number is required'
     } else if (!/^\d{10}$/.test(formData.phoneNumber.replace(/\D/g, ''))) {
       newErrors.phoneNumber = 'Please enter a valid 10-digit phone number'
     }
-    if (!formData.primaryPOC.trim()) {
-      newErrors.primaryPOC = 'Primary POC name is required'
-    }
-    if (!formData.govtBusinessProof) {
-      newErrors.govtBusinessProof = 'Government business proof is required'
-    }
-    if (formData.guideCertifications.length === 0) {
-      newErrors.guideCertifications =
-        'At least one guide certification is required'
-    } else if (formData.guideCertifications.length > 10) {
+
+    // Optional field validations - only validate if filled
+    if (formData.guideCertifications.length > 10) {
       newErrors.guideCertifications = 'Maximum 10 certifications allowed'
     }
-    if (!formData.accountNumber.trim()) {
-      newErrors.accountNumber = 'Account number is required'
+
+    // Bank details - optional, validate only if provided
+    if (formData.ifscNumber && formData.ifscNumber.trim()) {
+      if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(formData.ifscNumber)) {
+        newErrors.ifscNumber = 'Please enter valid IFSC code (Format: AAAA0000000)'
+      }
     }
-    if (!formData.ifscNumber.trim()) {
-      newErrors.ifscNumber = 'IFSC number is required'
-    } else if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(formData.ifscNumber)) {
-      newErrors.ifscNumber =
-        'Please enter valid IFSC code (Format: AAAA0000000)'
-    }
-    if (!formData.accountHolder.trim()) {
-      newErrors.accountHolder = 'Account holder name is required'
-    } else if (!/^[a-zA-Z\s]+$/.test(formData.accountHolder)) {
-      newErrors.accountHolder =
-        'Account holder name should contain only alphabets and spaces'
+    if (formData.accountHolder && formData.accountHolder.trim()) {
+      if (!/^[a-zA-Z\s]+$/.test(formData.accountHolder)) {
+        newErrors.accountHolder = 'Account holder name should contain only alphabets and spaces'
+      }
     }
 
-    // Validate optional fields
-    if (formData.website && formData.website.trim()) {
-      try {
-        new URL(formData.website)
-      } catch {
-        newErrors.website = 'Please enter a valid URL (e.g., https://example.com)'
-      }
-    }
-    if (formData.instagram && formData.instagram.trim()) {
-      if (!formData.instagram.startsWith('@')) {
-        newErrors.instagram = 'Instagram handle should start with @'
-      } else if (!/^@[a-zA-Z0-9_.]+$/.test(formData.instagram)) {
-        newErrors.instagram = 'Invalid Instagram handle'
-      }
-    }
+    // Website and Instagram - optional, no validation
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
@@ -294,7 +262,7 @@ export function TrekOperatorForm({
           {/* Agency Logo Upload */}
           <div>
             <label className="block text-sm font-medium text-[#1C1E1A] mb-2">
-              Agency Logo
+              Agency Logo <span className="text-gray-500">(Optional)</span>
             </label>
             <div
               onClick={() => logoInputRef.current?.click()}
@@ -362,7 +330,7 @@ export function TrekOperatorForm({
 
           {/* Operating Region */}
           <Select
-            label="Operating Region (Primary Country)"
+            label="Operating Region (Primary Country) (Optional)"
             name="operatingRegion"
             value={formData.operatingRegion}
             onChange={value => handleSelectChange('operatingRegion', value)}
@@ -384,7 +352,7 @@ export function TrekOperatorForm({
           {/* Phone Number with Country Code */}
           <div className="grid grid-cols-3 gap-4">
             <Select
-              label="Country Code"
+              label="Country Code (Optional)"
               name="countryCode"
               value={formData.countryCode}
               onChange={value => handleSelectChange('countryCode', value)}
@@ -407,7 +375,7 @@ export function TrekOperatorForm({
 
           {/* Primary POC */}
           <Input
-            label="Primary Point of Contact (Name)"
+            label="Primary Point of Contact (Name) (Optional)"
             name="primaryPOC"
             type="text"
             placeholder="Enter contact person's name"
@@ -418,7 +386,7 @@ export function TrekOperatorForm({
 
           {/* Agency Rules */}
           <Textarea
-            label="Agency Rules & Guidelines"
+            label="Agency Rules & Guidelines (Optional)"
             name="agencyRules"
             placeholder="Enter your agency's rules, guidelines, and policies that trekkers should be aware of..."
             value={formData.agencyRules}
@@ -441,7 +409,7 @@ export function TrekOperatorForm({
           {/* Government Business Proof */}
           <div>
             <label className="block text-sm font-medium text-[#1C1E1A] mb-2">
-              Government Business Proof
+              Government Business Proof <span className="text-gray-500">(Optional)</span>
             </label>
             <div
               onClick={() => businessProofInputRef.current?.click()}
@@ -505,7 +473,7 @@ export function TrekOperatorForm({
           {/* Guide Certifications */}
           <div>
             <label className="block text-sm font-medium text-[#1C1E1A] mb-2">
-              Guide Certifications (Max 10 files)
+              Guide Certifications <span className="text-gray-500">(Optional, Max 10 files)</span>
             </label>
             <div
               onClick={() => certificationsInputRef.current?.click()}
@@ -647,50 +615,49 @@ export function TrekOperatorForm({
         </div>
       </div>
 
-      {/* Section 4: Bank Account Details */}
+      {/* Section 4: Bank Account Details - COMMENTED OUT (Optional in backend) */}
+      {/*
       <div className="bg-white rounded-2xl p-8 shadow-md">
         <h2 className="text-xl font-bold text-[#1C1E1A] mb-6 flex items-center">
           <span className="w-8 h-8 rounded-full bg-[#2F6F4E] text-white flex items-center justify-center text-sm font-bold mr-3">
             4
           </span>
-          Bank Account Details
+          Bank Account Details (Optional)
         </h2>
 
         <div className="space-y-6">
-          {/* Account Number */}
           <Input
-            label="Account Number"
+            label="Account Number (Optional)"
             name="accountNumber"
             type="text"
             placeholder="Enter your bank account number"
-            value={formData.accountNumber}
+            value={formData.accountNumber || ''}
             onChange={handleInputChange}
             error={errors.accountNumber}
           />
 
-          {/* IFSC Code */}
           <Input
-            label="IFSC Code"
+            label="IFSC Code (Optional)"
             name="ifscNumber"
             type="text"
             placeholder="e.g., SBIN0001234"
-            value={formData.ifscNumber}
+            value={formData.ifscNumber || ''}
             onChange={handleInputChange}
             error={errors.ifscNumber}
           />
 
-          {/* Account Holder Name */}
           <Input
-            label="Account Holder / Business Name (as per Bank Records)"
+            label="Account Holder / Business Name (Optional)"
             name="accountHolder"
             type="text"
             placeholder="Enter the name exactly as it appears in bank records"
-            value={formData.accountHolder}
+            value={formData.accountHolder || ''}
             onChange={handleInputChange}
             error={errors.accountHolder}
           />
         </div>
       </div>
+      */}
 
       {/* Summary Card */}
       <div className="bg-gradient-to-r from-[#2F6F4E] to-[#265940] rounded-2xl p-8 text-white">
