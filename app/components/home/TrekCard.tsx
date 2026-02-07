@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import { TrekDifficulty, TrekResponseDto } from '@/app/lib/api/types'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { TrekDifficulty, TrekResponseDto } from '@/app/lib/api/types'
+import { useState } from 'react'
 
 interface TrekCardProps {
   trek: TrekResponseDto
@@ -38,6 +38,15 @@ export default function TrekCard({ trek, index }: TrekCardProps) {
   const [imageError, setImageError] = useState(false)
   const gradient = gradients[index % gradients.length]
 
+  // Limit description to 70 words
+  const truncateDescription = (text: string, wordLimit: number) => {
+    const words = text.split(' ')
+    if (words.length <= wordLimit) return text
+    return words.slice(0, wordLimit).join(' ') + '...'
+  }
+
+  const displayDescription = truncateDescription(trek.description, 50)
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
@@ -69,7 +78,9 @@ export default function TrekCard({ trek, index }: TrekCardProps) {
                       d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                   </svg>
-                  <p className="text-xs sm:text-sm font-medium opacity-90 line-clamp-1">{trek.title}</p>
+                  <p className="text-xs sm:text-sm font-medium opacity-90 line-clamp-1">
+                    {trek.title}
+                  </p>
                 </div>
               </div>
             ) : (
@@ -152,8 +163,8 @@ export default function TrekCard({ trek, index }: TrekCardProps) {
             </div>
 
             {/* Description - Hidden on mobile */}
-            <p className="hidden sm:block text-sm text-gray-600 mb-4 line-clamp-2">
-              {trek.description}
+            <p className="hidden sm:block text-sm text-gray-600 mb-4">
+              {displayDescription}
             </p>
 
             {/* Status & Altitude - Compact footer */}

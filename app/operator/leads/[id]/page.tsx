@@ -16,7 +16,12 @@ import {
   useUpdateLeadRemarks,
   useUpdateLeadStatus,
 } from '@/app/lib/hooks'
-import { ArrowBackRounded, ContentCopy, Delete } from '@mui/icons-material'
+import {
+  ArrowBackRounded,
+  BookmarkAdd,
+  ContentCopy,
+  Delete,
+} from '@mui/icons-material'
 import { motion } from 'framer-motion'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -43,9 +48,11 @@ export default function LeadDetailPage() {
   const [followUpSaved, setFollowUpSaved] = useState(false)
 
   // Fetch lead details
-  const { data: lead, isLoading, error } = useLeadById(
-    isValidLeadId ? leadId : '',
-  )
+  const {
+    data: lead,
+    isLoading,
+    error,
+  } = useLeadById(isValidLeadId ? leadId : '')
 
   // Mutations
   const { mutate: updateStatus, isPending: isUpdatingStatus } =
@@ -202,14 +209,32 @@ export default function LeadDetailPage() {
               </h1>
               <LeadStatusBadge status={lead.status} className="text-sm" />
             </div>
-            <Button
-              variant="secondary"
-              onClick={() => setShowDeleteConfirm(true)}
-              disabled={isDeletingLead}
-              className=" text-[#DC2626]"
-            >
-              <Delete />
-            </Button>
+            <div className="flex gap-3">
+              <Button
+                variant="primary"
+                onClick={() => {
+                  const params = new URLSearchParams({
+                    leadId,
+                    name: lead.name,
+                    email: lead.email || '',
+                    phone: lead.phone,
+                  })
+                  router.push(`/operator/bookings/manual?${params.toString()}`)
+                }}
+                className="gap-2"
+              >
+                <BookmarkAdd />
+                Convert to Booking
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => setShowDeleteConfirm(true)}
+                disabled={isDeletingLead}
+                className="text-[#DC2626]"
+              >
+                <Delete />
+              </Button>
+            </div>
           </div>
         </motion.div>
 
