@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo, useEffect } from 'react'
+import React, { useState, useMemo, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import TrekHero from '../components/treks/TrekHero'
@@ -23,7 +23,7 @@ type SortOption =
   | 'rating'
   | 'popular'
 
-export default function TreksPage() {
+function TreksPageContent() {
   const searchParams = useSearchParams()
   const { data: apiTreks, isLoading, isError, isFetching } = useTreks()
   // Use only API data
@@ -463,5 +463,21 @@ export default function TreksPage() {
         onApply={() => setIsFilterDrawerOpen(false)}
       />
     </div>
+  )
+}
+
+// Wrap with Suspense to handle useSearchParams
+export default function TreksPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
+        <div className="text-center">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#2F6F4E]"></div>
+          <p className="mt-4 text-gray-600">Loading treks...</p>
+        </div>
+      </div>
+    }>
+      <TreksPageContent />
+    </Suspense>
   )
 }
