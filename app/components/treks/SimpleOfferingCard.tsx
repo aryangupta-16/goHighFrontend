@@ -1,10 +1,9 @@
 'use client'
 
-import React from 'react'
+import { motion } from 'framer-motion'
+import { ArrowRight, Calendar, Star, Users } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { Star, Users, Calendar, ArrowRight } from 'lucide-react'
 
 interface SimpleOfferingCardProps {
   id: string
@@ -38,7 +37,6 @@ export default function SimpleOfferingCard({
       year: 'numeric',
     })
   }
-
   return (
     <motion.div
       whileHover={{ y: -8 }}
@@ -65,23 +63,30 @@ export default function SimpleOfferingCard({
         {/* Operator Info */}
         <div className="flex items-center gap-2 sm:gap-3">
           {operatorLogo ? (
-            <Image
-              src={operatorLogo}
-              alt={operatorName}
-              width={32}
-              height={32}
-              className="sm:w-10 sm:h-10 rounded-full object-cover"
-            />
+            (console.log(operatorLogo),
+            (
+              <Image
+                src={operatorLogo}
+                alt={operatorName}
+                width={32}
+                height={32}
+                className="sm:w-10 sm:h-10 rounded-full object-cover"
+              />
+            ))
           ) : (
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-300 flex items-center justify-center">
               <span className="text-xs font-bold text-gray-600">OP</span>
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-gray-900 text-xs sm:text-sm truncate">{operatorName}</p>
+            <p className="font-bold text-gray-900 text-xs sm:text-sm truncate">
+              {operatorName}
+            </p>
             <div className="flex items-center gap-1">
               <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-              <span className="text-xs font-semibold text-gray-900">{rating}</span>
+              <span className="text-xs font-semibold text-gray-900">
+                {rating}
+              </span>
             </div>
           </div>
         </div>
