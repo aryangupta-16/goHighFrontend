@@ -136,7 +136,7 @@ export default function OperatorHeroSection() {
                 Verified Platform
               </span>
             </div>
-            <p className="text-gray-300 text-sm">Trusted by 150+ operators</p>
+            <p className="text-gray-300 text-sm">Trusted by  operators</p>
           </div>
           <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6">
             <div className="flex items-center justify-center gap-2 mb-2">

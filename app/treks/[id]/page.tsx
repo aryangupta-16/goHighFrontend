@@ -504,7 +504,7 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
           <div className="mb-8 flex items-center justify-between">
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                Available Operators
+                Compare Operators
               </h2>
               <p className="text-gray-600 text-lg">
                 Choose from {offeringsList.length} verified operators offering this trek
@@ -569,7 +569,7 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
             <div className="bg-white rounded-2xl shadow-lg p-16 text-center">
               <AlertCircle className="w-16 h-16 mx-auto mb-4 text-gray-300" />
               <h3 className="text-xl font-bold text-gray-700 mb-2">
-                No operators available yet
+                Operators coming soon
               </h3>
               <p className="text-gray-600">
                 Check back soon for offerings for this trek.
