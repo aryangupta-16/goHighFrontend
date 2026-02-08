@@ -74,29 +74,8 @@ export default function OfferingReviews({
     visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
   }
 
-  // Loading state
-  if (isLoading) {
-    return (
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="bg-white rounded-2xl p-8 shadow-md"
-      >
-        <div className="flex items-center justify-center py-12">
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-8 h-8 border-2 border-[#2F6F4E] border-t-transparent rounded-full"
-          />
-        </div>
-      </motion.div>
-    )
-  }
-
-  // Error state
-  if (isError || !reviewData) {
+  // Error state (only show error if not loading and there's actually an error)
+  if (isError || (!isLoading && !reviewData)) {
     return (
       <motion.div
         variants={containerVariants}
@@ -134,10 +113,20 @@ export default function OfferingReviews({
     <motion.div
       variants={containerVariants}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      className="bg-white rounded-2xl p-8 shadow-md"
+      animate="visible"
+      className="bg-white rounded-2xl p-8 shadow-md relative"
     >
+      {/* Loading Overlay */}
+      {isLoading && (
+        <div className="absolute inset-0 bg-white/80 backdrop-blur-sm rounded-2xl flex items-center justify-center z-10">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+            className="w-8 h-8 border-2 border-[#2F6F4E] border-t-transparent rounded-full"
+          />
+        </div>
+      )}
+
       {/* Header */}
       <motion.div variants={itemVariants} className="mb-8">
         <h2 className="text-3xl font-bold text-gray-900 mb-4">
@@ -235,11 +224,13 @@ export default function OfferingReviews({
 
       {/* Reviews List */}
       {reviews.length > 0 ? (
-        <div className="space-y-4">
+        <motion.div variants={itemVariants} className="space-y-4">
           {reviews.map(review => (
             <motion.div
               key={review.id}
-              variants={itemVariants}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
               className="border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow"
             >
               {/* Review Header */}
@@ -338,20 +329,22 @@ export default function OfferingReviews({
               })()}
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       ) : (
-        <div className="text-center py-12">
+        <motion.div variants={itemVariants} className="text-center py-12">
           <p className="text-gray-600 mb-4">No reviews yet</p>
           <p className="text-sm text-gray-500">
             Be the first to share your experience
           </p>
-        </div>
+        </motion.div>
       )}
 
       {/* Pagination */}
-      {reviewData.totalPages > 1 && (
+      {reviewData?.totalPages && reviewData.totalPages > 1 && (
         <motion.div
-          variants={itemVariants}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
           className="mt-8 pt-8 border-t border-gray-200 flex items-center justify-center gap-4"
         >
           <motion.button
@@ -370,9 +363,9 @@ export default function OfferingReviews({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() =>
-              setCurrentPage(p => Math.min(reviewData.totalPages, p + 1))
+              setCurrentPage(p => Math.min(reviewData?.totalPages || p, p + 1))
             }
-            disabled={!reviewData.hasNextPage}
+            disabled={!reviewData?.hasNextPage}
             className="px-4 py-2 bg-[#2F6F4E] text-white font-semibold rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#1e4d38]"
           >
             Next
@@ -382,7 +375,9 @@ export default function OfferingReviews({
 
       {/* Write Review CTA */}
       <motion.div
-        variants={itemVariants}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, delay: 0.1 }}
         className="mt-8 pt-8 border-t border-gray-200 text-center"
       >
         <p className="text-gray-600 mb-4">Have you been on this trek?</p>
