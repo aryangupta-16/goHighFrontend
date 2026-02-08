@@ -9,6 +9,30 @@ interface DashboardStatsProps {
   onUpcomingTreksClick?: () => void
 }
 
+// Format numbers in Indian numbering system (K, L, Cr)
+function formatIndianNumber(num: number): string {
+  const crore = 10000000 // 1 Cr = 1,00,00,000
+  const lakh = 100000 // 1 L = 1,00,000
+  const thousand = 1000 // 1 K = 1,000
+
+  if (num >= crore) {
+    const crores = num / crore
+    return crores % 1 === 0
+      ? `${crores.toFixed(0)}Cr`
+      : `${crores.toFixed(2)}Cr`
+  } else if (num >= lakh) {
+    const lakhs = num / lakh
+    return lakhs % 1 === 0 ? `${lakhs.toFixed(0)}L` : `${lakhs.toFixed(2)}L`
+  } else if (num >= thousand) {
+    const thousands = num / thousand
+    return thousands % 1 === 0
+      ? `${thousands.toFixed(0)}K`
+      : `${thousands.toFixed(2)}K`
+  }
+
+  return num.toString()
+}
+
 export function DashboardStats({ onUpcomingTreksClick }: DashboardStatsProps) {
   const router = useRouter()
   const { data: metrics, isLoading, error } = useOperatorDashboardMetrics()
@@ -64,7 +88,7 @@ export function DashboardStats({ onUpcomingTreksClick }: DashboardStatsProps) {
       />
       <StatCard
         title="Revenue This Month"
-        value={`₹${((metrics?.revenueThisMonth ?? 0) / 1000).toFixed(0)}K`}
+        value={`₹${formatIndianNumber(metrics?.revenueThisMonth ?? 0)}`}
         icon={<AttachMoney className="w-6 h-6" />}
         color="#10B981"
         onClick={() => {}}
