@@ -7,12 +7,7 @@ import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { useOperatorUpcomingTreks } from '@/app/lib/hooks/operators/useOperators'
 import { useUIStore } from '@/app/lib/store'
 import { trackUpcomingDeparturesViewed } from '@/app/lib/utils/analytics'
-import {
-  ArrowBack,
-  CalendarMonth,
-  FileDownload,
-  PictureAsPdf,
-} from '@mui/icons-material'
+import { ArrowBack, CalendarMonth, FileDownload } from '@mui/icons-material'
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -145,7 +140,7 @@ function UpcomingTreksContent() {
             {/* Download Buttons */}
             {!treksLoading && upcomingDepartures.length > 0 && (
               <div className="flex gap-2">
-                <Button
+                {/* <Button
                   variant="outline"
                   onClick={handleDownloadPdf}
                   disabled={isDownloadingPdf}
@@ -153,7 +148,7 @@ function UpcomingTreksContent() {
                 >
                   <PictureAsPdf className="w-4 h-4" />
                   {isDownloadingPdf ? 'Downloading...' : 'Download PDF'}
-                </Button>
+                </Button> */}
                 <Button
                   variant="primary"
                   onClick={handleDownloadExcel}

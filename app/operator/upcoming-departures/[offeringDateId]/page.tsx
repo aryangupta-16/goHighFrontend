@@ -40,8 +40,7 @@ export default function DepartureDetailsPage() {
     error,
   } = useDepartureDetails(offeringDateId)
 
-  const { mutateAsync: downloadDeparturePdf, isPending: isDownloadingPdf } =
-    useDownloadDeparturePdf()
+  const { mutateAsync: downloadDeparturePdf } = useDownloadDeparturePdf()
   const { mutateAsync: downloadDepartureExcel, isPending: isDownloadingExcel } =
     useDownloadDepartureExcel()
   const addToast = useUIStore(state => state.addToast)
@@ -64,25 +63,6 @@ export default function DepartureDetailsPage() {
   const displayHighlights = showAllHighlights
     ? departure?.trekHighlights || []
     : (departure?.trekHighlights || []).slice(0, 3)
-
-  const handleDownloadPDF = async () => {
-    try {
-      const { blob, filename } = await downloadDeparturePdf(offeringDateId)
-      const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = filename
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-      window.URL.revokeObjectURL(url)
-    } catch (downloadError) {
-      addToast({
-        message: getErrorMessage(downloadError),
-        variant: 'error',
-      })
-    }
-  }
 
   const handleDownloadExcel = async () => {
     try {
@@ -260,10 +240,10 @@ export default function DepartureDetailsPage() {
                 <Download className="w-4 h-4 mr-2" />
                 {isDownloadingExcel ? 'Downloading...' : 'Download Excel'}
               </Button>
-              <Button onClick={handleDownloadPDF} disabled={isDownloadingPdf}>
+              {/* <Button onClick={handleDownloadPDF} disabled={isDownloadingPdf}>
                 <Download className="w-4 h-4 mr-2" />
                 {isDownloadingPdf ? 'Downloading...' : 'Download PDF'}
-              </Button>
+              </Button> */}
             </div>
           </div>
         </motion.div>

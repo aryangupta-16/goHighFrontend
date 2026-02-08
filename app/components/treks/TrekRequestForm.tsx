@@ -1,15 +1,15 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { Button } from '@/app/components/ui/Button'
 import { Input } from '@/app/components/ui/Input'
-import { Textarea } from '@/app/components/ui/Textarea'
 import { Select } from '@/app/components/ui/Select'
-import { Toast } from '@/app/components/ui/Toast'
 import { SingleImageUpload } from '@/app/components/ui/SingleImageUpload'
-import { useRequestTrek } from '@/app/lib/hooks/treks/useTreks'
+import { Textarea } from '@/app/components/ui/Textarea'
+import { Toast } from '@/app/components/ui/Toast'
 import type { RequestTrekDto } from '@/app/lib/api/types'
+import { useRequestTrek } from '@/app/lib/hooks/treks/useTreks'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 const DIFFICULTY_OPTIONS = [
   { value: 'easy', label: 'Easy' },
@@ -39,6 +39,9 @@ export function TrekRequestForm() {
     highlights: [],
     bestSeasons: [],
   })
+
+  const [highlightsInput, setHighlightsInput] = useState('')
+  const [bestSeasonsInput, setBestSeasonsInput] = useState('')
 
   const [errors, setErrors] = useState<Record<string, string>>({})
 
@@ -105,12 +108,21 @@ export function TrekRequestForm() {
     }))
   }
 
-  const handleArrayChange = (value: string, field: 'highlights' | 'bestSeasons') => {
+  const handleArrayChange = (
+    value: string,
+    field: 'highlights' | 'bestSeasons',
+  ) => {
+    if (field === 'highlights') {
+      setHighlightsInput(value)
+    } else {
+      setBestSeasonsInput(value)
+    }
+
     const delimiter = field === 'highlights' ? '\n' : ','
     const arrayValue = value
       .split(delimiter)
       .map(s => s.trim())
-      .filter(s => s)
+      .filter(Boolean)
     setFormData(prev => ({
       ...prev,
       [field]: arrayValue,
@@ -358,8 +370,10 @@ export function TrekRequestForm() {
                 <Textarea
                   placeholder="e.g., Stunning mountain views&#10;Wildlife spotting opportunities&#10;Ancient temples"
                   rows={3}
-                  value={(formData.highlights as string[])?.join('\n') || ''}
-                  onChange={e => handleArrayChange(e.target.value, 'highlights')}
+                  value={highlightsInput}
+                  onChange={e =>
+                    handleArrayChange(e.target.value, 'highlights')
+                  }
                   className="w-full"
                 />
                 <p className="text-xs text-[#6B7280] mt-1">
@@ -374,8 +388,10 @@ export function TrekRequestForm() {
                 </label>
                 <Input
                   placeholder="e.g., April, May, September, October"
-                  value={(formData.bestSeasons as string[])?.join(', ') || ''}
-                  onChange={e => handleArrayChange(e.target.value, 'bestSeasons')}
+                  value={bestSeasonsInput}
+                  onChange={e =>
+                    handleArrayChange(e.target.value, 'bestSeasons')
+                  }
                 />
                 <p className="text-xs text-[#6B7280] mt-1">
                   Specify ideal trekking months
