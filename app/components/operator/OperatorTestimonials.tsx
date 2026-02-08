@@ -163,7 +163,7 @@ export default function OperatorTestimonials() {
             <span className="text-gray-700 font-medium ml-2">
               Join{' '}
               <span className="text-[#2F6F4E] font-bold">
-                150+ verified operators
+                50+ verified operators
               </span>{' '}
               growing with us
             </span>

@@ -6,14 +6,14 @@ import { TrendingUp, People, Star, AttachMoney } from '@mui/icons-material'
 const stats = [
   {
     icon: People,
-    value: '150+',
+    value: '50+',
     label: 'Active Operators',
     description: 'Growing community of trek organizers',
     gradient: 'from-blue-500 to-cyan-500',
   },
   {
     icon: TrendingUp,
-    value: '50K+',
+    value: '5K+',
     label: 'Bookings Facilitated',
     description: 'Connecting trekkers with operators',
     gradient: 'from-green-500 to-emerald-500',
