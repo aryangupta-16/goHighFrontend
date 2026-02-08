@@ -108,7 +108,7 @@ export default function TrekCard({ trek, index }: TrekCardProps) {
             <div className="hidden sm:block absolute bottom-4 right-4 bg-white rounded-lg px-3 py-2 shadow-lg">
               <div className="text-xs text-gray-600">Altitude</div>
               <div className="text-lg font-bold text-[#2F6F4E]">
-                {trek.altitude}m
+                {trek.altitude} ft
               </div>
             </div>
           </div>
@@ -184,7 +184,7 @@ export default function TrekCard({ trek, index }: TrekCardProps) {
                   />
                 </svg>
                 <span className="font-semibold text-xs sm:text-base text-[#1C1E1A]">
-                  {trek.altitude}m
+                  {trek.altitude} ft
                 </span>
               </div>
 

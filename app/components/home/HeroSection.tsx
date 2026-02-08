@@ -2,20 +2,23 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+// import { useRouter } from 'next/navigation' // Commented out - not in use
 import Image from 'next/image'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 export default function HeroSection() {
-  const router = useRouter()
+  // Router commented out - not in use
+  // const router = useRouter()
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [windowSize, setWindowSize] = useState({ width: 1, height: 1 })
-  const [searchQuery, setSearchQuery] = useState('')
-  const [filters, setFilters] = useState({
-    difficulty: 'all',
-    region: 'all',
-    season: 'all',
-  })
+  // Search functionality commented out - not in use
+  // const [searchQuery, setSearchQuery] = useState('')
+  // Filters commented out - not in use
+  // const [filters, setFilters] = useState({
+  //   difficulty: 'all',
+  //   region: 'all',
+  //   season: 'all',
+  // })
   const { scrollY } = useScroll()
   const y = useTransform(scrollY, [0, 500], [0, 150])
 
@@ -30,17 +33,15 @@ export default function HeroSection() {
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
 
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    const params = new URLSearchParams()
-    if (searchQuery) params.append('q', searchQuery)
-    if (filters.difficulty !== 'all') params.append('difficulty', filters.difficulty)
-    if (filters.region !== 'all') params.append('region', filters.region)
-    if (filters.season !== 'all') params.append('season', filters.season)
-    
-    const queryString = params.toString()
-    router.push(`/treks${queryString ? '?' + queryString : ''}`)
-  }
+  // Search handler commented out - not in use
+  // const handleSearch = (e: React.FormEvent) => {
+  //   e.preventDefault()
+  //   const params = new URLSearchParams()
+  //   if (searchQuery) params.append('q', searchQuery)
+
+  //   const queryString = params.toString()
+  //   router.push(`/treks${queryString ? '?' + queryString : ''}`)
+  // }
 
   const gradientX = (mousePosition.x / windowSize.width) * 100
   const gradientY = (mousePosition.y / windowSize.height) * 100
@@ -87,7 +88,7 @@ export default function HeroSection() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2F6F4E]" />
               </span>
               <span className="text-sm font-semibold text-white">
-                500+ Mountain Treks Available
+                50+ Mountain Treks Available
               </span>
             </div>
           </motion.div>
@@ -99,10 +100,10 @@ export default function HeroSection() {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white mb-2 sm:mb-4 leading-tight"
           >
-            Discover Your Next
+            India’s First Trekking Marketplace 
             <br />
             <span className="bg-gradient-to-r from-emerald-300 via-green-200 to-yellow-300 bg-clip-text text-transparent animate-float">
-              Adventure
+              for Explorers
             </span>
           </motion.h1>
 
@@ -117,8 +118,8 @@ export default function HeroSection() {
             around the world.
           </motion.p>
 
-          {/* Search Form - Compact on mobile */}
-          <motion.form
+          {/* Search Form - COMMENTED OUT */}
+          {/* <motion.form
             onSubmit={handleSearch}
             className="bg-white/95 backdrop-blur-xl rounded-xl sm:rounded-2xl p-3 sm:p-6 shadow-lg max-w-3xl mx-auto border border-gray-200/70 mb-4 sm:mb-8"
             initial={{ opacity: 0, y: 20 }}
@@ -126,18 +127,13 @@ export default function HeroSection() {
             transition={{ delay: 0.8, duration: 0.6 }}
           >
             <div className="space-y-2 sm:space-y-4">
-              {/* Header - Hidden on mobile */}
               <div className="hidden sm:block mb-4 sm:mb-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-1">
                   Find your perfect trek
                 </h3>
-                {/* <p className="text-sm text-gray-600">Search for Treks</p> */}
               </div>
 
-              {/* Mobile: Search only */}
-              {/* Desktop: Search + filters */}
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 sm:gap-3 items-end">
-                {/* Search Input - Full width on mobile, 2 cols on desktop */}
                 <div className="sm:col-span-2">
                   <label className="hidden sm:block text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide">
                     Search for Treks
@@ -151,42 +147,6 @@ export default function HeroSection() {
                   />
                 </div>
 
-                {/* Difficulty Filter - Hidden on mobile */}
-                <motion.div className="hidden sm:block">
-                  <label className="text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide block">
-                    Difficulty
-                  </label>
-                  <select
-                    value={filters.difficulty}
-                    onChange={(e) => setFilters({ ...filters, difficulty: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] text-sm font-medium transition-all cursor-pointer"
-                  >
-                    <option value="all">All</option>
-                    <option value="easy">Easy</option>
-                    <option value="moderate">Moderate</option>
-                    <option value="hard">Hard</option>
-                  </select>
-                </motion.div>
-
-                {/* Season Filter - Hidden on mobile */}
-                <motion.div className="hidden sm:block">
-                  <label className="text-xs font-semibold text-gray-700 mb-2 text-left tracking-wide block">
-                    Season
-                  </label>
-                  <select
-                    value={filters.season}
-                    onChange={(e) => setFilters({ ...filters, season: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#2F6F4E] text-sm font-medium transition-all cursor-pointer"
-                  >
-                    <option value="all">All</option>
-                    <option value="spring">Spring</option>
-                    <option value="summer">Summer</option>
-                    <option value="autumn">Autumn</option>
-                    <option value="winter">Winter</option>
-                  </select>
-                </motion.div>
-
-                {/* Search Button */}
                 <motion.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
@@ -210,7 +170,7 @@ export default function HeroSection() {
                 </motion.button>
               </div>
             </div>
-          </motion.form>
+          </motion.form> */}
 
           {/* CTA Buttons - Stack on mobile, row on desktop */}
           <motion.div
@@ -246,7 +206,7 @@ export default function HeroSection() {
               </motion.button>
             </Link>
 
-            <Link href="/operators" className="w-full sm:w-auto hidden sm:block">
+            <Link href="/operators" className="w-full sm:w-auto">
               <motion.button
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.97 }}
@@ -278,9 +238,9 @@ export default function HeroSection() {
             className="flex justify-center gap-4 sm:gap-8 max-w-3xl mx-auto px-2"
           >
             {[
-              { value: '500+', label: 'Treks' },
-              { value: '150+', label: 'Operators' },
-              { value: '50K+', label: 'Users' },
+              { value: '50+', label: 'Treks' },
+              { value: '50+', label: 'Operators' },
+              { value: '5K+', label: 'Users' },
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}
