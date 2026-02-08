@@ -1,9 +1,9 @@
 'use client'
 
+import { GuestGuard } from '@/app/lib/guards'
+import ElectricBoltRoundedIcon from '@mui/icons-material/ElectricBoltRounded'
 import Link from 'next/link'
 import { ReactNode } from 'react'
-import ElectricBoltRoundedIcon from '@mui/icons-material/ElectricBoltRounded'
-import { GuestGuard } from '@/app/lib/guards'
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -20,7 +20,9 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                   className="text-white"
                 />
               </div>
-              <h1 className="text-2xl font-bold text-[#1C1E1A] mb-2">gokredo</h1>
+              <h1 className="text-2xl font-bold text-[#1C1E1A] mb-2">
+                Gokredo
+              </h1>
               <p className="text-[#6B7280] text-sm">
                 Secure access to your account
               </p>

@@ -4,8 +4,10 @@ import {
   BookingInquiryModal,
   type BookingInquiryFormData,
 } from '@/app/components/offering/BookingInquiryModal'
+import CompareModal from '@/app/components/offering/CompareModal'
 import OfferingReviews from '@/app/components/offering/OfferingReviews'
 import OperatorContactInfo from '@/app/components/operator/OperatorContactInfo'
+import { Button } from '@/app/components/ui/Button'
 import { Toast } from '@/app/components/ui/Toast'
 import { useSubmitTravellerLead } from '@/app/lib/hooks/leads/useLeads'
 import { useOfferingImages } from '@/app/lib/hooks/offering-images/useOfferingImages'
@@ -40,6 +42,7 @@ export default function OfferingPage({ params }: OfferingPageProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [selectedMonth, setSelectedMonth] = useState<string>('')
   const [showBookingModal, setShowBookingModal] = useState(false)
+  const [showCompareModal, setShowCompareModal] = useState(false)
   const [calendarMonth, setCalendarMonth] = useState(new Date().getMonth())
   const [calendarYear, setCalendarYear] = useState(new Date().getFullYear())
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null)
@@ -1116,6 +1119,15 @@ export default function OfferingPage({ params }: OfferingPageProps) {
       <div className="h-12" />
 
       {/* Booking Inquiry Modal */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <Button
+          onClick={() => setShowCompareModal(true)}
+          className="shadow-xl !px-8 !py-5"
+        >
+          Confused? Click here to compare
+        </Button>
+      </div>
+
       <BookingInquiryModal
         open={showBookingModal}
         onClose={() => setShowBookingModal(false)}
@@ -1127,6 +1139,13 @@ export default function OfferingPage({ params }: OfferingPageProps) {
           phone: user?.phoneNumber || '',
         }}
         trekTitle={offering.trekTitle}
+      />
+
+      {/* Compare Modal */}
+      <CompareModal
+        open={showCompareModal}
+        onClose={() => setShowCompareModal(false)}
+        currentOffering={offering}
       />
 
       {toast && (
