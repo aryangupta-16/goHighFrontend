@@ -24,11 +24,15 @@ import {
 } from '@mui/icons-material'
 import { motion } from 'framer-motion'
 import { useParams, useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 export default function DepartureDetailsPage() {
   const params = useParams()
   const router = useRouter()
   const offeringDateId = params.offeringDateId as string
+
+  const [showFullDescription, setShowFullDescription] = useState(false)
+  const [showAllHighlights, setShowAllHighlights] = useState(false)
 
   const {
     data: response,
@@ -43,6 +47,23 @@ export default function DepartureDetailsPage() {
   const addToast = useUIStore(state => state.addToast)
 
   const departure = response?.data
+
+  // Limit description to 70 words
+  const truncateDescription = (text: string, wordLimit: number) => {
+    const words = text.split(' ')
+    if (words.length <= wordLimit) return text
+    return words.slice(0, wordLimit).join(' ') + '...'
+  }
+
+  const descriptionWordCount =
+    departure?.trekDescription?.split(' ').length || 0
+  const displayDescription = showFullDescription
+    ? departure?.trekDescription
+    : truncateDescription(departure?.trekDescription || '', 70)
+
+  const displayHighlights = showAllHighlights
+    ? departure?.trekHighlights || []
+    : (departure?.trekHighlights || []).slice(0, 3)
 
   const handleDownloadPDF = async () => {
     try {
@@ -138,15 +159,6 @@ export default function DepartureDetailsPage() {
 
   // Table columns for bookings
   const bookingColumns: DataTableColumn<(typeof departure.bookings)[0]>[] = [
-    {
-      id: 'bookingNumber',
-      label: 'Booking #',
-      render: booking => (
-        <span className="font-mono text-sm font-semibold text-[#2F6F4E]">
-          {booking.bookingNumber}
-        </span>
-      ),
-    },
     {
       id: 'travellerName',
       label: 'Traveller',
@@ -344,9 +356,19 @@ export default function DepartureDetailsPage() {
                 Trek Information
               </h2>
 
-              <p className="text-[#6B7280] leading-relaxed">
-                {departure.trekDescription}
-              </p>
+              <div>
+                <p className="text-[#6B7280] leading-relaxed">
+                  {displayDescription}
+                </p>
+                {descriptionWordCount > 70 && (
+                  <button
+                    onClick={() => setShowFullDescription(!showFullDescription)}
+                    className="mt-2 text-[#2F6F4E] font-medium text-sm hover:underline"
+                  >
+                    {showFullDescription ? 'Show less' : 'Show more'}
+                  </button>
+                )}
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#E5E7EB]">
                 <div>
@@ -374,13 +396,23 @@ export default function DepartureDetailsPage() {
                 <div className="pt-4 border-t border-[#E5E7EB]">
                   <p className="text-sm text-[#6B7280] mb-3">Highlights</p>
                   <ul className="space-y-2">
-                    {departure.trekHighlights.map((highlight, idx) => (
+                    {displayHighlights.map((highlight, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-[#2F6F4E] shrink-0 mt-0.5" />
                         <span className="text-[#1C1E1A]">{highlight}</span>
                       </li>
                     ))}
                   </ul>
+                  {departure.trekHighlights.length > 3 && (
+                    <button
+                      onClick={() => setShowAllHighlights(!showAllHighlights)}
+                      className="mt-3 text-[#2F6F4E] font-medium text-sm hover:underline"
+                    >
+                      {showAllHighlights
+                        ? 'Show less'
+                        : `Show ${departure.trekHighlights.length - 3} more`}
+                    </button>
+                  )}
                 </div>
               )}
             </div>

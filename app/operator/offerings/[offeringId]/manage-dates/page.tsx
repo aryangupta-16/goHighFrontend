@@ -1,30 +1,30 @@
 'use client'
 
-import { useState, useMemo } from 'react'
-import { useParams, useRouter } from 'next/navigation'
-import {
-  ArrowBackRounded,
-  AddRounded,
-  ChevronLeftRounded,
-  ChevronRightRounded,
-  CloseRounded,
-  GroupRounded,
-  EventAvailableRounded,
-  EventBusyRounded,
-} from '@mui/icons-material'
 import { Button } from '@/app/components/ui/Button'
 import { Input } from '@/app/components/ui/Input'
 import { DataTable, DataTableColumn } from '@/app/components/ui/Table'
+import type {
+  BookingResponseDto,
+  OfferingDateResponseDto,
+} from '@/app/lib/api/types'
+import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
 import {
+  useCreateOfferingDate,
   useOffering,
   useOfferingDates,
-  useCreateOfferingDate,
 } from '@/app/lib/hooks/offerings/useOfferings'
-import { useOperatorBookings } from '@/app/lib/hooks/bookings/useBookings'
-import type {
-  OfferingDateResponseDto,
-  BookingResponseDto,
-} from '@/app/lib/api/types'
+import {
+  AddRounded,
+  ArrowBackRounded,
+  ChevronLeftRounded,
+  ChevronRightRounded,
+  CloseRounded,
+  EventAvailableRounded,
+  EventBusyRounded,
+  GroupRounded,
+} from '@mui/icons-material'
+import { useParams, useRouter } from 'next/navigation'
+import { useMemo, useState } from 'react'
 
 type GroupStatus = 'open' | 'full'
 
@@ -40,7 +40,11 @@ export default function ManageDatesPage() {
   // Modal states
   const [showAddModal, setShowAddModal] = useState(false)
   const [showViewModal, setShowViewModal] = useState(false)
+  const [showDateOptionsModal, setShowDateOptionsModal] = useState(false)
   const [selectedDate, setSelectedDate] = useState<GroupWithStatus | null>(null)
+  const [selectedDateForOptions, setSelectedDateForOptions] = useState<
+    string | null
+  >(null)
 
   // Calendar state
   const [currentMonth, setCurrentMonth] = useState(new Date())
@@ -69,13 +73,6 @@ export default function ManageDatesPage() {
   }, [dates])
 
   // Get bookings for selected date
-  const dateBookings = useMemo(() => {
-    if (!selectedDate) return []
-    return allBookings.filter(booking => {
-      console.log(booking.offeringDateId, ' ', selectedDate.id)
-      return booking.offeringDateId === selectedDate.id
-    })
-  }, [allBookings, selectedDate])
 
   // Calendar helpers
   const getDaysInMonth = (date: Date) => {
@@ -165,6 +162,32 @@ export default function ManageDatesPage() {
   const handleViewDate = (date: GroupWithStatus) => {
     setSelectedDate(date)
     setShowViewModal(true)
+  }
+
+  const handleCalendarDateClick = (day: number) => {
+    const year = currentMonth.getFullYear()
+    const month = currentMonth.getMonth()
+    const targetDate = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+
+    const existingDepartures = groupsWithStatus.filter(
+      g => g.departureDate.split('T')[0] === targetDate,
+    )
+
+    if (existingDepartures.length === 0) {
+      // No departures on this date, open add modal with pre-selected date
+      setNewDate({
+        departureDate: targetDate,
+        totalSeats: '',
+      })
+      setShowAddModal(true)
+    } else if (existingDepartures.length === 1) {
+      // Single departure exists, show it directly
+      handleViewDate(existingDepartures[0])
+    } else {
+      // Multiple departures on same date, show options modal
+      setSelectedDateForOptions(targetDate)
+      setShowDateOptionsModal(true)
+    }
   }
 
   // Columns for upcoming dates table
@@ -338,8 +361,7 @@ export default function ManageDatesPage() {
     )
   }
 
-  const { daysInMonth, startingDayOfWeek, year, month } =
-    getDaysInMonth(currentMonth)
+  const { daysInMonth, startingDayOfWeek } = getDaysInMonth(currentMonth)
 
   const sortedGroups = [...groupsWithStatus].sort(
     (a, b) =>
@@ -441,21 +463,16 @@ export default function ManageDatesPage() {
               const day = index + 1
               const isMarked = isDateMarked(day)
               const status = getDateStatus(day)
-              const dateGroup = getDateGroup(day)
 
               return (
                 <div
                   key={day}
                   className={`
                     relative p-2 text-center rounded-lg border transition-all
-                    ${isMarked ? 'border-[#2F6F4E] bg-[#E6F2EC] cursor-pointer hover:bg-[#D1E7DD]' : 'border-[#E5E7EB] hover:border-[#2F6F4E]'}
+                    ${isMarked ? 'border-[#2F6F4E] bg-[#E6F2EC] cursor-pointer hover:bg-[#D1E7DD]' : 'border-[#E5E7EB] hover:border-[#2F6F4E] cursor-pointer'}
                     ${status === 'full' ? 'bg-[#FEF3C7]' : ''}
                   `}
-                  onClick={() => {
-                    if (dateGroup) {
-                      handleViewDate(dateGroup)
-                    }
-                  }}
+                  onClick={() => handleCalendarDateClick(day)}
                 >
                   <span className="text-sm font-medium text-[#1C1E1A]">
                     {day}
@@ -594,68 +611,90 @@ export default function ManageDatesPage() {
               </button>
             </div>
 
-            {/* Date Info */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 p-4 bg-[#F7F8F5] rounded-xl">
-              <div>
-                <p className="text-sm text-[#6B7280] mb-1">Departure Date</p>
-                <p className="font-semibold text-[#1C1E1A]">
-                  {new Date(selectedDate.departureDate).toLocaleDateString(
-                    'en-US',
-                    {
-                      month: 'long',
-                      day: 'numeric',
-                      year: 'numeric',
-                    },
-                  )}
-                </p>
-              </div>
-              <div>
-                <p className="text-sm text-[#6B7280] mb-1">Seats</p>
-                <p className="font-semibold text-[#1C1E1A]">
-                  {selectedDate.availableSeats} / {selectedDate.totalSeats}{' '}
-                  available
-                </p>
-                <p className="text-sm text-[#6B7280]">
-                  {selectedDate.bookedSeats} booked
-                </p>
-              </div>
-              <div>
-                <p className="text-sm text-[#6B7280] mb-1">Status</p>
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
-                    selectedDate.status === 'open'
-                      ? 'bg-[#E6F2EC] text-[#2F6F4E]'
-                      : 'bg-[#FEF3C7] text-[#92400E]'
-                  }`}
-                >
-                  {selectedDate.status === 'open' ? (
-                    <EventAvailableRounded fontSize="small" />
-                  ) : (
-                    <EventBusyRounded fontSize="small" />
-                  )}
-                  {selectedDate.status === 'open' ? 'Open' : 'Full'}
-                </span>
-              </div>
-            </div>
+            {/* All Departures for this date */}
+            {groupsWithStatus
+              .filter(
+                g =>
+                  g.departureDate.split('T')[0] ===
+                  selectedDate.departureDate.split('T')[0],
+              )
+              .map((departure, idx) => {
+                const departureBookings = allBookings.filter(
+                  booking => booking.offeringDateId === departure.id,
+                )
 
-            {/* Bookings List */}
-            <div>
-              <h4 className="text-lg font-bold text-[#1C1E1A] mb-4">
-                Booked Users ({dateBookings.length})
-              </h4>
-              {dateBookings.length > 0 ? (
-                <DataTable
-                  columns={bookingColumns}
-                  rows={dateBookings}
-                  paginated={false}
-                  emptyMessage="No bookings yet"
-                />
-              ) : (
-                <div className="text-center py-8 text-[#6B7280]">
-                  <p>No bookings for this date yet</p>
-                </div>
-              )}
-            </div>
+                return (
+                  <div
+                    key={departure.id}
+                    className={idx > 0 ? 'mt-8 pt-8 border-t' : ''}
+                  >
+                    {/* Date Info */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 p-4 bg-[#F7F8F5] rounded-xl">
+                      <div>
+                        <p className="text-sm text-[#6B7280] mb-1">
+                          Departure Date
+                        </p>
+                        <p className="font-semibold text-[#1C1E1A]">
+                          {new Date(departure.departureDate).toLocaleDateString(
+                            'en-US',
+                            {
+                              month: 'long',
+                              day: 'numeric',
+                              year: 'numeric',
+                            },
+                          )}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-[#6B7280] mb-1">Seats</p>
+                        <p className="font-semibold text-[#1C1E1A]">
+                          {departure.availableSeats} / {departure.totalSeats}{' '}
+                          available
+                        </p>
+                        <p className="text-sm text-[#6B7280]">
+                          {departure.bookedSeats} booked
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-[#6B7280] mb-1">Status</p>
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold ${
+                            departure.status === 'open'
+                              ? 'bg-[#E6F2EC] text-[#2F6F4E]'
+                              : 'bg-[#FEF3C7] text-[#92400E]'
+                          }`}
+                        >
+                          {departure.status === 'open' ? (
+                            <EventAvailableRounded fontSize="small" />
+                          ) : (
+                            <EventBusyRounded fontSize="small" />
+                          )}
+                          {departure.status === 'open' ? 'Open' : 'Full'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Bookings List */}
+                    <div>
+                      <h4 className="text-lg font-bold text-[#1C1E1A] mb-4">
+                        Booked Users ({departureBookings.length})
+                      </h4>
+                      {departureBookings.length > 0 ? (
+                        <DataTable
+                          columns={bookingColumns}
+                          rows={departureBookings}
+                          paginated={false}
+                          emptyMessage="No bookings yet"
+                        />
+                      ) : (
+                        <div className="text-center py-8 text-[#6B7280]">
+                          <p>No bookings for this departure yet</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
 
             <div className="flex justify-end mt-6">
               <Button
@@ -666,6 +705,84 @@ export default function ManageDatesPage() {
                 }}
               >
                 Close
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Date Options Modal - for dates with multiple departures */}
+      {showDateOptionsModal && selectedDateForOptions && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-bold text-[#1C1E1A]">
+                {new Date(selectedDateForOptions).toLocaleDateString('en-US', {
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </h3>
+              <button
+                onClick={() => {
+                  setShowDateOptionsModal(false)
+                  setSelectedDateForOptions(null)
+                }}
+                className="text-[#6B7280] hover:text-[#1C1E1A]"
+              >
+                <CloseRounded />
+              </button>
+            </div>
+
+            <p className="text-[#6B7280] mb-6">
+              This date has multiple departures. What would you like to do?
+            </p>
+
+            <div className="space-y-3">
+              <Button
+                className="w-full justify-center"
+                onClick={() => {
+                  setNewDate({
+                    departureDate: selectedDateForOptions,
+                    totalSeats: '',
+                  })
+                  setShowDateOptionsModal(false)
+                  setSelectedDateForOptions(null)
+                  setShowAddModal(true)
+                }}
+              >
+                <AddRounded className="mr-2" />
+                Add New Date
+              </Button>
+
+              <Button
+                variant="outline"
+                className="w-full justify-center"
+                onClick={() => {
+                  const departures = groupsWithStatus.filter(
+                    g =>
+                      g.departureDate.split('T')[0] === selectedDateForOptions,
+                  )
+                  if (departures.length > 0) {
+                    setSelectedDate(departures[0])
+                    setShowViewModal(true)
+                  }
+                  setShowDateOptionsModal(false)
+                  setSelectedDateForOptions(null)
+                }}
+              >
+                View Existing
+              </Button>
+
+              <Button
+                variant="outline"
+                className="w-full justify-center"
+                onClick={() => {
+                  setShowDateOptionsModal(false)
+                  setSelectedDateForOptions(null)
+                }}
+              >
+                Cancel
               </Button>
             </div>
           </div>

@@ -1,14 +1,21 @@
 'use client'
 
-import { OperatorOnboardingGuard } from '@/app/lib/guards'
-import { motion } from 'framer-motion'
-import { CalendarMonth, ArrowBack } from '@mui/icons-material'
-import { useRouter } from 'next/navigation'
-import { useEffect } from 'react'
-import { Button } from '@/app/components/ui/Button'
 import { DepartureCard } from '@/app/components/operator/DepartureCard'
+import { Button } from '@/app/components/ui/Button'
+import { offeringService } from '@/app/lib/api/services/offering.service'
+import { OperatorOnboardingGuard } from '@/app/lib/guards'
 import { useOperatorUpcomingTreks } from '@/app/lib/hooks/operators/useOperators'
+import { useUIStore } from '@/app/lib/store'
 import { trackUpcomingDeparturesViewed } from '@/app/lib/utils/analytics'
+import {
+  ArrowBack,
+  CalendarMonth,
+  FileDownload,
+  PictureAsPdf,
+} from '@mui/icons-material'
+import { motion } from 'framer-motion'
+import { useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 export default function UpcomingTreksPage() {
   return (
@@ -20,11 +27,15 @@ export default function UpcomingTreksPage() {
 
 function UpcomingTreksContent() {
   const router = useRouter()
+  const addToast = useUIStore(state => state.addToast)
   const {
     data: upcomingTreksData,
     isLoading: treksLoading,
     error: treksError,
   } = useOperatorUpcomingTreks()
+
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false)
+  const [isDownloadingExcel, setIsDownloadingExcel] = useState(false)
 
   // Track upcoming departures viewed
   useEffect(() => {
@@ -32,6 +43,68 @@ function UpcomingTreksContent() {
   }, [])
 
   const upcomingDepartures = upcomingTreksData?.upcomingTreks || []
+
+  const handleDownloadPdf = async () => {
+    try {
+      setIsDownloadingPdf(true)
+      const { blob, filename } =
+        await offeringService.downloadAllDeparturesPdf()
+
+      // Create download link
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = filename
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(url)
+
+      addToast({
+        message: 'PDF downloaded successfully',
+        variant: 'success',
+      })
+    } catch (error) {
+      console.error('Error downloading PDF:', error)
+      addToast({
+        message: 'Failed to download PDF',
+        variant: 'error',
+      })
+    } finally {
+      setIsDownloadingPdf(false)
+    }
+  }
+
+  const handleDownloadExcel = async () => {
+    try {
+      setIsDownloadingExcel(true)
+      const { blob, filename } =
+        await offeringService.downloadAllDeparturesExcel()
+
+      // Create download link
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = filename
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(url)
+
+      addToast({
+        message: 'Excel file downloaded successfully',
+        variant: 'success',
+      })
+    } catch (error) {
+      console.error('Error downloading Excel:', error)
+      addToast({
+        message: 'Failed to download Excel file',
+        variant: 'error',
+      })
+    } finally {
+      setIsDownloadingExcel(false)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-linear-to-br from-[#F7F8F5] via-white to-[#E6F2EC] py-8 px-4 sm:px-6 lg:px-8">
@@ -51,20 +124,48 @@ function UpcomingTreksContent() {
             Back to Dashboard
           </Button>
 
-          <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex h-2 w-2 rounded-full bg-[#2F6F4E]" />
-            <p className="text-sm font-semibold text-[#2F6F4E]">
-              Upcoming Treks
-            </p>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="inline-flex h-2 w-2 rounded-full bg-[#2F6F4E]" />
+                <p className="text-sm font-semibold text-[#2F6F4E]">
+                  Upcoming Treks
+                </p>
+              </div>
+              <h1 className="text-4xl font-bold text-[#1C1E1A]">
+                All Upcoming Departures
+              </h1>
+              <p className="text-[#6B7280] mt-1">
+                {treksLoading
+                  ? 'Loading...'
+                  : `${upcomingDepartures.length} scheduled departures`}
+              </p>
+            </div>
+
+            {/* Download Buttons */}
+            {!treksLoading && upcomingDepartures.length > 0 && (
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  onClick={handleDownloadPdf}
+                  disabled={isDownloadingPdf}
+                  className="flex items-center gap-2"
+                >
+                  <PictureAsPdf className="w-4 h-4" />
+                  {isDownloadingPdf ? 'Downloading...' : 'Download PDF'}
+                </Button>
+                <Button
+                  variant="primary"
+                  onClick={handleDownloadExcel}
+                  disabled={isDownloadingExcel}
+                  className="flex items-center gap-2"
+                >
+                  <FileDownload className="w-4 h-4" />
+                  {isDownloadingExcel ? 'Downloading...' : 'Download Excel'}
+                </Button>
+              </div>
+            )}
           </div>
-          <h1 className="text-4xl font-bold text-[#1C1E1A]">
-            All Upcoming Departures
-          </h1>
-          <p className="text-[#6B7280] mt-1">
-            {treksLoading
-              ? 'Loading...'
-              : `${upcomingDepartures.length} scheduled departures`}
-          </p>
         </motion.div>
 
         {/* Content */}

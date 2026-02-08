@@ -93,7 +93,13 @@
             "schema": {
               "example": "NEW",
               "type": "string",
-              "enum": ["NEW", "CONTACTED", "INTERESTED", "NOT_INTERESTED"]
+              "enum": [
+                "NEW",
+                "CONTACTED",
+                "INTERESTED",
+                "NOT_INTERESTED",
+                "BOOKED"
+              ]
             }
           },
           {
@@ -405,6 +411,32 @@
         ],
         "summary": "Update lead follow-up date",
         "tags": ["leads"]
+      }
+    },
+    "/contact": {
+      "post": {
+        "operationId": "ContactController_createContact",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateContactDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Your message has been submitted successfully"
+          },
+          "400": {
+            "description": "At least one of email or phone is required"
+          }
+        },
+        "summary": "Submit a contact message",
+        "tags": ["contact"]
       }
     },
     "/operator/onboard": {
@@ -1873,6 +1905,64 @@
           }
         },
         "summary": "Download departure details as Excel with comprehensive booking data",
+        "tags": ["offering-date"]
+      }
+    },
+    "/offering-date/all-departures/download": {
+      "get": {
+        "operationId": "OfferingDateController_downloadAllDeparturesPdf",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All departures PDF downloaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Failed to generate all departures PDF"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Download all upcoming departures as PDF report",
+        "tags": ["offering-date"]
+      }
+    },
+    "/offering-date/all-departures/download-excel": {
+      "get": {
+        "operationId": "OfferingDateController_downloadAllDeparturesExcel",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All departures Excel downloaded successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Failed to generate all departures Excel"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Download all upcoming departures as Excel with comprehensive data",
         "tags": ["offering-date"]
       }
     },
@@ -4707,14 +4797,14 @@
     }
   },
   "info": {
-    "title": "gokredo Backend API",
-    "description": "The gokredo Backend API description",
+    "title": "Gokredo Backend API",
+    "description": "The Gokredo Backend API description",
     "version": "1.0",
     "contact": {}
   },
   "tags": [
     {
-      "name": "gokredo",
+      "name": "Gokredo",
       "description": ""
     }
   ],
@@ -4871,7 +4961,13 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["NEW", "CONTACTED", "INTERESTED", "NOT_INTERESTED"],
+            "enum": [
+              "NEW",
+              "CONTACTED",
+              "INTERESTED",
+              "NOT_INTERESTED",
+              "BOOKED"
+            ],
             "example": "CONTACTED",
             "description": "New lead status"
           }
@@ -4899,6 +4995,32 @@
             "nullable": true
           }
         }
+      },
+      "CreateContactDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "John Doe",
+            "description": "Name of the person contacting"
+          },
+          "email": {
+            "type": "string",
+            "example": "john@example.com",
+            "description": "Email address (at least one of email or phone is required)"
+          },
+          "phone": {
+            "type": "string",
+            "example": "9876543210",
+            "description": "Phone number (at least one of email or phone is required)"
+          },
+          "message": {
+            "type": "string",
+            "example": "I would like to know more about your trekking packages.",
+            "description": "The message content"
+          }
+        },
+        "required": ["message"]
       },
       "OnboardOperatorDto": {
         "type": "object",

@@ -154,6 +154,44 @@ export const offeringService = {
     return { blob: response.data, filename }
   },
 
+  // Download all departures PDF (authenticated operator)
+  downloadAllDeparturesPdf: async (): Promise<{
+    blob: Blob
+    filename: string
+  }> => {
+    const response = await apiClient.get<Blob>(
+      '/offering-date/all-departures/download',
+      {
+        responseType: 'blob',
+      },
+    )
+
+    const contentDisposition = response.headers['content-disposition']
+    const filenameMatch = contentDisposition?.match(/filename="(.+)"/)
+    const filename = filenameMatch?.[1] || 'all-departures.pdf'
+
+    return { blob: response.data, filename }
+  },
+
+  // Download all departures Excel (authenticated operator)
+  downloadAllDeparturesExcel: async (): Promise<{
+    blob: Blob
+    filename: string
+  }> => {
+    const response = await apiClient.get<Blob>(
+      '/offering-date/all-departures/download-excel',
+      {
+        responseType: 'blob',
+      },
+    )
+
+    const contentDisposition = response.headers['content-disposition']
+    const filenameMatch = contentDisposition?.match(/filename="(.+)"/)
+    const filename = filenameMatch?.[1] || 'all-departures.xlsx'
+
+    return { blob: response.data, filename }
+  },
+
   // Get available treks for creating offerings (authenticated operator)
   getAvailableTreks: async (params?: {
     page?: number
