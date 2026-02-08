@@ -33,7 +33,7 @@ export function UpcomingDeparturesSection() {
           <p className="text-sm text-[#6B7280] mt-1">
             {treksLoading
               ? 'Loading...'
-              : `${upcomingDepartures.length} scheduled departures`}
+              : `${upcomingDepartures.length} scheduled departures in the upcoming month`}
           </p>
         </div>
         <Button
@@ -79,7 +79,8 @@ export function UpcomingDeparturesSection() {
             No Upcoming Departures
           </h3>
           <p className="text-[#6B7280] max-w-md mx-auto">
-            You don't have any scheduled departures at the moment.
+            You don't have any scheduled departures in the upcoming month at the
+            moment.
           </p>
         </div>
       ) : (

@@ -4,6 +4,30 @@ import { useWeeklyRevenue } from '@/app/lib/hooks/analytics/useAnalytics'
 import ReactECharts from 'echarts-for-react'
 import { ChartWrapper } from './ChartWrapper'
 
+// Format numbers in Indian numbering system (K, L, Cr)
+function formatIndianNumber(num: number): string {
+  const crore = 10000000 // 1 Cr = 1,00,00,000
+  const lakh = 100000 // 1 L = 1,00,000
+  const thousand = 1000 // 1 K = 1,000
+
+  if (num >= crore) {
+    const crores = num / crore
+    return crores % 1 === 0
+      ? `${crores.toFixed(0)}Cr`
+      : `${crores.toFixed(2)}Cr`
+  } else if (num >= lakh) {
+    const lakhs = num / lakh
+    return lakhs % 1 === 0 ? `${lakhs.toFixed(0)}L` : `${lakhs.toFixed(2)}L`
+  } else if (num >= thousand) {
+    const thousands = num / thousand
+    return thousands % 1 === 0
+      ? `${thousands.toFixed(0)}K`
+      : `${thousands.toFixed(2)}K`
+  }
+
+  return num.toString()
+}
+
 export function RevenuePerWeekChart() {
   const {
     data: apiData,
@@ -100,7 +124,7 @@ export function RevenuePerWeekChart() {
       axisLabel: {
         color: '#6B7280',
         fontSize: 11,
-        formatter: (value: number) => `₹${(value / 1000).toFixed(0)}k`,
+        formatter: (value: number) => `₹${formatIndianNumber(value)}`,
       },
     },
     series: [
