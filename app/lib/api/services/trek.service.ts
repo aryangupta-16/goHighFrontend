@@ -1,10 +1,10 @@
-import { apiClient } from '../client'
 import type {
-  TrekResponseDto,
-  RequestTrekDto,
   AdminUpdateTrekDto,
+  RequestTrekDto,
+  TrekResponseDto,
   UpdateTrekStatusDto,
 } from '@/app/lib/api/types'
+import { apiClient } from '../client'
 
 export const trekService = {
   // Get all treks (public)
@@ -16,6 +16,12 @@ export const trekService = {
   // Get trek by ID (public)
   getTrekById: async (id: string): Promise<TrekResponseDto> => {
     const response = await apiClient.get<TrekResponseDto>(`/trek/${id}`)
+    return response.data
+  },
+
+  // Get trek by slug (public, recommended for SEO)
+  getTrekBySlug: async (slug: string): Promise<TrekResponseDto> => {
+    const response = await apiClient.get<TrekResponseDto>(`/trek/slug/${slug}`)
     return response.data
   },
 

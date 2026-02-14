@@ -24,6 +24,7 @@ export interface SeasonGuide {
 
 export interface TrekResponseDto {
   id: string
+  slug?: string // URL-friendly slug for SEO
   title: string
   tagline?: string
   location: string

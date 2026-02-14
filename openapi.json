@@ -1013,6 +1013,41 @@
         "tags": ["trek"]
       }
     },
+    "/trek/slug/{slug}": {
+      "get": {
+        "description": "Retrieve trek details using a URL-friendly slug instead of UUID. Recommended for public-facing pages and SEO.",
+        "operationId": "TrekController_getTrekBySlug",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "description": "Trek slug (e.g., kedarkantha-trek)",
+            "schema": {
+              "example": "kedarkantha-trek",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trek details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrekResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Trek not found"
+          }
+        },
+        "summary": "Get trek details by slug (SEO-friendly)",
+        "tags": ["trek"]
+      }
+    },
     "/trek/request": {
       "post": {
         "operationId": "TrekController_requestTrek",
@@ -5934,6 +5969,11 @@
             "type": "string",
             "example": "Kedarkantha Trek"
           },
+          "slug": {
+            "type": "object",
+            "example": "kedarkantha-trek",
+            "description": "URL-friendly slug for SEO"
+          },
           "tagline": {
             "type": "object",
             "example": "Winter Trek with Snow-Covered Peaks"
@@ -6211,6 +6251,11 @@
           "title": {
             "type": "string",
             "example": "Updated Trek Title"
+          },
+          "slug": {
+            "type": "string",
+            "example": "updated-trek-title",
+            "description": "URL-friendly slug for SEO (lowercase, hyphens only)"
           },
           "location": {
             "type": "string",
