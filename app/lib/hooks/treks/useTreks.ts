@@ -1,10 +1,10 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { trekService } from '@/app/lib/api/services'
 import type {
-  RequestTrekDto,
   AdminUpdateTrekDto,
+  RequestTrekDto,
   UpdateTrekStatusDto,
 } from '@/app/lib/api/types'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 // Query keys
 export const trekKeys = {
@@ -14,6 +14,8 @@ export const trekKeys = {
     [...trekKeys.lists(), filters] as const,
   details: () => [...trekKeys.all, 'detail'] as const,
   detail: (id: string) => [...trekKeys.details(), id] as const,
+  detailBySlug: (slug: string) =>
+    [...trekKeys.details(), 'slug', slug] as const,
 }
 
 /**
@@ -36,6 +38,17 @@ export function useTrek(id: string) {
     queryKey: trekKeys.detail(id),
     queryFn: () => trekService.getTrekById(id),
     enabled: !!id,
+  })
+}
+
+/**
+ * Hook to fetch trek by slug (recommended for SEO)
+ */
+export function useTrekBySlug(slug: string) {
+  return useQuery({
+    queryKey: trekKeys.detailBySlug(slug),
+    queryFn: () => trekService.getTrekBySlug(slug),
+    enabled: !!slug,
   })
 }
 

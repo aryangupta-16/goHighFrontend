@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import { Trek } from '@/app/data/treks'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { Trek } from '@/app/data/treks'
+import { useState } from 'react'
 
 interface OperatorTrekCardProps {
   trek: Trek
@@ -20,7 +20,9 @@ export default function OperatorTrekCard({
   index,
 }: OperatorTrekCardProps) {
   const [imageError, setImageError] = useState(false)
-  const linkHref = offeringId ? `/offering/${offeringId}` : `/treks/${trek.id}`
+  const linkHref = offeringId
+    ? `/offering/${offeringId}`
+    : `/treks/${trek.slug || trek.id}`
 
   return (
     <motion.div

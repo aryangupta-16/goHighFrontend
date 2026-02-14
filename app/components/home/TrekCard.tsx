@@ -56,7 +56,7 @@ export default function TrekCard({ trek, index }: TrekCardProps) {
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className="group relative"
     >
-      <Link href={`/treks/${trek.id}`}>
+      <Link href={`/treks/${trek.slug || trek.id}`}>
         <div className="bg-white rounded-lg sm:rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
           {/* Image Container - Compact on mobile */}
           <div className="relative h-40 sm:h-64 overflow-hidden">

@@ -70,7 +70,12 @@ export interface OfferingReviewResponse {
 }
 
 export interface GetOfferingReviewsParams {
-  sortBy?: 'recent' | 'oldest' | 'highestRating' | 'lowestRating' | 'mostHelpful'
+  sortBy?:
+    | 'recent'
+    | 'oldest'
+    | 'highestRating'
+    | 'lowestRating'
+    | 'mostHelpful'
   minRating?: number
   maxRating?: number
   verifiedOnly?: boolean

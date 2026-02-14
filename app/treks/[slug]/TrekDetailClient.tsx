@@ -8,7 +8,6 @@ import { Toast } from '@/app/components/ui/Toast'
 import type { TrekResponseDto } from '@/app/lib/api/types'
 import { useOfferingsByTrek } from '@/app/lib/hooks/offerings/useOfferings'
 import { useReviewsByTrek } from '@/app/lib/hooks/reviews/useReviews'
-import { useTrek } from '@/app/lib/hooks/treks/useTreks'
 import { trackTrekViewed } from '@/app/lib/utils/analytics'
 import { shareOrCopy } from '@/app/lib/utils/share'
 import { motion } from 'framer-motion'
@@ -21,19 +20,18 @@ import {
   Users,
 } from 'lucide-react'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
-import React, { use, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
-interface TrekDetailPageProps {
-  params: Promise<{
-    id: string
-  }>
+interface TrekDetailClientProps {
+  initialTrek: TrekResponseDto
 }
 
 type TabType = 'overview' | 'story' | 'seasons' | 'fitness' | 'faqs'
 
-export default function TrekDetailPage({ params }: TrekDetailPageProps) {
-  const { id } = use(params)
+export default function TrekDetailClient({
+  initialTrek,
+}: TrekDetailClientProps) {
+  const trek = initialTrek
   const [stickyBarVisible, setStickyBarVisible] = useState(false)
   const [activeTab, setActiveTab] = useState<TabType>('overview')
   const [imageCarouselIndex, setImageCarouselIndex] = useState(0)
@@ -54,15 +52,9 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const {
-    data: apiTrek,
-    isLoading: trekLoading,
-    isError: trekError,
-  } = useTrek(id)
-  const { data: offerings } = useOfferingsByTrek(id)
-  const { data: reviews } = useReviewsByTrek(id)
+  const { data: offerings } = useOfferingsByTrek(trek.id)
+  const { data: reviews } = useReviewsByTrek(trek.id)
 
-  const trek = apiTrek as TrekResponseDto | undefined
   const offeringsList = offerings || []
   const trekImages = trek?.images || []
 
@@ -72,23 +64,6 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
       trackTrekViewed(trek.id, trek.title)
     }
   }, [trek?.id])
-
-  if (trekError && !trekLoading) {
-    notFound()
-  }
-
-  if (trekLoading) {
-    return (
-      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#2F6F4E] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-600 font-semibold">Loading trek details...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (!trek) return null
 
   const reviewCount = trek.reviewCount ?? reviews?.length ?? 0
   const rating =
@@ -115,8 +90,8 @@ export default function TrekDetailPage({ params }: TrekDetailPageProps) {
 
     const url = window.location.href
     const result = await shareOrCopy({
-      title: `${trek.title} | gokredo`,
-      text: trek.tagline || `Check out ${trek.title} on gokredo`,
+      title: `${trek.title} | Gokredo`,
+      text: trek.tagline || `Check out ${trek.title} on Gokredo`,
       url,
     })
 

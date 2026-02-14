@@ -1,15 +1,15 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { Button } from '@/app/components/ui/Button'
+import type { BookingResponseDto } from '@/app/lib/api/types/booking'
 import {
   ArrowBack,
-  Mail,
-  Phone,
   CalendarMonth,
+  Mail,
   People,
+  Phone,
 } from '@mui/icons-material'
-import type { BookingResponseDto } from '@/app/lib/api/types/booking'
+import { useRouter } from 'next/navigation'
 
 interface BookingDetailsProps {
   booking: BookingResponseDto

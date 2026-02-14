@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { motion } from 'framer-motion'
 import { TrekDifficulty, TrekResponseDto } from '@/app/lib/api/types'
 import { trackTrekClicked } from '@/app/lib/utils/analytics'
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import Link from 'next/link'
+import React, { useState } from 'react'
 
 interface TrekListCardProps {
   trek: TrekResponseDto & { tags?: string[] }
@@ -34,7 +34,9 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
   // Build images array with fallback, normalizing to strings and filtering out empty values
   const normalizedImages = (trek.images || [])
     .map(img => img?.imageUrl)
-    .filter((img): img is string => typeof img === 'string' && img.trim() !== '')
+    .filter(
+      (img): img is string => typeof img === 'string' && img.trim() !== '',
+    )
 
   const images = [
     ...normalizedImages,
@@ -75,7 +77,7 @@ export default function TrekListCard({ trek, index }: TrekListCardProps) {
       onHoverEnd={() => setIsHovered(false)}
     >
       <Link
-        href={`/treks/${trek.id}`}
+        href={`/treks/${trek.slug || trek.id}`}
         onClick={() => trackTrekClicked(trek.id, trek.title)}
       >
         <motion.div

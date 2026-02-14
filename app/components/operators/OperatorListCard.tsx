@@ -1,11 +1,11 @@
 'use client'
 
-import React, { useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { motion } from 'framer-motion'
 import { Operator } from '@/app/data/operators'
 import { trackOperatorClicked } from '@/app/lib/utils/analytics'
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useState } from 'react'
 
 interface OperatorListCardProps {
   operator: Operator
@@ -37,7 +37,7 @@ export default function OperatorListCard({
       whileHover={{ y: -6, transition: { duration: 0.2 } }}
     >
       <Link
-        href={`/operators/${operator.id}`}
+        href={`/operators/${operator.slug || operator.id}`}
         onClick={() => trackOperatorClicked(operator.id, operator.operatorName)}
       >
         <div className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 h-full border border-gray-100">

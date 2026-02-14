@@ -1,58 +1,37 @@
 'use client'
 
-import React, { useState, use, useEffect } from 'react'
-import Link from 'next/link'
-import Image from 'next/image'
-import { motion } from 'framer-motion'
-import { notFound } from 'next/navigation'
-import { useOperator } from '@/app/lib/hooks/operators/useOperators'
-import { useReviewsByOperator } from '@/app/lib/hooks/reviews/useReviews'
-import { useOfferingsByOperator } from '@/app/lib/hooks/offerings/useOfferings'
-import OperatorTrekCard from '@/app/components/operators/OperatorTrekCard'
 import OperatorContactInfo from '@/app/components/operator/OperatorContactInfo'
+import OperatorTrekCard from '@/app/components/operators/OperatorTrekCard'
+import type { OperatorDetailDto } from '@/app/lib/api/types'
+import { useOfferingsByOperator } from '@/app/lib/hooks/offerings/useOfferings'
+import { useReviewsByOperator } from '@/app/lib/hooks/reviews/useReviews'
 import { trackOperatorViewed } from '@/app/lib/utils/analytics'
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
 
-export default function OperatorDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>
-}) {
-  const { id } = use(params)
-  const { data: apiOperator, isLoading: operatorLoading } = useOperator(id)
-  const { data: reviews } = useReviewsByOperator(id)
+interface OperatorDetailClientProps {
+  initialOperator: OperatorDetailDto
+}
+
+export default function OperatorDetailClient({
+  initialOperator,
+}: OperatorDetailClientProps) {
+  const operator = initialOperator
+  const [imageError, setImageError] = useState(false)
+
+  const { data: reviews } = useReviewsByOperator(operator.id)
   const { data: offerings, isLoading: offeringsLoading } =
-    useOfferingsByOperator(id)
+    useOfferingsByOperator(operator.id)
 
   // Track operator viewed
   useEffect(() => {
-    if (apiOperator) {
-      trackOperatorViewed(apiOperator.id, apiOperator.operatorName)
+    if (operator) {
+      trackOperatorViewed(operator.id, operator.operatorName)
     }
-  }, [apiOperator?.id])
+  }, [operator?.id])
 
-  // Use only API data
-  const operator = apiOperator
-  
-  const [imageError, setImageError] = useState(false)
-
-  const isLoading = operatorLoading || offeringsLoading
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-[#F7F8F5] flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#2F6F4E] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-600">Loading operator details...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (!operator) {
-    notFound()
-  }
-
-  // Use offerings from API - each offering includes trek details
   const operatorOfferings = offerings || []
 
   return (
@@ -105,7 +84,9 @@ export default function OperatorDetailPage({
             {/* Info */}
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">{operator.operatorName}</h1>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">
+                  {operator.operatorName}
+                </h1>
                 {operator.verifiedAt && (
                   <span className="bg-white text-[#2F6F4E] px-3 py-1 rounded-full text-sm font-bold flex items-center gap-1">
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
