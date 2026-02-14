@@ -925,6 +925,41 @@
         "tags": ["operator"]
       }
     },
+    "/operator/slug/{slug}": {
+      "get": {
+        "description": "Retrieve operator details using a URL-friendly slug instead of UUID. Recommended for public-facing pages and SEO.",
+        "operationId": "OperatorController_getOperatorBySlug",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "description": "Operator slug (e.g., mountain-explorers-pvt-ltd)",
+            "schema": {
+              "example": "mountain-explorers-pvt-ltd",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operator details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Operator not found"
+          }
+        },
+        "summary": "Get operator details by slug (SEO-friendly)",
+        "tags": ["operator"]
+      }
+    },
     "/trek": {
       "get": {
         "operationId": "TrekController_getAllTreks",
@@ -5702,6 +5737,12 @@
             "type": "string",
             "example": "Mountain Explorers Pvt Ltd"
           },
+          "slug": {
+            "type": "object",
+            "example": "mountain-explorers-pvt-ltd",
+            "description": "URL-friendly slug for SEO",
+            "nullable": true
+          },
           "operatorLogo": {
             "type": "object",
             "example": "https://example.com/logo.png",
@@ -5764,6 +5805,7 @@
         "required": [
           "id",
           "operatorName",
+          "slug",
           "operatorLogo",
           "operatingRegion",
           "email",
@@ -5816,6 +5858,12 @@
           "operatorName": {
             "type": "string",
             "example": "Mountain Explorers Pvt Ltd"
+          },
+          "slug": {
+            "type": "object",
+            "example": "mountain-explorers-pvt-ltd",
+            "description": "URL-friendly slug for SEO",
+            "nullable": true
           },
           "address": {
             "type": "object",
@@ -5904,6 +5952,7 @@
         "required": [
           "id",
           "operatorName",
+          "slug",
           "address",
           "operatorLogo",
           "operatingRegion",

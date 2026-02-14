@@ -5,6 +5,7 @@ export type OperatorStatus = 'pending' | 'approved' | 'rejected' | 'suspended'
 
 export interface OperatorListItemDto {
   id: string
+  slug?: string // URL-friendly slug for SEO
   operatorName: string
   operatorLogo: string | null
   operatingRegion: string | null
@@ -30,6 +31,7 @@ export interface OperatorsListResponseDto {
 
 export interface OperatorDetailDto {
   id: string
+  slug?: string // URL-friendly slug for SEO
   operatorName: string
   address: string | null
   operatorLogo: string | null

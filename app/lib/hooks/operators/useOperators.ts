@@ -1,12 +1,12 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   operatorService,
   type GetOperatorsParams,
 } from '@/app/lib/api/services'
 import type { OnboardOperatorDto } from '@/app/lib/api/types'
-import { useRouter } from 'next/navigation'
 import { useAuthStore } from '@/app/lib/store'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
+import { useRouter } from 'next/navigation'
 
 // Query keys
 export const operatorKeys = {
@@ -16,6 +16,8 @@ export const operatorKeys = {
     [...operatorKeys.lists(), params] as const,
   details: () => [...operatorKeys.all, 'detail'] as const,
   detail: (id: string) => [...operatorKeys.details(), id] as const,
+  detailBySlug: (slug: string) =>
+    [...operatorKeys.details(), 'slug', slug] as const,
   profile: () => [...operatorKeys.all, 'profile'] as const,
   dashboard: () => [...operatorKeys.all, 'dashboard'] as const,
   dashboardMetrics: () => [...operatorKeys.all, 'dashboard-metrics'] as const,
@@ -45,6 +47,17 @@ export function useOperator(id: string) {
 }
 
 /**
+ * Hook to fetch operator by slug (recommended for SEO)
+ */
+export function useOperatorBySlug(slug: string) {
+  return useQuery({
+    queryKey: operatorKeys.detailBySlug(slug),
+    queryFn: () => operatorService.getOperatorBySlug(slug),
+    enabled: !!slug,
+  })
+}
+
+/**
  * Hook to onboard operator
  */
 export function useOnboardOperator() {
@@ -65,10 +78,15 @@ export function useOnboardOperator() {
         if (error.response?.status === 403) {
           // Check if it's an email verification error
           const errorData = error.response?.data as any
-          if (errorData?.message?.includes('email') || errorData?.message?.includes('verified')) {
+          if (
+            errorData?.message?.includes('email') ||
+            errorData?.message?.includes('verified')
+          ) {
             // Redirect to email verification page
             if (user?.email) {
-              router.push(`/auth/verify-email?email=${encodeURIComponent(user.email)}`)
+              router.push(
+                `/auth/verify-email?email=${encodeURIComponent(user.email)}`,
+              )
             }
           }
         }

@@ -1,13 +1,13 @@
-import { apiClient } from '../client'
 import type {
-  OperatorsListResponseDto,
-  OperatorDetailDto,
-  OnboardOperatorDto,
-  OperatorProfileResponseDto,
-  DashboardStatsDto,
   DashboardMetricsResponseDto,
+  DashboardStatsDto,
+  OnboardOperatorDto,
+  OperatorDetailDto,
+  OperatorProfileResponseDto,
+  OperatorsListResponseDto,
   UpcomingTreksResponseDto,
 } from '@/app/lib/api/types'
+import { apiClient } from '../client'
 
 export interface GetOperatorsParams {
   search?: string
@@ -38,6 +38,14 @@ export const operatorService = {
   // Get operator by ID (public)
   getOperatorById: async (id: string): Promise<OperatorDetailDto> => {
     const response = await apiClient.get<OperatorDetailDto>(`/operator/${id}`)
+    return response.data
+  },
+
+  // Get operator by slug (public, recommended for SEO)
+  getOperatorBySlug: async (slug: string): Promise<OperatorDetailDto> => {
+    const response = await apiClient.get<OperatorDetailDto>(
+      `/operator/slug/${slug}`,
+    )
     return response.data
   },
 

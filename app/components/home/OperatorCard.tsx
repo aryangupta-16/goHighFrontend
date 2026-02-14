@@ -1,10 +1,10 @@
 'use client'
 
-import React, { useState } from 'react'
+import { Operator } from '@/app/data/operators'
+import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { Operator } from '@/app/data/operators'
+import { useState } from 'react'
 
 interface OperatorCardProps {
   operator: Operator
@@ -33,7 +33,7 @@ export default function OperatorCard({ operator, index }: OperatorCardProps) {
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className="group"
     >
-      <Link href={`/operators/${operator.id}`}>
+      <Link href={`/operators/${operator.slug || operator.id}`}>
         <div className="bg-white rounded-lg sm:rounded-2xl overflow-hidden shadow-md hover:shadow-lg sm:hover:shadow-2xl transition-all duration-300 h-full">
           {/* Header with Logo - Compact on mobile */}
           <div className="relative h-20 sm:h-32 bg-gradient-to-br from-[#2F6F4E] to-[#1a4029]">
@@ -143,7 +143,9 @@ export default function OperatorCard({ operator, index }: OperatorCardProps) {
                   d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                 />
               </svg>
-              <span className="line-clamp-1">{operator.operatingRegion || 'Multiple Regions'}</span>
+              <span className="line-clamp-1">
+                {operator.operatingRegion || 'Multiple Regions'}
+              </span>
             </div>
 
             {/* Email - Hidden on mobile */}

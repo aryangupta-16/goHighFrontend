@@ -1,20 +1,22 @@
 import { operatorService } from '@/app/lib/api/services'
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import OperatorDetailClient from './OperatorDetailClient'
 
-interface OperatorLayoutProps {
-  children: React.ReactNode
-  params: Promise<{ id: string }>
+interface OperatorSlugPageProps {
+  params: Promise<{
+    slug: string
+  }>
 }
 
+// Generate metadata for SEO
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ id: string }>
-}): Promise<Metadata> {
-  const { id } = await params
+}: OperatorSlugPageProps): Promise<Metadata> {
+  const { slug } = await params
 
   try {
-    const operator = await operatorService.getOperatorById(id)
+    const operator = await operatorService.getOperatorBySlug(slug)
 
     const rating = operator.averageRating
       ? operator.averageRating.toFixed(1)
@@ -26,7 +28,7 @@ export async function generateMetadata({
 
     return {
       title: `${operator.operatorName} - Trek Operator ${rating}⭐ | Gokredo`,
-      description: `Book treks with ${operator.operatorName}, a verified trek operator on Gokredo. Rating: ${rating}/5 (${reviewText}). ${operator.totalOfferings} offerings available.`,
+      description: `Book treks with ${operator.operatorName}, a verified trek operator on Gokredo. Rating: ${rating}/5 (${reviewText}). ${operator.totalOfferings} trek offerings available.`,
       keywords: [
         operator.operatorName,
         'trek operator',
@@ -34,6 +36,7 @@ export async function generateMetadata({
         ...(operator.operatingRegion ? [operator.operatingRegion] : []),
         'trekking company',
         'Himalayan treks',
+        'adventure travel',
       ],
       openGraph: {
         title: `${operator.operatorName} - Trek Operator`,
@@ -57,14 +60,29 @@ export async function generateMetadata({
     }
   } catch (error) {
     return {
-      title: 'Trek Operator | Gokredo',
-      description: 'Discover verified trek operators across the Himalayas.',
+      title: 'Trek Operator Not Found | Gokredo',
+      description: 'The requested trek operator could not be found.',
     }
   }
 }
 
-export default async function OperatorLayout({
-  children,
-}: OperatorLayoutProps) {
-  return children
+// Server component that fetches data and renders client component
+export default async function OperatorSlugPage({
+  params,
+}: OperatorSlugPageProps) {
+  const { slug } = await params
+
+  let operator
+  try {
+    operator = await operatorService.getOperatorBySlug(slug)
+  } catch (error) {
+    notFound()
+  }
+
+  if (!operator) {
+    notFound()
+  }
+
+  // Pass initial operator data to client component
+  return <OperatorDetailClient initialOperator={operator} />
 }
