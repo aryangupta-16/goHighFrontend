@@ -2,6 +2,7 @@
 export * from './admin.types'
 export * from './auth'
 export * from './booking'
+export * from './community'
 export * from './leads'
 export * from './offering'
 export * from './offering-image'

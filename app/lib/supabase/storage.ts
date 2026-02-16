@@ -4,8 +4,10 @@ const OFFERING_BUCKET_NAME =
   process.env.NEXT_PUBLIC_OFFERING_BUCKET_NAME || 'offering-images'
 const TREK_BUCKET_NAME =
   process.env.NEXT_PUBLIC_TREK_BUCKET_NAME || 'trek-images'
+const COMMUNITY_BUCKET_NAME =
+  process.env.NEXT_PUBLIC_COMMUNITY_BUCKET_NAME || 'community-images'
 
-export type UploadType = 'offering' | 'trek'
+export type UploadType = 'offering' | 'trek' | 'community'
 
 export interface UploadImageOptions {
   file: File
@@ -34,7 +36,9 @@ function sanitizeFilename(filename: string): string {
  * Get bucket name based on upload type
  */
 function getBucketName(uploadType: UploadType = 'offering'): string {
-  return uploadType === 'trek' ? TREK_BUCKET_NAME : OFFERING_BUCKET_NAME
+  if (uploadType === 'trek') return TREK_BUCKET_NAME
+  if (uploadType === 'community') return COMMUNITY_BUCKET_NAME
+  return OFFERING_BUCKET_NAME
 }
 
 /**

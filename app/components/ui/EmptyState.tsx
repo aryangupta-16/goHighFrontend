@@ -1,5 +1,5 @@
-import { ReactNode } from 'react'
 import { motion } from 'framer-motion'
+import { ReactNode } from 'react'
 import { Button } from './Button'
 
 interface EmptyStateProps {
@@ -7,6 +7,7 @@ interface EmptyStateProps {
   title: string
   description: string
   actionLabel?: string
+  actionHref?: string
   onAction?: () => void
 }
 
@@ -15,6 +16,7 @@ export function EmptyState({
   title,
   description,
   actionLabel,
+  actionHref,
   onAction,
 }: EmptyStateProps) {
   return (
@@ -50,15 +52,21 @@ export function EmptyState({
       >
         {description}
       </motion.p>
-      {actionLabel && onAction && (
+      {actionLabel && (onAction || actionHref) && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
         >
-          <Button onClick={onAction} variant="gradient">
-            {actionLabel}
-          </Button>
+          {actionHref ? (
+            <a href={actionHref}>
+              <Button variant="gradient">{actionLabel}</Button>
+            </a>
+          ) : (
+            <Button onClick={onAction} variant="gradient">
+              {actionLabel}
+            </Button>
+          )}
         </motion.div>
       )}
     </motion.div>
