@@ -1,9 +1,19 @@
 'use client'
 
+import { CheckCircle, Close, Error, Info, Warning } from '@mui/icons-material'
 import { useEffect, useState } from 'react'
-import { CheckCircle, Error, Warning, Info, Close } from '@mui/icons-material'
 
 export type ToastVariant = 'success' | 'error' | 'warning' | 'info'
+
+// Toast event emitter
+let toastEmitter: ((message: string, variant: ToastVariant) => void) | null =
+  null
+
+export function showToast(message: string, variant: ToastVariant = 'info') {
+  if (toastEmitter) {
+    toastEmitter(message, variant)
+  }
+}
 
 interface ToastProps {
   message: string

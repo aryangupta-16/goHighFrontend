@@ -7,6 +7,7 @@ export type NavItem = {
 
 export const TRAVELLER_NAV_ITEMS: NavItem[] = [
   { label: 'Explore Treks', href: '/treks' },
+  { label: 'Community', href: '/community' },
   { label: 'My Bookings', href: '/traveller/bookings' },
   { label: 'Operators', href: '/operators' },
   { label: 'For Organizers', href: '/operator' },
