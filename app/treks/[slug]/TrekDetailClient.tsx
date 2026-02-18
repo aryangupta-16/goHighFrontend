@@ -294,26 +294,28 @@ export default function TrekDetailClient({
         {/* TABS SECTION */}
         <div className="mb-12">
           {/* Tab Navigation */}
-          <div className="flex gap-2 border-b-2 border-[#E5E7EB] mb-8 overflow-x-auto">
-            {[
-              { id: 'overview', label: 'Overview', icon: Leaf },
-              { id: 'story', label: 'Story', icon: Users },
-              { id: 'seasons', label: 'Best Seasons', icon: Calendar },
-              { id: 'fitness', label: 'Fitness', icon: Users },
-              { id: 'faqs', label: 'FAQs', icon: MessageCircle },
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as TabType)}
-                className={`py-4 px-6 font-semibold transition-all whitespace-nowrap ${
-                  activeTab === tab.id
-                    ? 'text-[#2F6F4E] border-b-4 border-[#2F6F4E]'
-                    : 'text-[#6B7280] hover:text-[#1C1E1A]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="sticky top-15 z-30 bg-[#F7F8F5] py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+            <div className="flex gap-2 border-b-2 border-[#E5E7EB] overflow-x-auto">
+              {[
+                { id: 'overview', label: 'Overview', icon: Leaf },
+                { id: 'story', label: 'Story', icon: Users },
+                { id: 'seasons', label: 'Best Seasons', icon: Calendar },
+                { id: 'fitness', label: 'Fitness', icon: Users },
+                { id: 'faqs', label: 'FAQs', icon: MessageCircle },
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as TabType)}
+                  className={`py-4 px-6 font-semibold transition-all whitespace-nowrap ${
+                    activeTab === tab.id
+                      ? 'text-[#2F6F4E] border-b-4 border-[#2F6F4E]'
+                      : 'text-[#6B7280] hover:text-[#1C1E1A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Tab Content */}
@@ -322,6 +324,7 @@ export default function TrekDetailClient({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
+            className="mt-8"
           >
             {/* Overview Tab */}
             {activeTab === 'overview' && (
