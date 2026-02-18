@@ -1,12 +1,12 @@
 'use client'
 
-import React, { useMemo } from 'react'
 import {
   ChevronLeftRounded,
   ChevronRightRounded,
   EventAvailableRounded,
   EventBusyRounded,
 } from '@mui/icons-material'
+import { useMemo } from 'react'
 import { Button } from './Button'
 
 interface CalendarDate {
@@ -57,6 +57,11 @@ export function Calendar({
     const days: CalendarDate[] = []
     const today = new Date()
     today.setHours(0, 0, 0, 0)
+
+    // Set max date to 90 days from today
+    const maxDate = new Date()
+    maxDate.setDate(maxDate.getDate() + 90)
+    maxDate.setHours(0, 0, 0, 0)
 
     // Previous month days
     const prevMonthLastDay = new Date(year, month, 0).getDate()
@@ -113,21 +118,31 @@ export function Calendar({
   }, [currentDate, markedDates])
 
   const handlePreviousMonth = () => {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
     const newDate = new Date(
       currentDate.getFullYear(),
       currentDate.getMonth() - 1,
       1,
     )
-    onDateChange(newDate)
+    // Don't go before current month
+    if (newDate >= new Date(today.getFullYear(), today.getMonth(), 1)) {
+      onDateChange(newDate)
+    }
   }
 
   const handleNextMonth = () => {
+    const maxDate = new Date()
+    maxDate.setDate(maxDate.getDate() + 90)
     const newDate = new Date(
       currentDate.getFullYear(),
       currentDate.getMonth() + 1,
       1,
     )
-    onDateChange(newDate)
+    // Don't go beyond the month containing the max date
+    if (newDate <= new Date(maxDate.getFullYear(), maxDate.getMonth(), 1)) {
+      onDateChange(newDate)
+    }
   }
 
   const handleToday = () => {
@@ -138,6 +153,24 @@ export function Calendar({
     month: 'long',
     year: 'numeric',
   })
+
+  // Calculate if navigation buttons should be disabled
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const currentMonthStart = new Date(today.getFullYear(), today.getMonth(), 1)
+
+  const maxDate = new Date()
+  maxDate.setDate(maxDate.getDate() + 90)
+  const maxMonthStart = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1)
+
+  const displayedMonthStart = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth(),
+    1,
+  )
+
+  const isPrevDisabled = displayedMonthStart <= currentMonthStart
+  const isNextDisabled = displayedMonthStart >= maxMonthStart
 
   return (
     <div className="bg-white rounded-2xl shadow-sm p-6">
@@ -152,6 +185,7 @@ export function Calendar({
             variant="outline"
             className="px-2 py-2"
             onClick={handlePreviousMonth}
+            disabled={isPrevDisabled}
           >
             <ChevronLeftRounded />
           </Button>
@@ -159,6 +193,7 @@ export function Calendar({
             variant="outline"
             className="px-2 py-2"
             onClick={handleNextMonth}
+            disabled={isNextDisabled}
           >
             <ChevronRightRounded />
           </Button>
@@ -181,15 +216,26 @@ export function Calendar({
       <div className="grid grid-cols-7 gap-2">
         {calendarDays.map((day, index) => {
           const hasEvents = day.events && day.events.length > 0
-          const isPast = day.date < new Date(new Date().setHours(0, 0, 0, 0))
+          const today = new Date()
+          today.setHours(0, 0, 0, 0)
+          const maxDate = new Date()
+          maxDate.setDate(maxDate.getDate() + 90)
+          maxDate.setHours(0, 0, 0, 0)
+
+          const isPast = day.date < today
+          const isBeyondMaxDate = day.date > maxDate
+          const isDisabled = isPast || isBeyondMaxDate
 
           return (
             <button
               key={index}
               onClick={() =>
-                onDateClick && day.isCurrentMonth && onDateClick(day.date)
+                onDateClick &&
+                day.isCurrentMonth &&
+                !isDisabled &&
+                onDateClick(day.date)
               }
-              disabled={!day.isCurrentMonth || isPast}
+              disabled={!day.isCurrentMonth || isDisabled}
               className={`
                 relative min-h-[80px] p-2 rounded-lg border transition-all
                 ${
@@ -198,7 +244,7 @@ export function Calendar({
                     : 'bg-[#F7F8F5] border-transparent text-[#9CA3AF]'
                 }
                 ${day.isToday ? 'border-2 border-[#2F6F4E] bg-[#E6F2EC]' : ''}
-                ${isPast && day.isCurrentMonth ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
+                ${isDisabled && day.isCurrentMonth ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
                 ${!day.isCurrentMonth ? 'cursor-default' : ''}
               `}
             >

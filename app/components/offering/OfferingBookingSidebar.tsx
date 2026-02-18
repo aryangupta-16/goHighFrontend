@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Calendar, Plus, Minus, Check, Clock, Users } from 'lucide-react'
+import { Calendar, Check, Minus, Plus } from 'lucide-react'
+import { useState } from 'react'
 
 interface OfferingBookingSidebarProps {
   price: number
@@ -27,6 +27,13 @@ export default function OfferingBookingSidebar({
   const [selectedDate, setSelectedDate] = useState(nextDeparture || '')
 
   const totalPrice = price * participants
+
+  // Calculate min and max dates (today and 90 days from now)
+  const today = new Date()
+  const minDate = today.toISOString().split('T')[0]
+  const maxDate = new Date()
+  maxDate.setDate(maxDate.getDate() + 90)
+  const maxDateStr = maxDate.toISOString().split('T')[0]
 
   const handleIncrement = () => {
     if (groupSizeMax && participants < groupSizeMax) {
@@ -67,6 +74,8 @@ export default function OfferingBookingSidebar({
             type="date"
             value={selectedDate}
             onChange={e => setSelectedDate(e.target.value)}
+            min={minDate}
+            max={maxDateStr}
             className="flex-1 bg-transparent text-gray-900 font-semibold outline-none"
           />
         </div>
@@ -74,6 +83,7 @@ export default function OfferingBookingSidebar({
           {nextDeparture
             ? `Next available: ${new Date(nextDeparture).toLocaleDateString('en-IN')}`
             : 'Check availability'}
+          {' • '}Book up to 90 days in advance
         </p>
       </div>
 
