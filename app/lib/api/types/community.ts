@@ -26,6 +26,20 @@ export interface CreatePostImageDto {
   caption?: string
 }
 
+// Trek and Operator info
+export interface PostTrekInfo {
+  id: string
+  title: string
+  slug: string
+  location: string
+}
+
+export interface PostOperatorInfo {
+  id: string
+  operatorName: string
+  slug: string
+}
+
 // Post
 export interface CommunityPost {
   id: string
@@ -42,12 +56,17 @@ export interface CommunityPost {
   author: CommunityAuthor
   images?: CommunityPostImage[]
   hasUserReacted?: boolean
+  trek?: PostTrekInfo
+  operator?: PostOperatorInfo
 }
 
 export interface CreatePostDto {
   title: string // 10-200 characters
   content: string // Min 20 characters
   type: CommunityPostType
+  trekId?: string // Optional trek association
+  operatorId?: string // Optional operator association
+  offeringId?: string // Optional offering association
   images?: CreatePostImageDto[] // Max 10 images
 }
 
@@ -145,6 +164,9 @@ export interface UserReactionsResponse {
 export interface GetPostsParams extends PaginationParams {
   sort?: PostSortType
   type?: CommunityPostType
+  trekId?: string // Filter by trek
+  operatorId?: string // Filter by operator
+  offeringId?: string // Filter by offering
 }
 
 export interface SearchPostsParams extends PaginationParams {

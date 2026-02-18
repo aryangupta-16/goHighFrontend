@@ -4930,6 +4930,36 @@
             }
           },
           {
+            "name": "trekId",
+            "required": false,
+            "in": "query",
+            "description": "Filter posts by trek ID",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "type": "string"
+            }
+          },
+          {
+            "name": "operatorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter posts by operator ID",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "type": "string"
+            }
+          },
+          {
+            "name": "offeringId",
+            "required": false,
+            "in": "query",
+            "description": "Filter posts by offering ID",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "type": "string"
+            }
+          },
+          {
             "name": "page",
             "required": false,
             "in": "query",
@@ -4972,6 +5002,36 @@
             "in": "query",
             "schema": {
               "example": "question",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter posts by trek ID",
+            "required": false,
+            "name": "trekId",
+            "in": "query",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter posts by operator ID",
+            "required": false,
+            "name": "operatorId",
+            "in": "query",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter posts by offering ID",
+            "required": false,
+            "name": "offeringId",
+            "in": "query",
+            "schema": {
+              "example": "123e4567-e89b-12d3-a456-426614174000",
               "type": "string"
             }
           },
@@ -8748,6 +8808,21 @@
             "enum": ["question", "win", "tip", "discussion"],
             "example": "question",
             "description": "Type of post"
+          },
+          "trekId": {
+            "type": "string",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "description": "Optional trek ID to associate post with a trek"
+          },
+          "operatorId": {
+            "type": "string",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "description": "Optional operator ID to associate post with an operator"
+          },
+          "offeringId": {
+            "type": "string",
+            "example": "123e4567-e89b-12d3-a456-426614174000",
+            "description": "Optional offering ID to associate post with an offering"
           },
           "images": {
             "description": "Array of images (max 10)",

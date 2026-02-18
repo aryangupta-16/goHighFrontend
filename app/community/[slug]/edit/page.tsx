@@ -1,12 +1,10 @@
 'use client'
 
 import { MarkdownEditor } from '@/app/components/community/MarkdownEditor'
-import { TypeBadge } from '@/app/components/community/TypeBadge'
 import { Button } from '@/app/components/ui/Button'
 import { EmptyState } from '@/app/components/ui/EmptyState'
 import { Input } from '@/app/components/ui/Input'
 import { LoadingSpinner } from '@/app/components/ui/LoadingSpinner'
-import type { CommunityPostType } from '@/app/lib/api/types'
 import { AuthGuard } from '@/app/lib/guards'
 import { usePostBySlug, useUpdatePost } from '@/app/lib/hooks/community'
 import { useAuthStore, useUIStore } from '@/app/lib/store'
@@ -34,7 +32,6 @@ function EditPostPageContent() {
 
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
-  const [type, setType] = useState<CommunityPostType>('discussion')
 
   const [errors, setErrors] = useState<{
     title?: string
@@ -46,7 +43,6 @@ function EditPostPageContent() {
     if (post) {
       setTitle(post.title)
       setContent(post.content)
-      setType(post.type)
     }
   }, [post])
 
@@ -174,19 +170,6 @@ function EditPostPageContent() {
           onSubmit={handleSubmit}
           className="space-y-6"
         >
-          {/* Post Type Display (Read-only) */}
-          <div className="bg-white rounded-xl shadow-md p-6 space-y-4">
-            <label className="block text-sm font-medium text-[#1C1E1A]">
-              Post Type (Cannot be changed)
-            </label>
-            <div className="flex items-center gap-3">
-              <TypeBadge type={type} size="lg" />
-              <span className="text-sm text-gray-600">
-                Post type cannot be changed after creation
-              </span>
-            </div>
-          </div>
-
           {/* Title */}
           <div className="bg-white rounded-xl shadow-md p-6">
             <Input
