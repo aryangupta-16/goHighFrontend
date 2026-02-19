@@ -67,9 +67,14 @@ export const offeringService = {
   // Get offerings by trek ID (public)
   getOfferingsByTrek: async (
     trekId: string,
+    params?: {
+      startDate?: string
+      endDate?: string
+    },
   ): Promise<OfferingResponseDto[]> => {
     const response = await apiClient.get<OfferingResponseDto[]>(
       `/offering/trek/${trekId}`,
+      { params },
     )
     return response.data
   },

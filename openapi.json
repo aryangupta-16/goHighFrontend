@@ -1320,6 +1320,26 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "startDate",
+            "required": false,
+            "in": "query",
+            "description": "Start date for filtering offerings by departure dates (YYYY-MM-DD)",
+            "schema": {
+              "example": "2026-03-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "endDate",
+            "required": false,
+            "in": "query",
+            "description": "End date for filtering offerings by departure dates (YYYY-MM-DD)",
+            "schema": {
+              "example": "2026-03-31",
+              "type": "string"
+            }
           }
         ],
         "responses": {
