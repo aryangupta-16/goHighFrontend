@@ -40,7 +40,7 @@ export default function DepartureDetailsPage() {
     error,
   } = useDepartureDetails(offeringDateId)
 
-  const { mutateAsync: downloadDeparturePdf } = useDownloadDeparturePdf()
+  useDownloadDeparturePdf()
   const { mutateAsync: downloadDepartureExcel, isPending: isDownloadingExcel } =
     useDownloadDepartureExcel()
   const addToast = useUIStore(state => state.addToast)

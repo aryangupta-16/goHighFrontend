@@ -1,5 +1,6 @@
 'use client'
 
+import { CommunityPostsSection } from '@/app/components/community/CommunityPostsSection'
 import CompareModal from '@/app/components/offering/CompareModal'
 import SimpleOfferingCard from '@/app/components/treks/SimpleOfferingCard'
 import StickyInfoBar from '@/app/components/treks/StickyInfoBar'
@@ -636,6 +637,8 @@ export default function TrekDetailClient({
           </motion.div>
         )}
       </div>
+
+      <CommunityPostsSection trekId={trek.id} />
 
       {toast && (
         <Toast
