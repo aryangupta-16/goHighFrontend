@@ -64,10 +64,16 @@ export function useMyOfferings(params?: {
 /**
  * Hook to fetch offerings for a specific trek
  */
-export function useOfferingsByTrek(trekId: string) {
+export function useOfferingsByTrek(
+  trekId: string,
+  params?: {
+    startDate?: string
+    endDate?: string
+  },
+) {
   return useQuery({
-    queryKey: offeringKeys.byTrek(trekId),
-    queryFn: () => offeringService.getOfferingsByTrek(trekId),
+    queryKey: [...offeringKeys.byTrek(trekId), params] as const,
+    queryFn: () => offeringService.getOfferingsByTrek(trekId, params),
     enabled: !!trekId,
   })
 }
