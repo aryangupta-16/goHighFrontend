@@ -1,5 +1,6 @@
 'use client'
 
+import { CommunityPostsSection } from '@/app/components/community/CommunityPostsSection'
 import OperatorContactInfo from '@/app/components/operator/OperatorContactInfo'
 import OperatorTrekCard from '@/app/components/operators/OperatorTrekCard'
 import type { OperatorDetailDto } from '@/app/lib/api/types'
@@ -237,6 +238,8 @@ export default function OperatorDetailClient({
           )}
         </motion.div>
       </div>
+
+      <CommunityPostsSection operatorId={operator.id} />
     </div>
   )
 }

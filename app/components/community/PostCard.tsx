@@ -9,7 +9,6 @@ import {
 } from '@mui/icons-material'
 import { formatDistanceToNow } from 'date-fns'
 import Link from 'next/link'
-import { TypeBadge } from './TypeBadge'
 
 interface PostCardProps {
   post: CommunityPost
@@ -49,25 +48,44 @@ export function PostCard({ post, className = '' }: PostCardProps) {
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-5 space-y-3">
-        {/* Header: Type Badge + Author */}
-        <div className="flex items-center justify-between gap-2">
-          <TypeBadge type={post.type} size="sm" />
-          <div className="flex items-center gap-1.5 text-xs text-gray-600">
-            {post.author.avatar ? (
-              <img
-                src={post.author.avatar}
-                alt={post.author.name}
-                className="w-5 h-5 rounded-full"
-              />
-            ) : (
-              <PersonOutlineRounded className="w-5 h-5" />
-            )}
-            <span className="line-clamp-1">{post.author.name}</span>
-          </div>
+        {/* Header: Author */}
+        <div className="flex items-center gap-1.5 text-xs text-gray-600">
+          {post.author.avatar ? (
+            <img
+              src={post.author.avatar}
+              alt={post.author.name}
+              className="w-5 h-5 rounded-full"
+            />
+          ) : (
+            <PersonOutlineRounded className="w-5 h-5" />
+          )}
+          <span className="line-clamp-1">{post.author.name}</span>
         </div>
 
+        {/* Trek and Operator Tags */}
+        {(post.trek || post.operator) && (
+          <div className="flex flex-wrap gap-2">
+            {post.trek && (
+              <div className="flex items-start gap-1 px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-md max-w-full">
+                <span className="shrink-0">📍</span>
+                <span className="font-medium line-clamp-2 break-words">
+                  {post.trek.title}
+                </span>
+              </div>
+            )}
+            {post.operator && (
+              <div className="flex items-start gap-1 px-2 py-1 bg-green-50 text-green-700 text-xs rounded-md max-w-full">
+                <span className="shrink-0">🏢</span>
+                <span className="font-medium line-clamp-2 break-words">
+                  {post.operator.operatorName}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Title */}
-        <h3 className="text-lg font-bold text-[#1C1E1A] line-clamp-2 group-hover:text-[#2F6F4E] transition-colors min-h-[3.5rem]">
+        <h3 className="text-lg font-bold text-[#1C1E1A] line-clamp-2 break-words group-hover:text-[#2F6F4E] transition-colors min-h-[3.5rem]">
           {post.title}
         </h3>
 

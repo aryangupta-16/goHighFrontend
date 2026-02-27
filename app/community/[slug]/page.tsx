@@ -4,7 +4,6 @@ import { ConfirmModal } from '@/app/components/common/ConfirmModal'
 import { CommentCard } from '@/app/components/community/CommentCard'
 import { MarkdownRenderer } from '@/app/components/community/MarkdownRenderer'
 import { PostImageGallery } from '@/app/components/community/PostImageGallery'
-import { TypeBadge } from '@/app/components/community/TypeBadge'
 import { UpvoteButton } from '@/app/components/community/UpvoteButton'
 import { Button } from '@/app/components/ui/Button'
 import { EmptyState } from '@/app/components/ui/EmptyState'
@@ -257,21 +256,18 @@ export default function PostDetailsPage() {
             >
               {/* Post Header */}
               <div className="p-6 space-y-4 border-b border-gray-100">
-                <div className="flex items-center justify-between gap-3">
-                  <TypeBadge type={post.type} size="md" />
-                  <div className="flex items-center gap-3 text-sm text-gray-600">
-                    <div className="flex items-center gap-1">
-                      <VisibilityOutlined className="w-4 h-4" />
-                      <span>{post.viewCount}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <ChatBubbleOutlineRounded className="w-4 h-4" />
-                      <span>{post.commentCount}</span>
-                    </div>
+                <div className="flex items-center justify-end gap-3 text-sm text-gray-600">
+                  <div className="flex items-center gap-1">
+                    <VisibilityOutlined className="w-4 h-4" />
+                    <span>{post.viewCount}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <ChatBubbleOutlineRounded className="w-4 h-4" />
+                    <span>{post.commentCount}</span>
                   </div>
                 </div>
 
-                <h1 className="text-3xl font-bold text-[#1C1E1A]">
+                <h1 className="text-3xl font-bold text-[#1C1E1A] break-words">
                   {post.title}
                 </h1>
 
@@ -299,6 +295,43 @@ export default function PostDetailsPage() {
                     </p>
                   </div>
                 </div>
+
+                {/* Trek and Operator Info */}
+                {(post.trek || post.operator) && (
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    {post.trek && (
+                      <Link
+                        href={`/trek/${post.trek.slug}`}
+                        className="inline-flex items-center gap-2 px-3 py-2 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 transition-colors"
+                      >
+                        <span className="text-sm">📍</span>
+                        <div>
+                          <p className="text-xs font-medium">Trek</p>
+                          <p className="text-sm font-semibold break-words">
+                            {post.trek.title}
+                          </p>
+                          <p className="text-xs text-blue-600 break-words">
+                            {post.trek.location}
+                          </p>
+                        </div>
+                      </Link>
+                    )}
+                    {post.operator && (
+                      <Link
+                        href={`/operator/${post.operator.slug}`}
+                        className="inline-flex items-center gap-2 px-3 py-2 bg-green-50 text-green-700 rounded-lg hover:bg-green-100 transition-colors"
+                      >
+                        <span className="text-sm">🏢</span>
+                        <div>
+                          <p className="text-xs font-medium">Operator</p>
+                          <p className="text-sm font-semibold break-words">
+                            {post.operator.operatorName}
+                          </p>
+                        </div>
+                      </Link>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Post Content */}

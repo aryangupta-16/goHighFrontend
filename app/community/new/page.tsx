@@ -2,12 +2,14 @@
 
 import { CommunityImageUpload } from '@/app/components/community/CommunityImageUpload'
 import { MarkdownEditor } from '@/app/components/community/MarkdownEditor'
-import { TypeBadge } from '@/app/components/community/TypeBadge'
 import { Button } from '@/app/components/ui/Button'
 import { Input } from '@/app/components/ui/Input'
-import type { CommunityPostType, CreatePostImageDto } from '@/app/lib/api/types'
+import { Select } from '@/app/components/ui/Select'
+import type { CreatePostImageDto } from '@/app/lib/api/types'
 import { AuthGuard } from '@/app/lib/guards'
 import { useCreatePost } from '@/app/lib/hooks/community'
+import { useOfferingsByTrek } from '@/app/lib/hooks/offerings'
+import { useTreks } from '@/app/lib/hooks/treks'
 import { useUIStore } from '@/app/lib/store'
 import { uploadImageToSupabase } from '@/app/lib/supabase/storage'
 import {
@@ -18,7 +20,7 @@ import {
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 
 function NewPostPageContent() {
   const router = useRouter()
@@ -27,9 +29,58 @@ function NewPostPageContent() {
 
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
-  const [type, setType] = useState<CommunityPostType>('discussion')
   const [images, setImages] = useState<CreatePostImageDto[]>([])
   const [isUploading, setIsUploading] = useState(false)
+
+  // Trek and Operator selection
+  const [selectedTrekId, setSelectedTrekId] = useState<string>('')
+  const [selectedOperatorId, setSelectedOperatorId] = useState<string>('')
+
+  // Fetch treks
+  const { data: treksData, isLoading: isLoadingTreks } = useTreks()
+
+  // Fetch offerings for selected trek
+  const { data: offeringsData, isLoading: isLoadingOfferings } =
+    useOfferingsByTrek(selectedTrekId)
+
+  // Get trek options
+  const trekOptions = useMemo(() => {
+    if (!treksData) return []
+    return treksData.map(trek => ({
+      value: trek.id,
+      label: trek.title,
+    }))
+  }, [treksData])
+
+  // Get unique operators from offerings
+  const operatorOptions = useMemo(() => {
+    if (!offeringsData) return []
+    const uniqueOperators = new Map()
+    offeringsData.forEach(offering => {
+      if (!uniqueOperators.has(offering.operatorId)) {
+        uniqueOperators.set(offering.operatorId, {
+          value: offering.operatorId,
+          label: offering.operatorName,
+        })
+      }
+    })
+    return Array.from(uniqueOperators.values())
+  }, [offeringsData])
+
+  // Automatically get offering ID for selected trek and operator
+  const selectedOffering = useMemo(() => {
+    if (!offeringsData || !selectedOperatorId || !selectedTrekId) return null
+    return offeringsData.find(
+      offering =>
+        offering.operatorId === selectedOperatorId &&
+        offering.trekId === selectedTrekId,
+    )
+  }, [offeringsData, selectedOperatorId, selectedTrekId])
+
+  // Reset operator when trek changes
+  useEffect(() => {
+    setSelectedOperatorId('')
+  }, [selectedTrekId])
 
   const [showDisclaimerModal, setShowDisclaimerModal] = useState(false)
   const [hasAcceptedCheckbox, setHasAcceptedCheckbox] = useState(false)
@@ -115,7 +166,10 @@ function NewPostPageContent() {
       const postData = {
         title: title.trim(),
         content: content.trim(),
-        type,
+        type: 'discussion' as const,
+        trekId: selectedTrekId || undefined,
+        operatorId: selectedOperatorId || undefined,
+        offeringId: selectedOffering?.id || undefined,
         images: uploadedImages.length > 0 ? uploadedImages : undefined,
       }
 
@@ -183,37 +237,51 @@ function NewPostPageContent() {
           onSubmit={handleSubmit}
           className="space-y-6"
         >
-          {/* Post Type Selection */}
+          {/* Trek and Operator Selection */}
           <div className="bg-white rounded-xl shadow-md p-6 space-y-4">
-            <label className="block text-sm font-medium text-[#1C1E1A]">
-              Post Type *
-            </label>
-            <div className="flex flex-wrap gap-3">
-              {(
-                ['question', 'win', 'tip', 'discussion'] as CommunityPostType[]
-              ).map(postType => (
-                <button
-                  key={postType}
-                  type="button"
-                  onClick={() => setType(postType)}
-                  className={`transition-all ${
-                    type === postType
-                      ? 'scale-110'
-                      : 'opacity-50 hover:opacity-100'
-                  }`}
-                >
-                  <TypeBadge type={postType} size="lg" />
-                </button>
-              ))}
-            </div>
-            <p className="text-xs text-gray-600 mt-2">
-              <strong>Question:</strong> Seeking advice or answers
-              <br />
-              <strong>Win:</strong> Share your achievements and successes
-              <br />
-              <strong>Tip:</strong> Share helpful advice and recommendations
-              <br />
-              <strong>Discussion:</strong> Start a general conversation
+            <h3 className="text-lg font-semibold text-[#1C1E1A] mb-2">
+              Trek & Operator (Optional)
+            </h3>
+            <Select
+              label="Trek"
+              options={trekOptions}
+              value={selectedTrekId}
+              onChange={setSelectedTrekId}
+              disabled={isSubmitting || isLoadingTreks}
+            />
+
+            {/* Operator Selection (only shown when trek is selected) */}
+            {selectedTrekId && (
+              <>
+                {isLoadingOfferings ? (
+                  <div className="flex flex-col items-center justify-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#2F6F4E]" />
+                    <p className="text-sm text-gray-500 mt-2">
+                      Loading operators...
+                    </p>
+                  </div>
+                ) : operatorOptions.length > 0 ? (
+                  <Select
+                    label="Operator"
+                    options={operatorOptions}
+                    value={selectedOperatorId}
+                    onChange={setSelectedOperatorId}
+                    disabled={isSubmitting}
+                  />
+                ) : (
+                  <p className="text-sm text-gray-500 py-2">
+                    No operators found for this trek
+                  </p>
+                )}
+              </>
+            )}
+
+            <p className="text-xs text-gray-600">
+              {!selectedTrekId
+                ? 'Select a trek to associate with your post. This will also allow you to select an operator.'
+                : selectedOperatorId
+                  ? 'Trek and operator selected. This helps others find relevant posts.'
+                  : 'Optionally select an operator who offers this trek.'}
             </p>
           </div>
 

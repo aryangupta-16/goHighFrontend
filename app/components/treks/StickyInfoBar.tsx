@@ -1,8 +1,7 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { MapPin, Clock, AlertCircle, Calendar } from 'lucide-react'
+import { AlertCircle, Clock, MapPin } from 'lucide-react'
 
 interface StickyInfoBarProps {
   trekName: string
@@ -35,13 +34,13 @@ export default function StickyInfoBar({
         opacity: isVisible ? 1 : 0,
       }}
       transition={{ duration: 0.3 }}
-      className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-md"
+      className="fixed top-0 left-0 right-0 z-60 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-md"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex items-center justify-between gap-6">
           {/* Left Section - Trek Info */}
           <div className="flex items-center gap-4 min-w-0">
-            <div className="flex-shrink-0">
+            <div className="shrink-0">
               <svg
                 className="w-6 h-6 text-[#2F6F4E]"
                 fill="none"
@@ -57,7 +56,9 @@ export default function StickyInfoBar({
               </svg>
             </div>
             <div className="min-w-0">
-              <h3 className="text-lg font-bold text-gray-900 truncate">{trekName}</h3>
+              <h3 className="text-lg font-bold text-gray-900 truncate">
+                {trekName}
+              </h3>
               <p className="text-sm text-gray-600 flex items-center gap-1">
                 <MapPin className="w-4 h-4" />
                 {location}
@@ -69,19 +70,23 @@ export default function StickyInfoBar({
           <div className="hidden md:flex items-center gap-8">
             <div className="flex items-center gap-2">
               <Clock className="w-5 h-5 text-gray-600" />
-              <span className="text-sm font-semibold text-gray-900">{duration}</span>
+              <span className="text-sm font-semibold text-gray-900">
+                {duration}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-gray-600" />
-              <span className={`text-xs font-bold px-3 py-1 rounded-full ${getDifficultyColor(difficulty)}`}>
+              <span
+                className={`text-xs font-bold px-3 py-1 rounded-full ${getDifficultyColor(difficulty)}`}
+              >
                 {difficulty}
               </span>
             </div>
           </div>
 
           {/* Right Section - CTA Button */}
-          <div className="flex-shrink-0">
-            <button className="px-6 py-2.5 bg-gradient-to-r from-[#2F6F4E] to-[#1e4d38] text-white font-bold rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm whitespace-nowrap">
+          <div className="shrink-0">
+            <button className="px-6 py-2.5 bg-linear-to-r from-[#2F6F4E] to-[#1e4d38] text-white font-bold rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 text-sm whitespace-nowrap">
               Book Now
             </button>
           </div>

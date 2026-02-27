@@ -1,5 +1,6 @@
 'use client'
 
+import { CommunityPostsSection } from '@/app/components/community/CommunityPostsSection'
 import CompareModal from '@/app/components/offering/CompareModal'
 import SimpleOfferingCard from '@/app/components/treks/SimpleOfferingCard'
 import StickyInfoBar from '@/app/components/treks/StickyInfoBar'
@@ -42,7 +43,58 @@ export default function TrekDetailClient({
   const [selectedOfferingForCompare, setSelectedOfferingForCompare] =
     useState<any>(null)
   const [showCompareModal, setShowCompareModal] = useState(false)
+  const [startDate, setStartDate] = useState<string>('')
+  const [endDate, setEndDate] = useState<string>('')
+  const [dateFilterError, setDateFilterError] = useState<string>('')
   const offeringsRef = useRef<HTMLDivElement | null>(null)
+
+  // Calculate date constraints
+  const today = new Date()
+  const maxStartDate = new Date(today)
+  maxStartDate.setMonth(maxStartDate.getMonth() + 3) // 3 months from now
+
+  const todayString = today.toISOString().split('T')[0]
+  const maxStartDateString = maxStartDate.toISOString().split('T')[0]
+
+  // Calculate max end date (90 days from start date)
+  const getMaxEndDate = (start: string) => {
+    if (!start) return undefined
+    const startDateObj = new Date(start)
+    const maxEnd = new Date(startDateObj)
+    maxEnd.setDate(maxEnd.getDate() + 90)
+    return maxEnd.toISOString().split('T')[0]
+  }
+
+  // Validate date filters
+  const validateDateFilters = () => {
+    if (!startDate && !endDate) {
+      setDateFilterError('')
+      return true
+    }
+
+    if (startDate && !endDate) {
+      setDateFilterError('Please select an end date')
+      return false
+    }
+
+    if (!startDate && endDate) {
+      setDateFilterError('Please select a start date')
+      return false
+    }
+
+    if (startDate && endDate && endDate < startDate) {
+      setDateFilterError('End date must be on or after the start date')
+      return false
+    }
+
+    setDateFilterError('')
+    return true
+  }
+
+  // Effect to validate whenever dates change
+  React.useEffect(() => {
+    validateDateFilters()
+  }, [startDate, endDate])
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -52,7 +104,15 @@ export default function TrekDetailClient({
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const { data: offerings } = useOfferingsByTrek(trek.id)
+  const { data: offerings } = useOfferingsByTrek(
+    trek.id,
+    !dateFilterError && startDate && endDate
+      ? {
+          startDate,
+          endDate,
+        }
+      : undefined,
+  )
   const { data: reviews } = useReviewsByTrek(trek.id)
 
   const offeringsList = offerings || []
@@ -294,26 +354,28 @@ export default function TrekDetailClient({
         {/* TABS SECTION */}
         <div className="mb-12">
           {/* Tab Navigation */}
-          <div className="flex gap-2 border-b-2 border-[#E5E7EB] mb-8 overflow-x-auto">
-            {[
-              { id: 'overview', label: 'Overview', icon: Leaf },
-              { id: 'story', label: 'Story', icon: Users },
-              { id: 'seasons', label: 'Best Seasons', icon: Calendar },
-              { id: 'fitness', label: 'Fitness', icon: Users },
-              { id: 'faqs', label: 'FAQs', icon: MessageCircle },
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as TabType)}
-                className={`py-4 px-6 font-semibold transition-all whitespace-nowrap ${
-                  activeTab === tab.id
-                    ? 'text-[#2F6F4E] border-b-4 border-[#2F6F4E]'
-                    : 'text-[#6B7280] hover:text-[#1C1E1A]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="sticky top-15 z-30 bg-[#F7F8F5] py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+            <div className="flex gap-2 border-b-2 border-[#E5E7EB] overflow-x-auto">
+              {[
+                { id: 'overview', label: 'Overview', icon: Leaf },
+                { id: 'story', label: 'Story', icon: Users },
+                { id: 'seasons', label: 'Best Seasons', icon: Calendar },
+                { id: 'fitness', label: 'Fitness', icon: Users },
+                { id: 'faqs', label: 'FAQs', icon: MessageCircle },
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as TabType)}
+                  className={`py-4 px-6 font-semibold transition-all whitespace-nowrap ${
+                    activeTab === tab.id
+                      ? 'text-[#2F6F4E] border-b-4 border-[#2F6F4E]'
+                      : 'text-[#6B7280] hover:text-[#1C1E1A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Tab Content */}
@@ -322,6 +384,7 @@ export default function TrekDetailClient({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
+            className="mt-8"
           >
             {/* Overview Tab */}
             {activeTab === 'overview' && (
@@ -514,6 +577,68 @@ export default function TrekDetailClient({
             </p>
           </div>
 
+          {/* Date Filter */}
+          <div className="bg-[#F0F9F7] border border-[#D1E7DD] rounded-lg p-4 mb-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+              <span className="text-sm font-medium text-[#1C1E1A] whitespace-nowrap">
+                Filter by dates:
+              </span>
+              <div className="flex flex-col sm:flex-row gap-3 flex-1 w-full">
+                <input
+                  id="startDate"
+                  type="date"
+                  value={startDate}
+                  onChange={e => {
+                    const newStartDate = e.target.value
+                    setStartDate(newStartDate)
+                    // If end date is set and exceeds 90 days from new start date, clear it
+                    if (endDate && newStartDate) {
+                      const maxEnd = getMaxEndDate(newStartDate)
+                      if (maxEnd && endDate > maxEnd) {
+                        setEndDate('')
+                      }
+                    }
+                  }}
+                  min={todayString}
+                  max={maxStartDateString}
+                  className="flex-1 px-3 py-2 text-sm border border-[#D1E7DD] bg-white rounded-md focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent outline-none transition-all"
+                  placeholder="Start date"
+                />
+                <span className="hidden sm:block text-[#6B7280] self-center">
+                  to
+                </span>
+                <input
+                  id="endDate"
+                  type="date"
+                  value={endDate}
+                  onChange={e => setEndDate(e.target.value)}
+                  className="flex-1 px-3 py-2 text-sm border border-[#D1E7DD] bg-white rounded-md focus:ring-2 focus:ring-[#2F6F4E] focus:border-transparent outline-none transition-all disabled:bg-gray-50 disabled:cursor-not-allowed"
+                  placeholder="End date"
+                  min={startDate || undefined}
+                  max={getMaxEndDate(startDate)}
+                  disabled={!startDate}
+                />
+              </div>
+              {(startDate || endDate) && (
+                <button
+                  onClick={() => {
+                    setStartDate('')
+                    setEndDate('')
+                  }}
+                  className="px-4 py-2 text-sm text-[#2F6F4E] font-medium hover:bg-white/50 rounded-md transition-colors whitespace-nowrap"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            {dateFilterError && (
+              <div className="mt-2 flex items-center gap-2 text-xs text-red-600">
+                <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>{dateFilterError}</span>
+              </div>
+            )}
+          </div>
+
           {offeringsList.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {offeringsList.map((offering: any, idx: number) => (
@@ -636,6 +761,8 @@ export default function TrekDetailClient({
           </motion.div>
         )}
       </div>
+
+      <CommunityPostsSection trekId={trek.id} />
 
       {toast && (
         <Toast

@@ -1,10 +1,11 @@
 'use client'
 
 import { PostCard } from '@/app/components/community/PostCard'
-import { TypeBadge } from '@/app/components/community/TypeBadge'
 import { EmptyState } from '@/app/components/ui/EmptyState'
+import { Select } from '@/app/components/ui/Select'
 import { SkeletonCard } from '@/app/components/ui/SkeletonCard'
-import type { CommunityPostType, PostSortType } from '@/app/lib/api/types'
+import type { PostSortType } from '@/app/lib/api/types'
+import { useOperators, useTreks } from '@/app/lib/hooks'
 import { usePosts, useSearchPosts } from '@/app/lib/hooks/community'
 import {
   AddRounded,
@@ -12,27 +13,50 @@ import {
   FilterListRounded,
   SearchRounded,
 } from '@mui/icons-material'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 
 export default function CommunityPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [sortBy, setSortBy] = useState<PostSortType>('new')
-  const [filterType, setFilterType] = useState<CommunityPostType | ''>('')
   const [page, setPage] = useState(1)
   const [showFilters, setShowFilters] = useState(false)
+  const [selectedTrekId, setSelectedTrekId] = useState<string>('')
+  const [selectedOperatorId, setSelectedOperatorId] = useState<string>('')
 
   const limit = 20
+
+  // Fetch treks and operators for filters
+  const { data: treksData } = useTreks()
+  const { data: operatorsData } = useOperators()
+
+  // Create options for Select components
+  const trekOptions = useMemo(() => {
+    if (!treksData) return []
+    return treksData.map(trek => ({
+      value: trek.id,
+      label: trek.title,
+    }))
+  }, [treksData])
+
+  const operatorOptions = useMemo(() => {
+    if (!operatorsData?.operators) return []
+    return operatorsData.operators.map(operator => ({
+      value: operator.id,
+      label: operator.operatorName,
+    }))
+  }, [operatorsData])
 
   // Use search or regular posts query
   const shouldSearch = searchQuery.trim().length > 0
   const searchResults = useSearchPosts({ query: searchQuery, page, limit })
   const postsResults = usePosts({
     sort: sortBy,
-    type: filterType || undefined,
     page,
     limit,
+    trekId: selectedTrekId || undefined,
+    operatorId: selectedOperatorId || undefined,
   })
 
   const { data, isLoading, isError } = shouldSearch
@@ -52,20 +76,19 @@ export default function CommunityPage() {
     setPage(1)
   }
 
-  const handleTypeFilter = (type: CommunityPostType | '') => {
-    setFilterType(type)
-    setPage(1)
-  }
-
   const clearFilters = () => {
     setSearchQuery('')
     setSortBy('new')
-    setFilterType('')
+    setSelectedTrekId('')
+    setSelectedOperatorId('')
     setPage(1)
     setShowFilters(false)
   }
 
-  const activeFiltersCount = (filterType ? 1 : 0) + (sortBy !== 'new' ? 1 : 0)
+  const activeFiltersCount =
+    (sortBy !== 'new' ? 1 : 0) +
+    (selectedTrekId ? 1 : 0) +
+    (selectedOperatorId ? 1 : 0)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#F7F8F5] via-white to-[#E6F2EC]">
@@ -150,64 +173,67 @@ export default function CommunityPage() {
           <div
             className={`${
               showFilters ? 'block' : 'hidden'
-            } space-y-4 md:space-y-0 md:flex md:items-center md:justify-between md:gap-4`}
+            } md:flex md:flex-col md:gap-4`}
           >
             {/* Sort By */}
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-sm font-medium text-gray-700">Sort:</span>
-              {(['new', 'trending', 'unanswered'] as PostSortType[]).map(
-                sort => (
-                  <button
-                    key={sort}
-                    onClick={() => handleSortChange(sort)}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                      sortBy === sort
-                        ? 'bg-[#2F6F4E] text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    {sort === 'new' && 'New'}
-                    {sort === 'trending' && 'Trending'}
-                    {sort === 'unanswered' && 'Unanswered'}
-                  </button>
-                ),
-              )}
-            </div>
-
-            {/* Type Filter */}
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-sm font-medium text-gray-700">Type:</span>
-              <button
-                onClick={() => handleTypeFilter('')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                  filterType === ''
-                    ? 'bg-[#2F6F4E] text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                All
-              </button>
-              {(
-                ['question', 'win', 'tip', 'discussion'] as CommunityPostType[]
-              ).map(type => (
+              {(['new', 'trending'] as PostSortType[]).map(sort => (
                 <button
-                  key={type}
-                  onClick={() => handleTypeFilter(type)}
-                  className={filterType === type ? '' : 'opacity-70'}
+                  key={sort}
+                  onClick={() => handleSortChange(sort)}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    sortBy === sort
+                      ? 'bg-[#2F6F4E] text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
                 >
-                  <TypeBadge type={type} size="sm" />
+                  {sort === 'new' && 'New'}
+                  {sort === 'trending' && 'Trending'}
+                  {sort === 'unanswered' && 'Unanswered'}
                 </button>
               ))}
             </div>
 
+            {/* Trek and Operator Filters */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {trekOptions.length > 0 && (
+                <Select
+                  label="Filter by Trek"
+                  options={[{ value: '', label: 'All Treks' }, ...trekOptions]}
+                  value={selectedTrekId}
+                  onChange={value => {
+                    setSelectedTrekId(value)
+                    setPage(1)
+                  }}
+                />
+              )}
+              {operatorOptions.length > 0 && (
+                <Select
+                  label="Filter by Operator"
+                  options={[
+                    { value: '', label: 'All Operators' },
+                    ...operatorOptions,
+                  ]}
+                  value={selectedOperatorId}
+                  onChange={value => {
+                    setSelectedOperatorId(value)
+                    setPage(1)
+                  }}
+                />
+              )}
+            </div>
+
             {/* Clear Filters */}
             {activeFiltersCount > 0 && (
-              <button
-                onClick={clearFilters}
-                className="text-sm text-gray-600 hover:text-gray-800 underline"
-              >
-                Clear filters
-              </button>
+              <div className="flex justify-end">
+                <button
+                  onClick={clearFilters}
+                  className="text-sm text-gray-600 hover:text-gray-800 underline"
+                >
+                  Clear all filters
+                </button>
+              </div>
             )}
           </div>
         </div>
@@ -239,12 +265,13 @@ export default function CommunityPage() {
           <>
             {/* Results Info */}
             <div className="mb-4 text-sm text-gray-600">
-              Showing {posts.length} of {pagination?.total || 0} posts
+              Showing {posts.length} {posts.length === 1 ? 'result' : 'results'}
               {searchQuery && ` for "${searchQuery}"`}
             </div>
 
             {/* Posts Grid */}
             <motion.div
+              key={`posts-${sortBy}-${selectedTrekId}-${selectedOperatorId}-${page}`}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
               initial="hidden"
               animate="visible"
@@ -256,21 +283,18 @@ export default function CommunityPage() {
                 },
               }}
             >
-              <AnimatePresence mode="popLayout">
-                {posts.map(post => (
-                  <motion.div
-                    key={post.id}
-                    variants={{
-                      hidden: { opacity: 0, y: 20 },
-                      visible: { opacity: 1, y: 0 },
-                    }}
-                    transition={{ duration: 0.3 }}
-                    layout
-                  >
-                    <PostCard post={post} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+              {posts.map(post => (
+                <motion.div
+                  key={post.id}
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <PostCard post={post} />
+                </motion.div>
+              ))}
             </motion.div>
 
             {/* Pagination */}

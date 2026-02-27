@@ -1,5 +1,6 @@
 'use client'
 
+import { CommunityPostsSection } from '@/app/components/community/CommunityPostsSection'
 import {
   BookingInquiryModal,
   type BookingInquiryFormData,
@@ -1088,6 +1089,8 @@ export default function OfferingPage({ params }: OfferingPageProps) {
           </div>
         </div>
       </div>
+
+      <CommunityPostsSection offeringId={id} />
 
       {/* Bottom CTA */}
       <motion.div
